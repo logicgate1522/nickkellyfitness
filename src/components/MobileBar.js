@@ -9,10 +9,10 @@ export default function MobileBar() {
   if (pathname === "/book") return null;
   const online = pathname.startsWith("/online");
   return (
-    <div className="mobile-bar">
-      <EnquireButton className="btn btn-primary" train={online ? "online" : undefined}>Enquire</EnquireButton>
-      <a className="btn btn-ghost" href={site.phoneHref}><Icon name="phone" size={18} /> Call</a>
-      <a className="btn btn-ghost" href={waLink(online ? waMessages.online : waMessages.private)} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={18} /> WhatsApp</a>
-    </div>
+    <aside className="mobile-bar" aria-label="Contact Nick">
+      <EnquireButton className="btn btn-call" train={online ? "online" : undefined}>Book free consultation</EnquireButton>
+      <a className="btn btn-ghost" href={site.phoneHref} aria-label={`Call ${site.phoneDisplay}`}><Icon name="phone" size={18} /> Call</a>
+      <a className="btn btn-ghost" href={waLink(online ? waMessages.online : waMessages.private)} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Nick"><Icon name="chat" size={18} /></a>
+    </aside>
   );
 }

@@ -11,7 +11,7 @@ export const metadata = pageMeta({
 export default function Faqs() {
   return (
     <>
-      <PageHero crumbs={[["FAQs", "/faqs"]]} eyebrow="Questions" title="Good questions, straight answers." lead="If yours isn't here, just ask. A message is enough." cta="Ask a question" />
+      <PageHero video="talk" crumbs={[["FAQs", "/faqs"]]} eyebrow="Questions" title="Good questions, straight answers." lead="If yours isn't here, just ask. A message is enough." cta="Ask a question" />
       <JsonLd data={faqSchema(faqs)} />
       <section className="section">
         <div className="wrap narrow"><FaqList items={faqs} /></div>

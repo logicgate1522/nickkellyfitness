@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CallMock } from "@/components/Blocks";
 import { EnquireButton } from "@/components/Enquiry";
 import Icon from "@/components/Icon";
 import Reveal from "@/components/Reveal";
@@ -25,8 +26,9 @@ export default function Online() {
         eyebrow="Online personal coaching"
         title="Expert coaching. Wherever you are."
         lead="Personalised fitness, strength and wellbeing support with Nick Kelly, from the comfort of your own home. No geographical restrictions on enquiries."
-        image="/images/nick-kelly.jpg"
-        alt="Nick Kelly"
+        video="talk"
+        alt="Nick Kelly coaching online"
+        chip="Wherever you are"
         train="online"
         cta="Request an online consultation"
         wa="online"
@@ -47,6 +49,18 @@ export default function Online() {
                 </div>
               </Reveal>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap split">
+          <Reveal><CallMock /></Reveal>
+          <div>
+            <SectionHead eyebrow="Live, personal, on screen" title="It feels like I'm in the room." >
+              You&apos;re coached in real time. I watch your technique, correct it and encourage you, around the space and equipment you actually have.
+            </SectionHead>
+            <ul className="checks"><li><Icon name="check" size={20} /> No travel, no commute, no waiting around</li><li><Icon name="check" size={20} /> Sessions planned in advance, so none of the time is wasted</li><li><Icon name="check" size={20} /> Weekly check-ins and honest adjustments</li></ul>
           </div>
         </div>
       </section>

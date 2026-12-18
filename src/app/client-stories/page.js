@@ -18,20 +18,20 @@ export default function Stories() {
         eyebrow="Client stories"
         title="In their own words."
         lead="Every starting point is different. Individual results vary with circumstances and commitment."
-        image="/images/nick-seafront-session.jpg"
-        alt="Nick Kelly training outdoors by the sea"
+        video="bandpull"
+        alt="Nick Kelly coaching a resistance band exercise by the sea"
         cta="Start your own journey"
       />
       <section className="section">
         <div className="wrap">
           <SectionHead eyebrow="Testimonials" title="What changes when coaching fits your life." />
-          <div className="cards">
+          <div className="story-wall">
             {testimonials.map((t, i) => (
               <Reveal key={t.name} delay={(i % 2) * 100}>
-                <figure className="card">
-                  <p className="eyebrow">{t.tag}</p>
+                <figure className="story">
+                  <span className="story-tag">{t.tag}</span>
                   <blockquote>“{t.quote}”</blockquote>
-                  <figcaption><strong>{t.name}</strong></figcaption>
+                  <figcaption><span aria-hidden="true">{t.name[0]}</span><strong>{t.name}</strong></figcaption>
                 </figure>
               </Reveal>
             ))}

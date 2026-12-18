@@ -1,4 +1,5 @@
 import Icon from "@/components/Icon";
+import VideoLoop from "@/components/motion/VideoLoop";
 import Wizard from "@/components/Wizard";
 import { SectionHead } from "@/components/sections";
 import { pageMeta } from "@/lib/seo";
@@ -22,10 +23,11 @@ export default function Contact() {
       <div className="wrap contact-grid">
         <div>
           <div className="section-head">
-            <p className="eyebrow">Contact</p>
+            <p className="x-tag"><i /> Contact</p>
             <h1>Prefer to speak directly?</h1>
             <p className="lead">Call or message me, or answer three quick questions and I&apos;ll get back to you.</p>
           </div>
+          <div className="contact-video"><VideoLoop name="talk" label="Nick Kelly" /><span><i /> Nick, Axminster</span></div>
           <ul className="contact-methods">
             {methods.map(([href, icon, title, text]) => (
               <li key={title}>

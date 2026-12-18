@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# photo library archive (exceeds GitHub 100MB limit)
+Nick_Kelly_Fitness_Marketing_Photo_Library.zip

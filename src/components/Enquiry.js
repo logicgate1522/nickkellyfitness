@@ -6,6 +6,7 @@ import Wizard from "./Wizard";
 import Icon from "./Icon";
 
 const EnquiryContext = createContext(() => {});
+export const useEnquire = () => useContext(EnquiryContext);
 
 export function EnquiryProvider({ children }) {
   const dialog = useRef(null);
@@ -34,7 +35,7 @@ export function EnquiryProvider({ children }) {
           <button type="button" className="dialog-close" onClick={() => dialog.current.close()} aria-label="Close enquiry">
             <Icon name="close" />
           </button>
-          {preset && <Wizard key={session} {...preset} autoFocus onNavigate={() => dialog.current.close()} />}
+          {preset && <Wizard key={session} {...preset} layout="dialog" autoFocus onNavigate={() => dialog.current.close()} />}
         </div>
       </dialog>
     </EnquiryContext.Provider>
@@ -42,18 +43,19 @@ export function EnquiryProvider({ children }) {
 }
 
 // A real link (works without JavaScript, crawlable) that opens the dialog when it can.
-export function EnquireButton({ children, className = "btn btn-primary", train, goal, town, service, onClick }) {
+export function EnquireButton({ children, className = "btn btn-primary", train, goal, town, service, feeling, onClick, ...rest }) {
   const open = useContext(EnquiryContext);
   const query = new URLSearchParams(Object.entries({ train, goal, town, service }).filter(([, v]) => v)).toString();
   return (
     <Link
       href={query ? `/book?${query}` : "/book"}
       className={className}
+      {...rest}
       onClick={(e) => {
         onClick?.();
         if (e.metaKey || e.ctrlKey || e.shiftKey || window.location.pathname === "/book") return;
         e.preventDefault();
-        open({ train, goal, town, service });
+        open({ train, goal, town, service, feeling });
       }}
     >
       {children}

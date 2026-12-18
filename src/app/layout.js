@@ -1,15 +1,32 @@
-import { Inter } from "next/font/google";
+import { Manrope, Poppins } from "next/font/google";
 import { Suspense } from "react";
 import "./globals.css";
+import "./kit.css";
+import "./home.css";
+import "./inner.css";
+import "./studio.css";
+import "./hero.css";
+import "./steps.css";
+import "./comes.css";
+import "./explorer.css";
+import "./services.css";
+import "./reviews.css";
 import { CloseOnNavigate, EnquiryProvider } from "@/components/Enquiry";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import FontSwitch from "@/components/FontSwitch";
 import MobileBar from "@/components/MobileBar";
+import ScrollProgress from "@/components/ScrollProgress";
 import { JsonLd } from "@/components/sections";
 import { businessSchema } from "@/lib/seo";
+import { accentIds, defaultAccent } from "@/lib/accents";
 import { site } from "@/lib/site";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
+const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-poppins", display: "swap", preload: false });
+
+// Applies the saved typeface and accent before first paint so the page never flashes the other one.
+const fontScript = `try{var d=document.documentElement,f=localStorage.getItem("nk-font"),a=localStorage.getItem("nk-accent");if(f==="poppins"||f==="manrope")d.dataset.font=f;if(${JSON.stringify(accentIds)}.indexOf(a)>-1)d.dataset.accent=a}catch(e){}`;
 
 export const metadata = {
   metadataBase: new URL(site.url),
@@ -26,10 +43,13 @@ export const viewport = { themeColor: "#ffffff" };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en-GB" className={inter.variable} data-scroll-behavior="smooth">
+    <html lang="en-GB" className={`${manrope.variable} ${poppins.variable}`} data-font="manrope" data-accent={defaultAccent} data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: fontScript }} /></head>
       <body>
         <a className="skip-link" href="#main">Skip to content</a>
         <EnquiryProvider>
+          <ScrollProgress />
+          <FontSwitch />
           <Header />
           <main id="main">{children}</main>
           <Footer />

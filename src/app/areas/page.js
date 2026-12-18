@@ -1,7 +1,5 @@
 import AreaDirectory from "@/components/AreaDirectory";
-import CoverageChecker from "@/components/CoverageChecker";
-import Reveal from "@/components/Reveal";
-import ServiceMap from "@/components/ServiceMap";
+import CoverageExplorer from "@/components/CoverageExplorer";
 import { FinalCta, PageHero, SectionHead } from "@/components/sections";
 import { pageMeta } from "@/lib/seo";
 
@@ -15,6 +13,7 @@ export default function Areas() {
   return (
     <>
       <PageHero
+        video="jetty"
         crumbs={[["Areas", "/areas"]]}
         eyebrow="Areas covered"
         title="Local coaching, from Axminster outwards."
@@ -23,12 +22,9 @@ export default function Areas() {
         cta="Request local training"
       />
       <section className="section">
-        <div className="wrap split split-map">
-          <Reveal><ServiceMap /></Reveal>
-          <Reveal delay={100}><CoverageChecker /></Reveal>
-        </div>
+        <div className="wrap"><CoverageExplorer layout="card" theme="day" title={false} guidesHref="#directory" guidesLabel="Browse the directory" /></div>
       </section>
-      <section className="section section-soft">
+      <section className="section section-soft" id="directory">
         <div className="wrap">
           <SectionHead eyebrow="Directory" title="Find your town or village." />
           <AreaDirectory />

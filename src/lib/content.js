@@ -200,4 +200,92 @@ export const articles = [
       ["Notice the other wins", "Sleep, mood and energy often improve before the mirror changes. They count."],
     ],
   },
+  {
+    slug: "personal-trainer-east-devon-what-to-expect", category: "Private training", minutes: 4, date: "2026-11-02",
+    title: "What to expect from your first at-home personal training session",
+    description: "From the moment I arrive to the moment I leave: what a 45-minute private session in your home or garden actually involves.",
+    sections: [
+      ["Before I arrive", "Every session is planned in advance around you: your goals, your ability and how you've been feeling. I pack only the equipment that session needs, so nothing is wasted and nothing is missing."],
+      ["When I arrive", "I come to your home, garden or agreed space, on time and ready to set up. All you need is a little clear floor space. A room or a patch of lawn is plenty, and you don't need to buy a thing."],
+      ["The 45 minutes", "A warm-up, focused strength and conditioning work, and a calm finish. Exercises are adjusted as we go, because a good coach watches how you move and responds. Beginners are very welcome: you don't need to be fit to start."],
+      ["Afterwards", "I pack everything away and leave, and your day carries on without any travelling. Between sessions we keep in touch, so the next one builds on this one."],
+    ],
+  },
+  {
+    slug: "building-consistency-when-motivation-disappears", category: "Mindset & wellbeing", minutes: 4, date: "2026-11-09",
+    title: "Building consistency when motivation disappears",
+    description: "Motivation comes and goes. Habits, appointments and small wins are what keep you training through the weeks when you don't feel like it.",
+    sections: [
+      ["Motivation is unreliable", "Almost everyone starts with enthusiasm and loses it by week three. That isn't a character flaw. It's normal, and it's why sustainable habits matter more than temporary motivation."],
+      ["Make it an appointment", "A fixed time with another person is much harder to skip than a vague plan. Accountability is one of the biggest things a coach provides."],
+      ["Lower the bar on bad days", "A shorter, gentler session still counts. The aim is to keep the habit alive, not to prove anything every time."],
+      ["Count more than the mirror", "Sleep, mood, energy and how easily you move often improve first. Notice them. They're the reason the habit lasts."],
+    ],
+  },
+  {
+    slug: "effective-training-without-a-home-gym", category: "Training advice", minutes: 3, date: "2026-11-16",
+    title: "Effective training without a home gym: what you actually need",
+    description: "Kettlebells, bands, a suspension trainer and a mat go a very long way. Here is how a well-planned session works without a gym.",
+    sections: [
+      ["Less equipment than you think", "A handful of well-chosen tools covers strength, mobility and conditioning: kettlebells, dumbbells, resistance bands, a TRX suspension trainer, slam balls and a mat."],
+      ["Why variety helps", "Different tools let a session change from week to week. That keeps training interesting and lets us match the exercise to the person, rather than the person to the machine."],
+      ["Space is not a barrier", "Roughly the area of a large rug is enough for most sessions. We can use a living room, a spare room, a garage or the garden."],
+      ["What you don't need", "A membership, a car journey, or a garage full of kit. In-person sessions arrive with everything needed, and online sessions are planned around whatever you have."],
+    ],
+  },
+  {
+    slug: "online-personal-training-how-it-works", category: "Online coaching", minutes: 4, date: "2026-11-23",
+    title: "How online personal training works (and who it suits)",
+    description: "Live video sessions, a personalised programme and weekly check-ins: how remote coaching works, and why it can feel as personal as training in person.",
+    sections: [
+      ["Live, not pre-recorded", "In a live session I can see you, watch your technique, correct it and encourage you in real time. It's one-to-one coaching, not a generic video."],
+      ["A programme built for you", "Your plan reflects your goals, your schedule and the equipment you have, including none. It is reviewed and adjusted as life changes."],
+      ["Who it suits", "People who live outside my local area, who travel, or who simply prefer to train in their own space at times that suit them. If you're not confident with technology, we set everything up together first."],
+      ["Getting started", "It begins with a free 15-minute conversation about your goals and routine, with no obligation to continue."],
+    ],
+  },
+  {
+    slug: "couples-and-partner-personal-training-at-home", category: "Private training", minutes: 3, date: "2026-11-30",
+    title: "Partner training: why couples get fitter together",
+    description: "Shared motivation, individual coaching: how training with a partner or friend at home can make healthy habits stick.",
+    sections: [
+      ["Built-in accountability", "It's much harder to skip a session when someone else is waiting. For many couples, that shared commitment is what makes the habit stick."],
+      ["Different levels, same session", "Each of you works at your own level, with your own weights and progressions, and gets coaching on your own technique."],
+      ["A healthier shared routine", "Training together at home turns fitness into time spent with each other, without a crowded gym or anyone watching."],
+      ["Friends and small groups too", "Two friends, or a private group of three or four, can work together in the same way, at a home or venue you choose."],
+    ],
+  },
+  {
+    slug: "balance-and-mobility-for-over-50s", category: "Healthy ageing", minutes: 4, date: "2026-12-07",
+    title: "Balance and mobility: staying capable and independent over 50",
+    description: "Why balance and mobility deserve attention as we age, and how to begin safely and gradually.",
+    sections: [
+      ["Why they matter", "Moving freely and staying steady underpin everyday independence: getting up from the floor, climbing stairs, walking uneven ground and enjoying holidays, golf or the garden."],
+      ["Both can be trained", "Balance and mobility respond to regular, well-coached practice, much like strength. Starting early and building gradually works best."],
+      ["Start gently", "Begin with simple, controlled movements and learn them well. Progress is about doing a little more over weeks, not pushing hard in a single session."],
+      ["Talk to a professional", "If you have a medical condition or injury, speak to your GP or physiotherapist about exercise first. We'll go through your history privately before any training."],
+    ],
+  },
+  {
+    slug: "from-scotland-to-dubai-to-devon", category: "Nick's story", minutes: 3, date: "2026-12-14",
+    title: "From Scotland to Dubai to Devon: Nick Kelly's coaching story",
+    description: "Twenty-three years of coaching, a decade with private clients in Dubai, and why Nick now brings personal training to people's homes in East Devon.",
+    sections: [
+      ["It began in 2003", "Nick started coaching in Scotland, learning how different people train and what each of them needs."],
+      ["Ten years in Dubai", "A decade with private clients, where discretion, high standards and personal attention were expected, shaped how he coaches today."],
+      ["Why East Devon", "Now based in Axminster, Nick brings that experience to clients' homes and gardens across East Devon, West Dorset and South Somerset, with every piece of equipment brought along."],
+      ["Experience is judgement", "The value of 23 years isn't the number. It's knowing when to push, when to adapt, and when someone is capable of more than they believe."],
+    ],
+  },
+  {
+    slug: "what-happens-on-a-free-fitness-consultation", category: "Choosing a coach", minutes: 3, date: "2026-12-16",
+    title: "What happens on a free fitness consultation?",
+    description: "A relaxed 15-minute conversation, no obligation and no hard sell. Here is what to expect and how to get the most from it.",
+    sections: [
+      ["A conversation, not a sales pitch", "The free 15-minute call is a chance to talk about your goals and for us both to decide whether working together makes sense. There is no pressure to continue."],
+      ["What we'll cover", "Your goals, your routine, any past attempts that didn't stick, where you live and whether in-person or online coaching suits you better."],
+      ["What you'll leave with", "A clear idea of what a sensible plan looks like, which option fits you, and what the next step would be if you want one."],
+      ["How to prepare", "There is nothing to prepare. If it helps, think about what you'd like to be able to do in six months that feels difficult today."],
+    ],
+  },
 ];

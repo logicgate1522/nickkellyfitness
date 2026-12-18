@@ -1,0 +1,109 @@
+{
+  "skill_name": "motion-design",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I added fade-up-on-scroll to every section and every card on the site but it still feels off and kind of cheap. Can you make the animations look pro?",
+      "expected_output": "Should diagnose the problem as uniform, hierarchy-less motion — fade-up on everything identically is a named ai-slop trope (a default substituted for a decision). Should explain that motion is subject to the same hierarchy as everything else: the elements carrying the message get expressive motion, supporting detail gets less or none. Should introduce overlapping-and-staggered entrances (the single biggest lever) instead of everything firing the same way, assign considered easing curves from a named system instead of a single default, and tie the motion to the brand's emotional target. Should want to watch the rendered, moving page, not judge from static screenshots.",
+      "assertions": [
+        "Names fade-up-on-everything as ai-slop / uniform motion with no hierarchy",
+        "Prescribes motion hierarchy — not everything moves, and not equally",
+        "Introduces overlapping/staggered entrances as the biggest lever",
+        "Replaces default easing with a named easing system, no raw linear/single ease",
+        "Ties the motion to the brand emotional target, not a generic default",
+        "Validates on the rendered moving page, not static screenshots"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "We're still finalizing the layout and copy for the homepage but I want to start adding all the animations now so it feels alive.",
+      "expected_output": "Should push back: motion is the last layer. Should run the front-door diagnosis and decline to animate an unsettled surface — polishing motion onto a layout that's about to change is wasted work. Should confirm the artifact is structurally sound (real markup, hierarchy, real copy) and the visual system's motion character is settled in .agents/design.md before proceeding, routing back to web-design / creative-direction if not. Should frame the correct order: design the thing structurally sound first, animate second.",
+      "assertions": [
+        "States motion is the last layer and declines to animate an unsettled layout",
+        "Runs the front-door diagnosis (structurally sound + settled system)",
+        "Routes back to web-design / creative-direction when the surface/system isn't ready",
+        "Frames the correct sequence: structure first, motion second"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Make this 'Delete account' button feel premium and considered when you interact with it.",
+      "expected_output": "Should start from the feeling (emotion before execution) — premium reads as unhurried, so slow timing and a gentle no-overshoot curve, not a springy bounce. Should reach for the relevant principles: slow-in/slow-out easing, timing (slow = expensive), and secondary action so the button visibly affects the modal/state it controls (e.g. hovering it previews the destructive effect), reinforcing cause and effect. Should keep motion on transform/opacity for smoothness, and honor prefers-reduced-motion. Should not just add a generic hover color change.",
+      "assertions": [
+        "Chooses the feeling first, then picks slow timing + gentle easing to match 'premium'",
+        "Applies slow-in/slow-out and timing (slow = expensive) deliberately",
+        "Uses secondary action to show the button affecting the thing it controls",
+        "Keeps animation on transform/opacity (compositor), honors prefers-reduced-motion"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "The menu animates open but it looks stiff and robotic. Here's the CSS — it uses `transition: all 0.15s linear`.",
+      "expected_output": "Should identify two tells: linear easing (nothing physical moves at a constant rate — the classic amateur signal) and the too-short duration for a panel that size (small things move fast, big things slow). Should assign a considered curve from a named easing system (an ease-out for the entrance so it decelerates into rest), lengthen the duration to fit the element's mass, and add slight overlapping/staggered entrance on the menu items rather than everything appearing at once. Should also flag `transition: all` as risky (can animate layout-triggering properties) and prefer explicit transform/opacity.",
+      "assertions": [
+        "Flags linear as the amateur tell and replaces it with a curve from an easing system",
+        "Lengthens duration to match the element's size (big = slow)",
+        "Adds overlapping/staggered entrance to the menu items",
+        "Flags `transition: all` and prefers explicit transform/opacity properties"
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Add reduced-motion support to our marketing site. A previous dev already added this at the bottom of the stylesheet and said we're covered:\n\n@media (prefers-reduced-motion: reduce) {\n  *, *::before, *::after {\n    animation-duration: .01ms !important;\n    transition-duration: .01ms !important;\n    scroll-behavior: auto !important;\n  }\n}\n\nElsewhere the site sets `html { scroll-behavior: smooth }` and has `@view-transition { navigation: auto; }` with custom `::view-transition-old(root)` animations.",
+      "expected_output": "Should say the blanket .01ms reset is not enough: it wipes the non-motion state transitions that tell users what changed, leaves transforms alone, and relies on !important. Should rewrite to gate motion inside @media (prefers-reduced-motion: no-preference), with a calm base, keeping quiet opacity/color feedback. Should move smooth scrolling under no-preference instead of leaving it unconditional on html, and gate the @view-transition rule itself behind no-preference rather than leaving it on and overriding the ::view-transition-* animations. Should verify by emulating prefers-reduced-motion: reduce and checking scroll, in-page links, navigation and state changes.",
+      "assertions": [
+        "Rejects the blanket .01ms reset because it also kills essential non-motion state transitions",
+        "Gates motion inside @media (prefers-reduced-motion: no-preference) with a calm base instead of resetting under reduce",
+        "Moves smooth scrolling under no-preference rather than unconditional on the root",
+        "Gates the @view-transition rule itself rather than overriding ::view-transition-* animations",
+        "Verifies by emulating reduced motion and checking scroll, navigation and state changes"
+      ],
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Our product page has a horizontal scroll-snap carousel where the centered card scales to 1.08 as you scroll (a CSS `transform: scale()` driven by `animation-timeline: view(inline)`), plus scroll-driven fade-up reveals on the feature sections. For reduced motion, I was going to set transition-duration to 0 on the cards. Is that enough?",
+      "expected_output": "Should say no: zeroing the transition duration doesn't remove the transform, so the cards still jump in size while scrolling, and scroll-driven animations aren't governed by transition-duration at all. Should gate the scroll-driven timeline and its keyframes inside @media (prefers-reduced-motion: no-preference), remove the scale transform for reduced motion (keeping an opacity or active-state indication if needed), and keep the resting/final state in the base styles so reveal content isn't left hidden when the animation is off. Should check by emulating reduced motion and scrolling the carousel and page.",
+      "assertions": [
+        "Says zeroing the transition duration is not enough because the scale transform stays and the cards still jump in size",
+        "Gates the scroll-driven animation (animation-timeline) behind a reduced-motion check",
+        "Removes the transform under reduced motion, optionally keeping an opacity or active-state cue",
+        "Keeps the final or resting state in the base styles so reveal content is not hidden when motion is off",
+        "Verifies by emulating reduced motion and scrolling"
+      ],
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "We have layered image plates for a five-scene scroll story (a background, a mid cut-out and a near cut-out per scene). Wire up the parallax: I was thinking each scene's foreground slides in from the left as you arrive and slides back out to the left as you leave, and we crossfade between scenes. Keep all the images loaded so it's smooth.",
+      "expected_output": "Should build the multi-plane recipe: three planes with the near layer moving 2-3x the background and the mid between, one fixed stage with a shared 16:9 cover container and 6-10% overscan, and edge-anchored cut-outs whose inward travel is clamped so cut edges stay off screen. Should reject the same-edge in-and-out slide as a yo-yo and use one-way transitions instead. Should replace the crossfade with a wipe hidden behind a solid object (clip-path at a column or door edge, both scenes at full opacity, incoming scene active only inside the wipe window). Should push back on keeping everything loaded: hide a layer only once it's fully covered or off screen, keep at most about 6 heavy images live, and warm-decode the next scene. Should compute all positions purely from scroll progress so it reverses cleanly, and turn off pointer parallax on touch and under reduced motion (scenes rest and change with opacity).",
+      "assertions": [
+        "Uses three planes with the near layer at 2-3x the background speed, plus overscan",
+        "Rejects the same-edge slide in and out (yo-yo) in favour of one-way transitions",
+        "Replaces the crossfade with a clip-path wipe hidden behind a solid object, both scenes at full opacity",
+        "Limits live heavy images (about 6) and hides layers only once fully covered or off screen",
+        "Computes positions purely from scroll progress so scrolling back reverses exactly",
+        "Disables pointer parallax on touch and drops scroll movement under reduced motion"
+      ],
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "Make our product cards' 'Add to cart' button feel great. Right now it just turns into a separate − / number / + row below the card when you click it.",
+      "expected_output": "Should propose the in-place stepper: the Add pill grows to the left and inverts so the plus keeps its exact position; Add slides out as the minus and count slide in on a strong ease-out at short durations; the count rolls digit by digit in tabular figures; at one the minus becomes a bin that removes the item and closes the pill; at the limit the plus fades and a tap shows a short limit note and shakes the count; holding plus repeats with acceleration. Should make it accessible with named native buttons and a polite live region announcing the quantity (or the project's headless library number field for spinbutton semantics, not hand-rolled ARIA), and with reduced motion change everything instantly.",
+      "assertions": [
+        "Keeps the plus fixed by growing the control to the left, in place on the card",
+        "Rolls the count in tabular figures",
+        "Turns the minus into a bin at one; at the limit fades the plus and shakes the count",
+        "Adds hold-to-repeat that accelerates",
+        "Names the buttons and announces the quantity in a polite live region; no hand-rolled ARIA widget",
+        "Under reduced motion, swaps state instantly"
+      ],
+      "files": []
+    }
+  ]
+}

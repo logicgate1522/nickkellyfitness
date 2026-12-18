@@ -20,6 +20,8 @@ export default async function ServicePage({ params }) {
   const { service } = await params;
   const s = services[service];
   if (!s) notFound();
+  const clips = ["bands", "jetty", "bandpull", "kettlebell"];
+  const video = clips[Object.keys(services).indexOf(service) % clips.length];
   const related = Object.entries(services).filter(([k]) => k !== service).slice(0, 4);
 
   return (
@@ -29,6 +31,7 @@ export default async function ServicePage({ params }) {
         eyebrow={s.eyebrow}
         title={s.h1}
         lead={s.lead}
+        video={video}
         train="home"
         goal={s.goal}
         service={s.name}

@@ -2,12 +2,17 @@ export const site = {
   name: "Nick Kelly Fitness",
   url: "https://nickkellyfitness.com",
   tagline: "Fitness · Mindset · Wellbeing",
+  // Shows the Manrope / Poppins comparison bar. Set to false once Nick has chosen.
+  fontCompare: true,
   phoneDisplay: "07729 547724",
   phoneHref: "tel:+447729547724",
   phoneIntl: "+447729547724",
   whatsapp: "447729547724",
   instagram: "https://www.instagram.com/nickkellyfitness",
   facebook: "https://www.facebook.com/nickkellyfitness",
+  // Google reviews. Fill in rating and count from the real Google Business profile and the badge shows them;
+  // while they are null it shows only a link, so no number is ever invented.
+  google: { url: "https://www.google.com/search?q=Nick+Kelly+Fitness+Axminster+reviews", rating: null, count: null },
   description:
     "Private at-home personal training for over-40s across East Devon, West Dorset and South Somerset, plus online coaching. 23 years' experience, including 10 in Dubai.",
 };

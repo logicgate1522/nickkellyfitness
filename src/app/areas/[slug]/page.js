@@ -53,6 +53,7 @@ function Town({ slug }) {
   return (
     <>
       <PageHero
+        video="jetty"
         crumbs={crumbs}
         eyebrow={`Private coaching in ${name}`}
         title={`Your personal trainer in ${name}.`}
@@ -128,6 +129,7 @@ function Region({ slug }) {
   return (
     <>
       <PageHero
+        video="jetty"
         crumbs={[["Areas", "/areas"], [region.name, `/areas/${slug}`]]}
         eyebrow="Private personal training"
         title={`Personal trainer in ${region.name}.`}

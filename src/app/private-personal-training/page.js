@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Kit, SessionSteps, SlideBand } from "@/components/Blocks";
 import CoverageChecker from "@/components/CoverageChecker";
 import Icon from "@/components/Icon";
 import Reveal from "@/components/Reveal";
@@ -19,6 +20,8 @@ export default function PrivateTraining() {
         title="Your personal trainer, at your doorstep."
         lead="Experienced, personalised coaching for the over-40s, delivered in the privacy of your own home with all equipment provided."
         train="home"
+        video="bands"
+        chip="Within ~45 min of Axminster"
         cta="Request local training"
       />
       <JsonLd data={serviceSchema("Private personal training", description, "/private-personal-training")} />
@@ -48,6 +51,16 @@ export default function PrivateTraining() {
         </div>
       </section>
 
+      <SlideBand words={["No gym", "No commute", "No crowds"]} />
+      <section className="section">
+        <div className="wrap split" style={{ alignItems: "start" }}>
+          <div>
+            <SectionHead eyebrow="A session, step by step" title="You carry on with your day. I do everything else." />
+            <SessionSteps />
+          </div>
+          <Reveal><Kit /></Reveal>
+        </div>
+      </section>
       <Steps />
 
       <section className="section section-soft">

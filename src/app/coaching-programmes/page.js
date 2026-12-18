@@ -1,3 +1,4 @@
+import { SlideBand } from "@/components/Blocks";
 import { FaqList, FinalCta, JsonLd, PageHero, Programmes, SectionHead, Steps } from "@/components/sections";
 import { faqs } from "@/lib/content";
 import { pageMeta, serviceSchema } from "@/lib/seo";
@@ -14,6 +15,8 @@ export default function ProgrammesPage() {
         eyebrow="Coaching programmes"
         title="A structured path to real results."
         lead="Three programmes, one principle: a clear plan, honest accountability and progress that lasts."
+        video="kettlebell"
+        chip="30 · 60 · 90 days"
         cta="Discuss the right programme"
       />
       <JsonLd data={serviceSchema("Coaching programmes", description, "/coaching-programmes")} />
@@ -25,6 +28,7 @@ export default function ProgrammesPage() {
           <Programmes detailed />
         </div>
       </section>
+      <SlideBand words={["Awaken", "Build", "Transform"]} />
       <Steps />
       <section className="section section-soft">
         <div className="wrap narrow">

@@ -1,3 +1,7 @@
+import Image from "next/image";
+import { SlideBand } from "@/components/Blocks";
+import Journey from "@/components/motion/Journey";
+import MeetVideo from "@/components/motion/MeetVideo";
 import Reveal from "@/components/Reveal";
 import { FinalCta, JsonLd, PageHero, SectionHead } from "@/components/sections";
 import { pageMeta } from "@/lib/seo";
@@ -27,21 +31,25 @@ export default function About() {
         eyebrow="About Nick"
         title="Experience isn't a number. It's judgement."
         lead="Twenty-three years of knowing when to push, when to adapt, and when someone is capable of more than they believe."
-        image="/images/nick-portrait.jpg"
+        image="/images/nick-real.jpg"
         alt="Portrait of Nick Kelly"
+        position="50% 20%"
+        chip="Axminster, Devon"
         cta="Talk to Nick"
       />
       <JsonLd data={person} />
+      <Journey items={[
+        ["2003", "Coaching begins in Scotland", "The start of more than two decades of hands-on coaching: learning how different people train, and what each of them needs."],
+        ["10 years", "Private clients in Dubai", "A decade with private clients, in an environment where high standards, discretion and personal attention were expected."],
+        ["Today", "Axminster and the South West", "Bringing that international experience into clients' homes and gardens, with every piece of equipment brought along."],
+        ["Next", "Coaching you online", "The same experience and the same personal attention, on screen, wherever you happen to live."],
+      ]} />
+
+      <SlideBand />
+
       <section className="section">
-        <div className="wrap split" style={{ alignItems: "start" }}>
-          <div>
-            <SectionHead eyebrow="The journey" title="From 2003 to your front door." />
-            <ol className="timeline">
-              {[["2003", "Coaching begins", "The start of more than two decades of hands-on coaching."], ["Ten years", "Private coaching in Dubai", "Working with private clients where discretion and exceptional standards were expected."], ["Today", "Axminster and the South West", "Bringing that experience to homes across East Devon, West Dorset and South Somerset."], ["Next", "Online, wherever you are", "The same coaching for clients beyond the local area."]].map(([when, what, text]) => (
-                <Reveal as="li" key={when}><strong>{when}</strong><h3>{what}</h3><p>{text}</p></Reveal>
-              ))}
-            </ol>
-          </div>
+        <div className="wrap split" style={{ alignItems: "center" }}>
+          <Reveal><MeetVideo /></Reveal>
           <Reveal className="prose">
             <h2>Why over-40s</h2>
             <p>As I&apos;m approaching 50 myself, I know that staying fit and active becomes more important as we get older. We all get the odd ache and pain, and none of us want to lose our strength, mobility or independence as the years go by.</p>
@@ -56,6 +64,7 @@ export default function About() {
           </Reveal>
         </div>
       </section>
+
       <section className="section section-soft">
         <div className="wrap">
           <SectionHead eyebrow="What you can expect" title="Professional, private, personal." />

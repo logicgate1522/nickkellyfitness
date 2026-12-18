@@ -43,3 +43,20 @@ export function Plate({ className = "" }) {
     </svg>
   );
 }
+
+// A barbell whose bar is a live heartbeat: plates at each end, the trace running between them.
+export function Heartbar({ className = "" }) {
+  const trace = "M64 30H150L162 20L174 30H196L208 46L224 6L240 54L252 30H496";
+  return (
+    <svg className={`hb ${className}`} viewBox="0 0 560 60" aria-hidden="true">
+      {[[44, 8, 32], [32, 10, 44], [20, 8, 24]].map(([x, w, h], i) => (
+        <g key={x} style={{ "--i": i }}>
+          <rect className="plate l" x={x} y={30 - h / 2} width={w} height={h} rx="2.5" />
+          <rect className="plate r d" x={560 - x - w} y={30 - h / 2} width={w} height={h} rx="2.5" />
+        </g>
+      ))}
+      <path className="track" d={trace} pathLength="100" />
+      <path className="run" d={trace} pathLength="100" />
+    </svg>
+  );
+}

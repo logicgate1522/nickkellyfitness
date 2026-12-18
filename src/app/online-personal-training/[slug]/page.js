@@ -25,6 +25,7 @@ export default async function OnlineService({ params }) {
   return (
     <>
       <PageHero
+        video="talk"
         crumbs={[["Online coaching", "/online-personal-training"], [s.name, path]]}
         eyebrow="Online coaching"
         title={s.h1}
