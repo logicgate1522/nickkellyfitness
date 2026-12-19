@@ -5,7 +5,8 @@ import { checkCoverage, towns } from "@/lib/areas";
 import { EnquireButton } from "./Enquiry";
 import Icon from "./Icon";
 
-export default function CoverageChecker() {
+// `quick` adds town names that can be tapped instead of typing.
+export default function CoverageChecker({ quick = [] }) {
   const id = useId();
   const [value, setValue] = useState("");
   const [result, setResult] = useState(null);
@@ -26,6 +27,12 @@ export default function CoverageChecker() {
           <button className="btn btn-dark btn-sm">Check</button>
         </div>
       </form>
+      {quick.length > 0 && (
+        <div className="checker-quick">
+          <span>Or tap yours</span>
+          {quick.map((t) => <button key={t} type="button" aria-pressed={value === t} onClick={() => { setValue(t); setResult(checkCoverage(t)); }}>{t}</button>)}
+        </div>
+      )}
       <div aria-live="polite">
         {result && result.status !== "empty" && (
           <div className="checker-result" data-near={near}>

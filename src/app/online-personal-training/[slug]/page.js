@@ -1,10 +1,14 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { EnquireButton } from "@/components/Enquiry";
 import Icon from "@/components/Icon";
-import Reveal from "@/components/Reveal";
-import { FinalCta, JsonLd, PageHero, SectionHead } from "@/components/sections";
+import CoachCall from "@/components/online/CoachCall";
+import Path from "@/components/online/Path";
+import { Device } from "@/components/online/Studio";
+import { FinalCta, JsonLd } from "@/components/sections";
 import { onlineServices } from "@/lib/content";
-import { pageMeta, serviceSchema } from "@/lib/seo";
+import { breadcrumbSchema, pageMeta, serviceSchema } from "@/lib/seo";
+import { waLink, waMessages } from "@/lib/site";
 
 export function generateStaticParams() {
   return Object.keys(onlineServices).map((slug) => ({ slug }));
@@ -23,52 +27,54 @@ export default async function OnlineService({ params }) {
   const path = `/online-personal-training/${slug}`;
 
   return (
-    <>
-      <PageHero
-        video="talk"
-        crumbs={[["Online coaching", "/online-personal-training"], [s.name, path]]}
-        eyebrow="Online coaching"
-        title={s.h1}
-        lead={s.lead}
-        image="/images/nick-kelly.jpg"
-        alt="Nick Kelly"
-        train={s.train}
-        service={s.name}
-        wa={s.wa}
-        status={s.upcoming ? "Coming soon · dates to be announced" : undefined}
-        cta={s.upcoming ? "Register my interest" : "Request a consultation"}
-      />
+    <div className="on">
+      <JsonLd data={breadcrumbSchema([["Online coaching", "/online-personal-training"], [s.name, path]])} />
       {!s.upcoming && <JsonLd data={serviceSchema(s.name, s.description, path, "Worldwide")} />}
 
-      <section className="section">
-        <div className="wrap split" style={{ alignItems: "start" }}>
+      <section className="on-hero">
+        <div className="wrap on-hero-grid">
           <div>
-            <SectionHead eyebrow={s.upcoming ? "What's planned" : "What's included"} title={s.name} />
-            <ul className="checks">
-              {s.points.map((p) => <Reveal as="li" key={p}><Icon name="check" /> {p}</Reveal>)}
-            </ul>
+            <nav className="on-crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link> / <Link href="/online-personal-training">Online coaching</Link> / <span aria-current="page">{s.name}</span></nav>
+            {s.upcoming && <span className="status-pill">Coming soon · dates to be announced</span>}
+            <p className="on-kicker">Online coaching</p>
+            <h1>{s.h1.split(" ").map((w, i) => <span key={i} className="on-word" style={{ "--i": i }}>{w} </span>)}</h1>
+            <p className="on-lead">{s.lead}</p>
+            <div className="on-actions">
+              <EnquireButton train={s.train} service={s.name}>{s.upcoming ? "Register my interest" : "Request a consultation"} <Icon name="arrow" /></EnquireButton>
+              <a className="on-wa" href={waLink(waMessages[s.wa])} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={18} /> WhatsApp Nick</a>
+            </div>
           </div>
-          <div>
-            <SectionHead eyebrow="How it works" title="Simple from the start." />
-            <ol className="numbered">
-              {s.how.map((p) => <Reveal as="li" key={p}>{p}</Reveal>)}
-            </ol>
-          </div>
+          {slug === "live-one-to-one" ? <CoachCall /> : <div className="on-visual"><Device slug={slug} /></div>}
         </div>
       </section>
 
-      <section className="section section-soft">
+      <section className="on-sec" aria-labelledby="on-inc-h">
         <div className="wrap">
-          <SectionHead eyebrow="More online coaching" title="Other ways to train with me." />
-          <ul className="town-links">
-            {Object.entries(onlineServices).filter(([k]) => k !== slug).map(([k, o]) => (
-              <li key={k}><Link href={`/online-personal-training/${k}`}>{o.name}</Link></li>
+          <div className="on-head"><p className="on-kicker">{s.upcoming ? "What's planned" : "What's included"}</p><h2 id="on-inc-h">{s.name}</h2></div>
+          <ul className="on-points">
+            {s.points.map((p, i) => <li key={p} style={{ "--i": i }}><span><Icon name="check" size={24} /></span>{p}</li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section className="on-sec on-soft" aria-labelledby="on-how-h">
+        <div className="wrap">
+          <div className="on-head"><p className="on-kicker">How it works</p><h2 id="on-how-h">Simple <em>from the start.</em></h2></div>
+          <Path steps={s.how} />
+        </div>
+      </section>
+
+      <section className="on-sec">
+        <div className="wrap">
+          <div className="on-head"><p className="on-kicker">More online coaching</p><h2>Other ways to <em>train with me.</em></h2></div>
+          <ul className="on-more">
+            {[...Object.entries(onlineServices).filter(([k]) => k !== slug).map(([k, o]) => [`/online-personal-training/${k}`, o.name]), ["/private-personal-training", "In-person private training"]].map(([href, name]) => (
+              <li key={href}><Link href={href}>{name} <Icon name="arrow" size={18} /></Link></li>
             ))}
-            <li><Link href="/private-personal-training">In-person private training</Link></li>
           </ul>
         </div>
       </section>
       <FinalCta title={s.upcoming ? "Be the first to hear." : "Ready when you are."} train={s.train} service={s.name} wa={s.wa} />
-    </>
+    </div>
   );
 }

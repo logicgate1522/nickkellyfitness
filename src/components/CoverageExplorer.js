@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { EnquireButton } from "./Enquiry";
 import Icon from "./Icon";
+import RegionRoad from "./RegionRoad";
 import { regionCounts, regionLabels } from "./CoverageMap";
 import { checkCoverage, hubFor, places, towns } from "@/lib/areas";
 import { H, HUB, HUB_XY, W, boundsOf, coastLine, miles, proj, regionIds, seaPath, zones } from "@/lib/geo";
@@ -157,6 +158,7 @@ export default function CoverageExplorer({ layout = "card", theme: startTheme = 
   return (
     <div className={`ex${full ? " ex-full" : ""}`} data-layout={layout} data-theme={theme} data-on={on}>
       <div className="ex-a">
+        {layout === "band" && <p className="ex-kicker">Areas covered</p>}
         {title && <h2>Nick comes to <em>{places.length}</em> towns and villages.</h2>}
         <div className="ex-search">
           <label className="ex-field"><Icon name="pin" size={20} />
@@ -175,9 +177,11 @@ export default function CoverageExplorer({ layout = "card", theme: startTheme = 
             <EnquireButton className="x-btn x-btn-ghost" train={cover.status === "outside" ? "online" : "home"} town={cover.label}>{cover.status === "outside" ? "Ask about online" : "Ask Nick"} <Icon name="arrow" size={16} /></EnquireButton>
           </div>
         )}
-        <div className="ex-tabs" role="tablist" aria-label="Region">
-          {tabs.map(([id, name, n]) => <button key={id} type="button" role="tab" aria-selected={region === id} onClick={() => pickRegion(id)}>{name}<small>{n}</small></button>)}
-        </div>
+        {layout === "band" ? <RegionRoad tabs={tabs} region={region} onPick={pickRegion} /> : (
+          <div className="ex-tabs" role="tablist" aria-label="Region">
+            {tabs.map(([id, name, n]) => <button key={id} type="button" role="tab" aria-selected={region === id} onClick={() => pickRegion(id)}>{name}<small>{n}</small></button>)}
+          </div>
+        )}
       </div>
 
       <div className="ex-b">

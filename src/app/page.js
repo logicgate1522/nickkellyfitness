@@ -5,16 +5,18 @@ import CoverageExplorer from "@/components/CoverageExplorer";
 import Hero from "@/components/home/Hero";
 import NickComes from "@/components/home/NickComes";
 import Play from "@/components/home/Play";
-import ProgrammePicker from "@/components/home/ProgrammePicker";
-import QuickAnswers from "@/components/home/QuickAnswers";
 import QuizTap from "@/components/home/QuizTap";
 import Services from "@/components/home/Services";
 import StepsFilm from "@/components/home/StepsFilm";
 import StickyStart from "@/components/home/StickyStart";
-import Voices from "@/components/home/Voices";
 import Icon from "@/components/Icon";
+import Ask from "@/components/journey/Ask";
+import Chapter from "@/components/journey/Chapter";
+import Plan from "@/components/journey/Plan";
+import Stories from "@/components/journey/Stories";
+import Summit from "@/components/journey/Summit";
 import HomeFx from "@/components/motion/HomeFx";
-import Sequence from "@/components/motion/Sequence";
+import SectionStack from "@/components/motion/SectionStack";
 import VideoLoop from "@/components/motion/VideoLoop";
 import { JsonLd } from "@/components/sections";
 import { places } from "@/lib/areas";
@@ -85,27 +87,49 @@ export default function Home() {
 
       <section className="sc sc-map" aria-label="Areas covered"><CoverageExplorer layout="band" theme="night" /></section>
 
-      <section className="sc sc-voices" aria-label="Client reviews"><Voices /></section>
-
-      <section className="sc sc-dark pg">
-        <div className="wrap pg-grid">
-          <div className="pg-visual"><div className="pg-glow" aria-hidden="true" /><Sequence name="band" count={48} ratio={1.5049} from={11} to={21} fps={9} label="Nick Kelly coaching a resistance band pull" /></div>
-          <div>
-            <h2>Start with 30, 60 or 90 days.</h2>
-            <ProgrammePicker />
+      <div className="jn">
+        <section className="jn-sec jn-stories" aria-label="Client reviews">
+          <Chapter icon={<Icon name="star" size={16} />}>Client stories</Chapter>
+          <div className="wrap">
+          <div className="jn-head"><h2>Real people. Real <em>progress.</em></h2><p>What changed for people who train with Nick, in their own words.</p></div>
+          <Stories />
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="sc sc-qa">
-        <div className="wrap">
-          <div className="sc-head"><h2>Quick answers.</h2></div>
-          <QuickAnswers items={faqs.slice(0, 6)} />
-        </div>
-      </section>
+        <section className="jn-sec jn-plan">
+          <Chapter icon={<Icon name="calendar" size={16} />}>Coaching programmes</Chapter>
+          <div className="wrap">
+          <div className="jn-head"><h2>Start with 30, 60 or <em>90 days.</em></h2><p>Choose how long you want Nick beside you. Every programme starts with a free chat.</p></div>
+          <Plan />
+          </div>
+        </section>
 
-      <section className="sc-band">
-        <div className="wrap sc-band-head"><h2>Advice for fitness after 40.</h2><Link className="x-link" href="/blog">All articles <Icon name="arrow" size={16} /></Link></div>
+        <section className="jn-sec jn-ask">
+          <Chapter icon={<Icon name="chat" size={16} />}>Common questions</Chapter>
+          <div className="wrap">
+          <div className="jn-head"><h2>Quick <em>answers.</em></h2><p>The things people ask before they start.</p></div>
+          <Ask items={faqs.slice(0, 6)} />
+          </div>
+        </section>
+
+        <section className="jn-sec jn-end">
+          <VideoLoop name="talk" className="fin-video" />
+          <Chapter icon={<Icon name="dumbbell" size={16} />}>Start today</Chapter>
+          <div className="wrap">
+          <div className="jn-head"><h2>Your strongest years are <em>still ahead.</em></h2><p>Free 15-minute consultation. No obligation.</p></div>
+          <Summit />
+          <p className="jn-pick">Pick where to start</p>
+          <div className="fin-tiles" data-stagger>
+            {[["home", "Train at my home", "Private, partner or small group", { train: "home" }], ["screen", "Train online", "Live, from anywhere", { train: "online" }], ["chat", "Just have a chat", "15 minutes, free", { train: "unsure" }]].map(([icon, t, d, preset]) => (
+              <QuizTap key={t} preset={preset} className="fin-tile"><span className="fin-ico"><Icon name={icon} size={24} /></span><span><strong>{t}</strong><small>{d}</small></span><Icon name="arrow" size={20} /></QuizTap>
+            ))}
+          </div>
+          </div>
+        </section>
+
+        <section className="jn-sec jn-band">
+        <Chapter icon={<Icon name="calendar" size={16} />}>Helpful reading</Chapter>
+          <div className="wrap sc-band-head"><h2>Advice for fitness after 40.</h2><Link className="jn-link" href="/blog">All articles <Icon name="arrow" size={16} /></Link></div>
         <div className="hub-view">
           <div className="hub-track">
             {[false, true].map((hidden) => (
@@ -117,24 +141,10 @@ export default function Home() {
             ))}
           </div>
         </div>
-      </section>
-
-      <section className="sc sc-dark fin">
-        <VideoLoop name="talk" className="fin-video" />
-        <div className="wrap fin-grid">
-          <div>
-            <h2>Your strongest years are still ahead.</h2>
-            <p>Free 15-minute consultation. No obligation.</p>
-            <Image className="fin-cut" src="/media/nick-cutout.webp" alt="" width={600} height={632} sizes="320px" />
-          </div>
-          <div className="fin-tiles" data-stagger>
-            {[["home", "Train at my home", "Private, partner or small group", { train: "home" }], ["screen", "Train online", "Live, from anywhere", { train: "online" }], ["chat", "Just have a chat", "15 minutes, free", { train: "unsure" }]].map(([icon, t, d, preset]) => (
-              <QuizTap key={t} preset={preset} className="fin-tile"><span className="fin-ico"><Icon name={icon} size={24} /></span><span><strong>{t}</strong><small>{d}</small></span><Icon name="arrow" size={20} /></QuizTap>
-            ))}
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
       <StickyStart />
+      <SectionStack />
     </HomeFx>
   );
 }

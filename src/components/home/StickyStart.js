@@ -8,7 +8,7 @@ export default function StickyStart() {
   const open = useEnquire();
   const [show, setShow] = useState(false);
   useEffect(() => {
-    const targets = [...document.querySelectorAll(".hs, .fin")];
+    const targets = [...document.querySelectorAll(".hs, .jn-end")];
     const seen = new Set();
     let last = window.scrollY;
     let up = false;

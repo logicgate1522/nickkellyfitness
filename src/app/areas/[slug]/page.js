@@ -2,12 +2,20 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Icon from "@/components/Icon";
 import Reveal from "@/components/Reveal";
+import ArFx from "@/components/areas/ArFx";
+import Axminster from "@/components/areas/Axminster";
+import Honiton from "@/components/areas/Honiton";
+import LymeRegis from "@/components/areas/LymeRegis";
+import Sidmouth from "@/components/areas/Sidmouth";
 import ServiceMap from "@/components/ServiceMap";
 import Wizard from "@/components/Wizard";
 import { FaqList, FinalCta, JsonLd, PageHero, SectionHead } from "@/components/sections";
 import { neighbourTowns, places, regions, towns, villagesNear } from "@/lib/areas";
 import { services } from "@/lib/content";
-import { faqSchema, pageMeta, serviceSchema } from "@/lib/seo";
+import { breadcrumbSchema, faqSchema, pageMeta, serviceSchema } from "@/lib/seo";
+
+// Towns with a page of their own design; the rest share the template below.
+const designed = { axminster: Axminster, honiton: Honiton, sidmouth: Sidmouth, "lyme-regis": LymeRegis };
 
 export function generateStaticParams() {
   return [...Object.keys(towns), ...Object.keys(regions)].map((slug) => ({ slug }));
@@ -49,6 +57,18 @@ function Town({ slug }) {
     { q: "What if the times or travel don't work?", a: "The same coaching is available online, or as a mix of the two where practical." },
   ];
   const crumbs = [["Areas", "/areas"], ...(region ? [[region.name, `/areas/${place.region}`]] : []), [name, path]];
+
+  const Designed = designed[slug];
+  if (Designed) {
+    return (
+      <ArFx>
+        <JsonLd data={breadcrumbSchema(crumbs)} />
+        <JsonLd data={serviceSchema(`Personal training in ${name}`, town.angle, path, name)} />
+        <JsonLd data={faqSchema(faqs)} />
+        <Designed town={town} place={place} villages={villages} neighbours={neighbours} faqs={faqs} crumbs={crumbs} />
+      </ArFx>
+    );
+  }
 
   return (
     <>

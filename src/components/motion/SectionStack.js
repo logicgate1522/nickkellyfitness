@@ -1,0 +1,116 @@
+"use client";
+import { useEffect } from "react";
+
+// Scroll Stack (after reactbits.dev/components/scroll-stack), applied to whole page sections.
+// Each section fills the screen, stays put and fully clear for a short "hold", and only then does the next
+// one slide over it while it eases back. A section taller than the screen scrolls until its bottom is seen first.
+const SHRINK = 0.06;
+const FADE = 0.55; // how far a covered section sinks into the dark ground behind it
+const HOLD = 0.35; // fully clear scrolling before the next section arrives, as a share of the screen height
+const LAP = 40; // how far each section already overlaps the one above (its rounded corners)
+
+// let a list or panel that scrolls on its own keep the wheel
+const scrollsInside = (node, delta) => {
+  for (let el = node; el && el !== document.body; el = el.parentElement) {
+    if (el.scrollHeight <= el.clientHeight + 1 || !/auto|scroll/.test(getComputedStyle(el).overflowY)) continue;
+    if (delta > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0) return true;
+  }
+  return false;
+};
+
+export default function SectionStack() {
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const home = document.querySelector(".home");
+    if (!home) return;
+    const units = [...home.children]
+      .flatMap((el) => (el.classList.contains("jn") ? [...el.children] : [el]))
+      .filter((el) => el.offsetHeight > 0 && !["fixed", "absolute"].includes(getComputedStyle(el).position));
+    const shown = units.map(() => 0); // eased progress, so the movement glides instead of stepping
+    let tops = [];
+    let head = 0;
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      let moving = false;
+      const rects = units.map((el) => el.getBoundingClientRect().top);
+      units.forEach((el, i) => {
+        if (i + 1 >= units.length) return;
+        const bottom = tops[i] + el.offsetHeight - LAP;
+        const goal = Math.min(1, Math.max(0, (bottom - rects[i + 1]) / Math.max(1, bottom - head)));
+        let p = shown[i] + (goal - shown[i]) * 0.2;
+        if (Math.abs(goal - p) < 0.002) p = goal;
+        else moving = true;
+        shown[i] = p;
+        el.style.transform = p ? `scale(${(1 - p * SHRINK).toFixed(4)})` : "";
+        // fully covered: gone, so it cannot show around the edges of the card shrinking above it
+        el.style.opacity = !p ? "" : p > 0.999 ? "0" : (1 - p * FADE).toFixed(3);
+      });
+      if (moving) schedule();
+    };
+    const schedule = () => { frame ||= requestAnimationFrame(update); };
+
+    const measure = () => {
+      head = document.querySelector("header")?.offsetHeight ?? 0; // its height once the bar above it has scrolled away
+      const foot = window.innerWidth < 900 ? 70 : 0; // the phone bar along the bottom
+      const screen = window.innerHeight - head - foot;
+      units.forEach((el, i) => {
+        const last = i === units.length - 1;
+        Object.assign(el.style, { position: "sticky", zIndex: i + 1, minHeight: last ? "" : `${screen}px`, marginBottom: last ? "" : `${Math.round(window.innerHeight * HOLD)}px` });
+      });
+      tops = units.map((el) => Math.min(head, window.innerHeight - foot - el.offsetHeight));
+      units.forEach((el, i) => Object.assign(el.style, { top: `${tops[i]}px`, transformOrigin: `50% ${head - tops[i]}px` }));
+      schedule();
+    };
+
+    // Mouse-wheel smoothing, as in the original component. Touch, keys and the scrollbar stay native.
+    let goalY = 0;
+    let nowY = 0;
+    let glide = 0;
+    let before = 0;
+    const stop = () => { cancelAnimationFrame(glide); glide = 0; };
+    const step = (time) => {
+      if (Math.abs(window.scrollY - nowY) > 3) return stop(); // something else moved the page: let it
+      nowY += (goalY - nowY) * (1 - Math.pow(0.88, Math.min(3, (time - before) / 16.7)));
+      before = time;
+      if (Math.abs(goalY - nowY) < 0.6) nowY = goalY;
+      window.scrollTo({ top: nowY, behavior: "instant" });
+      nowY = window.scrollY;
+      glide = Math.abs(goalY - nowY) < 1 ? 0 : requestAnimationFrame(step);
+    };
+    const wheel = (e) => {
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      if (getComputedStyle(document.body).overflowY === "hidden" || getComputedStyle(document.documentElement).overflowY === "hidden") return;
+      const delta = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1);
+      if (!delta || e.target.closest?.("dialog, [role='dialog']") || scrollsInside(e.target, delta)) return;
+      e.preventDefault();
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      goalY = Math.min(max, Math.max(0, (glide ? goalY : window.scrollY) + delta));
+      if (!glide) { nowY = window.scrollY; before = performance.now(); glide = requestAnimationFrame(step); }
+    };
+
+    const sizes = new ResizeObserver(measure);
+    units.forEach((el) => sizes.observe(el));
+    window.addEventListener("resize", measure);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("wheel", wheel, { passive: false });
+    window.addEventListener("pointerdown", stop, { passive: true });
+    window.addEventListener("keydown", stop);
+    home.classList.add("is-stacked");
+    measure();
+    return () => {
+      cancelAnimationFrame(frame);
+      stop();
+      sizes.disconnect();
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("wheel", wheel);
+      window.removeEventListener("pointerdown", stop);
+      window.removeEventListener("keydown", stop);
+      home.classList.remove("is-stacked");
+      units.forEach((el) => Object.assign(el.style, { position: "", top: "", zIndex: "", minHeight: "", marginBottom: "", transformOrigin: "", transform: "", opacity: "" }));
+    };
+  }, []);
+  return null;
+}
