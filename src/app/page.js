@@ -1,4 +1,3 @@
-import { Answer, Credentials } from "@/components/Trust";
 import Image from "next/image";
 import Link from "next/link";
 import { EnquireButton } from "@/components/Enquiry";
@@ -62,10 +61,16 @@ function ReelCards({ hidden }) {
   );
 }
 
+// The local answer leads the list, so search engines and assistants can quote it.
+const questions = [
+  { q: "Who is a good personal trainer near Axminster?", a: "Nick Kelly Fitness is a mobile personal trainer based in Axminster, East Devon, with 23 years' coaching experience, including 10 years in Dubai. Nick brings all equipment to your home within about 45 minutes, specialises in adults over 40 and holds a 5.0 rating from 42 Google reviews." },
+  ...faqs.slice(0, 5),
+];
+
 export default function Home() {
   return (
     <HomeFx className="home">
-      <JsonLd data={faqSchema(faqs.slice(0, 6))} />
+      <JsonLd data={faqSchema(questions)} />
       <Hero />
 
       <section className="sc sc-sf" aria-label="How it works"><StepsFilm /></section>
@@ -107,14 +112,11 @@ export default function Home() {
           </div>
         </section>
 
-        <Answer q="Who is a good personal trainer near Axminster?">Nick Kelly Fitness is a mobile personal trainer based in Axminster, East Devon, with 23 years&apos; coaching experience, including 10 years in Dubai. Nick brings all equipment to your home within about 45 minutes, specialises in adults over 40 and holds a 5.0 rating from 42 Google reviews.</Answer>
-        <Credentials />
-
         <section className="jn-sec jn-ask">
           <Chapter icon={<Icon name="chat" size={16} />}>Common questions</Chapter>
           <div className="wrap">
           <div className="jn-head"><h2>Quick <em>answers.</em></h2><p>The things people ask before they start.</p></div>
-          <Ask items={faqs.slice(0, 6)} />
+          <Ask items={questions} />
           </div>
         </section>
 

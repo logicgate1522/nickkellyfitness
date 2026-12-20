@@ -1,5 +1,5 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 // Scroll Stack (after reactbits.dev/components/scroll-stack), applied to whole page sections.
 // Each section fills the screen, stays put and fully clear for a short "hold", and only then does the next
@@ -19,6 +19,8 @@ const scrollsInside = (node, delta) => {
 };
 
 export default function SectionStack() {
+  // bumped when a section is added or removed, so the stack never tracks one that has left the page
+  const [version, setVersion] = useState(0);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const home = document.querySelector(".home");
@@ -91,6 +93,8 @@ export default function SectionStack() {
       if (!glide) { nowY = window.scrollY; before = performance.now(); glide = requestAnimationFrame(step); }
     };
 
+    const changes = new MutationObserver(() => setVersion((v) => v + 1));
+    [home, ...home.querySelectorAll(":scope > .jn")].forEach((el) => changes.observe(el, { childList: true }));
     const sizes = new ResizeObserver(measure);
     units.forEach((el) => sizes.observe(el));
     window.addEventListener("resize", measure);
@@ -104,6 +108,7 @@ export default function SectionStack() {
       cancelAnimationFrame(frame);
       stop();
       sizes.disconnect();
+      changes.disconnect();
       window.removeEventListener("resize", measure);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("wheel", wheel);
@@ -112,6 +117,6 @@ export default function SectionStack() {
       home.classList.remove("is-stacked");
       units.forEach((el) => Object.assign(el.style, { position: "", top: "", zIndex: "", minHeight: "", marginBottom: "", transformOrigin: "", transform: "", opacity: "", pointerEvents: "" }));
     };
-  }, []);
+  }, [version]);
   return null;
 }
