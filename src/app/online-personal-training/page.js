@@ -6,6 +6,7 @@ import Deck from "@/components/online/Deck";
 import Journey from "@/components/online/Journey";
 import LiveNick from "@/components/online/LiveNick";
 import Room from "@/components/online/Room";
+import SectionStack from "@/components/motion/SectionStack";
 import { JsonLd } from "@/components/sections";
 import { breadcrumbSchema, faqSchema, pageMeta, serviceSchema } from "@/lib/seo";
 import { waLink, waMessages } from "@/lib/site";
@@ -68,6 +69,7 @@ export default function Online() {
           <Deck items={faqs} />
         </div>
       </section>
+      <SectionStack root=".on" smallOnly />
     </div>
   );
 }

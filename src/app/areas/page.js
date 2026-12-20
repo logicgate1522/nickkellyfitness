@@ -9,6 +9,7 @@ import HeroStage from "@/components/areas/HeroStage";
 import Ruler from "@/components/areas/Ruler";
 import { Crumbs, Head } from "@/components/areas/Shared";
 import VideoLoop from "@/components/motion/VideoLoop";
+import SectionStack from "@/components/motion/SectionStack";
 import { JsonLd } from "@/components/sections";
 import { places } from "@/lib/areas";
 import { breadcrumbSchema, pageMeta } from "@/lib/seo";
@@ -77,6 +78,7 @@ export default function Areas() {
           <CallMock />
         </div>
       </section>
+      <SectionStack root=".ar" smallOnly />
     </ArFx>
   );
 }

@@ -6,6 +6,7 @@ import Prices from "@/components/programmes/Prices";
 import Climb from "@/components/programmes/Climb";
 import Route from "@/components/programmes/Route";
 import Stage from "@/components/programmes/Stage";
+import SectionStack from "@/components/motion/SectionStack";
 import { JsonLd } from "@/components/sections";
 import { faqs } from "@/lib/content";
 import { breadcrumbSchema, pageMeta, serviceSchema } from "@/lib/seo";
@@ -67,6 +68,7 @@ export default function ProgrammesPage() {
           <Ask items={questions} />
         </div>
       </section>
+      <SectionStack root=".pg" smallOnly />
     </div>
   );
 }

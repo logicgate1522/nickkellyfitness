@@ -23,6 +23,7 @@ import "./bridges.css";
 import "./stories.css";
 import "./proof.css";
 import "./footer.css";
+import "./fit.css";
 import { CloseOnNavigate, EnquiryProvider } from "@/components/Enquiry";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";

@@ -6,6 +6,7 @@ import Standard from "@/components/about/Standard";
 import Why from "@/components/about/Why";
 import { EnquireButton } from "@/components/Enquiry";
 import Icon from "@/components/Icon";
+import SectionStack from "@/components/motion/SectionStack";
 import { JsonLd } from "@/components/sections";
 import { pageMeta, personSchema } from "@/lib/seo";
 import { site, waLink, waMessages } from "@/lib/site";
@@ -36,6 +37,7 @@ export default function About() {
       <Why />
 
       <Standard />
+      <SectionStack root=".ab" smallOnly />
     </div>
   );
 }

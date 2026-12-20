@@ -8,6 +8,7 @@ import Honiton from "@/components/areas/Honiton";
 import LymeRegis from "@/components/areas/LymeRegis";
 import Sidmouth from "@/components/areas/Sidmouth";
 import ServiceMap from "@/components/ServiceMap";
+import SectionStack from "@/components/motion/SectionStack";
 import Wizard from "@/components/Wizard";
 import { FaqList, FinalCta, JsonLd, PageHero, SectionHead } from "@/components/sections";
 import { neighbourTowns, places, regions, towns, villagesNear, areaPath } from "@/lib/areas";
@@ -67,6 +68,7 @@ function Town({ slug }) {
         <JsonLd data={serviceSchema(`Personal training in ${name}`, town.angle, path, name)} />
         <JsonLd data={faqSchema(faqs)} />
         <Designed town={town} place={place} villages={villages} neighbours={neighbours} faqs={faqs} crumbs={crumbs} />
+        <SectionStack key={slug} root=".ar" smallOnly />
       </ArFx>
     );
   }

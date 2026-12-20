@@ -131,8 +131,10 @@
   .qb-deco .icon { width: 84px; height: 84px; }
   .qb-step { min-height: 17.5rem; padding: 1.2rem 1.4rem .3rem; }
   .qb-foot { padding: .1rem 1.4rem .8rem; }
-  .qb form { display: grid; grid-template-columns: 1fr 1fr; gap: .1rem .6rem; }
+  .qb form { display: grid; grid-template-columns: minmax(0, 1fr); gap: .1rem .6rem; }
   .qb form > .qb-q, .qb form > .qb-err, .qb form > .qb-fine { grid-column: 1 / -1; }
+  .qb form > .qb-more, .qb form > .qb-go { grid-column: 1 / -1; }
+  .qb form > .qb-go { margin-top: .2rem; }
   .qb form .qb-fine { justify-content: flex-start; margin-top: .2rem; }
 }
 @media (min-width: 1280px) and (max-height: 760px) { .qb-step { min-height: 15.5rem; } .qb-tile { padding-block: .25rem; } .qb-ico { width: 38px; height: 38px; } }

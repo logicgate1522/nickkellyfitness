@@ -18,13 +18,23 @@ const scrollsInside = (node, delta) => {
   return false;
 };
 
-export default function SectionStack() {
+// `smallOnly` pages keep their ordinary scrolling on desktop
+export default function SectionStack({ root = ".home", smallOnly = false }) {
   // bumped when a section is added or removed, so the stack never tracks one that has left the page
   const [version, setVersion] = useState(0);
+  // phones and tablets (same query as app/fit.css): every section is exactly one screen
+  const [small, setSmall] = useState(false);
+  useEffect(() => {
+    const m = window.matchMedia("(max-width: 1023px), (pointer: coarse) and (max-width: 1366px)");
+    const read = () => setSmall(m.matches);
+    read();
+    m.addEventListener("change", read);
+    return () => m.removeEventListener("change", read);
+  }, []);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const home = document.querySelector(".home");
-    if (!home) return;
+    const home = document.querySelector(root);
+    if (!home || (smallOnly && !small)) return;
     const units = [...home.children]
       .flatMap((el) => (el.classList.contains("jn") ? [...el.children] : [el]))
       .filter((el) => el.offsetHeight > 0 && !["fixed", "absolute"].includes(getComputedStyle(el).position));
@@ -33,13 +43,28 @@ export default function SectionStack() {
     let head = 0;
     let frame = 0;
 
+    // one snap point per section, so a swipe always comes to rest on a whole one
+    const marks = small ? units.map(() => home.appendChild(Object.assign(document.createElement("i"), { className: "snap-mark" }))) : [];
+    // shrink whatever still will not fit, as a last resort for short screens
+    const fit = (el, screen) => {
+      const kids = [...el.children].filter((k) => !["absolute", "fixed"].includes(getComputedStyle(k).position));
+      kids.forEach((k) => { k.style.zoom = ""; });
+      el.style.height = "";
+      el.style.minHeight = "0";
+      for (let n = 0, z = 1; n < 4 && el.scrollHeight > screen + 1; n++) {
+        z *= Math.max(0.6, screen / el.scrollHeight);
+        kids.forEach((k) => { k.style.zoom = z.toFixed(3); });
+      }
+      Object.assign(el.style, { height: `${screen}px`, minHeight: `${screen}px` });
+    };
+
     const update = () => {
       frame = 0;
       let moving = false;
       const rects = units.map((el) => el.getBoundingClientRect().top);
       units.forEach((el, i) => {
         if (i + 1 >= units.length) return;
-        const bottom = tops[i] + el.offsetHeight - LAP;
+        const bottom = tops[i] + el.offsetHeight - (small ? 0 : LAP);
         const goal = Math.min(1, Math.max(0, (bottom - rects[i + 1]) / Math.max(1, bottom - head)));
         let p = shown[i] + (goal - shown[i]) * 0.2;
         if (Math.abs(goal - p) < 0.002) p = goal;
@@ -56,8 +81,24 @@ export default function SectionStack() {
 
     const measure = () => {
       head = document.querySelector("header")?.offsetHeight ?? 0; // its height once the bar above it has scrolled away
-      const foot = window.innerWidth < 900 ? 70 : 0; // the phone bar along the bottom
+      const bar = document.querySelector(".mobile-bar")?.offsetHeight;
+      const foot = small ? bar ?? 0 : window.innerWidth < 900 ? 70 : 0; // the phone bar along the bottom
       const screen = window.innerHeight - head - foot;
+      if (small) {
+        units.forEach((el, i) => {
+          Object.assign(el.style, { position: "relative", top: "0px", marginTop: "0px", marginBottom: "0px", zIndex: i + 1, transform: "" });
+          fit(el, screen);
+        });
+        // measured while still in normal flow, so wrappers and offsets are all accounted for
+        const base = home.getBoundingClientRect().top;
+        units.forEach((el, i) => {
+          marks[i].style.top = `${el.getBoundingClientRect().top - base}px`;
+          marks[i].style.scrollMarginTop = `${head}px`;
+        });
+        units.forEach((el) => Object.assign(el.style, { position: "sticky", top: `${head}px`, transformOrigin: "50% 0" }));
+        tops = units.map(() => head);
+        return schedule();
+      }
       units.forEach((el, i) => {
         const last = i === units.length - 1;
         Object.assign(el.style, { position: "sticky", zIndex: i + 1, minHeight: last ? "" : `${screen}px`, marginBottom: last ? "" : `${Math.round(window.innerHeight * HOLD)}px` });
@@ -83,7 +124,7 @@ export default function SectionStack() {
       glide = Math.abs(goalY - nowY) < 1 ? 0 : requestAnimationFrame(step);
     };
     const wheel = (e) => {
-      if (e.defaultPrevented || e.ctrlKey || e.metaKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      if (small || e.defaultPrevented || e.ctrlKey || e.metaKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
       if (getComputedStyle(document.body).overflowY === "hidden" || getComputedStyle(document.documentElement).overflowY === "hidden") return;
       const delta = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1);
       if (!delta || e.target.closest?.("dialog, [role='dialog']") || scrollsInside(e.target, delta)) return;
@@ -96,7 +137,8 @@ export default function SectionStack() {
     const changes = new MutationObserver(() => setVersion((v) => v + 1));
     [home, ...home.querySelectorAll(":scope > .jn")].forEach((el) => changes.observe(el, { childList: true }));
     const sizes = new ResizeObserver(measure);
-    units.forEach((el) => sizes.observe(el));
+    if (!small) units.forEach((el) => sizes.observe(el));
+    else home.classList.add("is-fitted");
     window.addEventListener("resize", measure);
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("wheel", wheel, { passive: false });
@@ -114,9 +156,11 @@ export default function SectionStack() {
       window.removeEventListener("wheel", wheel);
       window.removeEventListener("pointerdown", stop);
       window.removeEventListener("keydown", stop);
-      home.classList.remove("is-stacked");
-      units.forEach((el) => Object.assign(el.style, { position: "", top: "", zIndex: "", minHeight: "", marginBottom: "", transformOrigin: "", transform: "", opacity: "", pointerEvents: "" }));
+      home.classList.remove("is-stacked", "is-fitted");
+      marks.forEach((m) => m.remove());
+      units.forEach((el) => [...el.children].forEach((k) => { k.style.zoom = ""; }));
+      units.forEach((el) => Object.assign(el.style, { position: "", top: "", zIndex: "", minHeight: "", marginBottom: "", transformOrigin: "", transform: "", opacity: "", pointerEvents: "", height: "", marginTop: "" }));
     };
-  }, [version]);
+  }, [version, small, root, smallOnly]);
   return null;
 }

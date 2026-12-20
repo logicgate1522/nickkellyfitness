@@ -1,4 +1,5 @@
 import { Answer, Credentials } from "@/components/Trust";
+import SectionStack from "@/components/motion/SectionStack";
 import Link from "next/link";
 import CoverageChecker from "@/components/CoverageChecker";
 import Formats from "@/components/private/Formats";
@@ -114,8 +115,10 @@ export default function PrivateTraining() {
         </div>
       </section>
 
+      <div className="pt-about">
       <Answer q="What is private personal training at home?">Nick Kelly comes to your home or garden in East Devon, West Dorset or South Somerset and coaches you one-to-one for 45 minutes, bringing all the equipment. Partner and small group sessions are also available.</Answer>
       <Credentials />
+      </div>
 
       <section className="pt-sec pt-faq" aria-labelledby="pt-faq-h">
         <div className="wrap">
@@ -126,6 +129,7 @@ export default function PrivateTraining() {
           <HomeAnswers items={faqs.slice(1, 7)} />
         </div>
       </section>
+      <SectionStack root=".pt" smallOnly />
     </PtFx>
   );
 }

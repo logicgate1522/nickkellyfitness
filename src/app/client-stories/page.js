@@ -4,6 +4,7 @@ import Icon from "@/components/Icon";
 import ArFx from "@/components/areas/ArFx";
 import { Crumbs, Head } from "@/components/areas/Shared";
 import StoryHero from "@/components/stories/StoryHero";
+import SectionStack from "@/components/motion/SectionStack";
 import { JsonLd } from "@/components/sections";
 import { Build, Calm, Climb, Delivery } from "@/components/stories/Scenes";
 import Thread from "@/components/stories/Thread";
@@ -85,6 +86,7 @@ export default function Stories() {
         ))}
         <p className="cs-end"><EnquireButton className="x-btn x-btn-primary">Start your own story <Icon name="arrow" size={18} /></EnquireButton></p>
       </section>
+      <SectionStack root=".ar" smallOnly />
     </ArFx>
   );
 }

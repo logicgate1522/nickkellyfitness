@@ -77,3 +77,13 @@
   .bk-direct a:hover { background: rgba(255, 255, 255, .1); }
 }
 @media (prefers-reduced-motion: reduce) { .bk * { animation: none !important; } }
+
+/* Optional details, folded away */
+.bk-choices { grid-template-columns: 1fr !important; }
+.bk-choices button { min-height: 78px; }
+.bk-more { margin-bottom: .8rem; }
+.bk-more summary, .qb-more summary { display: flex; align-items: center; gap: .4rem; min-height: 44px; font-size: .9rem; font-weight: 700; color: var(--blue-deep); cursor: pointer; }
+.bk-more summary::before, .qb-more summary::before { content: "+"; font-size: 1.2rem; line-height: 1; }
+.bk-more[open] summary::before, .qb-more[open] summary::before { content: "−"; }
+.bk-more summary em, .qb-more summary em { font-style: normal; font-weight: 500; color: #7b8aa3; }
+.qb-more > :not(summary) { margin-top: .5rem; }
