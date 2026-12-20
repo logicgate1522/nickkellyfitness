@@ -4,7 +4,7 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
   title: "Book a Free Consultation",
-  description: "Request a free, no-obligation consultation with Nick Kelly in three quick steps. In person or online.",
+  description: "Request a free, no-obligation consultation with Nick Kelly in two quick steps. In person or online.",
   path: "/book",
 });
 

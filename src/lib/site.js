@@ -9,10 +9,11 @@ export const site = {
   phoneIntl: "+447729547724",
   whatsapp: "447729547724",
   instagram: "https://www.instagram.com/nickkellyfitness",
-  facebook: "https://www.facebook.com/nickkellyfitness",
-  // Google reviews. Fill in rating and count from the real Google Business profile and the badge shows them;
-  // while they are null it shows only a link, so no number is ever invented.
-  google: { url: "https://www.google.com/search?q=Nick+Kelly+Fitness+Axminster+reviews", rating: null, count: null },
+  facebook: "https://www.facebook.com/nickkellyfitnesspage",
+  // Google reviews: figures from the Business Profile on 20 December 2026. Update them as new reviews arrive.
+  linkedin: "https://www.linkedin.com/in/nickkellyfitness/",
+  email: "info@nickkellyfitness.com",
+  google: { url: "https://www.google.com/maps?cid=2620445676163143119", rating: "5.0", count: 42 },
   description:
     "Private at-home personal training for over-40s across East Devon, West Dorset and South Somerset, plus online coaching. 23 years' experience, including 10 in Dubai.",
 };
@@ -32,7 +33,7 @@ export const waMessages = {
 export const primaryNav = [
   { href: "/private-personal-training", label: "Private training" },
   { href: "/online-personal-training", label: "Online coaching" },
-  { href: "/coaching-programmes", label: "Programmes" },
+  { href: "/packages", label: "Programmes" },
   { href: "/about-nick", label: "About Nick" },
   { href: "/areas", label: "Areas" },
 ];

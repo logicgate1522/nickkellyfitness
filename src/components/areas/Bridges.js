@@ -15,33 +15,6 @@ function Scene({ name, box = "0 0 160 520", children, className = "" }) {
 }
 
 /* ---------- /areas ---------- */
-const flight = "M14 500 C 150 440, 10 330, 90 260 S 150 180, 70 130 S 60 60, 146 26";
-export const PaperPlane = () => (
-  <Scene name="plane">
-    <path className="br-trail" d={flight} />
-    {[[14, 500], [90, 260], [146, 26]].map(([x, y], i) => (
-      <g key={y} transform={`translate(${x} ${y})`}><circle className="br-ping" r="12" style={{ "--i": i }} /><circle className="br-fill-cta" r="6" /></g>
-    ))}
-    <g className="br-fly" style={{ offsetPath: `path("${flight}")` }}><path d="M18 0L-14-13-6 0-14 13Z" /><path className="br-crease" d="M18 0H-6" /></g>
-  </Scene>
-);
-
-export const Compass = () => (
-  <span className="br-seal br-seal-compass" aria-hidden="true">
-    <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" /><g className="br-needle"><path className="br-fill-cta" d="M50 16l9 34H41z" /><path className="br-fill-white" d="M50 84l-9-34h18z" /></g><circle className="br-fill-navy" cx="50" cy="50" r="5" /></svg>
-  </span>
-);
-export const Swell = () => (
-  <span className="br-seal br-seal-swell" aria-hidden="true">
-    <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" /><circle className="br-fill-sun br-bob" cx="50" cy="36" r="10" />{n(3).map((i) => <path key={i} className="br-swell" style={{ "--i": i }} d={`M18 ${54 + i * 11}q8-8 16 0t16 0 16 0 16 0`} />)}</svg>
-  </span>
-);
-export const Market = () => (
-  <span className="br-seal br-seal-market" aria-hidden="true">
-    <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" /><path className="br-fill-white" d="M30 48h40v28H30z" /><path className="br-fill-cta" d="M24 50l26-22 26 22z" /><path className="br-fill-navy br-door" d="M44 58h12v18H44z" /><path className="br-flag br-fill-sun" d="M50 28V14l16 5-16 5" /></svg>
-  </span>
-);
-
 export const Radar = () => (
   <Scene name="radar" box="0 0 200 420">
     {[30, 55, 80].map((r) => <circle key={r} className="br-faint" cx="100" cy="120" r={r} />)}
@@ -58,15 +31,6 @@ export const Drive = () => (
     <path className="br-road" d={lane} /><path className="br-lane" d={lane} />
     <g className="br-drive" style={{ offsetPath: `path("${lane}")` }}><rect className="br-fill-cta" x="-16" y="-9" width="32" height="18" rx="6" /><rect className="br-fill-white" x="4" y="-6" width="7" height="12" rx="2" /></g>
     {[[40, 300], [160, 230], [38, 120], [162, 70]].map(([x, y], i) => <g key={y} transform={`translate(${x} ${y})`}><g className="br-sway" style={{ "--i": i }}><path className="br-fill-green" d="M0-30l18 34h-36z" /><path d="M0 4v12" /></g></g>)}
-  </Scene>
-);
-
-export const Finder = () => (
-  <Scene name="finder" box="0 0 420 180">
-    {[[50, 130], [130, 60], [210, 140], [290, 50], [370, 120]].map(([x, y], i) => (
-      <g key={x} transform={`translate(${x} ${y})`}><g className="br-hop" style={{ "--i": i }}><path className="br-fill-blue" d="M0 0c-14-16-18-22-18-30a18 18 0 0 1 36 0c0 8-4 14-18 30z" /><circle className="br-fill-white" cy="-30" r="6" /></g></g>
-    ))}
-    <g className="br-lens"><circle cx="0" cy="0" r="34" /><path d="M25 25l24 24" /></g>
   </Scene>
 );
 

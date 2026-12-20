@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useId, useState } from "react";
-import { checkCoverage, towns } from "@/lib/areas";
+import { checkCoverage, towns, areaPath } from "@/lib/areas";
 import { EnquireButton } from "./Enquiry";
 import Icon from "./Icon";
 
@@ -47,7 +47,7 @@ export default function CoverageChecker({ quick = [] }) {
                 {result.status === "outside" ? "Request online consultation" : "Request local training"}
               </EnquireButton>
               {result.status === "covered" && towns[result.hub.slug] && (
-                <Link className="text-link" href={`/areas/${result.hub.slug}`}>See {result.hub.name} coaching</Link>
+                <Link className="text-link" href={areaPath(result.hub.slug)}>See {result.hub.name} coaching</Link>
               )}
               {result.status === "unsure" && <EnquireButton className="text-link" train="online">Ask about online instead</EnquireButton>}
             </div>

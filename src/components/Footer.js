@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { cacheLife } from "next/cache";
-import { regions, towns } from "@/lib/areas";
+import { regions, towns, areaPath } from "@/lib/areas";
 import { primaryNav, site, waLink, waMessages } from "@/lib/site";
 import { EnquireButton } from "./Enquiry";
 import Icon from "./Icon";
@@ -51,14 +51,15 @@ export default function Footer() {
             {primaryNav.map((i) => <Link key={i.href} href={i.href}>{i.label}</Link>)}
             <Link href="/client-stories">Client stories</Link>
             <Link href="/blog">Knowledge hub</Link>
+            <Link href="/equipment">Equipment</Link>
             <Link href="/faqs">FAQs</Link>
           </nav>
           <nav aria-label="Popular areas">
             <h2>Areas</h2>
             {Object.entries(towns).filter(([, t]) => t.tier === 1).map(([slug, t]) => (
-              <Link key={slug} href={`/areas/${slug}`}>{t.name}</Link>
+              <Link key={slug} href={areaPath(slug)}>{t.name}</Link>
             ))}
-            {Object.entries(regions).map(([slug, r]) => <Link key={slug} href={`/areas/${slug}`}>{r.name}</Link>)}
+            {Object.entries(regions).map(([slug, r]) => <Link key={slug} href={areaPath(slug)}>{r.name}</Link>)}
           </nav>
           <div>
             <h2>Contact</h2>
@@ -80,6 +81,8 @@ export default function Footer() {
           <span>© <Year /> {site.name}</span>
           <span>Axminster, Devon</span>
           <Link href="/privacy">Privacy</Link>
+          <Link href="/terms">Terms</Link>
+          <Link href="/cookies">Cookies</Link>
         </div>
       </div>
     </footer>

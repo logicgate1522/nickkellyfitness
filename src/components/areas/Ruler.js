@@ -1,34 +1,51 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
+import Icon from "../Icon";
 import useAutoStep from "../private/useAutoStep";
-import { hubFor, places } from "@/lib/areas";
+import { places, areaPath } from "@/lib/areas";
 import { HUB, miles } from "@/lib/geo";
 
-const list = places.filter((p) => p.slug !== "axminster").map((p) => ({ ...p, mi: miles(HUB, p) })).sort((a, b) => a.mi - b.mi);
-const MAX = Math.ceil(list.at(-1).mi);
-const stops = [3, 8, 14, MAX];
-const SHOW = 18; // the newest arrivals are the interesting ones
+const list = ["lyme-regis", "seaton", "honiton", "chard", "bridport", "crewkerne", "sidmouth", "exmouth"]
+  .map((slug) => { const p = places.find((q) => q.slug === slug); return { ...p, mi: Math.round(miles(HUB, p)) }; })
+  .sort((a, b) => a.mi - b.mi);
+const MAX = list.at(-1).mi;
 
-// How far from base? Drag the handle and the places within that distance gather underneath.
+// How far is it? Pick a town and watch the drive from Axminster: one question, one answer.
 export default function Ruler() {
-  const [pick, setPick] = useState(null);
-  const { ref, step } = useAutoStep(stops.length, 2600);
-  const reach = pick ?? stops[step];
-  const inside = list.filter((p) => p.mi <= reach);
+  const [picked, setPicked] = useState(null);
+  const { ref, step } = useAutoStep(list.length, 3000);
+  const town = list.find((p) => p.slug === picked) ?? list[step % list.length];
+
   return (
-    <div className="ru" ref={ref} style={{ "--f": (reach - 1) / (MAX - 1) }}>
-      <p className="ru-read"><strong>{reach}</strong><span>miles from Axminster<br /><b>{inside.length} places</b></span></p>
-      <div className="ru-track">
-        <input type="range" min="1" max={MAX} value={reach} aria-label="Distance from Axminster in miles" onChange={(e) => setPick(Number(e.target.value))} />
-        <div className="ru-ticks" aria-hidden="true">{Array.from({ length: MAX }, (_, i) => <i key={i} data-on={i < reach} data-big={(i + 1) % 5 === 0} />)}</div>
+    <div className="dist" ref={ref} style={{ "--f": town.mi / MAX }}>
+      <p className="dist-ask">Pick your town</p>
+      <div className="dist-pick" role="group" aria-label="Pick your town">
+        {list.map((p) => <button key={p.slug} type="button" aria-pressed={p.slug === town.slug} onClick={() => setPicked(p.slug)}>{p.name}</button>)}
       </div>
-      <ul className="ru-towns">
-        {inside.slice(-SHOW).map((p) => <li key={p.slug}><Link href={`/areas/${hubFor(p).slug}`}>{p.name}<small>{Math.round(p.mi)} mi</small></Link></li>)}
-        {inside.length > SHOW && <li className="ru-more">and {inside.length - SHOW} closer to base</li>}
-        {inside.length === 0 && <li className="ru-more">Just Axminster itself.</li>}
-      </ul>
-      <p className="ar-fine">Approximate straight-line distances. What counts is about 45 minutes&apos; drive, so ask if you are near the edge.</p>
+
+      <p className="dist-read" aria-live={picked ? "polite" : "off"}>
+        <span key={town.slug}><strong>{town.mi}</strong> miles</span>
+        <small>from Axminster to {town.name}</small>
+      </p>
+
+      <div className="dist-road" aria-hidden="true">
+        <div className="dist-lane">
+          <span className="dist-home"><Icon name="home" size={16} /> Axminster</span>
+          <i className="dist-done" />
+          {list.map((p) => <i key={p.slug} className="dist-stop" style={{ left: `${(p.mi / MAX) * 100}%` }} />)}
+          <span className="dist-car">
+            <svg viewBox="0 0 64 36"><path d="M4 8h34l14 10h8v12H4z" /><path className="dist-glass" d="M38 12l9 7h-9z" /><circle cx="17" cy="30" r="5" /><circle cx="47" cy="30" r="5" /></svg>
+          </span>
+          <span className="dist-flag"><Icon name="pin" size={22} />{town.name}</span>
+        </div>
+      </div>
+
+      <div className="dist-end">
+        <p><Icon name="check" size={18} /> Home training covers {town.name}</p>
+        <Link className="x-btn x-btn-white" href={areaPath(town.slug)}>See {town.name} <Icon name="arrow" size={18} /></Link>
+      </div>
+      <p className="dist-fine">Approximate straight-line distances.</p>
     </div>
   );
 }

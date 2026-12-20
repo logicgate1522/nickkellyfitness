@@ -10,7 +10,7 @@ import Sidmouth from "@/components/areas/Sidmouth";
 import ServiceMap from "@/components/ServiceMap";
 import Wizard from "@/components/Wizard";
 import { FaqList, FinalCta, JsonLd, PageHero, SectionHead } from "@/components/sections";
-import { neighbourTowns, places, regions, towns, villagesNear } from "@/lib/areas";
+import { neighbourTowns, places, regions, towns, villagesNear, areaPath } from "@/lib/areas";
 import { services } from "@/lib/content";
 import { breadcrumbSchema, faqSchema, pageMeta, serviceSchema } from "@/lib/seo";
 
@@ -23,11 +23,11 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const path = `/areas/${slug}`;
+  const path = areaPath(slug);
   if (towns[slug]) {
     const { name } = towns[slug];
     return pageMeta({
-      title: `Personal Trainer in ${name} | Private At-Home Coaching`,
+      title: `Personal Trainer in ${name}`,
       description: `Private personal training in ${name} for over-40s, at your home with all equipment supplied. 23 years' experience. Free consultation.`,
       path,
     });
@@ -50,13 +50,14 @@ function Town({ slug }) {
   const region = regions[place.region];
   const villages = villagesNear(slug);
   const neighbours = neighbourTowns(slug);
-  const path = `/areas/${slug}`;
+  const path = areaPath(slug);
   const faqs = [
+    { q: `Who is a personal trainer near ${name}?`, a: `Nick Kelly is a mobile personal trainer based in Axminster with 23 years' coaching experience, including 10 in Dubai. He brings all equipment to homes in ${name} and nearby, for one-to-one, partner and small group sessions. A free 15-minute call is the first step.` },
     { q: `Do you offer personal training at home in ${name}?`, a: `Yes. I travel from Axminster and bring the equipment. ${town.local}` },
     { q: `Do I need a gym or equipment in ${name}?`, a: "No. Everything needed for the session comes with me. You just need a little clear space." },
     { q: "What if the times or travel don't work?", a: "The same coaching is available online, or as a mix of the two where practical." },
   ];
-  const crumbs = [["Areas", "/areas"], ...(region ? [[region.name, `/areas/${place.region}`]] : []), [name, path]];
+  const crumbs = [["Areas", "/areas"], ...(region ? [[region.name, areaPath(place.region)]] : []), [name, path]];
 
   const Designed = designed[slug];
   if (Designed) {
@@ -124,7 +125,7 @@ function Town({ slug }) {
             </ul>
             <h2 className="eyebrow" style={{ marginTop: "2rem" }}>Nearby towns</h2>
             <ul className="town-links">
-              {neighbours.map((n) => <li key={n.slug}><Link href={`/areas/${n.slug}`}>Personal trainer {n.name}</Link></li>)}
+              {neighbours.map((n) => <li key={n.slug}><Link href={areaPath(n.slug)}>Personal trainer {n.name}</Link></li>)}
             </ul>
           </div>
         </div>
@@ -150,7 +151,7 @@ function Region({ slug }) {
     <>
       <PageHero
         video="jetty"
-        crumbs={[["Areas", "/areas"], [region.name, `/areas/${slug}`]]}
+        crumbs={[["Areas", "/areas"], [region.name, areaPath(slug)]]}
         eyebrow="Private personal training"
         title={`Personal trainer in ${region.name}.`}
         lead={region.intro}
@@ -158,7 +159,7 @@ function Region({ slug }) {
         service={`Personal training in ${region.name}`}
         cta="Request local training"
       />
-      <JsonLd data={serviceSchema(`Personal training in ${region.name}`, region.intro, `/areas/${slug}`, region.name)} />
+      <JsonLd data={serviceSchema(`Personal training in ${region.name}`, region.intro, areaPath(slug), region.name)} />
       <section className="section">
         <div className="wrap split split-map">
           <Reveal><ServiceMap /></Reveal>
@@ -170,7 +171,7 @@ function Region({ slug }) {
           <SectionHead eyebrow="Towns" title="Choose your nearest town." />
           <ul className="link-rows">
             {inRegion.filter((p) => towns[p.slug]).map((p) => (
-              <li key={p.slug}><Link href={`/areas/${p.slug}`}><h3>{p.name}</h3><p>{towns[p.slug].angle}</p><Icon name="arrow" /></Link></li>
+              <li key={p.slug}><Link href={areaPath(p.slug)}><h3>{p.name}</h3><p>{towns[p.slug].angle}</p><Icon name="arrow" /></Link></li>
             ))}
           </ul>
           <h3 style={{ marginTop: "2.5rem" }}>Villages and communities covered</h3>

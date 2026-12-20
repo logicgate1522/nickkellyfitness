@@ -1,3 +1,6 @@
+"use client";
+import useAutoStep from "./useAutoStep";
+
 // One small moving picture for each question about training at home, in the order of the questions.
 const scenes = [
   // I bring the kit: it climbs out of the bag.
@@ -14,16 +17,33 @@ const scenes = [
   <g key="friends">{[50, 98, 146, 194].map((x, i) => <g key={x} className="ha-join" style={{ "--i": i }}><g className={i % 2 ? "ha-red" : undefined}><circle cx={x} cy="44" r="11" /><path d={`M${x} 56v30M${x} 86l-12 24M${x} 86l12 24M${x} 64l-18-18M${x} 64l18-18`} /></g></g>)}</g>,
 ];
 
+const MS = 4000;
+
+// Every question in view on one side; on the other, the answer and its moving picture, taken in turn.
 export default function HomeAnswers({ items }) {
+  const { ref, step, play, still, go } = useAutoStep(items.length, MS, 0.3);
+  const at = still ? 0 : step;
   return (
-    <ul className="ha">
-      {items.map((f, i) => (
-        <li key={f.q} data-a="up" style={{ "--i": i % 3 }}>
-          <svg viewBox="0 0 240 130" aria-hidden="true">{scenes[i]}</svg>
-          <h3>{f.q}</h3>
-          <p>{f.a}</p>
-        </li>
-      ))}
-    </ul>
+    <div className="haq" ref={ref} style={{ "--ms": `${MS}ms` }}>
+      <ol>
+        {items.map((f, i) => (
+          <li key={f.q} data-on={i === at}>
+            <button type="button" aria-pressed={i === at} onClick={() => go(i)}><span aria-hidden="true">0{i + 1}</span>{f.q}</button>
+            <i key={`${i === at}-${play}`} data-run={i === at && play} aria-hidden="true" />
+          </li>
+        ))}
+      </ol>
+      <div className="haq-stage">
+        <svg key={at} viewBox="0 0 240 130" aria-hidden="true">{scenes[at]}</svg>
+        <div className="haq-words">
+          {items.map((f, i) => (
+            <div key={f.q} data-on={i === at} aria-hidden={i !== at}>
+              <h3>{f.q}</h3>
+              <p>{f.a}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
   );
 }

@@ -1,21 +1,29 @@
-// URLs from the previous website, preserved with permanent redirects.
-const towns = ["dorchester", "bridport", "lyme-regis", "honiton", "axminster", "seaton", "sidmouth"];
+// Town pages keep the previous website's /personal-trainer-<town> addresses.
+import { towns } from "./src/lib/areas.js";
+
+const slugs = Object.keys(towns);
+const oldArticle = "how-to-choose-a-personal-fitness-coach-near-me-key-questions-to-ask-before-you-book";
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   experimental: {
     agentFeedback: true,
   },
-  images: { formats: ["image/avif", "image/webp"] },
+  images: { formats: ["image/avif", "image/webp"], qualities: [75, 80] },
   cacheComponents: true,
   partialPrefetching: true,
   async redirects() {
     return [
-      ...towns.map((t) => ({ source: `/personal-trainer-${t}`, destination: `/areas/${t}`, permanent: true })),
-      { source: "/personal-trainer-weymouth", destination: "/areas/dorchester", permanent: true },
-      { source: "/packages", destination: "/coaching-programmes", permanent: true },
+      ...slugs.map((t) => ({ source: `/areas/${t}`, destination: `/personal-trainer-${t}`, permanent: true })),
+      { source: "/personal-trainer-weymouth", destination: "/personal-trainer-dorchester", permanent: true },
+      { source: "/coaching-programmes", destination: "/packages", permanent: true },
+      { source: "/blog/Fitness-and-aging", destination: "/blog/fitness-after-50", permanent: true },
+      { source: `/blog/${oldArticle}`, destination: "/blog/how-to-choose-a-personal-trainer", permanent: true },
       { source: "/online-coaching", destination: "/online-personal-training", permanent: true },
     ];
+  },
+  async rewrites() {
+    return slugs.map((t) => ({ source: `/personal-trainer-${t}`, destination: `/areas/${t}` }));
   },
   turbopack: {
     rules: {

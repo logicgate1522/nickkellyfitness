@@ -6,7 +6,7 @@ import { pageMeta } from "@/lib/seo";
 import { site, waLink, waMessages } from "@/lib/site";
 
 export const metadata = pageMeta({
-  title: "Contact Nick Kelly | Call, WhatsApp or Enquire",
+  title: "Contact Nick Kelly",
   description: "Call, WhatsApp or send a quick tap-through enquiry to Nick Kelly Fitness in Axminster.",
   path: "/contact",
 });
@@ -25,7 +25,7 @@ export default function Contact() {
           <div className="section-head">
             <p className="x-tag"><i /> Contact</p>
             <h1>Prefer to speak directly?</h1>
-            <p className="lead">Call or message me, or answer three quick questions and I&apos;ll get back to you.</p>
+            <p className="lead">Call or message me, or fill in two quick steps and I&apos;ll get back to you.</p>
           </div>
           <div className="contact-video"><VideoLoop name="talk" label="Nick Kelly" /><span><i /> Nick, Axminster</span></div>
           <ul className="contact-methods">

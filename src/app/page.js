@@ -1,3 +1,4 @@
+import { Answer, Credentials } from "@/components/Trust";
 import Image from "next/image";
 import Link from "next/link";
 import { EnquireButton } from "@/components/Enquiry";
@@ -10,11 +11,12 @@ import Services from "@/components/home/Services";
 import StepsFilm from "@/components/home/StepsFilm";
 import StickyStart from "@/components/home/StickyStart";
 import Icon from "@/components/Icon";
+import Ahead from "@/components/journey/Ahead";
 import Ask from "@/components/journey/Ask";
 import Chapter from "@/components/journey/Chapter";
 import Plan from "@/components/journey/Plan";
+import Reading from "@/components/journey/Reading";
 import Stories from "@/components/journey/Stories";
-import Summit from "@/components/journey/Summit";
 import HomeFx from "@/components/motion/HomeFx";
 import SectionStack from "@/components/motion/SectionStack";
 import VideoLoop from "@/components/motion/VideoLoop";
@@ -22,10 +24,10 @@ import { JsonLd } from "@/components/sections";
 import { places } from "@/lib/areas";
 import { articles, faqs } from "@/lib/content";
 import { faqSchema, pageMeta } from "@/lib/seo";
-import { waLink, waMessages } from "@/lib/site";
+import { site, waLink, waMessages } from "@/lib/site";
 
 export const metadata = pageMeta({
-  title: "Private Personal Trainer in East Devon | Nick Kelly Fitness",
+  title: "Mobile Personal Trainer in Axminster & East Devon | Nick Kelly Fitness",
   absolute: true,
   description: "At-home personal training for over-40s in East Devon, West Dorset and South Somerset, plus online coaching. 23 years' experience. Free consultation.",
   path: "/",
@@ -40,8 +42,9 @@ const reel = [
   [{ train: "home", feeling: "accountable" }, "/photos/nick-courtyard.jpg", "One-to-one", "Every rep coached."],
 ];
 const crossed = ["Gym membership", "The commute", "Crowded floors", "Being watched"];
-const hubPhoto = { "Healthy ageing": "/photos/client-mobility.jpg", "Training advice": "/photos/kit-garden.jpg", "Choosing a coach": "/photos/nick-client-portrait.jpg", "Private training": "/photos/nick-courtyard.jpg", "Mindset & wellbeing": "/photos/coast-look.jpg", "Online coaching": "/media/talk.jpg", "Nick's story": "/images/nick-real.jpg" };
-const hub = articles.slice(0, 6);
+// One picture each for the six articles shown, all of them different.
+const photos = ["/photos/coast-lift.jpg", "/photos/kit-garden.jpg", "/photos/nick-client-portrait.jpg", "/photos/nick-courtyard.jpg", "/photos/coast-look.jpg", "/photos/coast-press.jpg"];
+const reading = articles.slice(0, 6).map(({ slug, category, title, description, minutes }, i) => ({ slug, category, title, description, minutes, img: photos[i] }));
 
 function ReelCards({ hidden }) {
   return (
@@ -104,6 +107,9 @@ export default function Home() {
           </div>
         </section>
 
+        <Answer q="Who is a good personal trainer near Axminster?">Nick Kelly Fitness is a mobile personal trainer based in Axminster, East Devon, with 23 years&apos; coaching experience, including 10 years in Dubai. Nick brings all equipment to your home within about 45 minutes, specialises in adults over 40 and holds a 5.0 rating from 42 Google reviews.</Answer>
+        <Credentials />
+
         <section className="jn-sec jn-ask">
           <Chapter icon={<Icon name="chat" size={16} />}>Common questions</Chapter>
           <div className="wrap">
@@ -115,32 +121,29 @@ export default function Home() {
         <section className="jn-sec jn-end">
           <VideoLoop name="talk" className="fin-video" />
           <Chapter icon={<Icon name="dumbbell" size={16} />}>Start today</Chapter>
-          <div className="wrap">
-          <div className="jn-head"><h2>Your strongest years are <em>still ahead.</em></h2><p>Free 15-minute consultation. No obligation.</p></div>
-          <Summit />
-          <p className="jn-pick">Pick where to start</p>
-          <div className="fin-tiles" data-stagger>
-            {[["home", "Train at my home", "Private, partner or small group", { train: "home" }], ["screen", "Train online", "Live, from anywhere", { train: "online" }], ["chat", "Just have a chat", "15 minutes, free", { train: "unsure" }]].map(([icon, t, d, preset]) => (
-              <QuizTap key={t} preset={preset} className="fin-tile"><span className="fin-ico"><Icon name={icon} size={24} /></span><span><strong>{t}</strong><small>{d}</small></span><Icon name="arrow" size={20} /></QuizTap>
-            ))}
-          </div>
+          <div className="wrap ahead-grid">
+            <div className="ahead-copy">
+              <h2>Your strongest years are <em>still ahead.</em></h2>
+              <p>It starts with a free 15-minute consultation. No obligation.</p>
+              <div className="ahead-btns">
+                <EnquireButton className="x-btn x-btn-primary">Book my free consultation <Icon name="arrow" size={18} /></EnquireButton>
+                <a href={waLink()} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={18} /> WhatsApp Nick</a>
+                <a href={site.phoneHref}>Call {site.phoneDisplay}</a>
+              </div>
+              <ul className="ahead-ways">
+                {[["home", "Train at my home", { train: "home" }], ["screen", "Train online", { train: "online" }]].map(([icon, t, preset]) => (
+                  <li key={t}><QuizTap preset={preset} className="ahead-way"><Icon name={icon} size={18} /> {t} <Icon name="arrow" size={16} /></QuizTap></li>
+                ))}
+              </ul>
+            </div>
+            <Ahead />
           </div>
         </section>
 
         <section className="jn-sec jn-band">
         <Chapter icon={<Icon name="calendar" size={16} />}>Helpful reading</Chapter>
           <div className="wrap sc-band-head"><h2>Advice for fitness after 40.</h2><Link className="jn-link" href="/blog">All articles <Icon name="arrow" size={16} /></Link></div>
-        <div className="hub-view">
-          <div className="hub-track">
-            {[false, true].map((hidden) => (
-              <ul key={String(hidden)} className="hub-set" inert={hidden || undefined} aria-hidden={hidden || undefined}>
-                {hub.map((a) => (
-                  <li key={a.slug}><Link href={`/blog/${a.slug}`}><span className="hub-ph"><Image src={hubPhoto[a.category] ?? "/photos/kit-garden.jpg"} alt="" fill sizes="320px" /></span><span className="hub-b"><span className="x-pill x-pill-soft">{a.category}</span><h3>{a.title}</h3></span></Link></li>
-                ))}
-              </ul>
-            ))}
-          </div>
-        </div>
+        <div className="wrap"><Reading items={reading} /></div>
         </section>
       </div>
       <StickyStart />

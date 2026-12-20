@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 const query = "(prefers-reduced-motion: reduce)";
 const subscribe = (cb) => { const m = window.matchMedia(query); m.addEventListener("change", cb); return () => m.removeEventListener("change", cb); };
@@ -10,6 +10,8 @@ export default function useAutoStep(count, ms, visible = 0.25) {
   const ref = useRef(null);
   const [step, setStep] = useState(0);
   const [play, setPlay] = useState(false);
+  const [picked, setPicked] = useState(false);
+  const go = useCallback((n) => { setPicked(true); setStep(n); }, []);
   const still = useSyncExternalStore(subscribe, () => window.matchMedia(query).matches, () => false);
 
   useEffect(() => {
@@ -28,5 +30,5 @@ export default function useAutoStep(count, ms, visible = 0.25) {
     return () => clearTimeout(id);
   }, [play, step, count, ms]);
 
-  return { ref, step: still ? count - 1 : step, play, still, go: setStep };
+  return { ref, step: still && !picked ? count - 1 : step, play, still, go };
 }

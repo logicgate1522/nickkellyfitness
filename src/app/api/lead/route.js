@@ -23,6 +23,7 @@ export async function POST(request) {
     programme: clean(body.programme, 40),
     callVia: clean(body.callVia, 40),
     coverage: clean(body.coverage, 20),
+    found: clean(body.found, 40),
     page: clean(body.sourcePage, 120),
     referrer: clean(body.referrer, 200),
     campaign: body.campaign && typeof body.campaign === "object" ? body.campaign : {},
@@ -43,6 +44,7 @@ export async function POST(request) {
     lead.start && `Starting: ${lead.start}`,
     lead.programme && `Programme interest: ${lead.programme}`,
     lead.callVia && `Free call by: ${lead.callVia}`,
+    lead.found && `Found via: ${lead.found}`,
     lead.page && `From page: ${lead.page}`,
   ].filter(Boolean).join("\n");
 

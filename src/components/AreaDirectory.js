@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { hubFor, places, regions, towns } from "@/lib/areas";
+import { hubFor, places, regions, towns, areaPath } from "@/lib/areas";
 
 export default function AreaDirectory() {
   const [q, setQ] = useState("");
@@ -25,13 +25,13 @@ export default function AreaDirectory() {
         const list = places.filter((p) => p.region === key);
         return (
           <section key={key} hidden={!list.some(match)}>
-            <h3>{regions[key] ? <Link href={`/areas/${key}`}>{r.name}</Link> : r.name}</h3>
+            <h3>{regions[key] ? <Link href={areaPath(key)}>{r.name}</Link> : r.name}</h3>
             <ul>
               {list.map((p) => {
                 const hub = hubFor(p);
                 return (
                   <li key={p.slug} hidden={!match(p)}>
-                    <Link href={`/areas/${hub.slug}`} data-town={!!towns[p.slug]}>
+                    <Link href={areaPath(hub.slug)} data-town={!!towns[p.slug]}>
                       {p.name}
                       {!towns[p.slug] && <small>via {hub.name}</small>}
                     </Link>

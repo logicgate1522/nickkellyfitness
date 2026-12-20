@@ -1,47 +1,77 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import { EnquireButton } from "../Enquiry";
 import Icon from "../Icon";
 import useAutoStep from "../private/useAutoStep";
 import { onlineServices } from "@/lib/content";
 
-// Each option is introduced by the visitor's own situation, so it can be picked at a glance.
-// The free consultation comes first because it is the answer for anyone who is unsure.
-const options = [
-  ["online-consultations", "You're not sure where to start", "Start free", "Book a free call"],
-  ["live-one-to-one", "You want me watching and correcting you", "Live on video", "Request sessions"],
-  ["online-programmes", "You'd rather train in your own time", "At your pace", "Get my programme"],
-  ["online-fitness-classes", "You'd enjoy training with others", "Coming soon", "Register interest"],
+// Shown as a tree: the free call is the starting point, and three ways of training branch from it.
+const top = ["online-consultations", "You're not sure where to start", "Start here · free", "Book a free call", "/images/nick-real.jpg"];
+const ways = [
+  ["live-one-to-one", "You want me watching and correcting you", "Live on video", "Request sessions", "/photos/client-pushup-home.jpg", "50% 60%"],
+  ["online-programmes", "You'd rather train in your own time", "At your pace", "Get my programme", "/photos/client-garden-floor.jpg", "40% 55%"],
+  ["online-fitness-classes", "You'd enjoy training with others", "Coming soon", "Register interest", "/photos/group-mats.jpg", "40% 50%"],
 ];
+// from the middle of the top card down to the middle of each of the three
+const paths = ["M600 0C600 45 200 15 200 64", "M600 0V64", "M600 0C600 45 1000 15 1000 64"];
+const MS = 3500;
 
-const n = (count) => Array.from({ length: count }, (_, i) => i);
-const art = {
-  "online-consultations": <g><circle className="ch-track" cx="80" cy="60" r="40" /><circle className="ch-dial" cx="80" cy="60" r="40" pathLength="100" /><text x="80" y="68">15</text></g>,
-  "live-one-to-one": <g><rect x="28" y="24" width="104" height="72" rx="12" /><g className="ch-squat"><circle cx="80" cy="44" r="7" /><path d="M80 52v18M80 70l-12 8 4 10M80 70l12 8-4 10M80 56l-16 8M80 56l16 8" /></g><circle className="ch-rec" cx="118" cy="38" r="5" /></g>,
-  "online-programmes": <g>{n(3).map((i) => <g key={i} transform={`translate(0 ${i * 28})`}><rect x="34" y="24" width="18" height="18" rx="5" /><path className="ch-tick" style={{ "--i": i }} d="M38 33l4 4 7-8" pathLength="100" /><path className="ch-line" d={`M66 33h${[62, 46, 54][i]}`} /></g>)}</g>,
-  "online-fitness-classes": <g>{n(6).map((i) => <g key={i} className="ch-mate" style={{ "--i": i }} transform={`translate(${44 + (i % 3) * 36} ${40 + Math.floor(i / 3) * 42})`}><circle cy="-9" r="7" /><path d="M-12 13c0-18 24-18 24 0" /></g>)}</g>,
-};
+function Actions({ slug, cta }) {
+  const s = onlineServices[slug];
+  return (
+    <div className="pw-actions">
+      <EnquireButton className="pw-cta" train={s.train} service={s.name}>{cta} <Icon name="arrow" size={18} /></EnquireButton>
+      <Link href={`/online-personal-training/${slug}`}>See how it works</Link>
+    </div>
+  );
+}
 
 export default function Choose() {
-  const { ref, step, still, go } = useAutoStep(options.length, 3600);
+  const { ref, step, play, still, go } = useAutoStep(ways.length + 1, MS, 0.3);
   const at = still ? 0 : step;
+  const [slug, need, tag, cta, img] = top;
   return (
-    <ul className="ch-grid" ref={ref}>
-      {options.map(([slug, need, tag, cta], i) => {
-        const s = onlineServices[slug];
-        return (
-          <li key={slug} data-on={i === at} onMouseEnter={() => go(i)}>
-            <span className="ch-tag">{tag}</span>
-            <svg className="ch-art" viewBox="0 0 160 120" aria-hidden="true">{art[slug]}</svg>
-            <p className="ch-if">Choose this if…</p>
-            <h3>{need}</h3>
-            <p className="ch-name">{s.name}</p>
-            <ul>{s.points.map((p) => <li key={p}><Icon name="check" size={16} />{p}</li>)}</ul>
-            <EnquireButton className="ch-cta" train={s.train} service={s.name}>{cta} <Icon name="arrow" size={18} /></EnquireButton>
-            <Link className="ch-more" href={`/online-personal-training/${slug}`}>See how it works</Link>
-          </li>
-        );
-      })}
-    </ul>
+    <div className="pw" ref={ref} style={{ "--ms": `${MS}ms` }}>
+      <article className="pw-top" data-on={at === 0} onMouseEnter={() => go(0)}>
+        <div className="pw-face">
+          <Image src={img} alt="Nick Kelly" width={120} height={120} />
+          <p aria-hidden="true"><b>15</b>min</p>
+        </div>
+        <div>
+          <span className="pw-tag">{tag}</span>
+          <h3>{need}?</h3>
+          <p>{onlineServices[slug].name}: {onlineServices[slug].points.join(" · ")}</p>
+        </div>
+        <Actions slug={slug} cta={cta} />
+      </article>
+
+      <svg className="pw-tree" viewBox="0 0 1200 64" preserveAspectRatio="none" aria-hidden="true">
+        {paths.map((d) => <path key={d} className="pw-wire" d={d} />)}
+        {paths.map((d, i) => <path key={`lit-${d}`} className="pw-lit" data-on={at === i + 1} d={d} pathLength="100" />)}
+      </svg>
+
+      <ul>
+        {ways.map(([slug, need, tag, cta, img, pos], i) => {
+          const s = onlineServices[slug];
+          const on = at === i + 1;
+          return (
+            <li key={slug} data-on={on} onMouseEnter={() => go(i + 1)}>
+              <div className="pw-pic">
+                <Image src={img} alt="" fill sizes="(max-width: 900px) 100vw, 33vw" style={{ objectPosition: pos }} />
+                <span className="pw-tag">{tag}</span>
+                <h3>{need}</h3>
+              </div>
+              <div className="pw-body">
+                <p className="pw-name">{s.name}</p>
+                <ul>{s.points.map((p, k) => <li key={p} style={{ "--k": k }}><Icon name="check" size={16} />{p}</li>)}</ul>
+                <Actions slug={slug} cta={cta} />
+              </div>
+              <i key={`${on}-${play}`} data-run={on && play} aria-hidden="true" />
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }

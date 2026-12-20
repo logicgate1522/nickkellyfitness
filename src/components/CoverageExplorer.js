@@ -5,7 +5,7 @@ import { EnquireButton } from "./Enquiry";
 import Icon from "./Icon";
 import RegionRoad from "./RegionRoad";
 import { regionCounts, regionLabels } from "./CoverageMap";
-import { checkCoverage, hubFor, places, towns } from "@/lib/areas";
+import { checkCoverage, hubFor, places, towns, areaPath } from "@/lib/areas";
 import { H, HUB, HUB_XY, W, boundsOf, coastLine, miles, proj, regionIds, seaPath, zones } from "@/lib/geo";
 
 const tabs = [["all", "All", places.length], ...regionIds.map((id) => [id, regionLabels[id], regionCounts[id]])];
@@ -195,7 +195,7 @@ export default function CoverageExplorer({ layout = "card", theme: startTheme = 
         </div>
         <div className="ex-cta">
           <EnquireButton className="x-btn x-btn-primary" train={sel ? "home" : undefined} town={sel?.name} data-magnetic>{sel ? `Book in ${sel.name}` : "Check my area and book"} <Icon name="arrow" size={18} /></EnquireButton>
-          {hubOf && towns[hubOf.slug] ? <Link className="x-link" href={`/areas/${hubOf.slug}`}>{hubOf.name} guide <Icon name="arrow" size={16} /></Link> : <Link className="x-link" href={guidesHref}>{guidesLabel} <Icon name="arrow" size={16} /></Link>}
+          {hubOf && towns[hubOf.slug] ? <Link className="x-link" href={areaPath(hubOf.slug)}>{hubOf.name} guide <Icon name="arrow" size={16} /></Link> : <Link className="x-link" href={guidesHref}>{guidesLabel} <Icon name="arrow" size={16} /></Link>}
         </div>
       </div>
 

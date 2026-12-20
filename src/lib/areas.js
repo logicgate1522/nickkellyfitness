@@ -52,6 +52,9 @@ export const towns = {
   "west-bay": { name: "West Bay", tier: 3, angle: "Private training by the harbour, without needing to drive anywhere to get it.", local: "Sessions at home in West Bay and neighbouring Bridport, outdoors along the front when conditions allow.", goal: "A simple, repeatable routine beats a burst of enthusiasm every time." },
 };
 
+// Town pages keep the previous website's addresses; region hubs sit under /areas.
+export const areaPath = (slug) => (towns[slug] ? `/personal-trainer-${slug}` : `/areas/${slug}`);
+
 export const slugify = (s) => s.toLowerCase().replace(/'/g, "").replace(/\s+/g, "-");
 
 export const places = Object.entries(raw).flatMap(([region, list]) =>

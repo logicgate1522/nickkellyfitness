@@ -1,3 +1,4 @@
+import { Answer, Credentials } from "@/components/Trust";
 import Link from "next/link";
 import CoverageChecker from "@/components/CoverageChecker";
 import Formats from "@/components/private/Formats";
@@ -18,9 +19,9 @@ import { site, waLink, waMessages } from "@/lib/site";
 
 const description = "Private personal training at your home across East Devon, West Dorset and South Somerset. All equipment supplied by a coach with 23 years' experience.";
 
-export const metadata = pageMeta({ title: "Private Personal Training at Home | East Devon & Beyond", description, path: "/private-personal-training" });
+export const metadata = pageMeta({ title: "Private Personal Training in East Devon", description, path: "/private-personal-training" });
 
-const headline = ["Your", "personal", "trainer,", "at", "your", "doorstep."];
+const headline = ["Private", "personal", "training", "at", "your", "home."];
 
 const photos = {
   "home-personal-training": "/photos/client-window.jpg",
@@ -35,7 +36,7 @@ const photos = {
 
 // Which turn of the headline lights each card: 0 one-to-one, 1 together, 2 group.
 const groups = { "partner-training": 1, "small-group-training": 2, "private-circuit-classes": 2 };
-const formats = Object.entries(services).map(([slug, s]) => ({ slug, name: s.name, eyebrow: s.eyebrow, lead: s.lead, img: photos[slug] ?? "/photos/kit-garden.jpg", group: groups[slug] ?? 0 }));
+const formats = Object.entries(services).filter(([, s]) => !s.extra).map(([slug, s]) => ({ slug, name: s.name, eyebrow: s.eyebrow, lead: s.lead, img: photos[slug] ?? "/photos/kit-garden.jpg", group: groups[slug] ?? 0 }));
 // The first row shows every format, so whichever turn is playing has a lit card in view.
 const lead = ["home-personal-training", "partner-training", "small-group-training", "private-circuit-classes"];
 formats.sort((a, b) => (lead.indexOf(a.slug) + 1 || 9) - (lead.indexOf(b.slug) + 1 || 9));
@@ -112,6 +113,9 @@ export default function PrivateTraining() {
           <div data-a="up"><Reach /></div>
         </div>
       </section>
+
+      <Answer q="What is private personal training at home?">Nick Kelly comes to your home or garden in East Devon, West Dorset or South Somerset and coaches you one-to-one for 45 minutes, bringing all the equipment. Partner and small group sessions are also available.</Answer>
+      <Credentials />
 
       <section className="pt-sec pt-faq" aria-labelledby="pt-faq-h">
         <div className="wrap">

@@ -10,6 +10,9 @@ import { onlineServices } from "@/lib/content";
 import { breadcrumbSchema, pageMeta, serviceSchema } from "@/lib/seo";
 import { waLink, waMessages } from "@/lib/site";
 
+// Every page is built in advance, and a mistyped address must answer 404.
+export const instant = false;
+
 export function generateStaticParams() {
   return Object.keys(onlineServices).map((slug) => ({ slug }));
 }

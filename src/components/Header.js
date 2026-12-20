@@ -9,15 +9,15 @@ import Logo from "./Logo";
 
 const nav = [
   { href: "/", label: "Home" },
-  { href: "/private-personal-training", label: "Coaching", items: [["/private-personal-training", "Private personal training"], ["/online-personal-training", "Online coaching"], ["/coaching-programmes", "Coaching programmes"]] },
-  { href: "/areas", label: "Areas Covered", items: [["/areas", "All areas"], ["/areas/axminster", "Axminster"], ["/areas/honiton", "Honiton"], ["/areas/lyme-regis", "Lyme Regis"], ["/areas/sidmouth", "Sidmouth"]] },
+  { href: "/private-personal-training", label: "Coaching", items: [["/private-personal-training", "Private personal training"], ["/online-personal-training", "Online coaching"], ["/packages", "Coaching programmes"]] },
+  { href: "/areas", label: "Areas Covered", items: [["/areas", "All areas"], ["/personal-trainer-axminster", "Axminster"], ["/personal-trainer-honiton", "Honiton"], ["/personal-trainer-lyme-regis", "Lyme Regis"], ["/personal-trainer-sidmouth", "Sidmouth"]] },
   { href: "/about-nick", label: "About Nick" },
   { href: "/client-stories", label: "Stories" },
   { href: "/blog", label: "Resources" },
 ];
 
 const isActive = (pathname, item) =>
-  item.href === "/" ? pathname === "/" : (item.items?.map(([href]) => href) ?? [item.href]).some((href) => pathname.startsWith(href));
+  item.href === "/" ? pathname === "/" : (item.items?.map(([href]) => href) ?? [item.href]).some((href) => pathname.startsWith(href)) || (item.href === "/areas" && pathname.startsWith("/personal-trainer-"));
 
 function DesktopLinks({ pathname = "" }) {
   const blur = () => document.activeElement?.blur();
@@ -94,7 +94,7 @@ export default function Header() {
         <nav aria-label="Mobile">
           <Suspense fallback={<MobileLinks onClick={close} />}><ActiveMobile onClick={close} /></Suspense>
           <div className="mobile-minor">
-            {[["/private-personal-training", "Private training"], ["/online-personal-training", "Online coaching"], ["/coaching-programmes", "Programmes"], ["/faqs", "FAQs"], ["/contact", "Contact"]].map(([href, label]) => (
+            {[["/private-personal-training", "Private training"], ["/online-personal-training", "Online coaching"], ["/packages", "Programmes"], ["/faqs", "FAQs"], ["/contact", "Contact"]].map(([href, label]) => (
               <Link key={href} href={href} onClick={close}>{label}</Link>
             ))}
           </div>

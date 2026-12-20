@@ -371,15 +371,8 @@
 
 /* ---------- About training at home: six answers, six pictures ---------- */
 .pt-faq { background: #fff; }
-.ha { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); margin: 0; padding: 0; list-style: none; }
-.ha li { overflow: hidden; padding: 1.4rem 1.5rem 1.7rem; border-radius: 28px; background: #eef5ff; color: var(--ink); }
-.ha li:nth-child(2), .ha li:nth-child(4), .ha li:nth-child(6) { background: #07182e; color: #fff; }
-.ha h3 { font-size: 1.15rem; line-height: 1.3; margin-top: 1rem; }
-.ha p { margin-top: .5rem; font-size: .95rem; line-height: 1.55; opacity: .75; }
-.ha svg { display: block; width: 100%; height: 150px; fill: none; stroke: var(--blue); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; transition: scale .5s var(--ease); }
-.ha li:hover svg { scale: 1.08; }
-.ha .ha-red, .ha .ha-red * { stroke: var(--cta-solid); }
-.ha .ha-fill { fill: var(--blue); }
+.haq .ha-red, .haq .ha-red * { stroke: var(--cta-solid); }
+.haq .ha-fill { fill: var(--blue); }
 .ha-pop { animation: ha-pop 3.6s cubic-bezier(.3, 1.6, .5, 1) calc(var(--i) * .25s) infinite both; }
 @keyframes ha-pop { 0% { opacity: 0; translate: 0 50px; } 18%, 85% { opacity: 1; translate: 0 0; } 100% { opacity: 0; translate: 0 50px; } }
 .ha-rug { fill: rgba(0, 140, 255, .16); transform-origin: 40px 0; animation: ha-roll 4s var(--ease) infinite; }
@@ -389,20 +382,20 @@
 .ha-breathe { animation: ha-hop 1s ease-in-out infinite alternate; }
 @keyframes ha-hop { to { translate: 0 -7px; } }
 .ha-drive { animation: ha-hop .3s ease-in-out infinite alternate; }
-.ha .ha-wheel { fill: #fff; stroke: #0b1220; }
+.haq .ha-wheel { fill: #fff; stroke: #0b1220; }
 .ha-road { stroke-dasharray: 18 16; animation: ha-road .7s linear infinite; }
 @keyframes ha-road { to { stroke-dashoffset: 34; } }
 .ha-wind { animation: ha-wind .7s ease-in infinite; }
 @keyframes ha-wind { from { translate: 18px 0; } to { translate: -12px 0; opacity: 0; } }
 .ha-signal { animation: ha-signal 1.6s ease-out calc(var(--i) * .25s) infinite both; }
 @keyframes ha-signal { 0%, 100% { opacity: 0; } 40% { opacity: 1; } }
-.ha .ha-dial { stroke: var(--cta-solid); stroke-width: 9; stroke-dasharray: 100; rotate: -90deg; transform-origin: 120px 65px; animation: ha-dial 4s var(--ease) infinite; }
+.haq .ha-dial { stroke: var(--cta-solid); stroke-width: 9; stroke-dasharray: 100; rotate: -90deg; transform-origin: 120px 65px; animation: ha-dial 4s var(--ease) infinite; }
 @keyframes ha-dial { 0% { stroke-dashoffset: 100; } 60%, 100% { stroke-dashoffset: 25; } }
 .ha-hand { transform-origin: 120px 65px; animation: ha-hand 4s var(--ease) infinite; }
 @keyframes ha-hand { 0% { rotate: 0deg; } 60%, 100% { rotate: 270deg; } }
 .ha-join { animation: ha-join 4s cubic-bezier(.3, 1.6, .5, 1) calc(var(--i) * .45s) infinite both; }
 @keyframes ha-join { 0% { opacity: 0; translate: 40px 0; } 15%, 75% { opacity: 1; translate: 0 0; } 90%, 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .reach *, .ha * { animation: none !important; } .reach-car { display: none; } }
+@media (prefers-reduced-motion: reduce) { .reach *, .haq * { animation: none !important; } .reach-car { display: none; } }
 @media (max-width: 639px) { .reach-card { position: static; margin: 0 .8rem .8rem; } .reach-town text { font-size: 19px; } .reach-base { font-size: 16px; } }
 
 /* ---------- Am I in reach: facts, checker card and calls to action ---------- */
@@ -462,3 +455,29 @@
 
 @media (min-width: 1440px) and (max-width: 1699px) { .pt .pt-area h2 { font-size: 3.5rem; } .pt-area-cta { flex-wrap: wrap; } .pt-area-cta .x-btn { flex: 1 0 100%; justify-content: center; } .pt-area-cta .pt-cta-2 { flex: 1; justify-content: center; } .pt-facts li { padding-inline: .7rem; } .pt-facts li:first-child { padding-left: 0; } }
 @media (min-width: 1440px) and (max-width: 1699px) { .pt .pt-area-grid { grid-template-columns: minmax(0, 29.5rem) minmax(220px, 1fr) 44%; } .trip { scale: .82; } }
+
+/* About training at home: the questions, and one solid stage that answers them */
+.pt-faq { padding-block: 3rem; }
+.haq { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); max-width: 74rem; margin-inline: auto; }
+.haq ol { display: grid; gap: .55rem; align-content: stretch; margin: 0; padding: 0; list-style: none; }
+.haq li { position: relative; overflow: hidden; display: grid; border-radius: 16px; background: #eef5ff; transition: background .35s, translate .35s var(--ease); }
+.haq li button { display: flex; align-items: center; gap: .9rem; width: 100%; padding: .85rem 1.1rem; text-align: left; font-weight: 700; line-height: 1.35; color: var(--ink); cursor: pointer; }
+.haq li button span { font-size: .75rem; font-weight: 800; color: var(--blue-deep); }
+.haq li[data-on="true"] { background: #07182e; }
+.haq li[data-on="true"] button { color: #fff; }
+.haq li[data-on="true"] button span { color: var(--cta-solid); }
+.haq li > i { position: absolute; left: 0; bottom: 0; width: 100%; height: 4px; background: var(--cta-solid); transform: scaleX(0); transform-origin: left; }
+.haq li > i[data-run="true"] { animation: haq-time var(--ms) linear both; }
+@keyframes haq-time { to { transform: scaleX(1); } }
+.haq-stage { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 1rem; min-width: 0; padding: 1.8rem; border-radius: 30px; background: radial-gradient(circle at 50% 30%, #12427a, #07182e 70%); color: #fff; }
+.haq-stage svg { display: block; width: 100%; height: 100%; min-height: 170px; max-height: 250px; fill: none; stroke: #6cc0ff; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; animation: haq-in .5s var(--ease) both; }
+@keyframes haq-in { from { opacity: 0; scale: .85; } }
+.haq-words { display: grid; text-align: center; }
+.haq-words > div { grid-area: 1 / 1; opacity: 0; translate: 0 14px; transition: opacity .2s, translate .2s; }
+.haq-words > div[data-on="true"] { opacity: 1; translate: 0 0; transition: opacity .5s .15s, translate .5s var(--ease) .15s; }
+.haq-words h3 { font-size: 1.4rem; line-height: 1.3; }
+.haq-words p { max-width: 34rem; margin: .6rem auto 0; line-height: 1.6; color: #cfe0f5; }
+@media (min-width: 900px) { .haq { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 1.4rem; } .haq ol { grid-auto-rows: 1fr; } .haq li button { height: 100%; } }
+@media (max-width: 899px) { .haq-stage { order: -1; padding: 1.4rem 1.2rem; } }
+@media (prefers-reduced-motion: reduce) { .haq li > i, .haq-stage svg { animation: none; } }
+@media (min-width: 900px) and (max-height: 760px) { .pt-faq { padding-block: 1.2rem; } .pt-faq .pt-head { margin-bottom: .8rem; } .pt-faq .pt-head h2 { font-size: 2.2rem; } .pt-faq .pt-kicker { margin-bottom: .3rem; } .haq ol { gap: .4rem; } .haq li button { padding-block: .45rem; font-size: .9rem; } .haq-stage { padding: 1rem 1.4rem; gap: .6rem; } .haq-stage svg { min-height: 130px; max-height: 170px; } .haq-words h3 { font-size: 1.15rem; } .haq-words p { margin-top: .3rem; font-size: .9rem; } }

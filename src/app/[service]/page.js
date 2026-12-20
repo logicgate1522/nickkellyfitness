@@ -1,10 +1,14 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Icon from "@/components/Icon";
+import { Answer, Credentials } from "@/components/Trust";
 import Reveal from "@/components/Reveal";
 import { FinalCta, JsonLd, PageHero, SectionHead, Steps } from "@/components/sections";
 import { services } from "@/lib/content";
 import { pageMeta, serviceSchema } from "@/lib/seo";
+
+// Every page is built in advance, and a mistyped address must answer 404.
+export const instant = false;
 
 export function generateStaticParams() {
   return Object.keys(services).map((service) => ({ service }));
@@ -37,6 +41,9 @@ export default async function ServicePage({ params }) {
         service={s.name}
       />
       <JsonLd data={serviceSchema(s.name, s.description, `/${service}`)} />
+
+      <Credentials />
+      {s.answer && <Answer q={s.answer[0]}>{s.answer[1]}</Answer>}
 
       <section className="section">
         <div className="wrap">

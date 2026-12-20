@@ -5,7 +5,7 @@ import Icon from "../Icon";
 import Wizard from "../Wizard";
 import { FaqList } from "../sections";
 import { services } from "@/lib/content";
-import { places } from "@/lib/areas";
+import { places, areaPath } from "@/lib/areas";
 import { miles } from "@/lib/geo";
 import { waLink, waMessages } from "@/lib/site";
 
@@ -91,7 +91,7 @@ export function Around({ slug, name, neighbours, faqs, bridge, fx }) {
           <ul className="ar-cards" data-fx={fx}>
             {neighbours.map((n, i) => (
               <li key={n.slug} data-a="up" style={{ "--i": i }}>
-                <Link href={`/areas/${n.slug}`}>
+                <Link href={areaPath(n.slug)}>
                   <Image src={shots[n.slug] ?? "/photos/kit-coast.jpg"} alt="" fill sizes="(max-width: 700px) 50vw, 25vw" />
                   <span><small>About {Math.max(1, Math.round(miles(here, n)))} miles</small><b>Personal trainer {n.name}</b></span>
                   <i aria-hidden="true"><Icon name="arrow" size={18} /></i>

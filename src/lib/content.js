@@ -17,7 +17,7 @@ export const equipment = [
 
 export const programmes = [
   { name: "Awaken", days: 30, label: "30-day reset", line: "Kickstart your progress, build momentum and feel the difference.", points: ["A clear starting assessment", "A simple routine that fits your week", "Confidence with the fundamentals"], for: "You're returning after time away, or want to try coaching before committing to longer." },
-  { name: "Build", days: 60, label: "60-day progress", line: "Build strength, improve fitness and create lasting habits.", points: ["Progressive strength programming", "Regular check-ins and adjustments", "Habits for energy, sleep and movement"], for: "You've made a start and want visible, measurable progress." },
+  { name: "Evolve", days: 60, label: "60-day progress", line: "Build strength, improve fitness and create lasting habits.", points: ["Progressive strength programming", "Regular check-ins and adjustments", "Habits for energy, sleep and movement"], for: "You've made a start and want visible, measurable progress." },
   { name: "Transform", days: 90, label: "90-day transformation", line: "A complete, fully supported reset of your fitness, health and wellbeing.", points: ["Fitness, mindset and wellbeing together", "The closest accountability", "A plan for life after the 90 days"], for: "You want lasting change and someone alongside you for all of it." },
 ];
 
@@ -29,21 +29,39 @@ export const steps = [
 ];
 
 export const faqs = [
-  { q: "I'm not fit at the moment. Is this for me?", a: "Yes. You don't need to be fit to get started. Sessions begin where you are and progress at a pace your body can accept." },
-  { q: "Do I need any equipment or a home gym?", a: "No. For in-person training I bring everything needed. You need a little clear floor space, in a room or the garden." },
-  { q: "How much space do you need?", a: "Roughly the area of a large rug is enough for most sessions. We'll talk it through on the first call." },
-  { q: "Where do you travel?", a: "I'm based in Axminster and cover around 45 minutes' drive: East Devon, West Dorset and South Somerset, with Exeter and Taunton by arrangement." },
-  { q: "I live outside your area. Can we still work together?", a: "Absolutely. The same coaching is available online, with tailored programmes, accountability and regular check-ins." },
-  { q: "How long is a session?", a: "A focused 45 minutes, planned in advance so none of it is wasted." },
-  { q: "Can my partner or friends join?", a: "Yes. Partner sessions and private small groups are available, each person working at their own level." },
-  { q: "What does it cost?", a: "Coaching is shaped around what you need, so prices are discussed on your free call, clearly and before you commit to anything." },
-  { q: "I have a medical condition or injury. Can I train?", a: "Please speak to your GP or physiotherapist about exercise first where appropriate. We'll go through your history privately before training. There's no need to put medical details in the enquiry form." },
+  { group: "Getting started", q: "I'm not fit at the moment. Is this for me?", a: "Yes. You don't need to be fit to get started. Sessions begin where you are and progress at a pace your body can accept." },
+  { group: "Getting started", q: "Do I need any equipment or a home gym?", a: "No. For in-person training I bring everything needed. You need a little clear floor space, in a room or the garden." },
+  { group: "Getting started", q: "How much space do you need?", a: "Roughly the area of a large rug is enough for most sessions. We'll talk it through on the first call." },
+  { group: "Areas", q: "Where do you travel?", a: "I'm based in Axminster and cover around 45 minutes' drive: East Devon, West Dorset and South Somerset, with Exeter and Taunton by arrangement." },
+  { group: "Online", q: "I live outside your area. Can we still work together?", a: "Absolutely. The same coaching is available online, with tailored programmes, accountability and regular check-ins." },
+  { group: "Sessions", q: "How long is a session?", a: "A focused 45 minutes, planned in advance so none of it is wasted." },
+  { group: "Sessions", q: "Can my partner or friends join?", a: "Yes. Partner sessions and private small groups are available, each person working at their own level." },
+  { group: "Cost and payment", q: "What does it cost?", a: "One-to-one packages are £480 for 8 sessions (Awaken 30), £920 for 16 (Evolve 60) and £1,320 for 24 (Transform 90). Partner and small group prices are on the programmes page, and the free 15-minute call helps you choose." },
+  { group: "Getting started", q: "I have a medical condition or injury. Can I train?", a: "Please speak to your GP or physiotherapist about exercise first where appropriate. We'll go through your history privately before training. There's no need to put medical details in the enquiry form." },
+  { group: "Cost and payment", q: "Can I pay monthly?", a: "Yes, for several packages. The programmes page shows which can be split into two, three or four monthly payments." },
+  { group: "Cost and payment", q: "What does partner or small group training cost?", a: "Partner packages start at £640 in total for 8 sessions. Small groups start at £720 for three people (£240 each) or £800 for four (£200 each)." },
+  { group: "Cost and payment", q: "Is the first call free?", a: "Yes. It's a free 15-minute phone or video call with no obligation, where we talk about your goals and whether coaching suits you." },
+  { group: "Sessions", q: "What happens in a session?", a: "A warm-up, focused strength and conditioning work and a calm finish. Exercises are adjusted as we go, according to how you move and how you feel." },
+  { group: "Sessions", q: "When can we train?", a: "Sessions run Monday to Friday from 6am to 8pm, and Saturday from 6am to midday, subject to availability." },
+  { group: "Sessions", q: "What should I wear?", a: "Comfortable clothes you can move in and supportive trainers. Have some water nearby." },
+  { group: "Sessions", q: "Can we train outside?", a: "Yes. We can use your garden or an agreed local space, and move indoors if the weather turns." },
+  { group: "Sessions", q: "What equipment do you bring?", a: "Whatever the session needs, including dumbbells, kettlebells, a TRX suspension trainer, resistance bands, slam and wall balls and boxing kit." },
+  { group: "Areas", q: "Do you train in villages as well as towns?", a: "Yes. Villages and rural homes within the travel area are very much included." },
+  { group: "Areas", q: "How do I check whether you cover my home?", a: "Use the coverage checker on the areas page, or send your town or postcode with your enquiry." },
+  { group: "Over 40s and 50s", q: "Is it too late to start at 60?", a: "No. Strength and balance can be improved later in life. Start gently, build gradually and speak to your GP first if you have a health condition or haven't exercised for some time." },
+  { group: "Over 40s and 50s", q: "How often should over-50s exercise?", a: "NHS guidance for adults is at least 150 minutes of moderate activity a week, plus strengthening activities on at least two days. For over-65s it also includes balance and flexibility." },
+  { group: "Over 40s and 50s", q: "Is strength training safe with aching joints?", a: "Often it can be, with suitable exercises and good technique. Get advice from your GP or physiotherapist first, and tell Nick so sessions can be adapted." },
+  { group: "Online", q: "How does online coaching work?", a: "Live one-to-one video sessions or a personalised programme to follow, with regular check-ins." },
+  { group: "Online", q: "What do I need for online coaching?", a: "A phone, tablet or laptop with a camera, a stable internet connection and a little clear space." },
+  { group: "Policies", q: "What is the cancellation policy?", a: "Please give at least 24 hours' notice to cancel a session. Packages are non-refundable; this does not affect your statutory rights." },
+  { group: "Policies", q: "What happens to my details?", a: "They are used to reply to your enquiry and arrange coaching, and are not sold. See the privacy notice." },
 ];
 
 export const services = {
   "home-personal-training": {
+    answer: ["Is there a personal trainer who will come to my house in East Devon?", "Yes. Nick Kelly travels to clients' homes and gardens across East Devon, West Dorset and South Somerset, bringing kettlebells, dumbbells, TRX, bands and boxing kit. Sessions last 45 minutes. You need no equipment, only room to move."],
     name: "At-home personal training", eyebrow: "Private · At your home", goal: "strength",
-    title: "Home Personal Trainer in Devon, Dorset & Somerset",
+    title: "Home Personal Trainer in East Devon",
     description: "A personal trainer who comes to your home with all equipment supplied. Private 45-minute sessions from an Axminster-based coach with 23 years' experience.",
     h1: "The gym comes to you.",
     lead: "Private coaching in your home, garden or chosen space, with every piece of equipment brought to your door.",
@@ -52,7 +70,7 @@ export const services = {
   },
   "personal-training-over-40": {
     name: "Personal training over 40", eyebrow: "Specialist · 40+", goal: "wellbeing",
-    title: "Personal Trainer for Over 40s | Private Coaching",
+    title: "Personal Trainer for Over 40s",
     description: "Strength, energy and confidence for men and women over 40. Private coaching at home in the South West or online, from a coach who understands this stage of life.",
     h1: "Training that respects where you are now.",
     lead: "For men and women over 40 who want to feel stronger, leaner and more like themselves again.",
@@ -60,8 +78,9 @@ export const services = {
     body: ["After 40, the answer is rarely to train like you're 25. It's to train consistently, with good technique, and progress at the right rate.", "With 23 years of coaching behind me, I know when to push, when to adapt, and when you're capable of more than you believe."],
   },
   "personal-training-over-50": {
+    answer: ["Can you recommend a personal trainer for someone over 50 in East Devon?", "Nick Kelly specialises in adults over 40 and is approaching 50 himself. He builds strength, mobility and balance at your own pace at home, in line with NHS advice to do strengthening activities on at least two days a week."],
     name: "Personal training over 50", eyebrow: "Specialist · 50+", goal: "mobility",
-    title: "Fitness Coaching for Over 50s | Personal Trainer",
+    title: "Personal Trainer for Over 50s",
     description: "Personal training for over-50s: strength, mobility and independence, coached privately by someone approaching 50 himself. Home sessions or online.",
     h1: "Stay strong. Keep moving. Enjoy life.",
     lead: "Approaching 50 myself, I know why staying active matters more with every year, and how to do it sensibly.",
@@ -70,7 +89,7 @@ export const services = {
   },
   "strength-and-mobility": {
     name: "Strength & mobility", eyebrow: "Move well", goal: "mobility",
-    title: "Strength and Mobility Coaching for Over 40s",
+    title: "Strength & Mobility Coaching Over 40",
     description: "Coaching to build strength, improve mobility and move with more ease. In person around Axminster or live online.",
     h1: "Move freely. Lift confidently.",
     lead: "Strength and mobility coached together, so everyday movement feels easier.",
@@ -79,7 +98,7 @@ export const services = {
   },
   "healthy-ageing": {
     name: "Healthy ageing", eyebrow: "Long-term wellbeing", goal: "wellbeing",
-    title: "Fitness for Older Adults & Healthy Ageing Coaching",
+    title: "Healthy Ageing Fitness Coaching",
     description: "Gentle, purposeful coaching for older adults and retirees: strength, balance and confidence, delivered privately at home.",
     h1: "Your later years deserve your strength.",
     lead: "Purposeful, private coaching for retirees and older adults who want to stay capable and independent.",
@@ -88,7 +107,7 @@ export const services = {
   },
   "partner-training": {
     name: "Partner training", eyebrow: "Train together", goal: "strength",
-    title: "Couples & Partner Personal Training at Home",
+    title: "Partner Personal Training at Home",
     description: "Private personal training for couples or two friends, at home with all equipment supplied, across East Devon, West Dorset and South Somerset.",
     h1: "Two people. One habit that sticks.",
     lead: "Train with your partner or a friend: shared motivation, individual coaching.",
@@ -106,7 +125,7 @@ export const services = {
   },
   "private-circuit-classes": {
     name: "Private circuit classes", eyebrow: "Structured sessions", goal: "weight",
-    title: "Private Circuit Training Classes in East Devon",
+    title: "Private Circuit Classes in East Devon",
     description: "Structured, results-focused private circuit classes for your group, with equipment supplied and every station scaled to ability.",
     h1: "Circuits, without the shouting.",
     lead: "Structured, results-focused sessions for a private group, scaled to everyone taking part.",
@@ -114,6 +133,28 @@ export const services = {
     body: ["Circuits are an efficient way to train a group. Good coaching keeps them safe and worthwhile.", "Ideal for clubs, friendship groups, families and workplaces."],
   },
 };
+
+// Added after the original set. `extra` keeps them out of the format showcase on the private training page.
+Object.assign(services, {
+  "outdoor-personal-training": {
+    extra: true, name: "Outdoor training", eyebrow: "In the fresh air", goal: "wellbeing",
+    title: "Outdoor Personal Training in East Devon",
+    description: "Private outdoor personal training in your garden or a quiet local space, with all equipment brought to you across East Devon, West Dorset and South Somerset.",
+    h1: "Train outside, coached privately.",
+    lead: "Your garden or a quiet local spot, with every piece of kit brought to you.",
+    benefits: [["Fresh air", "A change of scene that makes many people keener to turn up."], ["Your space", "Start in the garden, with no travel and no audience."], ["Weather aware", "If it turns, we move indoors and carry on."]],
+    body: ["Outdoor sessions use the same equipment and the same planning as indoor ones: strength, mobility, balance and fitness, at your pace.", "Where we train is agreed with you first, based on your ability, the ground underfoot and the weather."],
+  },
+  "weight-management-support": {
+    extra: true, name: "Weight management support", eyebrow: "Sustainable habits", goal: "wellbeing",
+    title: "Personal Trainer for Weight Management",
+    description: "Strength training, habits and accountability to support sustainable weight management, coached privately at home or online. No crash diets or promises.",
+    h1: "Steady habits, not crash diets.",
+    lead: "Strength, activity and accountability that can support a healthier weight over time.",
+    benefits: [["Strength", "Helps you keep muscle while you work on your weight."], ["Habits", "Sleep, movement and routine, changed one step at a time."], ["Accountability", "A regular session and someone who checks in."]],
+    body: ["I coach exercise and general healthy habits. I am not a nutritionist and do not write diet plans; the NHS Eatwell Guide is a sensible starting point for food.", "Results vary from person to person and are never guaranteed. If you have a health condition, or take medication that affects your weight, speak to your GP first."],
+  },
+});
 
 export const onlineServices = {
   "live-one-to-one": {
@@ -127,7 +168,7 @@ export const onlineServices = {
   },
   "online-fitness-classes": {
     name: "Online fitness classes", train: "classes", wa: "classes", upcoming: true,
-    title: "Online Fitness Classes for Over 40s | Register Interest",
+    title: "Online Fitness Classes for Over 40s",
     description: "Register your interest in live online fitness classes and wellbeing workshops for over-40s. Dates to be announced.",
     h1: "Online classes are on the way.",
     lead: "Small, friendly live classes and wellbeing workshops for over-40s. Register your interest and you'll hear first.",
@@ -156,8 +197,11 @@ export const onlineServices = {
 
 // The first three keep the URLs of the existing blog posts.
 export const articles = [
+  {"slug": "personal-trainer-cost-devon", "category": "Choosing a coach", "minutes": 3, "date": "2026-12-20", "title": "How much does a personal trainer cost in Devon?", "description": "What affects the price of a personal trainer, and what at-home coaching with Nick Kelly costs.", "answer": "With Nick Kelly, one-to-one at-home packages start at £480 for 8 sessions over 30 days, which is £60 a session with equipment and travel included. Training with a partner or in a small group lowers the cost per person.", "sections": [["What affects the price", "Experience, session length, where you train and whether travel and equipment are included all make a difference. A gym rate may not include membership, and an online plan may not include live coaching, so compare like with like."], ["One-to-one prices", "Awaken 30 is £480 for 8 sessions, Evolve 60 is £920 for 16 and Transform 90 is £1,320 for 24. That works out at £55 to £60 a session."], ["Sharing the cost", "Partner packages start at £640 in total for 8 sessions. A group of four starts at £800, or £200 each."], ["Is it worth it?", "It depends on what has stopped you before. If it was time, travel, confidence or not knowing what to do, a planned session at home removes a lot of that. A free 15-minute call is a good way to find out before you spend anything."]]},
+  {"slug": "balance-exercises-for-older-adults", "category": "Healthy ageing", "minutes": 4, "date": "2026-12-20", "title": "Balance exercises for older adults you can do at home", "seoTitle": "Balance exercises for older adults at home", "description": "Four simple balance and leg strength exercises to try at home, with support close by.", "answer": "Try standing on one leg, walking heel to toe, rising from a chair and heel raises, holding a sturdy support whenever you need it. NHS guidance advises over-65s to work on strength, balance and flexibility on at least two days a week.", "sections": [["Set up safely", "Wear supportive shoes, clear the floor and stand beside a kitchen counter or a heavy chair. If you have had a fall, feel dizzy or have a health condition, speak to your GP first."], ["Standing on one leg", "Hold your support, lift one foot slightly and stand tall for up to ten seconds. Change sides and repeat a few times."], ["Heel-to-toe walk", "Next to the counter, place one heel just in front of the other toes and walk a few slow steps, looking ahead."], ["Sit to stand and heel raises", "Stand up from a firm chair and sit down slowly, using your hands if needed. Then, holding the counter, rise onto your toes and lower with control."], ["Build gradually", "Do a little, often. Use less support only when it feels steady. Stop if you feel pain, faint or unwell."]], "sources": [["NHS: balance exercises", "https://www.nhs.uk/live-well/exercise/balance-exercises/"], ["NHS: physical activity guidelines for older adults", "https://www.nhs.uk/live-well/exercise/physical-activity-guidelines-older-adults/"]]},
+  {"slug": "best-exercise-for-over-60s", "category": "Healthy ageing", "minutes": 3, "date": "2026-12-20", "title": "What is the best exercise for over 60s?", "description": "Why a mix of walking, strength and balance work serves most people better than any single exercise.", "answer": "There isn't one. A mix works best: regular moderate activity such as brisk walking, plus strength and balance work. NHS guidance for over-65s is 150 minutes of moderate activity a week and strength, balance and flexibility on at least two days.", "sections": [["Keep moving", "Walking, cycling, dancing and gardening all count. Moderate effort means you can still talk but not sing."], ["Get stronger", "Sit-to-stands, resistance bands, carrying shopping and weights all help you keep the strength that everyday life asks for."], ["Practise balance", "Short, regular practice with something to hold is a sensible start, and it pairs well with strength work."], ["Choose what you'll keep doing", "The exercise you enjoy and repeat matters more than a perfect plan. Start below what you think you can do, and speak to your GP first if you haven't exercised for some time."]], "sources": [["NHS: physical activity guidelines for older adults", "https://www.nhs.uk/live-well/exercise/physical-activity-guidelines-older-adults/"]]},
   {
-    slug: "Fitness-and-aging", category: "Healthy ageing", minutes: 4,
+    slug: "fitness-after-50", category: "Healthy ageing", minutes: 4,
     title: "Why strength training matters more as we get older",
     description: "Muscle, balance and independence: why strength work deserves a place in your week after 40, and how to begin sensibly.",
     sections: [
@@ -167,20 +211,10 @@ export const articles = [
       ["The real goal", "It isn't about looking like anyone else. It's about keeping your choices: the walk you enjoy, the garden you look after, the holiday you want to take."],
     ],
   },
+  {"slug": "no-gym-membership-needed", "category": "Training advice", "minutes": 3, "date": "2026-12-20", "title": "Personal trainer at home or gym membership?", "description": "Cost, time, privacy and support: how training at home with a coach compares with joining a gym.", "answer": "A gym costs less each month and suits people who are confident training alone. A trainer who comes to you costs more, but includes coaching, equipment and a fixed appointment, with no travel and no audience.", "sections": [["Cost", "A membership is usually the cheaper monthly option. Coaching costs more because it is one-to-one, planned for you and brought to your door. Add any travel and joining fees to the gym figure before comparing."], ["Time", "Getting to a gym, changing and waiting for equipment all take time. At home, a 45-minute session takes 45 minutes."], ["Confidence and privacy", "Some people enjoy a busy gym. Others never go because of it. At home there is nobody watching and someone showing you what to do."], ["Which suits you?", "If you train regularly and know what you're doing, a gym may be all you need. If you keep stopping, or want to learn good technique, coaching is worth considering. Some people do both."]]},
   {
-    slug: "no-gym-membership-needed", category: "Training advice", minutes: 3,
-    title: "Can you get fit without joining a gym?",
-    description: "Yes. What you need for effective training at home, and where a coach makes the difference.",
-    sections: [
-      ["The short answer", "Yes. Muscles respond to effort, not to the building it happens in. A few pieces of well-chosen equipment and a plan will take most people a very long way."],
-      ["Why gyms don't suit everyone", "Travel time, busy floors and feeling watched are common reasons people stop. Removing them makes consistency far easier, and consistency is what produces results."],
-      ["What an at-home session looks like", "I arrive, set up in a clear space, and coach a focused 45 minutes: warm-up, strength work, conditioning suited to you, and a calm finish. Then I pack it all away."],
-      ["Where coaching matters", "Knowing what to do, how to do it well and when to progress is the difficult part. That's what a coach is for."],
-    ],
-  },
-  {
-    slug: "how-to-choose-a-personal-fitness-coach-near-me-key-questions-to-ask-before-you-book", category: "Choosing a coach", minutes: 4,
-    title: "How to choose a personal trainer: questions to ask before you book",
+    slug: "how-to-choose-a-personal-trainer", category: "Choosing a coach", minutes: 4,
+    title: "How to choose a personal trainer: questions to ask before you book", seoTitle: "How to choose a personal trainer",
     description: "Experience, fit, safety and clarity: what to ask any personal trainer before you commit.",
     sections: [
       ["Who do they usually coach?", "A trainer who mostly prepares 25-year-olds for physique goals may not be the right fit for a 55-year-old who wants to move well. Ask."],
@@ -202,7 +236,7 @@ export const articles = [
   },
   {
     slug: "personal-trainer-east-devon-what-to-expect", category: "Private training", minutes: 4, date: "2026-11-02",
-    title: "What to expect from your first at-home personal training session",
+    title: "What to expect from your first at-home personal training session", seoTitle: "Your first at-home personal training session",
     description: "From the moment I arrive to the moment I leave: what a 45-minute private session in your home or garden actually involves.",
     sections: [
       ["Before I arrive", "Every session is planned in advance around you: your goals, your ability and how you've been feeling. I pack only the equipment that session needs, so nothing is wasted and nothing is missing."],
@@ -224,7 +258,7 @@ export const articles = [
   },
   {
     slug: "effective-training-without-a-home-gym", category: "Training advice", minutes: 3, date: "2026-11-16",
-    title: "Effective training without a home gym: what you actually need",
+    title: "Effective training without a home gym: what you actually need", seoTitle: "Effective training without a home gym",
     description: "Kettlebells, bands, a suspension trainer and a mat go a very long way. Here is how a well-planned session works without a gym.",
     sections: [
       ["Less equipment than you think", "A handful of well-chosen tools covers strength, mobility and conditioning: kettlebells, dumbbells, resistance bands, a TRX suspension trainer, slam balls and a mat."],
@@ -257,7 +291,7 @@ export const articles = [
   },
   {
     slug: "balance-and-mobility-for-over-50s", category: "Healthy ageing", minutes: 4, date: "2026-12-07",
-    title: "Balance and mobility: staying capable and independent over 50",
+    title: "Balance and mobility: staying capable and independent over 50", seoTitle: "Balance and mobility over 50",
     description: "Why balance and mobility deserve attention as we age, and how to begin safely and gradually.",
     sections: [
       ["Why they matter", "Moving freely and staying steady underpin everyday independence: getting up from the floor, climbing stairs, walking uneven ground and enjoying holidays, golf or the garden."],

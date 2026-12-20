@@ -46,6 +46,7 @@ export default function SectionStack() {
         el.style.transform = p ? `scale(${(1 - p * SHRINK).toFixed(4)})` : "";
         // fully covered: gone, so it cannot show around the edges of the card shrinking above it
         el.style.opacity = !p ? "" : p > 0.999 ? "0" : (1 - p * FADE).toFixed(3);
+        el.style.pointerEvents = p > 0.999 ? "none" : "";
       });
       if (moving) schedule();
     };
@@ -109,7 +110,7 @@ export default function SectionStack() {
       window.removeEventListener("pointerdown", stop);
       window.removeEventListener("keydown", stop);
       home.classList.remove("is-stacked");
-      units.forEach((el) => Object.assign(el.style, { position: "", top: "", zIndex: "", minHeight: "", marginBottom: "", transformOrigin: "", transform: "", opacity: "" }));
+      units.forEach((el) => Object.assign(el.style, { position: "", top: "", zIndex: "", minHeight: "", marginBottom: "", transformOrigin: "", transform: "", opacity: "", pointerEvents: "" }));
     };
   }, []);
   return null;

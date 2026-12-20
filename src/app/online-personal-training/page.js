@@ -21,7 +21,7 @@ const faqs = [
   { q: "Are online classes running now?", a: "Not yet announced. Register your interest and you'll be told when dates are confirmed." },
 ];
 
-const words = ["Expert", "coaching."];
+const words = ["Online", "personal", "training,"];
 
 export default function Online() {
   return (
@@ -36,7 +36,7 @@ export default function Online() {
           <div>
             <nav className="on-crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link> / <span aria-current="page">Online coaching</span></nav>
             <p className="on-kicker">Online personal coaching</p>
-            <h1>{words.map((w, i) => <span key={w} className="on-word" style={{ "--i": i }}>{w} </span>)}<em className="on-word" style={{ "--i": 2 }}>Wherever you are.</em></h1>
+            <h1>{words.map((w, i) => <span key={w} className="on-word" style={{ "--i": i }}>{w} </span>)}<em className="on-word" style={{ "--i": 3 }}>wherever you are.</em></h1>
             <p className="on-lead">Personalised fitness, strength and wellbeing support with Nick Kelly, from the comfort of your own home. No geographical restrictions on enquiries.</p>
             <div className="on-actions">
               <EnquireButton train="online">Request an online consultation <Icon name="arrow" /></EnquireButton>
@@ -46,7 +46,7 @@ export default function Online() {
         </div>
       </section>
 
-      <section className="on-sec on-soft" aria-labelledby="on-services-h">
+      <section className="on-sec on-soft pw-choose" aria-labelledby="on-services-h">
         <div className="wrap">
           <div className="on-head"><p className="on-kicker">What&apos;s available</p><h2 id="on-services-h">Choose the support that <em>suits you.</em></h2>
             <p>Find the line that sounds like you. Not sure? Start with the free call.</p>
