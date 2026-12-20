@@ -65,3 +65,7 @@
 .kba-quick p { margin-top: .5rem; font-size: 1.1rem; }
 .kba-sources { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-bottom: .8rem; font-size: .88rem; }
 .kba-sources a { text-decoration: underline; }
+.gr-wall[hidden] { display: none; }
+.gr-wall blockquote p { white-space: pre-line; overflow-wrap: anywhere; }
+.gr-more { display: grid; justify-items: center; gap: .8rem; margin-top: 1rem; font-size: .9rem; color: #9fb8d8; }
+.gr-more button { min-height: 50px; padding-inline: 1.8rem; border-radius: 99px; background: #fff; color: #07182e; font-weight: 800; cursor: pointer; }
