@@ -32,14 +32,14 @@ import MobileBar from "@/components/MobileBar";
 import ScrollProgress from "@/components/ScrollProgress";
 import { JsonLd } from "@/components/sections";
 import { businessSchema } from "@/lib/seo";
-import { accentIds, defaultAccent } from "@/lib/accents";
+import { defaultAccent } from "@/lib/accents";
 import { site } from "@/lib/site";
 
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
 const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-poppins", display: "swap", preload: false });
 
-// Applies the saved typeface and accent before first paint so the page never flashes the other one.
-const fontScript = `try{var d=document.documentElement,f=localStorage.getItem("nk-font"),a=localStorage.getItem("nk-accent");if(f==="poppins"||f==="manrope")d.dataset.font=f;if(${JSON.stringify(accentIds)}.indexOf(a)>-1)d.dataset.accent=a}catch(e){}`;
+// Applies the saved typeface before first paint so the page never flashes the other one.
+const fontScript = `try{var d=document.documentElement,f=localStorage.getItem("nk-font");if(f==="poppins"||f==="manrope")d.dataset.font=f}catch(e){}`;
 
 export const metadata = {
   metadataBase: new URL(site.url),
