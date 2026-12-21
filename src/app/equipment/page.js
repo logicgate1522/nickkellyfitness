@@ -27,7 +27,7 @@ export default function Equipment() {
           </ul>
         </div>
       </section>
-      <FinalCta train="home" wa="private" />
+      <FinalCta train="home" />
     </>
   );
 }

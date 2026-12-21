@@ -233,7 +233,7 @@
 
 @media (max-width: 639px) { :root { --bar-h: 0px; --bar-top: 0px; } .font-bar { display: none; } .font-float { bottom: 82px; } }
 
-.mobile-bar { grid-template-columns: 1.7fr 1fr .6fr !important; }
+.mobile-bar { grid-template-columns: 1.6fr 1fr !important; }
 .sc-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; margin-top: 1.2rem; }
 
 .sc-cta-l { justify-content: flex-start; }

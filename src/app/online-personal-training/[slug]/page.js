@@ -8,7 +8,7 @@ import { Device } from "@/components/online/Studio";
 import { FinalCta, JsonLd } from "@/components/sections";
 import { onlineServices } from "@/lib/content";
 import { breadcrumbSchema, pageMeta, serviceSchema } from "@/lib/seo";
-import { waLink, waMessages } from "@/lib/site";
+
 
 // Every page is built in advance, and a mistyped address must answer 404.
 export const instant = false;
@@ -44,7 +44,6 @@ export default async function OnlineService({ params }) {
             <p className="on-lead">{s.lead}</p>
             <div className="on-actions">
               <EnquireButton train={s.train} service={s.name}>{s.upcoming ? "Register my interest" : "Request a consultation"} <Icon name="arrow" /></EnquireButton>
-              <a className="on-wa" href={waLink(waMessages[s.wa])} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={18} /> WhatsApp Nick</a>
             </div>
           </div>
           {slug === "live-one-to-one" ? <CoachCall /> : <div className="on-visual"><Device slug={slug} /></div>}
@@ -77,7 +76,7 @@ export default async function OnlineService({ params }) {
           </ul>
         </div>
       </section>
-      <FinalCta title={s.upcoming ? "Be the first to hear." : "Ready when you are."} train={s.train} service={s.name} wa={s.wa} />
+      <FinalCta title={s.upcoming ? "Be the first to hear." : "Ready when you are."} train={s.train} service={s.name} />
     </div>
   );
 }

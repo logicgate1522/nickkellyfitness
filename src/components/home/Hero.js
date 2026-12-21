@@ -4,7 +4,7 @@ import HeroFx from "../motion/HeroFx";
 import Sequence from "../motion/Sequence";
 import { Heartbar } from "./Art";
 import QuickBook from "./QuickBook";
-import { waLink, waMessages } from "@/lib/site";
+
 
 const lines = ["Private personal", "trainer who", "comes to you."];
 const assure = ["All equipment supplied", "Home or online", "No contracts"];
@@ -36,7 +36,6 @@ export default function Hero() {
           <p className="nh-sub"><Icon name="pin" size={20} /> Axminster &amp; East Devon</p>
           <div className="nh-cta">
             <a className="x-btn x-btn-call" href="#book" data-magnetic>Book a free consultation <Icon name="arrow" size={18} /></a>
-            <a className="x-btn x-btn-outline" href={waLink(waMessages.private)} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={18} /> WhatsApp</a>
           </div>
         </div>
         <ul className="nh-assure">{assure.map((t) => <li key={t}>{t}</li>)}</ul>

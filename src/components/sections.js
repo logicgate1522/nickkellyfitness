@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { equipment, programmes, steps } from "@/lib/content";
-import { waLink, waMessages } from "@/lib/site";
+
 import { breadcrumbSchema } from "@/lib/seo";
 import { EnquireButton } from "./Enquiry";
 import Icon from "./Icon";
@@ -29,7 +29,7 @@ function Words({ text }) {
 }
 
 // Shared hero for inner pages. Pass `video` (a clip name from /public/media) for moving footage of Nick.
-export function PageHero({ crumbs, eyebrow, title, lead, image = "/images/nick-coastal-training.jpg", alt = "Nick Kelly training with a resistance cable beside the sea", position, video, chip, train, goal, town, service, cta = "Enquire about this", wa = "private", status }) {
+export function PageHero({ crumbs, eyebrow, title, lead, image = "/images/nick-coastal-training.jpg", alt = "Nick Kelly training with a resistance cable beside the sea", position, video, chip, train, goal, town, service, cta = "Enquire about this", status }) {
   return (
     <section className="page-hero">
       <JsonLd data={breadcrumbSchema(crumbs)} />
@@ -49,7 +49,6 @@ export function PageHero({ crumbs, eyebrow, title, lead, image = "/images/nick-c
           <p className="lead">{lead}</p>
           <div className="actions">
             <EnquireButton className="x-btn x-btn-primary" train={train} goal={goal} town={town} service={service}>{cta} <Icon name="arrow" /></EnquireButton>
-            <a className="x-btn x-btn-ghost" href={waLink(waMessages[wa])} target="_blank" rel="noopener noreferrer"><Icon name="chat" /> WhatsApp Nick</a>
           </div>
         </div>
         <div className="page-hero-media">
@@ -138,7 +137,7 @@ const leadTiles = [
   ["chat", "Not sure yet", "Let's talk it through", "unsure"],
 ];
 
-export function FinalCta({ title = "Your strongest years are still ahead.", text = "A free 15-minute conversation about your goals. No obligation and no hard sell.", train, town, service, wa = "default", video = "talk" }) {
+export function FinalCta({ title = "Your strongest years are still ahead.", text = "A free 15-minute conversation about your goals. No obligation and no hard sell.", train, town, service, video = "talk" }) {
   return (
     <section className="final-cta">
       <VideoLoop name={video} className="final-video" />
@@ -149,7 +148,6 @@ export function FinalCta({ title = "Your strongest years are still ahead.", text
           <p className="lead">{text}</p>
           <div className="actions">
             <EnquireButton className="x-btn x-btn-primary x-btn-pulse" train={train} town={town} service={service}>Book a free consultation <Icon name="arrow" /></EnquireButton>
-            <a className="x-btn x-btn-outline" href={waLink(waMessages[wa])} target="_blank" rel="noopener noreferrer"><Icon name="chat" /> Chat on WhatsApp</a>
           </div>
         </Reveal>
         <Reveal className="lead-tiles" delay={140}>

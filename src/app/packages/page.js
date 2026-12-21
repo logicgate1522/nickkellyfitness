@@ -10,7 +10,7 @@ import SectionStack from "@/components/motion/SectionStack";
 import { JsonLd } from "@/components/sections";
 import { faqs } from "@/lib/content";
 import { breadcrumbSchema, pageMeta, serviceSchema } from "@/lib/seo";
-import { waLink, waMessages } from "@/lib/site";
+
 
 const description = "Awaken 30, Evolve 60 and Transform 90: structured coaching programmes for over-40s, in person or online. Talk to Nick about which fits you.";
 
@@ -33,7 +33,6 @@ export default function ProgrammesPage() {
             <p className="pg-lead">Three programmes, one principle: a clear plan, honest accountability and progress that lasts.</p>
             <div className="pg-actions">
               <EnquireButton className="pg-btn">Discuss the right programme <Icon name="arrow" size={18} /></EnquireButton>
-              <a className="pg-ghost" href={waLink(waMessages.private)} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={18} /> WhatsApp Nick</a>
             </div>
           </div>
           <Climb />

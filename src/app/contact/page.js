@@ -3,18 +3,17 @@ import VideoLoop from "@/components/motion/VideoLoop";
 import Wizard from "@/components/Wizard";
 import { SectionHead } from "@/components/sections";
 import { pageMeta } from "@/lib/seo";
-import { site, waLink, waMessages } from "@/lib/site";
+import { site } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "Contact Nick Kelly",
-  description: "Call, WhatsApp or send a quick tap-through enquiry to Nick Kelly Fitness in Axminster.",
+  description: "Call or send a quick tap-through enquiry to Nick Kelly Fitness in Axminster.",
   path: "/contact",
 });
 
 export default function Contact() {
   const methods = [
     [site.phoneHref, "phone", "Call Nick", site.phoneDisplay],
-    [waLink(waMessages.default), "chat", "Chat on WhatsApp", "Start a conversation about your goals"],
     [site.instagram, "people", "Instagram", "@nickkellyfitness"],
     [site.facebook, "people", "Facebook", "nickkellyfitness"],
   ];

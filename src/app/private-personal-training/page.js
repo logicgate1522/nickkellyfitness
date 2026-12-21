@@ -16,7 +16,7 @@ import SessionClock from "@/components/private/SessionClock";
 import { JsonLd } from "@/components/sections";
 import { equipment, faqs, services } from "@/lib/content";
 import { breadcrumbSchema, faqSchema, pageMeta, serviceSchema } from "@/lib/seo";
-import { site, waLink, waMessages } from "@/lib/site";
+import { site } from "@/lib/site";
 
 const description = "Private personal training at your home across East Devon, West Dorset and South Somerset. All equipment supplied by a coach with 23 years' experience.";
 
@@ -60,7 +60,6 @@ export default function PrivateTraining() {
               <p className="pt-lead">Experienced, personalised coaching for the over-40s, delivered in the privacy of your own home with all equipment provided.</p>
               <div className="pt-actions">
                 <EnquireButton className="x-btn x-btn-primary" train="home">Request local training <Icon name="arrow" size={18} /></EnquireButton>
-                <a className="x-btn x-btn-outline" href={waLink(waMessages.private)} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={18} /> WhatsApp Nick</a>
               </div>
               <ul className="pt-stats">
                 <li><strong>23</strong> years coaching</li>
@@ -107,7 +106,6 @@ export default function PrivateTraining() {
             <div className="pt-area-cta">
               <EnquireButton className="x-btn x-btn-primary" train="home">Book a free consultation <Icon name="arrow" size={18} /></EnquireButton>
               <a className="pt-cta-2" href={site.phoneHref}><Icon name="phone" size={18} /> Call Nick</a>
-              <a className="pt-cta-2" href={waLink(waMessages.private)} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={18} /> WhatsApp</a>
             </div>
           </div>
           <RoadTrip />

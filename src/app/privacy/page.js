@@ -16,7 +16,7 @@ export default function Privacy() {
         <h2>Why, and on what basis</h2>
         <p>To reply to you and arrange coaching you have asked about, which is a step taken at your request before any agreement, and our legitimate interest in running the business.</p>
         <h2>Sharing and keeping</h2>
-        <p>Your details are not sold. They are kept only as long as needed to handle your enquiry and any coaching that follows. If you use WhatsApp, its own privacy terms also apply.</p>
+        <p>Your details are not sold. They are kept only as long as needed to handle your enquiry and any coaching that follows.</p>
         <h2>Cookies and tracking</h2>
         <p>This version of the website sets no advertising or analytics cookies. If that changes, you will be asked for consent first.</p>
         <h2>Your rights</h2>

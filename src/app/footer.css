@@ -1,21 +1,8 @@
 /* =========================================================
-   Footer: the finish line. A running track, three big ways to get in touch, links, and a lifted wordmark.
+   Footer: the finish line. Three big ways to get in touch, links, and a lifted wordmark.
    ========================================================= */
-.footer.ft { position: relative; overflow: hidden; padding-top: 0; border: 0; background: radial-gradient(ellipse 60% 40% at 80% 20%, rgba(0, 105, 201, .35), transparent), #050c16; color: #fff; }
+.footer.ft { position: relative; overflow: hidden; padding-top: clamp(2.4rem, 5vw, 3.6rem); border: 0; background: radial-gradient(ellipse 60% 40% at 80% 20%, rgba(0, 105, 201, .35), transparent), #050c16; color: #fff; }
 
-.ft-track { position: relative; height: 92px; margin-bottom: clamp(2rem, 5vw, 3.5rem); background: repeating-linear-gradient(#c8323f 0 21px, rgba(255, 255, 255, .75) 21px 23px); }
-.ft-track::after { content: ""; position: absolute; inset: auto 0 0; height: 4px; background: #fff; }
-.ft-run { position: absolute; bottom: 14px; left: -70px; animation: ft-cross 9s linear infinite; }
-.ft-runner { width: 62px; height: 62px; fill: none; stroke: #fff; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; animation: ft-bob .25s ease-in-out infinite alternate; }
-.ft-runner circle { fill: #fff; stroke: none; }
-.ft-leg { transform-origin: 27px 36px; animation: ft-leg .5s ease-in-out infinite alternate; }
-.ft-arm { transform-origin: 32px 22px; stroke-width: 5; animation: ft-arm .5s ease-in-out infinite alternate-reverse; }
-.ft-b { opacity: .65; animation-delay: -.5s; }
-@keyframes ft-leg { from { transform: rotate(-42deg); } to { transform: rotate(40deg); } }
-@keyframes ft-arm { from { transform: rotate(-35deg); } to { transform: rotate(60deg); } }
-@keyframes ft-bob { to { translate: 0 -4px; } }
-@keyframes ft-cross { to { left: 100%; } }
-.ft-flag { position: absolute; top: 0; bottom: 4px; right: 6%; width: 30px; background: conic-gradient(#fff 25%, #0b1220 0 50%, #fff 0 75%, #0b1220 0) 0 0 / 15px 15px; }
 
 .ft-cta { display: grid; gap: 1.6rem; margin-bottom: clamp(2.5rem, 6vw, 4rem); padding-bottom: clamp(2rem, 5vw, 3rem); border-bottom: 1px solid rgba(124, 198, 255, .18); }
 .ft-title { font-size: clamp(2.2rem, 1.2rem + 3.6vw, 4.2rem); line-height: 1.05; font-weight: var(--w-hero); letter-spacing: var(--track); }
@@ -29,8 +16,9 @@
 .ft-act:hover i { animation: ft-wiggle .5s ease-in-out; }
 @keyframes ft-wiggle { 25% { rotate: -16deg; } 75% { rotate: 16deg; } }
 .ft-act small { display: block; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
-.ft .ft-book { background: var(--cta-solid); border-color: transparent; }
-.ft-book i { color: var(--cta-solid); animation: ft-pulse 1.8s ease-out infinite; }
+.ft .ft-book { background: var(--cta-solid); border-color: transparent; color: #0b1220; }
+.ft .ft-book:hover { color: #fff; }
+.ft-book i { color: #0b1220; animation: ft-pulse 1.8s ease-out infinite; }
 @keyframes ft-pulse { from { box-shadow: 0 0 0 0 rgba(255, 255, 255, .7); } to { box-shadow: 0 0 0 14px rgba(255, 255, 255, 0); } }
 
 .ft .logo svg path:first-child { fill: #fff; }
@@ -53,17 +41,11 @@
 @keyframes ft-shine { to { background-position: 0 0; } }
 .ft .footer-bottom { border-color: rgba(124, 198, 255, .18); color: #8496ad; }
 
-@media (min-width: 900px) { .ft-actions { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 900px) { .ft-actions { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 899px) { .ft .footer-top { gap: 2rem 1rem; } }
-@media (prefers-reduced-motion: reduce) { .ft *, .ft *::before { animation: none !important; } .ft-run { left: 12%; } }
+@media (prefers-reduced-motion: reduce) { .ft *, .ft *::before { animation: none !important; } }
 
-/* ---------- Compact footer, with the track in the site's own navy and blue ---------- */
-.ft-track { height: 40px; margin-bottom: 1.6rem; background: linear-gradient(#0b1f3a, #0b1f3a) padding-box, #0b1f3a; border-bottom: 1px solid rgba(124, 198, 255, .25); }
-.ft-track::after { content: ""; inset: 50% 0 auto; height: 2px; background: repeating-linear-gradient(90deg, rgba(124, 198, 255, .45) 0 18px, transparent 18px 36px); }
-.ft-run { bottom: 3px; z-index: 1; }
-.ft-runner { width: 34px; height: 34px; stroke: #7cc6ff; }
-.ft-runner circle { fill: #7cc6ff; }
-.ft-flag { bottom: 0; width: 20px; opacity: .5; background-size: 10px 10px; }
+/* ---------- Compact footer ---------- */
 .ft-cta { gap: 1rem; margin-bottom: 1.6rem; padding-bottom: 1.6rem; }
 .ft-title { font-size: clamp(1.7rem, 1rem + 1.6vw, 2.3rem); }
 .ft-actions { gap: .6rem; }

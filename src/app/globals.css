@@ -22,7 +22,11 @@ html[data-accent="coral"] { --cta-solid: #d63b48; --cta-bg: #d63b48; --cta-hover
 html[data-accent="red"] { --cta-solid: #d90429; --cta-bg: #d90429; --cta-hover: #b80322; --cta-rgb: 217, 4, 41; --pulse: #ff3355; }
 html[data-accent="orange"] { --cta-solid: #c4510a; --cta-bg: #c4510a; --cta-hover: #a84508; --cta-rgb: 196, 81, 10; --pulse: #ff9845; }
 html[data-accent="raspberry"] { --cta-solid: #cb2068; --cta-bg: #cb2068; --cta-hover: #a81a55; --cta-rgb: 203, 32, 104; --pulse: #ff4d94; }
-html[data-accent="lime"] { --cta-solid: #c6f547; --cta-bg: #c6f547; --cta-hover: #b1e02f; --cta-rgb: 198, 245, 71; --on-cta: #0b1220; --pulse: #c6f547; }
+/* Lime is reserved for booking buttons: every link to /book, the form submit buttons, and nothing else. */
+a[href^="/book"]:not(.lead-tile, .text-link), a[href="#book"], button.bk-btn, button.qb-go, .cf-form .x-btn { --cta-solid: #c6f547; --cta-bg: #c6f547; --cta-hover: #b1e02f; --cta-rgb: 198, 245, 71; --on-cta: #0b1220; --pulse: #c6f547; }
+a[href^="/book"]:not(.lead-tile, .text-link, .ft-act), a[href="#book"], button.bk-btn, button.qb-go, .cf-form .x-btn { color: #0b1220; }
+a[href^="/book"]:is(.x-btn-outline, .x-btn-ghost, .pw-cta, .pr-btn, .kb-ghost, .kb-btn) { background: #c6f547; border-color: #c6f547; color: #0b1220; }
+a[href^="/book"]:is(.x-btn-outline, .x-btn-ghost, .pw-cta, .pr-btn, .kb-ghost, .kb-btn):hover { background: #b1e02f; border-color: #b1e02f; color: #0b1220; }
 html[data-font="poppins"] {
   --f: var(--font-poppins), system-ui, sans-serif;
   --w-hero: 700; --w-h2: 600; --w-sub: 500; --w-nav: 500; --w-btn: 600; --w-stat: 700; --track: -.022em;
@@ -416,7 +420,7 @@ html[data-font="poppins"] {
   .footer a:not(.btn):hover { color: var(--blue-deep); }
   .footer-bottom { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #eceef1; color: var(--muted); font-size: .82rem; }
 
-  .mobile-bar { position: fixed; inset: auto 0 0; z-index: 35; display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: .4rem; padding: .55rem .6rem calc(.55rem + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--grey); box-shadow: 0 -10px 30px -22px rgba(8,8,8,.5); }
+  .mobile-bar { position: fixed; inset: auto 0 0; z-index: 35; display: grid; grid-template-columns: 1.5fr 1fr; gap: .4rem; padding: .55rem .6rem calc(.55rem + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--grey); box-shadow: 0 -10px 30px -22px rgba(8,8,8,.5); }
   .mobile-bar .btn { min-height: 48px; padding: .4rem; font-size: .88rem; gap: .35rem; }
   body:has(.mobile-bar) .footer { padding-bottom: 6.5rem; }
 

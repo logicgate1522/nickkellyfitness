@@ -34,7 +34,7 @@ export const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 export const slots = [["AM", "Morning", "6 – 12"], ["PM", "Afternoon", "12 – 5"], ["EVE", "Evening", "5 – 8"]];
 export const starts = [["week", "This week"], ["month", "Within a month"], ["explore", "Just exploring"]];
 export const programmeOptions = [["awaken", "Awaken", "30 days"], ["evolve", "Evolve", "60 days"], ["transform", "Transform", "90 days"], ["unsure", "Not sure yet", "We'll choose together"]];
-export const callVia = ["WhatsApp", "Phone call", "Video call"];
+export const callVia = ["Phone call", "Video call"];
 
 // Maps the older train / service hints used by buttons across the site to a studio service.
 export function serviceFromHints({ train, service } = {}) {

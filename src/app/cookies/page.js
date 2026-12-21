@@ -14,7 +14,7 @@ export default function Cookies() {
         <p>This version of the website sets no advertising or analytics cookies.</p>
         <p>While the design is being reviewed, a font and colour comparison tool may save your choice in your browser&apos;s local storage. It is not used to identify you.</p>
         <h2>Other services</h2>
-        <p>Links to WhatsApp, Google, Instagram, Facebook and LinkedIn take you to those services, which have their own cookie policies.</p>
+        <p>Links to Google, Instagram, Facebook and LinkedIn take you to those services, which have their own cookie policies.</p>
         <h2>Your choice</h2>
         <p>You can clear stored data in your browser settings at any time. See also the <Link href="/privacy">privacy notice</Link>.</p>
       </div>

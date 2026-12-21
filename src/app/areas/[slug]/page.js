@@ -140,7 +140,7 @@ function Town({ slug }) {
         </div>
       </section>
       <JsonLd data={faqSchema(faqs)} />
-      <FinalCta train="home" town={name} wa="private" />
+      <FinalCta train="home" town={name} />
     </>
   );
 }
@@ -180,7 +180,7 @@ function Region({ slug }) {
           <p>{inRegion.filter((p) => !towns[p.slug]).map((p) => p.name).join(", ")}.</p>
         </div>
       </section>
-      <FinalCta train="home" wa="private" />
+      <FinalCta train="home" />
     </>
   );
 }

@@ -373,3 +373,6 @@
   .ar.is-fitted .sd-panels li { height: 56px; }
   .ar.is-fitted .sd-panels li[data-on="true"] { height: 26svh; }
 }
+@media (max-width: 1023px), (pointer: coarse) and (max-width: 1366px) {
+  .ar.is-fitted .ar-wizard .bk-call { display: none; }
+}

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { checkCoverage } from "@/lib/areas";
 import { submitLead, track } from "@/lib/leads";
-import { site, waLink } from "@/lib/site";
+import { site } from "@/lib/site";
 import { feelings, mirror, programmeOptions, serviceFromHints, serviceOptions } from "@/lib/studio";
 import { testimonials } from "@/lib/content";
 import Icon from "./Icon";
@@ -61,7 +61,7 @@ export default function Wizard({ train = "", goal = "", town = "", service = "",
   const moved = useRef(false);
   const preset = serviceFromHints({ train, service });
   const programme = /awaken/i.test(service) ? "awaken" : /evolve/i.test(service) ? "evolve" : /transform/i.test(service) ? "transform" : "";
-  const [a, setA] = useState({ service: preset, feeling: feelings.some((f) => f.id === feeling) ? feeling : "", town, time: "", name: "", reply: "WhatsApp", contact: "", byEmail: false, found: "" });
+  const [a, setA] = useState({ service: preset, feeling: feelings.some((f) => f.id === feeling) ? feeling : "", town, time: "", name: "", reply: "Phone", contact: "", byEmail: false, found: "" });
   const [step, setStep] = useState(preset ? (a.feeling ? 2 : 1) : 0);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle");
@@ -136,7 +136,6 @@ export default function Wizard({ train = "", goal = "", town = "", service = "",
           <p className="bk-direct-label">Prefer to talk?</p>
           <div className="bk-direct">
             <a href={site.phoneHref}><Icon name="phone" size={16} /> {site.phoneDisplay}</a>
-            <a href={waLink(message)} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={16} /> WhatsApp</a>
           </div>
         </aside>
 
@@ -145,9 +144,8 @@ export default function Wizard({ train = "", goal = "", town = "", service = "",
             <div className="bk-step bk-done">
               <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36" pathLength="100" /><path d="M24 41l11 11 21-23" pathLength="100" /></svg>
               <Heading ref={top} tabIndex={-1} className="bk-q">{result.delivered ? `Thank you, ${a.name}.` : `Nearly there, ${a.name}.`}</Heading>
-              <p>Nick reads every request personally and will contact you by {method === "WhatsApp" ? method : method.toLowerCase()} to arrange your free call.</p>
-              {!result.delivered && <p className="bk-preview"><strong>Preview mode:</strong> the form isn&apos;t connected to Nick&apos;s inbox yet, so nothing was sent. Use WhatsApp to reach him now.</p>}
-              <a className="bk-btn" href={waLink(message)} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={18} /> {result.delivered ? "Say hello on WhatsApp" : "Send my request on WhatsApp"}</a>
+              <p>Nick reads every request personally and will contact you by {method.toLowerCase()} to arrange your free call.</p>
+              {!result.delivered && <p className="bk-preview"><strong>Preview mode:</strong> the form isn&apos;t connected to Nick&apos;s inbox yet, so nothing was sent. Please call Nick on {site.phoneDisplay} to reach him now.</p>}
             </div>
           ) : step === 0 ? (
             <div className="bk-step" key="what">
@@ -230,12 +228,6 @@ export default function Wizard({ train = "", goal = "", town = "", service = "",
                     <span>Best time</span>
                     <div className="bk-pills">{times.map((t) => <button key={t} type="button" aria-pressed={a.time === t} onClick={() => set({ time: a.time === t ? "" : t })}>{t}</button>)}</div>
                   </div>
-                  {!a.byEmail && (
-                    <div className="bk-row" role="group" aria-label="Reply by">
-                      <span>Reply by</span>
-                      <div className="bk-pills">{["WhatsApp", "Phone"].map((m) => <button key={m} type="button" aria-pressed={a.reply === m} onClick={() => set({ reply: m })}><Icon name={m === "WhatsApp" ? "chat" : "phone"} size={14} /> {m}</button>)}</div>
-                    </div>
-                  )}
                   <div className="bk-row">
                     <label htmlFor={`${uid}-found`}>Found Nick via</label>
                     <select id={`${uid}-found`} value={a.found} onChange={(e) => set({ found: e.target.value })}>
@@ -246,7 +238,7 @@ export default function Wizard({ train = "", goal = "", town = "", service = "",
                 </div>
               </details>
               <input type="text" name="company" tabIndex={-1} autoComplete="off" className="hp" aria-hidden="true" />
-              {status === "error" && <p className="bk-err" role="alert">Something went wrong. Please try again, or <a href={waLink(message)}>message Nick on WhatsApp</a>.</p>}
+              {status === "error" && <p className="bk-err" role="alert">Something went wrong. Please try again, or <a href={site.phoneHref}>call Nick on {site.phoneDisplay}</a>.</p>}
               <button className="bk-btn" disabled={status === "sending"}>{status === "sending" ? <><span className="spinner" /> Sending</> : <>Request my free call <Icon name="arrow" size={18} /></>}</button>
               {feel && <p className="bk-mirror"><b>Nick:</b> {mirror[feel.id]}</p>}
               <p className="bk-fine"><Icon name="lock" size={13} /> Private. Only Nick sees this. <Link href="/privacy" onClick={onNavigate}>Privacy</Link></p>

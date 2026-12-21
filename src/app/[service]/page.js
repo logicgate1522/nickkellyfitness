@@ -73,7 +73,7 @@ export default async function ServicePage({ params }) {
       </section>
 
       <Steps />
-      <FinalCta train="home" service={s.name} wa="private" />
+      <FinalCta train="home" service={s.name} />
     </>
   );
 }

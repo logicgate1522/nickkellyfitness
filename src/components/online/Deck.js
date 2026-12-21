@@ -4,7 +4,7 @@ import { EnquireButton } from "../Enquiry";
 import Icon from "../Icon";
 import VideoLoop from "../motion/VideoLoop";
 import useAutoStep from "../private/useAutoStep";
-import { site, waLink, waMessages } from "@/lib/site";
+import { site } from "@/lib/site";
 
 const icons = ["screen", "chat", "calendar", "check"];
 
@@ -73,7 +73,6 @@ export default function Deck({ items }) {
         </div>
         <div className="dk-btns">
           <EnquireButton train="online">Request a consultation <Icon name="arrow" size={18} /></EnquireButton>
-          <a href={waLink(waMessages.online)} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={18} /> WhatsApp Nick</a>
           <a href={site.phoneHref}>Call {site.phoneDisplay}</a>
         </div>
       </div>

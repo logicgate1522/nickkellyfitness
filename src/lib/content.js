@@ -158,7 +158,7 @@ Object.assign(services, {
 
 export const onlineServices = {
   "live-one-to-one": {
-    name: "Live one-to-one sessions", train: "online", wa: "online",
+    name: "Live one-to-one sessions", train: "online",
     title: "Live Online Personal Training Sessions",
     description: "One-to-one live video personal training with Nick Kelly for over-40s, wherever you are.",
     h1: "Coached live, in your own room.",
@@ -167,7 +167,7 @@ export const onlineServices = {
     how: ["We set up your space and camera so I can see you clearly.", "Each session is planned in advance and coached live.", "Between sessions you follow a simple plan and check in."],
   },
   "online-fitness-classes": {
-    name: "Online fitness classes", train: "classes", wa: "classes", upcoming: true,
+    name: "Online fitness classes", train: "classes", upcoming: true,
     title: "Online Fitness Classes for Over 40s",
     description: "Register your interest in live online fitness classes and wellbeing workshops for over-40s. Dates to be announced.",
     h1: "Online classes are on the way.",
@@ -176,7 +176,7 @@ export const onlineServices = {
     how: ["Tell me what you'd like to join.", "Classes are scheduled around real interest.", "You'll get the details before anything opens. No commitment."],
   },
   "online-consultations": {
-    name: "Online consultations", train: "online", wa: "consultation",
+    name: "Online consultations", train: "online",
     title: "Online Fitness Consultation | Request a Call",
     description: "Request an online fitness consultation with an experienced over-40s coach: your goals, routine and next steps.",
     h1: "A clear next step, by video.",
@@ -185,7 +185,7 @@ export const onlineServices = {
     how: ["Send a short request.", "We agree a time that works.", "You leave knowing what a sensible plan looks like."],
   },
   "online-programmes": {
-    name: "Personalised programmes", train: "online", wa: "online",
+    name: "Personalised programmes", train: "online",
     title: "Personalised Online Fitness Programmes",
     description: "A personalised online training programme with weekly check-ins and accountability, for over-40s wherever they live.",
     h1: "Your programme, not a template.",

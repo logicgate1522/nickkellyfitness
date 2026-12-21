@@ -23,7 +23,7 @@ import { JsonLd } from "@/components/sections";
 import { places } from "@/lib/areas";
 import { articles, faqs } from "@/lib/content";
 import { faqSchema, pageMeta } from "@/lib/seo";
-import { site, waLink, waMessages } from "@/lib/site";
+import { site } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "Mobile Personal Trainer in Axminster & East Devon | Nick Kelly Fitness",
@@ -129,7 +129,6 @@ export default function Home() {
               <p>It starts with a free 15-minute consultation. No obligation.</p>
               <div className="ahead-btns">
                 <EnquireButton className="x-btn x-btn-primary">Book my free consultation <Icon name="arrow" size={18} /></EnquireButton>
-                <a href={waLink()} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={18} /> WhatsApp Nick</a>
                 <a href={site.phoneHref}>Call {site.phoneDisplay}</a>
               </div>
               <ul className="ahead-ways">

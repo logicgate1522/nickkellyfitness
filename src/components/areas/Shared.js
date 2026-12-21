@@ -7,7 +7,7 @@ import { FaqList } from "../sections";
 import { services } from "@/lib/content";
 import { places, areaPath } from "@/lib/areas";
 import { miles } from "@/lib/geo";
-import { waLink, waMessages } from "@/lib/site";
+
 
 export function Crumbs({ items }) {
   return (
@@ -34,7 +34,6 @@ export function HeroActions({ town, ghost = "x-btn-outline" }) {
   return (
     <div className="ar-actions">
       <EnquireButton className="x-btn x-btn-primary" train="home" town={town} service={`Personal training in ${town}`}>Arrange a free consultation <Icon name="arrow" size={18} /></EnquireButton>
-      <a className={`x-btn ${ghost}`} href={waLink(waMessages.private)} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={18} /> WhatsApp Nick</a>
     </div>
   );
 }

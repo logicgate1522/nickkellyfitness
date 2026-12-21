@@ -6,7 +6,7 @@ import useAutoStep from "../private/useAutoStep";
 import { checkCoverage, places, towns, areaPath } from "@/lib/areas";
 import { HUB, HUB_XY, boundsOf, coastLine, miles, proj, seaPath } from "@/lib/geo";
 import { submitLead, track } from "@/lib/leads";
-import { site, waLink } from "@/lib/site";
+import { site } from "@/lib/site";
 
 const find = (slug) => places.find((p) => p.slug === slug);
 const popular = ["axminster", "honiton", "seaton", "sidmouth", "lyme-regis", "bridport"].map(find);
@@ -60,7 +60,7 @@ export default function CoverageFinder() {
       const res = await submitLead({ name: form.name, contact: form.phone, method: "Phone", train: online ? "online" : "home", town: pick.label, coverage: pick.status, sourcePage: window.location.pathname, referrer: document.referrer });
       setDelivered(res.delivered); setState("done");
       track("generate_lead", { train: online ? "online" : "home" });
-    } catch { setState("idle"); setError("That didn't send. Please try again, or use WhatsApp below."); }
+    } catch { setState("idle"); setError("That didn't send. Please try again, or call Nick on "+site.phoneDisplay+"."); }
   }
 
   return (
@@ -115,8 +115,7 @@ export default function CoverageFinder() {
           <div className="cf-pane cf-done" key="done" aria-live="polite">
             <span className="cf-mark"><Icon name="check" size={34} /></span>
             <h3>{delivered ? `Thank you, ${form.name}.` : `Nearly there, ${form.name}.`}</h3>
-            <p>{delivered ? "Nick will ring you to arrange your free 15-minute call." : "This form isn't connected to Nick's inbox yet, so nothing was sent. Send it on WhatsApp instead."}</p>
-            <a className="x-btn x-btn-primary" href={waLink(message)} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={18} /> {delivered ? "Say hello on WhatsApp" : "Send on WhatsApp"}</a>
+            <p>{delivered ? "Nick will ring you to arrange your free 15-minute call." : "This form isn't connected to Nick's inbox yet, so nothing was sent. Please call Nick on "+site.phoneDisplay+" instead."}</p>
           </div>
         )}
 

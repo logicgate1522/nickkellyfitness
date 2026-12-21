@@ -2,7 +2,7 @@ import Image from "next/image";
 import { EnquireButton } from "@/components/Enquiry";
 import Icon from "@/components/Icon";
 import Globe from "./Globe";
-import { waLink, waMessages } from "@/lib/site";
+
 
 const benefits = [
   ["home", "No travel", "No commute and no waiting around."],
@@ -26,7 +26,6 @@ export default function Room() {
           </ul>
           <div className="room-cta">
             <EnquireButton train="online">Request a live session <Icon name="arrow" size={18} /></EnquireButton>
-            <a className="on-wa" href={waLink(waMessages.online)} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={18} /> WhatsApp Nick</a>
           </div>
         </div>
 

@@ -7,7 +7,7 @@
 .pg-kicker { margin-bottom: .7rem; font-size: .74rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--blue-deep); }
 .pg-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.5rem; }
 .pg-btn, .pg-ghost { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 50px; padding-inline: 1.5rem; border-radius: 99px; font-weight: 700; cursor: pointer; }
-.pg-btn { background: var(--cta-solid); color: #fff; }
+.pg-btn { background: var(--cta-solid); color: var(--on-cta, #fff); }
 .pg-ghost { border: 1.5px solid currentColor; }
 .pg-mid { justify-content: center; }
 

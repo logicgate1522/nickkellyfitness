@@ -4,7 +4,7 @@ import { useState } from "react";
 import { EnquireButton } from "../Enquiry";
 import Icon from "../Icon";
 import HeroFx from "../motion/HeroFx";
-import { waLink, waMessages } from "@/lib/site";
+
 
 // Each thing people put up with, and what replaces it. Hover, focus or tap one to see the answer.
 const reasons = [
@@ -40,7 +40,6 @@ export default function NickComes() {
           <p className="nc-loc"><Icon name="pin" size={20} /> Within about 45 minutes of Axminster</p>
           <div className="sc-actions">
             <EnquireButton className="x-btn x-btn-primary" train="home" data-magnetic>Book at my home <Icon name="arrow" size={18} /></EnquireButton>
-            <a className="x-btn x-btn-outline" href={waLink(waMessages.private)} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={18} /> WhatsApp</a>
           </div>
         </div>
       </div>

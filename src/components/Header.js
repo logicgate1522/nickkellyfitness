@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
-import { site, waLink, waMessages } from "@/lib/site";
+import { site } from "@/lib/site";
 import { EnquireButton } from "./Enquiry";
 import Icon from "./Icon";
 import Logo from "./Logo";
@@ -83,7 +83,6 @@ export default function Header() {
           <Suspense fallback={<DesktopLinks />}><ActiveDesktop /></Suspense>
         </nav>
         <div className="header-actions">
-          <a className="header-wa" href={waLink(waMessages.default)} target="_blank" rel="noopener noreferrer" aria-label="Chat with Nick on WhatsApp"><Icon name="chat" size={18} /><span>WhatsApp</span></a>
           <EnquireButton className="btn btn-primary btn-sm header-cta">Book a Consultation <Icon name="arrow" size={16} /></EnquireButton>
           <button type="button" className="burger" aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>
             <span /><span />

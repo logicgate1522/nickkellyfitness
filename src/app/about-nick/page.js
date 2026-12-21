@@ -9,7 +9,7 @@ import Icon from "@/components/Icon";
 import SectionStack from "@/components/motion/SectionStack";
 import { JsonLd } from "@/components/sections";
 import { pageMeta, personSchema } from "@/lib/seo";
-import { site, waLink, waMessages } from "@/lib/site";
+import { site } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "About Nick Kelly, Personal Trainer",
@@ -28,7 +28,6 @@ export default function About() {
         <h1><span>Nick Kelly: 23 years</span> <em>of personal training.</em></h1>
         <div className="ab-actions">
           <EnquireButton>Talk to Nick <Icon name="arrow" size={18} /></EnquireButton>
-          <a href={waLink(waMessages.default)} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={18} /> WhatsApp</a>
         </div>
       </Film>
 

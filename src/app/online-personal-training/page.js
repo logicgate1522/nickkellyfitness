@@ -9,7 +9,7 @@ import Room from "@/components/online/Room";
 import SectionStack from "@/components/motion/SectionStack";
 import { JsonLd } from "@/components/sections";
 import { breadcrumbSchema, faqSchema, pageMeta, serviceSchema } from "@/lib/seo";
-import { waLink, waMessages } from "@/lib/site";
+
 
 const description = "Online personal training for over-40s with Nick Kelly: live one-to-one sessions, personalised programmes and weekly check-ins, wherever you are.";
 
@@ -41,7 +41,6 @@ export default function Online() {
             <p className="on-lead">Personalised fitness, strength and wellbeing support with Nick Kelly, from the comfort of your own home. No geographical restrictions on enquiries.</p>
             <div className="on-actions">
               <EnquireButton train="online">Request an online consultation <Icon name="arrow" /></EnquireButton>
-              <a className="on-wa" href={waLink(waMessages.online)} target="_blank" rel="noopener"><Icon name="chat" size={18} /> WhatsApp Nick</a>
             </div>
           </div>
         </div>

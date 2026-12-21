@@ -1,4 +1,4 @@
-// Accent colours for the primary action. `cta` is the button fill (white labels reach AA on all but lime),
+// Accent colours for the primary action. `cta` is the button fill,
 // `bright` is the lighter shade used for small details on dark backgrounds, `hover` darkens the fill.
 // "none" keeps the original all-blue look.
 export const accents = [
@@ -7,7 +7,6 @@ export const accents = [
   { id: "red", name: "Signal red", note: "Bold and urgent", dot: "#d90429" },
   { id: "orange", name: "Orange", note: "Energy without aggression", dot: "#ff9845" },
   { id: "raspberry", name: "Raspberry", note: "Distinctive, still warm", dot: "#d6246e" },
-  { id: "lime", name: "Lime", note: "Sporty (dark label)", dot: "#c6f547" },
 ];
 export const accentIds = accents.map((a) => a.id);
 export const defaultAccent = "coral";

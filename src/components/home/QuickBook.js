@@ -3,7 +3,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import Icon from "../Icon";
 import { checkCoverage } from "@/lib/areas";
 import { submitLead, track } from "@/lib/leads";
-import { site, waLink } from "@/lib/site";
+import { site } from "@/lib/site";
 
 const kinds = [
   { id: "home", title: "At my home", sub: "Nick comes to you", icon: "home", train: "home", service: "Private 1-to-1" },
@@ -21,7 +21,7 @@ export default function QuickBook() {
   const uid = useId();
   const top = useRef(null);
   const moved = useRef(false);
-  const [a, setA] = useState({ kind: "", town: "", when: "", name: "", contact: "", reply: "WhatsApp" });
+  const [a, setA] = useState({ kind: "", town: "", when: "", name: "", contact: "", reply: "Phone" });
   const [step, setStep] = useState(0);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle");
@@ -96,10 +96,9 @@ export default function QuickBook() {
                 <summary>Add more detail <em>optional</em></summary>
                 {kind.id !== "online" && <input className="qb-input" aria-label="Town or postcode" placeholder="Town or postcode" autoComplete="postal-code" value={a.town} onChange={(e) => set({ town: e.target.value })} />}
                 <div className="qb-chips" role="group" aria-label="Best time to call">{whens.map((w) => <button key={w} type="button" aria-pressed={a.when === w} onClick={() => set({ when: a.when === w ? "" : w })}>{w}</button>)}</div>
-                {!isEmail(a.contact) && <div className="qb-seg" role="group" aria-label="Reply by">{["WhatsApp", "Phone"].map((m) => <button key={m} type="button" aria-pressed={a.reply === m} onClick={() => set({ reply: m })}>{m}</button>)}</div>}
               </details>
               <input type="text" name="company" tabIndex={-1} autoComplete="off" className="hp" aria-hidden="true" />
-              {status === "error" && <p className="qb-err" role="alert">Something went wrong. Please try again or <a href={waLink(message)}>WhatsApp Nick</a>.</p>}
+              {status === "error" && <p className="qb-err" role="alert">Something went wrong. Please try again or <a href={site.phoneHref}>call Nick on {site.phoneDisplay}</a>.</p>}
               <button className="x-btn x-btn-primary qb-go" disabled={status === "sending"}>{status === "sending" ? <><span className="spinner" /> Sending</> : <>Book my free call <Icon name="arrow" size={18} /></>}</button>
               <p className="qb-fine"><Icon name="lock" size={13} /> Private. Used only to reply to you.</p>
             </form>
@@ -113,8 +112,7 @@ export default function QuickBook() {
         <div className="qb-done">
           <span className="done-badge"><Icon name="check" size={30} /></span>
           <p className="qb-q" ref={top} tabIndex={-1}>{delivered ? `Thank you, ${a.name}.` : `Nearly there, ${a.name}.`}</p>
-          <p>{delivered ? "Nick will be in touch to arrange your free call." : "The form isn't connected to Nick's inbox yet, so nothing was sent. Use WhatsApp to reach him now."}</p>
-          <a className="x-btn x-btn-primary" href={waLink(message)} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={18} /> {delivered ? "Say hello on WhatsApp" : "Send on WhatsApp"}</a>
+          <p>{delivered ? "Nick will be in touch to arrange your free call." : "The form isn't connected to Nick's inbox yet, so nothing was sent. Please call Nick to reach him now."}</p>
           <a className="qb-call" href={site.phoneHref}><Icon name="phone" size={16} /> Or call {site.phoneDisplay}</a>
         </div>
       )}

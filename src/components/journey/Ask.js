@@ -3,7 +3,7 @@ import Image from "next/image";
 import { useState } from "react";
 import Icon from "../Icon";
 import useAutoStep from "../private/useAutoStep";
-import { waLink, waMessages } from "@/lib/site";
+
 
 // A question is asked, Nick types, the answer arrives. Then the next one.
 export default function Ask({ items }) {
@@ -25,7 +25,6 @@ export default function Ask({ items }) {
             ? <p className="ask-a ask-typing" aria-label="Nick is typing"><i /><i /><i /></p>
             : <p className="ask-a" key={`a${i}`}>{f.a}</p>}
         </div>
-        <a className="x-btn x-btn-white" href={waLink(waMessages.default)} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={18} /> Ask your own on WhatsApp</a>
       </div>
     </div>
   );
