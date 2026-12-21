@@ -7,11 +7,12 @@ import Axminster from "@/components/areas/Axminster";
 import Honiton from "@/components/areas/Honiton";
 import LymeRegis from "@/components/areas/LymeRegis";
 import Sidmouth from "@/components/areas/Sidmouth";
+import Village from "@/components/areas/Village";
 import ServiceMap from "@/components/ServiceMap";
 import SectionStack from "@/components/motion/SectionStack";
 import Wizard from "@/components/Wizard";
 import { FaqList, FinalCta, JsonLd, PageHero, SectionHead } from "@/components/sections";
-import { neighbourTowns, places, regions, towns, villagesNear, areaPath } from "@/lib/areas";
+import { hubFor, neighbourTowns, places, regions, towns, villagesNear, areaPath } from "@/lib/areas";
 import { services } from "@/lib/content";
 import { breadcrumbSchema, faqSchema, pageMeta, serviceSchema } from "@/lib/seo";
 
@@ -19,7 +20,7 @@ import { breadcrumbSchema, faqSchema, pageMeta, serviceSchema } from "@/lib/seo"
 const designed = { axminster: Axminster, honiton: Honiton, sidmouth: Sidmouth, "lyme-regis": LymeRegis };
 
 export function generateStaticParams() {
-  return [...Object.keys(towns), ...Object.keys(regions)].map((slug) => ({ slug }));
+  return [...Object.keys(towns), ...Object.keys(regions), ...places.filter((p) => !towns[p.slug]).map((p) => p.slug)].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }) {
@@ -33,6 +34,14 @@ export async function generateMetadata({ params }) {
       path,
     });
   }
+  const vp = places.find((p) => p.slug === slug);
+  if (vp && !regions[slug]) {
+    return pageMeta({
+      title: `Personal Trainer in ${vp.name}`,
+      description: `Private personal training in ${vp.name} for over-40s, at your home with all equipment supplied. Covered from ${hubFor(vp).name}. 23 years' experience. Free consultation.`,
+      path,
+    });
+  }
   const r = regions[slug];
   return r ? pageMeta({ title: `Personal Trainer in ${r.name}`, description: r.intro.slice(0, 158), path }) : {};
 }
@@ -41,7 +50,32 @@ export default async function AreaPage({ params }) {
   const { slug } = await params;
   if (towns[slug]) return <Town slug={slug} />;
   if (regions[slug]) return <Region slug={slug} />;
+  const vp = places.find((p) => p.slug === slug);
+  if (vp) return <VillagePage place={vp} />;
   notFound();
+}
+
+function VillagePage({ place }) {
+  const { name, slug } = place;
+  const hub = hubFor(place);
+  const path = areaPath(slug);
+  const region = regions[place.region];
+  const faqs = [
+    { q: `Is there a personal trainer who comes to ${name}?`, a: `Yes. Nick Kelly is a mobile personal trainer with 23 years' coaching experience, including 10 in Dubai. He covers ${name} from ${hub.name} and brings all the equipment to your home.` },
+    { q: `Do I need a gym or equipment at home in ${name}?`, a: "No. Everything needed for the session comes with Nick. You just need a little clear space, indoors or in the garden." },
+    { q: "How long is a session and what does it cost?", a: "Sessions are focused 45-minute one-to-one visits, with partner and small-group options. Prices are on the packages page, and the first conversation is free." },
+    { q: "What if the travel or times don't work?", a: "The same coaching is available online, or as a mix of the two where practical. Just ask." },
+  ];
+  const crumbs = [["Areas", "/areas"], ...(region ? [[region.name, areaPath(place.region)]] : []), [hub.name, areaPath(hub.slug)], [name, path]];
+  return (
+    <ArFx>
+      <JsonLd data={breadcrumbSchema(crumbs)} />
+      <JsonLd data={serviceSchema(`Personal training in ${name}`, `Private personal training at home in ${name}, covered from ${hub.name}.`, path, name)} />
+      <JsonLd data={faqSchema(faqs)} />
+      <Village place={place} faqs={faqs} crumbs={crumbs} />
+      <SectionStack key={slug} root=".ar" settle />
+    </ArFx>
+  );
 }
 
 function Town({ slug }) {

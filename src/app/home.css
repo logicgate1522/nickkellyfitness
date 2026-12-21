@@ -231,7 +231,7 @@
 .x-btn-call:hover { background: var(--cta-hover); }
 .x-btn-call span { font-weight: 500; opacity: .9; }
 
-@media (max-width: 639px) { :root { --bar-h: 0px; --bar-top: 0px; } .font-bar { display: none; } .font-float { bottom: 82px; } }
+@media (max-width: 639px) { :root { --bar-h: 0px; --bar-top: 0px; --header-h: 64px; } .font-bar { display: none; } .font-float { bottom: 82px; } }
 
 .mobile-bar { grid-template-columns: 1.6fr 1fr !important; }
 .sc-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; margin-top: 1.2rem; }
@@ -379,3 +379,16 @@
 
 /* Nick in his ring rises from behind the card */
 
+
+/* phones and tablets: no font-compare bar or floating font pill, and no space reserved for them above the header */
+@media (max-width: 1023px), (pointer: coarse) and (max-width: 1366px) {
+  :root { --bar-h: 0px !important; --bar-top: 0px !important; }
+  .font-bar, .font-float { display: none !important; }
+}
+@media (max-width: 639px) { :root { --header-h: 64px; } }
+
+/* phones and tablets: no floating call-to-action bar, and no room kept for it */
+@media (max-width: 1023px), (pointer: coarse) and (max-width: 1366px) {
+  .mobile-bar { display: none !important; }
+  body:has(.mobile-bar) .footer, body:has(.mobile-bar) .footer.ft { padding-bottom: 1.5rem; }
+}

@@ -54,7 +54,7 @@ function UkFlag({ id }) {
 const voice = testimonials.find((t) => t.name === "Simon");
 
 // Booking in three steps: what you want (one tap), your goal (one tap), then how to reach you. Used in the dialog, /book, /contact and area pages.
-export default function Wizard({ train = "", goal = "", town = "", service = "", feeling = "", heading = "h2", onNavigate, autoFocus = false, layout = "page" }) {
+export default function Wizard({ train = "", goal = "", town = "", service = "", feeling = "", heading = "h2", onNavigate, autoFocus = false, layout = "page", onProgress, onPreview }) {
   const Heading = heading;
   const uid = useId();
   const top = useRef(null);
@@ -79,6 +79,7 @@ export default function Wizard({ train = "", goal = "", town = "", service = "",
   const method = a.byEmail ? "Email" : a.reply;
   const contact = a.byEmail ? a.contact.trim() : phoneFrom(a.contact);
 
+  useEffect(() => { onProgress?.({ step: stage, feeling: a.feeling }); }, [stage, a.feeling, onProgress]);
   const go = (n) => { moved.current = true; setStep(n); track("studio_step", { step: ["service", "goal", "you"][n] }); };
   useEffect(() => { if (moved.current || autoFocus) top.current?.focus({ preventScroll: !moved.current }); }, [step, status, autoFocus]);
   useEffect(() => { track("studio_open", { preset: preset || "none" }); }, [preset]);
@@ -169,7 +170,7 @@ export default function Wizard({ train = "", goal = "", town = "", service = "",
               <Heading ref={top} tabIndex={-1} className="bk-q">What&apos;s your main goal?</Heading>
               <div className="bk-goals" role="group" aria-label="Choose your main goal">
                 {feelings.map((f, i) => (
-                  <button key={f.id} type="button" data-tone={i} style={{ "--i": i }} aria-pressed={a.feeling === f.id} onClick={() => { set({ feeling: f.id }); go(2); }}>
+                  <button key={f.id} type="button" data-tone={i} style={{ "--i": i }} aria-pressed={a.feeling === f.id} onMouseEnter={() => onPreview?.(f.id)} onFocus={() => onPreview?.(f.id)} onMouseLeave={() => onPreview?.("")} onClick={() => { set({ feeling: f.id }); go(2); }}>
                     <span><Icon name={f.icon} size={22} /></span><b>{goals[f.id][0]}</b><small>{goals[f.id][1]}</small>
                   </button>
                 ))}

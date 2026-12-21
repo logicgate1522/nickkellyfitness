@@ -2,9 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { EnquireButton } from "../Enquiry";
 import Icon from "../Icon";
-import Wizard from "../Wizard";
-import { FaqList } from "../sections";
-import { services } from "@/lib/content";
+import BookVisual from "./BookVisual";
+import Ask from "../journey/Ask";
+import Chapter from "../journey/Chapter";
 import { places, areaPath } from "@/lib/areas";
 import { miles } from "@/lib/geo";
 
@@ -43,48 +43,31 @@ export function Book({ town, photo, position, bridge }) {
   const { name } = town;
   return (
     <section className="ar-sec ar-book" id="enquire" aria-labelledby="ar-book-h">
-      <div className="wrap ar-book-grid br-has">
-        <div>
-          <Head id="ar-book-h" kicker={`Training in and around ${name}`} title={<>Coaching that fits <em>your week.</em></>}>{town.angle}</Head>
-          <figure className="ar-book-photo" data-a="wipe">
-            <Image src={photo} alt="" fill sizes="(max-width: 900px) 100vw, 45vw" style={{ objectPosition: position }} />
-          </figure>
-          <ul className="ar-checks" data-a="up">
-            {["23 years' coaching, including 10 in Dubai", "All equipment supplied", "Focused 45-minute private sessions", "One-to-one, partner or small group"].map((t) => <li key={t}><Icon name="check" size={16} />{t}</li>)}
-          </ul>
-        </div>
-        {bridge}
-        <div className="ar-wizard" data-a="up">
-          <Wizard train="home" town={name} service={`Personal training in ${name}`} />
-        </div>
-      </div>
+      <BookVisual
+        photo={photo}
+        position={position}
+        name={name}
+        head={<Head mid id="ar-book-h" kicker={`Training in and around ${name}`} title={<>Coaching that fits <em>your week.</em></>}>{town.angle}</Head>}
+        wizard={{ train: "home", town: name, service: `Personal training in ${name}` }}
+      />
     </section>
   );
 }
 
 const shots = { axminster: "/photos/client-window.jpg", honiton: "/photos/client-garden-floor.jpg", sidmouth: "/photos/coast-look.jpg", "lyme-regis": "/photos/coast-press.jpg", seaton: "/photos/coast-bands.jpg", colyton: "/photos/kit-garden.jpg", charmouth: "/photos/coast-rack.jpg", "ottery-st-mary": "/photos/partner-plank.jpg", "budleigh-salterton": "/photos/coast-lift.jpg" };
 
-export function Around({ slug, name, neighbours, faqs, bridge, fx }) {
+export function Around({ slug, name, neighbours, faqs, bridge, fx, hideNear = false }) {
   const here = places.find((p) => p.slug === slug);
   return (
     <>
-      <section className="ar-sec ar-faq" aria-labelledby="ar-faq-h">
-        <div className="wrap ar-faq-grid br-has">
-          <div>
-            <Head id="ar-faq-h" kicker="Local questions" title={<>Training in <em>{name}.</em></>} />
-            <div data-a="up">
-              <p className="ar-label">Coaching options</p>
-              <ul className="ar-pills">
-                {Object.entries(services).map(([k, s]) => <li key={k}><Link href={`/${k}`}>{s.name}</Link></li>)}
-                <li><Link href="/online-personal-training">Online coaching</Link></li>
-              </ul>
-            </div>
-          </div>
-          {bridge}
-          <div data-a="up"><FaqList items={faqs} /></div>
+      <section className="jn-sec jn-ask ar-faq" aria-labelledby="ar-faq-h">
+        <Chapter icon={<Icon name="chat" size={16} />}>Common questions</Chapter>
+        <div className="wrap">
+          <div className="jn-head"><h2 id="ar-faq-h">Quick <em>answers.</em></h2><p>The things people ask before they start.</p></div>
+          <Ask items={faqs} />
         </div>
       </section>
-      <section className="ar-sec ar-near" aria-labelledby="ar-near-h">
+      {!hideNear && <section className="ar-sec ar-near" aria-labelledby="ar-near-h">
         <div className="wrap">
           <Head id="ar-near-h" kicker="Nearby towns" title={<>Just up <em>the road.</em></>} />
           <ul className="ar-cards" data-fx={fx}>
@@ -100,7 +83,7 @@ export function Around({ slug, name, neighbours, faqs, bridge, fx }) {
           </ul>
           <p className="ar-all"><Link className="x-link" href="/areas">All areas covered <Icon name="arrow" size={16} /></Link></p>
         </div>
-      </section>
+      </section>}
     </>
   );
 }

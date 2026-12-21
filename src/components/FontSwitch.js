@@ -43,14 +43,18 @@ export default function FontSwitch() {
 
   useEffect(() => {
     const root = document.documentElement;
-    const barH = site.fontCompare && window.innerWidth >= 640 ? 44 : 0;
+    // the bar's real height right now (0 when it is hidden), so a resized window never leaves a gap above the header
+    const bar = document.querySelector(".font-bar");
     const onScroll = () => {
+      const barH = bar ? bar.offsetHeight : 0;
+      root.style.setProperty("--bar-h", `${barH}px`);
       root.style.setProperty("--bar-top", `${Math.max(0, barH - window.scrollY)}px`);
       setFloating(window.scrollY > barH + 40);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); };
   }, []);
 
   if (!site.fontCompare) return null;

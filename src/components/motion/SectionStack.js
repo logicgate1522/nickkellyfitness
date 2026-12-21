@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 const SHRINK = 0.06;
 const FADE = 0.55; // how far a covered section sinks into the dark ground behind it
 const HOLD = 0.35; // fully clear scrolling before the next section arrives, as a share of the screen height
+const RADIUS = 40; // corner radius of an arriving section on phones and tablets
 const LAP = 40; // how far each section already overlaps the one above (its rounded corners)
 
 // let a list or panel that scrolls on its own keep the wheel
@@ -19,7 +20,7 @@ const scrollsInside = (node, delta) => {
 };
 
 // `smallOnly` pages keep their ordinary scrolling on desktop
-export default function SectionStack({ root = ".home", smallOnly = false }) {
+export default function SectionStack({ root = ".home", smallOnly = false, settle = false }) {
   // bumped when a section is added or removed, so the stack never tracks one that has left the page
   const [version, setVersion] = useState(0);
   // phones and tablets (same query as app/fit.css): every section is exactly one screen
@@ -63,6 +64,12 @@ export default function SectionStack({ root = ".home", smallOnly = false }) {
       let moving = false;
       const rects = units.map((el) => el.getBoundingClientRect().top);
       units.forEach((el, i) => {
+        // phones and tablets: a section arrives with rounded top corners and squares off smoothly as it settles under the header
+        if (settle && small && i > 0) {
+          // rounded while it is still sliding in, square once it has settled; the CSS transition makes the change slow and soft
+          const r = rects[i] - head > 4 ? RADIUS : 0;
+          if (el.dataset.r !== String(r)) { el.dataset.r = String(r); el.style.borderRadius = `${r}px ${r}px 0 0`; }
+        }
         if (i + 1 >= units.length) return;
         const bottom = tops[i] + el.offsetHeight - (small ? 0 : LAP);
         const goal = Math.min(1, Math.max(0, (bottom - rects[i + 1]) / Math.max(1, bottom - head)));
@@ -159,8 +166,9 @@ export default function SectionStack({ root = ".home", smallOnly = false }) {
       home.classList.remove("is-stacked", "is-fitted");
       marks.forEach((m) => m.remove());
       units.forEach((el) => [...el.children].forEach((k) => { k.style.zoom = ""; }));
-      units.forEach((el) => Object.assign(el.style, { position: "", top: "", zIndex: "", minHeight: "", marginBottom: "", transformOrigin: "", transform: "", opacity: "", pointerEvents: "", height: "", marginTop: "" }));
+      units.forEach((el) => Object.assign(el.style, { position: "", top: "", zIndex: "", minHeight: "", marginBottom: "", transformOrigin: "", transform: "", opacity: "", pointerEvents: "", height: "", marginTop: "", borderRadius: "" }));
+      units.forEach((el) => el.removeAttribute("data-r"));
     };
-  }, [version, small, root, smallOnly]);
+  }, [version, small, root, smallOnly, settle]);
   return null;
 }

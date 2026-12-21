@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { EnquireButton } from "../Enquiry";
 import Icon from "../Icon";
@@ -14,7 +15,18 @@ const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStar
 // How it works as one full-width band of three panels: the pitch, the film (in its own 3:5 frame, never cropped),
 // and the three steps ending in the booking button. The panels slide in from the sides and the film opens like shutters;
 // the steps are a plain numbered list.
-export default function StepsFilm() {
+export default function StepsFilm({
+  eyebrowL = "Getting started",
+  title = <>Book in <br className="sf-br" />a minute. <span className="sf-blue">Train at <br className="sf-br" />your door.</span></>,
+  pills = ["Free", "15 minutes", "No pressure"],
+  kitLabel = "Nick brings",
+  items = kit,
+  eyebrowR = "How it works",
+  list = steps,
+  cta = "Book my free consultation",
+  note = "Free · 15 minutes · no obligation",
+  enquiry = {},
+}) {
   const root = useRef(null);
   const v = useRef(null);
   const [shown, setShown] = useState(null); // null before mount: everything stays visible if scripts never run
@@ -60,12 +72,12 @@ export default function StepsFilm() {
     <div className="sf" ref={root} data-in={shown === null ? "init" : String(shown)}>
       <div className="sf-l">
         <Icon name="dumbbell" size={460} className="sf-deco" />
-        <p className="sf-eyebrow sf-eyebrow-l">Getting started</p>
-        <h2>Book in <br className="sf-br" />a minute. <span className="sf-blue">Train at <br className="sf-br" />your door.</span></h2>
-        <ul className="sf-pills">{["Free", "15 minutes", "No pressure"].map((t, k) => <li key={t} style={{ "--k": k }}><Icon name="check" size={16} />{t}</li>)}</ul>
+        <p className="sf-eyebrow sf-eyebrow-l">{eyebrowL}</p>
+        <h2>{title}</h2>
+        <ul className="sf-pills">{pills.map((t, k) => <li key={t} style={{ "--k": k }}><Icon name="check" size={16} />{t}</li>)}</ul>
         <div className="sf-kit">
-          <p>Nick brings</p>
-          <ul>{kit.map((t, k) => <li key={t} style={{ "--k": k }}>{t}</li>)}</ul>
+          <p>{kitLabel}</p>
+          <ul>{items.map((t, k) => (typeof t === "string" ? <li key={t} style={{ "--k": k }}>{t}</li> : <li key={t.href} style={{ "--k": k }}><Link href={t.href}>{t.label}</Link></li>))}</ul>
         </div>
       </div>
 
@@ -82,18 +94,18 @@ export default function StepsFilm() {
       </div>
 
       <div className="sf-r">
-        <p className="sf-eyebrow">How it works</p>
+        <p className="sf-eyebrow">{eyebrowR}</p>
         <ol className="sf-steps">
-          {steps.map(([n, title, line], k) => (
+          {list.map(([n, head, line], k) => (
             <li key={n} style={{ "--k": k }}>
               <span className="sf-num" aria-hidden="true">{n}</span>
-              <span className="sf-t"><strong>{title}</strong><small>{line}</small></span>
+              <span className="sf-t"><strong>{head}</strong><small>{line}</small></span>
             </li>
           ))}
         </ol>
         <div className="sf-act">
-          <EnquireButton className="x-btn x-btn-primary sf-cta" data-magnetic>Book my free consultation <Icon name="arrow" size={18} /></EnquireButton>
-          <p>Free · 15 minutes · no obligation</p>
+          <EnquireButton className="x-btn x-btn-primary sf-cta" data-magnetic {...enquiry}>{cta} <Icon name="arrow" size={18} /></EnquireButton>
+          <p>{note}</p>
         </div>
       </div>
     </div>
