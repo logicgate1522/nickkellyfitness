@@ -3,10 +3,7 @@ import { notFound } from "next/navigation";
 import Icon from "@/components/Icon";
 import Reveal from "@/components/Reveal";
 import ArFx from "@/components/areas/ArFx";
-import Axminster from "@/components/areas/Axminster";
-import Honiton from "@/components/areas/Honiton";
-import LymeRegis from "@/components/areas/LymeRegis";
-import Sidmouth from "@/components/areas/Sidmouth";
+import TownPage from "@/components/areas/TownPage";
 import Village from "@/components/areas/Village";
 import ServiceMap from "@/components/ServiceMap";
 import SectionStack from "@/components/motion/SectionStack";
@@ -15,9 +12,6 @@ import { FaqList, FinalCta, JsonLd, PageHero, SectionHead } from "@/components/s
 import { hubFor, neighbourTowns, places, regions, towns, villagesNear, areaPath } from "@/lib/areas";
 import { services } from "@/lib/content";
 import { breadcrumbSchema, faqSchema, pageMeta, serviceSchema } from "@/lib/seo";
-
-// Towns with a page of their own design; the rest share the template below.
-const designed = { axminster: Axminster, honiton: Honiton, sidmouth: Sidmouth, "lyme-regis": LymeRegis };
 
 export function generateStaticParams() {
   return [...Object.keys(towns), ...Object.keys(regions), ...places.filter((p) => !towns[p.slug]).map((p) => p.slug)].map((slug) => ({ slug }));
@@ -94,88 +88,14 @@ function Town({ slug }) {
   ];
   const crumbs = [["Areas", "/areas"], ...(region ? [[region.name, areaPath(place.region)]] : []), [name, path]];
 
-  const Designed = designed[slug];
-  if (Designed) {
-    return (
-      <ArFx>
-        <JsonLd data={breadcrumbSchema(crumbs)} />
-        <JsonLd data={serviceSchema(`Personal training in ${name}`, town.angle, path, name)} />
-        <JsonLd data={faqSchema(faqs)} />
-        <Designed town={town} place={place} villages={villages} neighbours={neighbours} faqs={faqs} crumbs={crumbs} />
-        <SectionStack key={slug} root=".ar" smallOnly />
-      </ArFx>
-    );
-  }
-
   return (
-    <>
-      <PageHero
-        video="jetty"
-        crumbs={crumbs}
-        eyebrow={`Private coaching in ${name}`}
-        title={`Your personal trainer in ${name}.`}
-        lead="Experienced, personalised fitness coaching for the over-40s, delivered in the privacy of your own home."
-        train="home"
-        town={name}
-        service={`Personal training in ${name}`}
-        cta="Arrange a free consultation"
-      />
+    <ArFx>
+      <JsonLd data={breadcrumbSchema(crumbs)} />
       <JsonLd data={serviceSchema(`Personal training in ${name}`, town.angle, path, name)} />
-
-      <section className="section">
-        <div className="wrap contact-grid">
-          <div>
-            <SectionHead eyebrow={region?.name ?? "Devon"} title={`Training in and around ${name}`} />
-            <Reveal className="prose">
-              <p>{town.angle}</p>
-              <p>{town.local}</p>
-              <p>{town.goal}</p>
-            </Reveal>
-            <ul className="checks">
-              <li><Icon name="check" /> 23 years&apos; coaching, including 10 in Dubai</li>
-              <li><Icon name="check" /> All equipment supplied</li>
-              <li><Icon name="check" /> Focused 45-minute private sessions</li>
-              <li><Icon name="check" /> One-to-one, partner or small group</li>
-            </ul>
-            {villages.length > 0 && (
-              <>
-                <h3 style={{ marginTop: "2rem" }}>Also serving nearby</h3>
-                <p>{villages.map((v) => v.name).join(", ")}.</p>
-              </>
-            )}
-          </div>
-          <div className="wizard-card" id="enquire">
-            <Wizard train="home" town={name} service={`Personal training in ${name}`} />
-          </div>
-        </div>
-      </section>
-
-      <section className="section section-soft">
-        <div className="wrap split split-map">
-          <Reveal><ServiceMap active={slug} /></Reveal>
-          <div>
-            <h2 className="eyebrow">Coaching options</h2>
-            <ul className="town-links">
-              {Object.entries(services).map(([k, s]) => <li key={k}><Link href={`/${k}`}>{s.name}</Link></li>)}
-              <li><Link href="/online-personal-training">Online coaching</Link></li>
-            </ul>
-            <h2 className="eyebrow" style={{ marginTop: "2rem" }}>Nearby towns</h2>
-            <ul className="town-links">
-              {neighbours.map((n) => <li key={n.slug}><Link href={areaPath(n.slug)}>Personal trainer {n.name}</Link></li>)}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="wrap narrow">
-          <SectionHead eyebrow="Local questions" title={`Training in ${name}`} center />
-          <FaqList items={faqs} />
-        </div>
-      </section>
       <JsonLd data={faqSchema(faqs)} />
-      <FinalCta train="home" town={name} />
-    </>
+      <TownPage place={place} faqs={faqs} crumbs={crumbs} />
+      <SectionStack key={slug} root=".ar" settle />
+    </ArFx>
   );
 }
 

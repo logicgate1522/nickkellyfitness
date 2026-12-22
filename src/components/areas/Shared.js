@@ -54,7 +54,7 @@ export function Book({ town, photo, position, bridge }) {
   );
 }
 
-const shots = { axminster: "/photos/client-window.jpg", honiton: "/photos/client-garden-floor.jpg", sidmouth: "/photos/coast-look.jpg", "lyme-regis": "/photos/coast-press.jpg", seaton: "/photos/coast-bands.jpg", colyton: "/photos/kit-garden.jpg", charmouth: "/photos/coast-rack.jpg", "ottery-st-mary": "/photos/partner-plank.jpg", "budleigh-salterton": "/photos/coast-lift.jpg" };
+export const shots = { axminster: "/photos/client-window.jpg", honiton: "/photos/client-garden-floor.jpg", sidmouth: "/photos/coast-look.jpg", "lyme-regis": "/photos/coast-press.jpg", seaton: "/photos/coast-bands.jpg", colyton: "/photos/kit-garden.jpg", charmouth: "/photos/coast-rack.jpg", "ottery-st-mary": "/photos/partner-plank.jpg", "budleigh-salterton": "/photos/coast-lift.jpg" };
 
 export function Around({ slug, name, neighbours, faqs, bridge, fx, hideNear = false }) {
   const here = places.find((p) => p.slug === slug);

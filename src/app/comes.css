@@ -62,3 +62,4 @@
   .nc-ph, .nc-loc .icon { animation: none; }
   .nc-hint, .nc-loc, .nc .sc-actions, .nc-was, .nc-now, .nc-was::after { transition: none; }
 }
+.nc-alt, .nc-note { display: none; }

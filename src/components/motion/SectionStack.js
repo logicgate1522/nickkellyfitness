@@ -26,7 +26,7 @@ export default function SectionStack({ root = ".home", smallOnly = false, settle
   // phones and tablets (same query as app/fit.css): every section is exactly one screen
   const [small, setSmall] = useState(false);
   useEffect(() => {
-    const m = window.matchMedia("(max-width: 1023px), (pointer: coarse) and (max-width: 1366px)");
+    const m = window.matchMedia("(max-width: 1279px), (pointer: coarse) and (max-width: 1366px)");
     const read = () => setSmall(m.matches);
     read();
     m.addEventListener("change", read);
@@ -45,7 +45,7 @@ export default function SectionStack({ root = ".home", smallOnly = false, settle
     let frame = 0;
 
     // one snap point per section, so a swipe always comes to rest on a whole one
-    const marks = small ? units.map(() => home.appendChild(Object.assign(document.createElement("i"), { className: "snap-mark" }))) : [];
+    const marks = small ? units.map(() => home.appendChild(Object.assign(document.createElement("i"), { className: "snap-mark", style: "top:0px" }))) : [];
     // shrink whatever still will not fit, as a last resort for short screens
     const fit = (el, screen) => {
       const kids = [...el.children].filter((k) => !["absolute", "fixed"].includes(getComputedStyle(k).position));
@@ -147,10 +147,30 @@ export default function SectionStack({ root = ".home", smallOnly = false, settle
     if (!small) units.forEach((el) => sizes.observe(el));
     else home.classList.add("is-fitted");
     window.addEventListener("resize", measure);
+    // real tablets and phones change their visible height as the browser bars slide away, and turn on rotation
+    window.addEventListener("orientationchange", measure);
+    window.visualViewport?.addEventListener("resize", measure);
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("wheel", wheel, { passive: false });
     window.addEventListener("pointerdown", stop, { passive: true });
     window.addEventListener("keydown", stop);
+    // Phones and tablets: one swipe moves one section. If a fling carries past a section (say the last one, straight on to the
+    // footer), it is brought back to the section next to where it started.
+    let rest = -1;
+    let settleTimer = 0;
+    const stops = () => [...marks.map((m) => Math.round(m.getBoundingClientRect().top + window.scrollY - head)), Math.max(0, document.documentElement.scrollHeight - window.innerHeight)];
+    const nearest = (list, y) => list.reduce((best, v, i) => (Math.abs(v - y) < Math.abs(list[best] - y) ? i : best), 0);
+    const settle = () => {
+      settleTimer = 0;
+      const list = stops();
+      const at = nearest(list, window.scrollY);
+      if (rest < 0 || Math.abs(at - rest) <= 1) { rest = at; return; }
+      rest += Math.sign(at - rest);
+      window.scrollTo({ top: list[rest], behavior: "smooth" });
+    };
+    const onSettle = () => { clearTimeout(settleTimer); settleTimer = setTimeout(settle, 160); };
+    const startRest = small ? setTimeout(() => { rest = nearest(stops(), window.scrollY); }, 400) : 0;
+    if (small) window.addEventListener("scroll", onSettle, { passive: true });
     home.classList.add("is-stacked");
     measure();
     return () => {
@@ -159,7 +179,12 @@ export default function SectionStack({ root = ".home", smallOnly = false, settle
       sizes.disconnect();
       changes.disconnect();
       window.removeEventListener("resize", measure);
+      window.removeEventListener("orientationchange", measure);
+      window.visualViewport?.removeEventListener("resize", measure);
       window.removeEventListener("scroll", schedule);
+      window.removeEventListener("scroll", onSettle);
+      clearTimeout(settleTimer);
+      clearTimeout(startRest);
       window.removeEventListener("wheel", wheel);
       window.removeEventListener("pointerdown", stop);
       window.removeEventListener("keydown", stop);

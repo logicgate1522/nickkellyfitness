@@ -30,7 +30,7 @@ export default function Stories() {
       <div className="stories-tabs" role="tablist" aria-label="Client stories">
         {testimonials.map((x, k) => (
           <button key={x.name} type="button" role="tab" aria-selected={k === i} onClick={() => go(k)}>
-            <Avatar i={k} /><span><b>{x.name}</b><small>{x.tag}</small></span>
+            <Avatar name={x.name} /><span><b>{x.name}</b><small>{x.tag}</small></span>
           </button>
         ))}
       </div>

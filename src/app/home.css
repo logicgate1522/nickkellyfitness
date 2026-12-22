@@ -381,14 +381,14 @@
 
 
 /* phones and tablets: no font-compare bar or floating font pill, and no space reserved for them above the header */
-@media (max-width: 1023px), (pointer: coarse) and (max-width: 1366px) {
+@media (max-width: 1279px), (pointer: coarse) and (max-width: 1366px) {
   :root { --bar-h: 0px !important; --bar-top: 0px !important; }
   .font-bar, .font-float { display: none !important; }
 }
 @media (max-width: 639px) { :root { --header-h: 64px; } }
 
 /* phones and tablets: no floating call-to-action bar, and no room kept for it */
-@media (max-width: 1023px), (pointer: coarse) and (max-width: 1366px) {
+@media (max-width: 1279px), (pointer: coarse) and (max-width: 1366px) {
   .mobile-bar { display: none !important; }
   body:has(.mobile-bar) .footer, body:has(.mobile-bar) .footer.ft { padding-bottom: 1.5rem; }
 }

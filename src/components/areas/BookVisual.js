@@ -39,7 +39,7 @@ export default function BookVisual({ head, photo, position, name, wizard }) {
 
   return (
     <div className="bs-wrap wrap" ref={root}>
-      <div className="bs" data-on={String(on)}>
+      <div className="bs" data-on={String(on)} data-step={step}>
         <div className="bs-photos" aria-hidden="true">
           <Image src={photo} alt="" fill sizes="100vw" className="bs-img" data-show={!plan.photo} style={{ objectPosition: position }} />
           {Object.values(PLANS).map((p) => <Image key={p.key} src={p.photo} alt="" fill sizes="100vw" className="bs-img" data-show={plan.key === p.key} />)}

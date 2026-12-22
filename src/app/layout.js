@@ -26,6 +26,8 @@ import "./footer.css";
 import "./fit.css";
 import "./areamenu.css";
 import "./village.css";
+import "./town.css";
+import "./medium.css";
 import { CloseOnNavigate, EnquiryProvider } from "@/components/Enquiry";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";

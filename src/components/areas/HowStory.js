@@ -103,6 +103,23 @@ export default function HowStory({ name, hub }) {
           </article>
         ))}
       </div>
+      {/* phones and tablets: the footage fills the section and the step reads from this block along the bottom */}
+      <div className="vh-stage">
+        <div className="vh-st-copy">
+          <h3 className="vh-st-title" key={`h${at}`}>{cards[at].title}</h3>
+          <p className="vh-st-text" key={`t${at}`}>{cards[at].text}</p>
+        </div>
+        <div className="vh-st-panel" key={`p${at}`}>{cards[at].ui}</div>
+        <ol className="vh-tabs" role="tablist" aria-label="Choose a step">
+          {cards.map((c, k) => (
+            <li key={c.label}>
+              <button type="button" role="tab" aria-selected={at === k} data-on={at === k} data-done={at > k} onClick={() => setAt(k)}>
+                <span>0{k + 1}</span><b>{c.label}</b><i><u key={`${k}-${at === k && run}`} data-run={at === k && run} /></i>
+              </button>
+            </li>
+          ))}
+        </ol>
+      </div>
     </div>
   );
 }

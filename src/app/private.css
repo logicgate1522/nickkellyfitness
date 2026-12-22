@@ -253,28 +253,27 @@
   .pt-first .pt-stats { gap: 1.2rem; margin-top: 1.4svh; font-size: .7rem; }
 }
 
-/* ---------- Small details between the headline and the video (wide screens only) ---------- */
-.pt-orbit { display: none; }
+/* ---------- A lift, looping between the headline and the video (wide screens only) ---------- */
+.pt-lift { display: none; }
+.pt-lift-body path, .pt-lift-body circle { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.pt-lift-body circle { stroke-width: 5; fill: #0a1a2e; }
+.pt-lift-bar-line { stroke: #dfe9f6; stroke-width: 5; stroke-linecap: round; fill: none; }
+.pt-lift-plate { fill: #c6f547; } .pt-lift-plate2 { fill: #8fb82a; }
+.pt-lift-shock { fill: none; stroke: #c6f547; stroke-width: 2; transform-box: fill-box; transform-origin: center; opacity: 0; animation: pt-shock 3.2s ease-out infinite; }
+.pt-lift-strain path { fill: none; stroke: #c6f547; stroke-width: 3; stroke-linecap: round; opacity: 0; animation: pt-lift-strain 3.2s ease-in-out infinite; }
+.pt-lift-sweat { fill: #7cc6ff; opacity: 0; animation: pt-sweat 3.2s ease-in infinite; animation-delay: calc(var(--i) * .08s); }
+.pt-lift-track { fill: rgba(124, 198, 255, .18); } .pt-lift-fill { fill: #c6f547; }
+.pt-lift-meter text { fill: #7cc6ff; font-size: 9px; font-weight: 700; letter-spacing: .24em; text-anchor: middle; }
 @media (min-width: 1280px) {
-  .pt-orbit { display: block; position: absolute; top: 8%; bottom: 8%; right: calc(100% - 3rem); width: 8.5rem; pointer-events: none; }
-  .pt-orbit > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  .pt-orbit > svg path { fill: none; stroke: rgba(124, 198, 255, .4); stroke-width: 1.5; stroke-dasharray: 2 9; stroke-linecap: round; vector-effect: non-scaling-stroke; animation: pt-dash 1.2s linear infinite; }
-  .pt-orbit-dot { position: absolute; top: 3%; left: 90%; width: 8px; height: 8px; translate: -50% -50%; border-radius: 50%; background: var(--pulse); box-shadow: 0 0 14px 3px var(--pulse); animation: pt-travel-y 3.5s cubic-bezier(.45, 0, .55, 1) infinite alternate, pt-travel-x 1.75s cubic-bezier(.2, .6, .5, 1) infinite alternate; }
-  .pt-orbit ul { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
-  .pt-orbit li { position: absolute; top: calc(8% + var(--i) * 42%); left: 2.6rem; display: grid; justify-items: center; gap: .35rem; width: 6.5rem; translate: -50% -50%; text-align: center; animation: pt-note .6s cubic-bezier(.3, 1.5, .5, 1) calc(1.2s + var(--i) * .2s) both, pt-float 3.2s ease-in-out calc(2s + var(--i) * .5s) infinite alternate; }
-  .pt-orbit li:nth-child(2) { left: 0; }
-  .pt-orbit li > span { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(124, 198, 255, .4); background: #0c2442; color: #7cc6ff; box-shadow: 0 12px 24px -12px #000; }
-  .pt-orbit li b { font-size: .7rem; font-weight: 600; line-height: 1.3; color: #c9d6e6; }
-  .pt-orbit > i { position: absolute; left: calc(-2.5rem + var(--i) * 2.6rem); top: calc(2% + var(--i) * 31%); width: 9px; height: 9px; background: linear-gradient(#7cc6ff, #7cc6ff) center / 100% 1.5px no-repeat, linear-gradient(#7cc6ff, #7cc6ff) center / 1.5px 100% no-repeat; animation: pt-twinkle 2.4s ease-in-out calc(var(--i) * .6s) infinite both; }
+  .pt-lift { display: block; position: absolute; top: 6%; bottom: 6%; right: calc(100% - 1.2rem); width: 7.4rem; pointer-events: none; }
+  .pt-lift svg { width: 100%; height: 100%; overflow: visible; }
 }
-@media (min-width: 1700px) { .pt-orbit { right: calc(100% - 1rem); width: 10rem; } }
-@keyframes pt-dash { to { stroke-dashoffset: -11; } }
-@keyframes pt-travel-y { to { top: 97%; } }
-@keyframes pt-travel-x { to { left: 18%; } }
-@keyframes pt-note { from { opacity: 0; scale: .4; } }
-@keyframes pt-float { to { transform: translateY(-8px); } }
-@keyframes pt-twinkle { 0%, 100% { opacity: 0; scale: .4; } 50% { opacity: .8; scale: 1; rotate: 90deg; } }
-@media (prefers-reduced-motion: reduce) { .pt-orbit-dot, .pt-orbit > i { display: none; } }
+@media (min-width: 1700px) { .pt-lift { right: calc(100% - .6rem); width: 9rem; } }
+@keyframes pt-shock { 0%, 17% { opacity: 0; scale: .5; } 22% { opacity: .9; scale: .6; } 55% { opacity: 0; scale: 2.2; } 100% { opacity: 0; scale: 2.2; } }
+@keyframes pt-lift-strain { 0%, 60% { opacity: 0; } 68%, 74% { opacity: 1; } 80%, 100% { opacity: 0; } }
+@keyframes pt-sweat { 0%, 66% { opacity: 0; translate: 0 0; } 72% { opacity: 1; } 92% { opacity: 0; translate: var(--dx, 18px) 46px; } 100% { opacity: 0; } }
+.pt-lift-sweat:nth-of-type(2) { --dx: -20px; }
+@media (prefers-reduced-motion: reduce) { .pt-lift-shock, .pt-lift-strain path, .pt-lift-sweat { animation: none; opacity: 0; } }
 @media (min-width: 900px) { .pt-first h1 { font-size: min(5.2rem, 4.9vw, 9svh); } }
 
 /* ---------- Formats: dealt from a stack, then one, two and a group take turns ---------- */
@@ -481,3 +480,110 @@
 @media (max-width: 899px) { .haq-stage { order: -1; padding: 1.4rem 1.2rem; } }
 @media (prefers-reduced-motion: reduce) { .haq li > i, .haq-stage svg { animation: none; } }
 @media (min-width: 900px) and (max-height: 760px) { .pt-faq { padding-block: 1.2rem; } .pt-faq .pt-head { margin-bottom: .8rem; } .pt-faq .pt-head h2 { font-size: 2.2rem; } .pt-faq .pt-kicker { margin-bottom: .3rem; } .haq ol { gap: .4rem; } .haq li button { padding-block: .45rem; font-size: .9rem; } .haq-stage { padding: 1rem 1.4rem; gap: .6rem; } .haq-stage svg { min-height: 130px; max-height: 170px; } .haq-words h3 { font-size: 1.15rem; } .haq-words p { margin-top: .3rem; font-size: .9rem; } }
+
+/* hero circle: 65px from the right edge of the screen (the page gutter is 80px), lime ring and meter */
+@media (min-width: 1024px) { .pt-first .pt-stage { margin-left: auto; margin-right: -15px; } }
+.pt-ring circle { stroke: #c6f547; }
+.pt-badge { background: #0b1c31; border: 1px solid rgba(198, 245, 71, .35); }
+.pt-badge i { background: #c6f547; }
+.pt-badge span { color: #e6f1ff; }
+
+/* the lift sits in the middle of the gap between the headline and the circle, whatever the screen width:
+   gap = screen - gutters - circle width - headline width (about 7.56 headline sizes) */
+@media (min-width: 1280px) {
+  .pt-first .pt-lift { --w: 7.4rem; --h1: min(5.2rem, 4.9vw, 9svh); width: var(--w); right: calc(100% + (100vw - 145px - 100% - 7.56 * var(--h1)) / 2 - var(--w) / 2); }
+}
+@media (min-width: 1700px) { .pt-first .pt-lift { --w: 9rem; } }
+.pt-ecg path { stroke: #c6f547; filter: drop-shadow(0 0 6px rgba(198, 245, 71, .55)); }
+
+/* =====================================================================================
+   Phones and tablets (under 1280px): one balanced composition, the lift beside a large circle.
+   --s is the circle's width; the lift is a third of it, so the figure fills the circle's height.
+   ===================================================================================== */
+@media (max-width: 1279px) {
+  .pt .pt-first { --lw: calc(var(--s) / 3); --gap: .45rem; }
+  .pt .pt-first .pt-stage { order: 0; width: var(--s); margin-inline: auto; translate: calc((var(--lw) + var(--gap)) / 2) 0; }
+  .pt .pt-first .pt-lift { display: block; position: absolute; top: 0; bottom: 0; right: calc(100% + var(--gap)); width: var(--lw); pointer-events: none; }
+  .pt .pt-first .pt-lift svg { width: 100%; height: 100%; overflow: visible; }
+  .pt .pt-first .pt-lift-meter text { display: none; }
+  .pt .pt-first .pt-badge { right: -2%; bottom: 3%; padding: .45rem .75rem; border-radius: 16px; }
+  .pt .pt-first .pt-badge b { height: 20px; }
+  .pt .pt-first .pt-badge span { font-size: .6rem; }
+  .pt .pt-first .pt-crumbs { display: none; }
+  .pt .pt-first .pt-kicker { display: flex; }
+}
+
+/* Phones, and tablets held upright: the composition on top, the words centred beneath */
+@media (max-width: 639px), (max-width: 1279px) and (orientation: portrait) {
+  .pt .pt-first .pt-hero-grid { grid-template-columns: minmax(0, 1fr); gap: clamp(.8rem, 2.4svh, 2rem); justify-items: center; }
+  .pt .pt-first .pt-stage { order: -1; }
+  .pt .pt-first .pt-hero-grid > div:first-child { text-align: center; }
+  .pt .pt-first .pt-kicker, .pt .pt-first .pt-actions, .pt .pt-first .pt-stats { justify-content: center; }
+  .pt .pt-first .pt-lead { margin-inline: auto; }
+  .pt .pt-first .pt-ghost, .pt-first .pt-ghost { display: none; }
+  .pt .pt-first .pt-hero { align-content: center; }
+}
+@media (max-width: 639px) {
+  .pt .pt-first { --s: min(calc((100vw - 46px) / 1.34), 31svh, 300px); }
+  .pt .pt-first h1 { font-size: min(10.4vw, 5.4svh, 3.6rem); }
+  .pt .pt-first .pt-lead { font-size: clamp(.88rem, 1.85svh, 1rem); }
+  .pt .pt-first .pt-actions { flex-wrap: wrap; }
+  .pt .pt-first .pt-actions .x-btn { min-height: 48px; padding-inline: 1.4rem; font-size: .92rem; }
+  .pt .pt-first .pt-stats { gap: 1.3rem; margin-top: 1.8svh; }
+  .pt .pt-first .pt-stats strong { font-size: clamp(1.5rem, 3.6svh, 2rem); }
+}
+@media (max-width: 639px) and (max-height: 700px) { .pt .pt-first .pt-stats { display: none; } }
+@media (max-width: 639px) and (max-height: 600px) { .pt .pt-first .pt-lead { display: none; } }
+@media (min-width: 640px) and (max-width: 1279px) and (orientation: portrait) {
+  .pt .pt-first { --s: min(calc((100vw - 80px) / 1.34), 41svh, 560px); }
+  .pt .pt-first h1 { font-size: min(8.2vw, 5.2svh, 5rem); }
+  .pt .pt-first .pt-lead { max-width: 36rem; font-size: clamp(1rem, 1.8svh, 1.25rem); }
+  .pt .pt-first .pt-actions { flex-wrap: wrap; }
+  .pt .pt-first .pt-actions .x-btn { min-height: 54px; padding-inline: 1.8rem; font-size: 1rem; }
+  .pt .pt-first .pt-stats { gap: 2.4rem; margin-top: 3svh; font-size: .88rem; }
+  .pt .pt-first .pt-stats strong { font-size: clamp(2rem, 3.6svh, 2.8rem); }
+  .pt .pt-first .pt-badge { padding: .6rem 1rem; }
+  .pt .pt-first .pt-badge span { font-size: .7rem; }
+}
+
+/* Tablets held sideways: words left, composition right */
+@media (min-width: 640px) and (max-width: 1279px) and (orientation: landscape) {
+  .pt .pt-first { --s: min(calc((50vw - 70px) / 1.34), calc(100svh - var(--header-h) - 7rem), 420px); }
+  .pt .pt-first .pt-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; }
+  .pt .pt-first .pt-hero-grid > div:first-child { text-align: left; }
+  .pt .pt-first h1 { font-size: min(5vw, 8.5svh, 3.6rem); }
+  .pt .pt-first .pt-lead { font-size: clamp(.9rem, 2.2svh, 1.05rem); }
+  .pt .pt-first .pt-actions { flex-wrap: nowrap; }
+  .pt .pt-first .pt-stats { gap: 1.6rem; font-size: .78rem; }
+  .pt .pt-first .pt-stats strong { font-size: min(2.4rem, 4.5svh); }
+}
+@media (min-width: 640px) and (max-width: 1279px) and (orientation: landscape) and (max-height: 560px) { .pt .pt-first .pt-lead, .pt .pt-first .pt-stats { display: none; } }
+
+/* "A session, step by step": lime wherever this section used the red accent */
+.pt-clock .pt-kicker::before { background: #c6f547; box-shadow: 0 0 0 1px rgba(11, 28, 49, .28); }
+.pt-clock .st-stripe { fill: #c6f547; }
+.pt-clock .st-fill { stroke: #c6f547; }
+.pt-clock .st-track { fill: #0b1c31; stroke: rgba(255, 255, 255, .16); }
+.pt-clock .st-train text { fill: #fff; }
+.pt-clock .st-train .st-small { fill: #9fb8d6; }
+.pt-clock .pt-stages li > i { background: #c6f547; }
+
+/* =====================================================================================
+   No red anywhere on this page: its accent is lime. --lime-ink is a deeper lime for small text
+   and icons on light backgrounds, where the bright one would disappear.
+   ===================================================================================== */
+.pt { --cta-solid: #c6f547; --pulse: #c6f547; --cta-rgb: 198, 245, 71; --cta-bg: #c6f547; --on-cta: #0b1220; --cta-hover: #b1e02f; --lime-ink: #5f8a00; }
+.pt-kicker::before { box-shadow: 0 0 0 1px rgba(11, 28, 49, .28); }
+.pt-facts svg, .reach-card svg { color: var(--lime-ink); }
+.kit-list li[data-on="true"] small { color: var(--lime-ink); }
+.kit-list li::after { height: 3px; box-shadow: 0 0 0 1px rgba(11, 28, 49, .25); }
+.kit-thumbs button[aria-pressed="true"] { box-shadow: 0 0 0 3px #c6f547, 0 0 0 4.5px rgba(11, 28, 49, .3); }
+.fm-w::after { box-shadow: 0 0 0 1px rgba(11, 28, 49, .25); }
+.haq .ha-red, .haq .ha-red * { stroke: var(--lime-ink); }
+@keyframes trip-arrive { 0%, 28%, 100% { scale: 1; } 10% { scale: 1.12; box-shadow: 0 0 0 3px #c6f547, 0 0 0 4.5px rgba(11, 28, 49, .3), 0 22px 34px -18px rgba(8, 50, 110, .55); } }
+
+/* the shared footer's barbell, on this page only */
+body:has(.pt) .ft-bar rect { fill: #c6f547; }
+
+/* the footer's heading lines and link arrows use the site accent: lime on these two pages */
+body:has(.pt) .ft, body:has(.on) .ft { --cta-solid: #c6f547; }

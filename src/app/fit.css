@@ -1,5 +1,5 @@
 /* Phones and tablets only: each home section is one screen. Desktop is untouched. */
-@media (max-width: 1023px), (pointer: coarse) and (max-width: 1366px) {
+@media (max-width: 1279px), (pointer: coarse) and (max-width: 1366px) {
   html:has(.is-fitted) { scroll-snap-type: y mandatory; scroll-padding: 0; }
   html:has(.is-fitted) .footer.ft, .snap-mark { scroll-snap-align: start; scroll-snap-stop: always; }
   html:has(.is-fitted) .footer.ft { scroll-snap-stop: normal; scroll-margin-top: 77px; }
@@ -31,12 +31,12 @@
   .home .rd-list > :nth-child(n+4) { display: none; }
 }
 /* the desktop overlaps and natural heights inside a section would leave gaps or let a neighbour show */
-@media (max-width: 1023px), (pointer: coarse) and (max-width: 1366px) {
+@media (max-width: 1279px), (pointer: coarse) and (max-width: 1366px) {
   .is-fitted .sc, .is-fitted .play > *, .is-fitted .nc-copy { margin-top: 0; border-radius: 0; }
   .is-fitted > .play { display: grid; }
   .is-fitted > .play > .nc { display: grid; align-content: end; }
 }
-@media (max-width: 1023px), (pointer: coarse) and (max-width: 1366px) {
+@media (max-width: 1279px), (pointer: coarse) and (max-width: 1366px) {
   body:has(.is-fitted) .footer.ft { margin-top: 0; border-radius: 0; }
   .is-fitted .sf { min-height: 100%; align-content: start; padding: 0; }
   .is-fitted .sf .sf-l, .is-fitted .sf .sf-r { min-height: 0; padding-block: 1.1rem; }
@@ -46,7 +46,7 @@
 }
 
 /* Private training page */
-@media (max-width: 1023px), (pointer: coarse) and (max-width: 1366px) {
+@media (max-width: 1279px), (pointer: coarse) and (max-width: 1366px) {
   .pt.is-fitted > * { overflow: clip; display: grid; align-content: center; }
   .pt.is-fitted .pt-sec, .pt.is-fitted > .pt-about > * { padding-block: 1rem; margin-top: 0; }
   .pt.is-fitted .wrap { min-width: 0; }
@@ -63,14 +63,14 @@
   .pt.is-fitted .pt-area .trip, .pt.is-fitted .pt-area .reach, .pt.is-fitted .pt-area-grid > div:has(.reach), .pt.is-fitted .pt-facts { display: none; }
   .pt.is-fitted .haq-stage svg { display: none; }
 }
-@media (max-width: 1023px), (pointer: coarse) and (max-width: 1366px) {
+@media (max-width: 1279px), (pointer: coarse) and (max-width: 1366px) {
   .pt.is-fitted > .pt-first { align-content: stretch; padding: 0; margin: 0; }
   .pt.is-fitted > .pt-first > .pt-hero { display: grid; align-content: center; min-height: 0; margin: 0; }
   .pt.is-fitted .haq-stage, .pt.is-fitted .haq-words { min-height: 0; }
 }
 
 /* Online coaching page */
-@media (max-width: 1023px), (pointer: coarse) and (max-width: 1366px) {
+@media (max-width: 1279px), (pointer: coarse) and (max-width: 1366px) {
   .on.is-fitted > section { display: grid; align-content: center; margin-top: 0; }
   .on.is-fitted > .on-sec { padding-block: 1rem; }
   .on.is-fitted > section > .wrap { min-width: 0; grid-template-columns: minmax(0, 1fr); }
@@ -92,7 +92,7 @@
   .on.is-fitted .dk-media, .on.is-fitted .dk-cta > div:first-child, .on.is-fitted .dk-btns > :not(:first-child) { display: none; }
   .on.is-fitted .dk-stage { min-height: 0; height: 30svh; }
 }
-@media (max-width: 1023px), (pointer: coarse) and (max-width: 1366px) {
+@media (max-width: 1279px), (pointer: coarse) and (max-width: 1366px) {
   .on.is-fitted .hiw-row { flex-direction: row; height: auto; min-height: 0; }
   .on.is-fitted .hiw-row li, .on.is-fitted .hiw-row li[data-on="true"] { flex: 0 0 min(84%, 24rem); height: 56svh; }
   .on.is-fitted .hiw-body { position: absolute; bottom: 1.2rem; }
@@ -101,7 +101,7 @@
   .on.is-fitted .dk-a { font-size: .95rem; line-height: 1.45; }
   .on.is-fitted .dk-sign, .on.is-fitted .dk-ico { display: none; }
 }
-@media (max-width: 1023px), (pointer: coarse) and (max-width: 1366px) {
+@media (max-width: 1279px), (pointer: coarse) and (max-width: 1366px) {
   .on.is-fitted .dk-back { justify-content: center; overflow-y: auto; overscroll-behavior: contain; }
   .on.is-fitted .dk-back > * { margin-block: .3rem; }
   .on.is-fitted .dk-cta { padding: .8rem; }
@@ -109,7 +109,7 @@
 }
 
 /* Packages page */
-@media (max-width: 1023px), (pointer: coarse) and (max-width: 1366px) {
+@media (max-width: 1279px), (pointer: coarse) and (max-width: 1366px) {
   .pg.is-fitted > section { display: grid; align-content: center; min-height: 0; margin-top: 0; }
   .pg.is-fitted > .pg-sec { padding-block: 1rem; }
   .pg.is-fitted > section > .wrap { min-width: 0; grid-template-columns: minmax(0, 1fr); }
@@ -143,13 +143,13 @@
   .pg.is-fitted .pg-chat { padding: 1rem; }
   .pg.is-fitted .pg-thread { padding: .6rem 0; }
 }
-@media (max-width: 1023px), (pointer: coarse) and (max-width: 1366px) {
+@media (max-width: 1279px), (pointer: coarse) and (max-width: 1366px) {
   .pg.is-fitted .pg-route ol { padding-top: 1.6rem; }
   .pg.is-fitted .pg-route li[data-done="true"]:not([data-on="true"]) p { color: #c4d8f2; }
 }
 
 /* About page */
-@media (max-width: 1023px), (pointer: coarse) and (max-width: 1366px) {
+@media (max-width: 1279px), (pointer: coarse) and (max-width: 1366px) {
   .ab.is-fitted > section { margin-top: 0; border-radius: 0; min-height: 0; }
   .ab.is-fitted > .ab-ch { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; gap: .9rem; padding-block: .9rem; }
   .ab.is-fitted .ab-col { min-width: 0; }
@@ -195,7 +195,7 @@
 }
 
 /* Client stories page */
-@media (max-width: 1023px), (pointer: coarse) and (max-width: 1366px) {
+@media (max-width: 1279px), (pointer: coarse) and (max-width: 1366px) {
   .ar.is-fitted > section { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; min-height: 0; margin-top: 0; border-radius: 0; }
   .ar.is-fitted > .ar-sec, .ar.is-fitted > .cs-reel { padding-block: 1rem; }
   .ar.is-fitted > section > .wrap { min-width: 0; grid-template-columns: minmax(0, 1fr); }
@@ -221,13 +221,13 @@
   .ar.is-fitted .th-map { height: 40svh; min-height: 0; aspect-ratio: auto; }
   .ar.is-fitted .cs-strip li { height: 20svh; }
 }
-@media (max-width: 1023px), (pointer: coarse) and (max-width: 1366px) {
+@media (max-width: 1279px), (pointer: coarse) and (max-width: 1366px) {
   /* fade-ins wait for a scroll position that stacked sections never reach */
   .ar.is-fitted [data-a] { opacity: 1 !important; translate: none !important; transform: none !important; visibility: visible !important; clip-path: none !important; }
   .ar.is-fitted .rv-card { height: 44svh; min-height: 17rem; }
   .ar.is-fitted .rv-card blockquote p { -webkit-line-clamp: 5; line-clamp: 5; }
 }
-@media (max-width: 1023px), (pointer: coarse) and (max-width: 1366px) {
+@media (max-width: 1279px), (pointer: coarse) and (max-width: 1366px) {
   .ar.is-fitted > .sh { padding-block: 0; }
   .ar.is-fitted .sh-body { min-width: 0; min-height: 0; gap: .8rem; padding-block: .8rem; }
   .ar.is-fitted .sh-main { gap: .9rem; }
@@ -241,17 +241,17 @@
   .ar.is-fitted .cs-words h3 { font-size: 1.4rem; margin: 0; }
   .ar.is-fitted .cs-words blockquote, .ar.is-fitted .cs-words blockquote p { margin: 0; font-size: .92rem; line-height: 1.5; }
 }
-@media (max-width: 1023px), (pointer: coarse) and (max-width: 1366px) {
+@media (max-width: 1279px), (pointer: coarse) and (max-width: 1366px) {
   .ar.is-fitted .cs-chapters article { grid-template-columns: minmax(0, 1fr); }
   .ar.is-fitted .rv-grid { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 1023px), (pointer: coarse) and (max-width: 1366px) {
+@media (max-width: 1279px), (pointer: coarse) and (max-width: 1366px) {
   .ar.is-fitted .rv-side, .ar.is-fitted .rv-side > * { width: 100%; max-width: none; }
   .ar.is-fitted .rv-side h2 { max-width: none; font-size: 1.7rem; text-align: center; }
 }
 
 /* Areas page */
-@media (max-width: 1023px), (pointer: coarse) and (max-width: 1366px) {
+@media (max-width: 1279px), (pointer: coarse) and (max-width: 1366px) {
   .ar.is-fitted > .hb-hero { padding-bottom: 0; }
   .ar.is-fitted .hb-ticker, .ar.is-fitted .hb-hero .crumbs, .ar.is-fitted .hb-hero .ar-crumbs, .ar.is-fitted .hx-rail { display: none; }
   .ar.is-fitted .hb-grid { gap: .8rem; padding-block: .8rem; }
@@ -281,7 +281,7 @@
   .ar.is-fitted .dist-lane { margin-top: 2rem; }
   .ar.is-fitted .dist-road { padding-bottom: 2.4rem; }
 }
-@media (max-width: 1023px), (pointer: coarse) and (max-width: 1366px) {
+@media (max-width: 1279px), (pointer: coarse) and (max-width: 1366px) {
   .ar.is-fitted .ct-map figcaption { white-space: nowrap; display: flex; justify-content: center; align-items: baseline; gap: .3rem; }
 }
 @media (min-width: 900px) and (orientation: landscape) and (pointer: coarse) and (max-width: 1366px) {
@@ -293,7 +293,7 @@
 }
 
 /* Town pages (Axminster, Honiton, Lyme Regis, Sidmouth) */
-@media (max-width: 1023px), (pointer: coarse) and (max-width: 1366px) {
+@media (max-width: 1279px), (pointer: coarse) and (max-width: 1366px) {
   .ar.is-fitted .ar-hero .ar-crumbs, .ar.is-fitted .ar-hero .crumbs { display: none; }
   .ar.is-fitted .ax-hero, .ar.is-fitted .ly-hero { padding-block: .8rem; }
   .ar.is-fitted .ax-grid, .ar.is-fitted .ly-grid { gap: 1rem; padding-block: 0; }
@@ -373,6 +373,80 @@
   .ar.is-fitted .sd-panels li { height: 56px; }
   .ar.is-fitted .sd-panels li[data-on="true"] { height: 26svh; }
 }
-@media (max-width: 1023px), (pointer: coarse) and (max-width: 1366px) {
+@media (max-width: 1279px), (pointer: coarse) and (max-width: 1366px) {
   .ar.is-fitted .ar-wizard .bk-call { display: none; }
 }
+
+/* phones and tablets: the footer is a screen of its own, so the last section snaps clean and the footer arrives whole */
+@media (max-width: 1279px), (pointer: coarse) and (max-width: 1366px) {
+  html:has(.is-fitted) .footer.ft { min-height: calc(100svh - var(--header-h, 77px)); display: flex; flex-direction: column; justify-content: center; scroll-margin-top: var(--header-h, 77px); }
+}
+
+/* Packages page on tablets held upright: the phone rules above leave a third of each screen empty, so here every section
+   gets larger type, more generous cards and its hidden parts back (sub-headings, "right for you", the video, all four steps). */
+@media (min-width: 640px) and (max-width: 1279px) and (orientation: portrait) {
+  .pg.is-fitted > .pg-sec { padding-block: 1.6rem; }
+  .pg.is-fitted > .pg-sec > .wrap { width: min(100% - 4rem, 46rem); }
+  .pg.is-fitted .pg-head { max-width: 38rem; margin-bottom: 1.6rem; }
+  .pg.is-fitted .pg-head > p:not(.pg-kicker) { display: block; font-size: 1.05rem; line-height: 1.55; }
+  .pg.is-fitted .pg-kicker { margin-bottom: .9rem; font-size: .8rem; }
+  .pg.is-fitted h2 { font-size: clamp(2.4rem, 6vw, 3.3rem); }
+  .pg.is-fitted .pg-climb { height: 32svh; }
+
+  /* 30 / 60 / 90 */
+  .pg.is-fitted .pg-tabs { gap: .8rem; margin-bottom: 1.1rem; }
+  .pg.is-fitted .pg-tabs button { padding: 1rem .8rem; }
+  .pg.is-fitted .pg-tabs b { font-size: 2.6rem; }
+  .pg.is-fitted .pg-tabs span { font-size: 1.1rem; }
+  .pg.is-fitted .pg-tabs small { font-size: .8rem; }
+  .pg.is-fitted .pg-pic { height: 30svh; }
+  .pg.is-fitted .pg-pic svg { width: 100px; height: 100px; }
+  .pg.is-fitted .pg-info { padding: 1.6rem 1.8rem 1.8rem; }
+  .pg.is-fitted .pg-info h3 { font-size: 2.3rem; }
+  .pg.is-fitted .pg-line { font-size: 1.15rem; }
+  .pg.is-fitted .pg-info ul { margin-block: 1.1rem; gap: .6rem; }
+  .pg.is-fitted .pg-info li { font-size: 1.05rem; }
+  .pg.is-fitted .pg-for { display: block; font-size: 1rem; }
+
+  /* prices */
+  .pg.is-fitted .pr-tabs { gap: .6rem; margin-bottom: 1.4rem; }
+  .pg.is-fitted .pr-tabs button { min-height: 52px; padding-inline: 1.5rem; font-size: 1.05rem; }
+  .pg.is-fitted .pr-cards { gap: 1rem; }
+  .pg.is-fitted .pr-cards > li { padding: 1.4rem 1.7rem; }
+  .pg.is-fitted .pr-cards h3 { font-size: 1.55rem; }
+  .pg.is-fitted .pr-cards .pr-meta, .pg.is-fitted .pr-cards .pr-note { font-size: 1.02rem; }
+  .pg.is-fitted .pr-cards .pr-price { font-size: 3.6rem; }
+  .pg.is-fitted .pr-cards .pr-btn { min-height: 54px; margin-top: .7rem; font-size: 1.05rem; }
+  .pg.is-fitted .pr-fine { margin-top: 1.2rem; font-size: .92rem; }
+
+  /* four steps: all of them, two by two */
+  .pg.is-fitted .pg-pulse { display: none; }
+  .pg.is-fitted .pg-route ol { display: grid; grid-template-columns: 1fr 1fr; gap: 2.3rem 1.1rem; padding: 1.4rem 0 0; overflow: visible; }
+  .pg.is-fitted .pg-route li { flex: none; padding: 1.8rem 1.3rem 1.4rem; }
+  .pg.is-fitted .pg-route li[data-on="true"] { translate: 0 -6px; }
+  .pg.is-fitted .pg-scene { height: 15svh; margin-block: .5rem .7rem; }
+  .pg.is-fitted .pg-route h3 { font-size: 1.3rem; }
+  .pg.is-fitted .pg-route p { font-size: 1rem; line-height: 1.5; }
+  .pg.is-fitted .pg-steps .pg-actions { justify-content: center; margin-top: 1.6rem; }
+
+  /* ask Nick: the video comes back above the chat */
+  .pg.is-fitted .pg-ask { border-radius: 30px; }
+  .pg.is-fitted .pg-nick { order: -1; min-height: 28svh; }
+  .pg.is-fitted .pg-nick > video { display: block; }
+  .pg.is-fitted .pg-nick::after { display: block; }
+  .pg.is-fitted .pg-offer { position: absolute; padding: 0; left: 1.5rem; right: 1.5rem; bottom: 1.3rem; }
+  .pg.is-fitted .pg-offer > p { font-size: 1.5rem; }
+  .pg.is-fitted .pg-offer > p span { display: block; font-size: .95rem; }
+  .pg.is-fitted .pg-chat { order: 0; padding: 1.4rem 1.6rem; }
+  .pg.is-fitted .pg-who { font-size: 1.05rem; }
+  .pg.is-fitted .pg-thread { padding: 1rem 0; }
+  .pg.is-fitted .pg-you { font-size: 1.05rem; }
+  .pg.is-fitted .pg-reply > p { font-size: 1.05rem; }
+  .pg.is-fitted .pg-chat button { padding: .85rem 1rem; font-size: .95rem; }
+}
+@media (min-width: 900px) and (max-width: 1279px) and (orientation: portrait) {
+  .pg.is-fitted .pg-panels article { grid-template-columns: minmax(0, 1fr); }
+  .pg.is-fitted > .pg-sec > .wrap { width: min(100% - 6rem, 50rem); }
+  .pg.is-fitted .pg-tabs b { font-size: 3rem; }
+}
+@media (min-width: 640px) and (max-width: 1279px) and (orientation: portrait) { .pg.is-fitted > .pg-sec > .wrap { margin-inline: auto; } }

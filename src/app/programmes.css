@@ -163,3 +163,14 @@ div[data-on="true"] .pg-reply > p { animation: pg-pop .5s cubic-bezier(.4, 1.4, 
 @media (min-width: 900px) { .pg-ask { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); } .pg-nick { min-height: 500px; } }
 @media (min-width: 900px) and (max-height: 800px) { .pg-nick { min-height: 440px; } }
 @media (max-width: 899px) { .pg-chat { order: -1; } }
+
+/* =====================================================================================
+   No red on this page: its accent is lime. Dark text on lime, and --lime-ink, a deeper lime,
+   for lines on light backgrounds where the bright one would vanish.
+   ===================================================================================== */
+.pg { --cta-solid: #c6f547; --pulse: #c6f547; --cta-rgb: 198, 245, 71; --cta-bg: #c6f547; --on-cta: #0b1220; --cta-hover: #b1e02f; --lime-ink: #5f8a00; }
+li[data-done="true"] .pg-num { color: #0b1220; }
+.pg-scene .pg-tick { stroke: var(--lime-ink); }
+.pg-tabs i, .pg-chat button i { box-shadow: 0 0 0 1px rgba(11, 28, 49, .22); }
+body:has(.pg) .ft { --cta-solid: #c6f547; }
+body:has(.pg) .ft-bar rect { fill: #c6f547; }
