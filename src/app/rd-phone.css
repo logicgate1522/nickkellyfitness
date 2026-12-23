@@ -1,0 +1,24 @@
+/* Helpful reading on phones: centred heading, the featured article, and every article in the list. */
+@media (max-width: 599px) {
+  .home.is-fitted .jn-band { display: flex; flex-direction: column; justify-content: center; padding: 8px 0 12px; }
+  .home.is-fitted .jn-band .jn-chapter { display: grid; }
+  .home.is-fitted .jn-band .jn-thread { height: clamp(24px, 4.5vh, 40px); }
+  .home.is-fitted .jn-band .sc-band-head { flex-direction: column; align-items: center; justify-content: center; gap: .5rem; margin-top: .6rem; text-align: center; }
+  .home.is-fitted .jn-band .sc-band-head h2 { font-size: clamp(1.7rem, 7.6vw, 2.1rem); text-align: center; }
+  .home.is-fitted .jn-band .sc-band-head .jn-link { min-height: 40px; padding-inline: 1.1rem; font-size: .9rem; }
+  .home.is-fitted .jn-band > .wrap:last-child { width: 100%; padding-inline: 18px; }
+  .home.is-fitted .rd { gap: .6rem; margin-top: .7rem; }
+  .home.is-fitted .rd-feature { height: min(32svh, 280px); min-height: 0; border-radius: 20px; }
+  .home.is-fitted .rd-text { padding: .9rem 1rem; }
+  .home.is-fitted .rd-text h3 { margin-top: .4rem; font-size: 1.3rem; }
+  .home.is-fitted .rd-desc { display: none; }
+  .home.is-fitted .rd-go { margin-top: .6rem; min-height: 38px; font-size: .85rem; }
+  .home.is-fitted .rd-list { gap: .3rem; }
+  .home.is-fitted .rd-list > :nth-child(n+4) { display: block; }
+  .home.is-fitted .rd-list li { border-radius: 14px; }
+  .home.is-fitted .rd-list a { padding: .3rem .7rem .3rem .35rem; gap: .65rem; }
+  .home.is-fitted .rd-thumb { width: 46px; height: 46px; border-radius: 10px; }
+  .home.is-fitted .rd-list a { grid-template-columns: 46px minmax(0, 1fr) auto; }
+  .home.is-fitted .rd-list h3 { font-size: .9rem; line-height: 1.22; }
+  .home.is-fitted .rd-list small { font-size: .7rem; }
+}

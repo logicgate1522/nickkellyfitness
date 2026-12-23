@@ -148,7 +148,7 @@ export default function Home() {
         </section>
       </div>
       <StickyStart />
-      <SectionStack />
+      <SectionStack settle />
     </HomeFx>
   );
 }

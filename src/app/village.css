@@ -385,7 +385,6 @@ body:has(.ar .vl-hero) .footer.ft { margin-top: -40px; border-radius: 40px 40px 
 /* phones and tablets: the first section opens with rounded top corners that square off on load */
 @media (max-width: 1279px), (pointer: coarse) and (max-width: 1366px) {
   .ar.is-fitted:has(.vl-hero) > .vl-hero { animation: vl-square 1.8s .4s cubic-bezier(.45, 0, .2, 1) both; }
-  .ar.is-fitted:has(.vl-hero) > section:not(.vl-hero) { transition: border-radius 1.4s cubic-bezier(.45, 0, .2, 1); }
 }
 @keyframes vl-square { from { border-radius: 40px 40px 0 0; } to { border-radius: 0; } }
 @media (prefers-reduced-motion: reduce) { .ar.is-fitted:has(.vl-hero) > .vl-hero { animation: none; } }

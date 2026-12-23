@@ -1,0 +1,21 @@
+/* Client stories on phones: the heading, the four people, the journal page and its animated picture, all sharing the screen. */
+@media (max-width: 599px) {
+  .home.is-fitted .jn-stories { display: flex; flex-direction: column; justify-content: center; padding: 14px 0 12px; }
+  .home.is-fitted .jn-stories > .wrap { flex: 1; display: flex; flex-direction: column; min-height: 0; width: 100%; padding-inline: 18px; }
+  .home.is-fitted .jn-stories .jn-head { flex: none; margin: 0 auto .6rem; }
+  .home.is-fitted .jn-stories .jn-head h2 { font-size: clamp(1.7rem, 7.6vw, 2.1rem); }
+  .home.is-fitted .jn-stories .jn-head p { display: block; margin-top: .25rem; font-size: .9rem; }
+  .home.is-fitted .jn-stories .stories { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+  .home.is-fitted .jn-stories .stories-tabs { flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; width: 100%; }
+  .home.is-fitted .jn-stories .stories-tabs button { padding: .45rem .2rem; }
+  .home.is-fitted .jn-stories .stories-tabs small { display: none; }
+  .home.is-fitted .jn-stories .journal { flex: 1; display: flex; flex-direction: column; min-height: 0; margin-top: .9rem; }
+  .home.is-fitted .jn-stories .journal-words { flex: none; padding: .9rem 1rem .6rem; gap: .35rem; }
+  .home.is-fitted .jn-stories .journal-words blockquote { font-size: 1rem; }
+  .home.is-fitted .jn-stories .journal-proof { flex: 1; min-height: 0; padding: .4rem 1rem .9rem; overflow: hidden; }
+  .home.is-fitted .jn-stories .journal-illus { display: none; }
+  .home.is-fitted .jn-stories .pf { display: grid; zoom: .8; max-width: 360px; }
+  .home.is-fitted .jn-stories .stories-foot { flex: none; margin-top: .8rem; }
+  .home.is-fitted .jn-stories .stories-foot .x-btn { min-height: 48px; }
+  .home.is-fitted .jn-stories .jn-fine { margin-top: .5rem; font-size: .68rem; }
+}

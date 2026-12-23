@@ -66,8 +66,9 @@ export default function SectionStack({ root = ".home", smallOnly = false, settle
       units.forEach((el, i) => {
         // phones and tablets: a section arrives with rounded top corners and squares off smoothly as it settles under the header
         if (settle && small && i > 0) {
-          // rounded while it is still sliding in, square once it has settled; the CSS transition makes the change slow and soft
-          const r = rects[i] - head > 4 ? RADIUS : 0;
+          // Time-based, not scroll-based: a swipe snaps a section into place in a fraction of a second, so the corners are
+          // given a target (rounded while it is still arriving, square once it is nearly there) and a transition eases them over about four seconds.
+          const r = rects[i] - head > (window.innerHeight - head) * 0.6 ? RADIUS : 0;
           if (el.dataset.r !== String(r)) { el.dataset.r = String(r); el.style.borderRadius = `${r}px ${r}px 0 0`; }
         }
         if (i + 1 >= units.length) return;
@@ -79,7 +80,9 @@ export default function SectionStack({ root = ".home", smallOnly = false, settle
         shown[i] = p;
         el.style.transform = p ? `scale(${(1 - p * SHRINK).toFixed(4)})` : "";
         // fully covered: gone, so it cannot show around the edges of the card shrinking above it
-        el.style.opacity = !p ? "" : p > 0.999 ? "0" : (1 - p * FADE).toFixed(3);
+        // the covered section sinks into the dark ground and then fades out over the last stretch, so the corners of the arriving
+        // section never show it vanish in a single frame
+        el.style.opacity = !p ? "" : p > 0.999 ? "0" : ((1 - p * FADE) * (p > 0.8 ? (1 - p) / 0.2 : 1)).toFixed(3);
         el.style.pointerEvents = p > 0.999 ? "none" : "";
       });
       if (moving) schedule();
@@ -93,6 +96,7 @@ export default function SectionStack({ root = ".home", smallOnly = false, settle
       const screen = window.innerHeight - head - foot;
       if (small) {
         units.forEach((el, i) => {
+          if (settle) el.style.transition = "border-radius 4s cubic-bezier(.25, .1, .2, 1)";
           Object.assign(el.style, { position: "relative", top: "0px", marginTop: "0px", marginBottom: "0px", zIndex: i + 1, transform: "" });
           fit(el, screen);
         });
@@ -191,7 +195,7 @@ export default function SectionStack({ root = ".home", smallOnly = false, settle
       home.classList.remove("is-stacked", "is-fitted");
       marks.forEach((m) => m.remove());
       units.forEach((el) => [...el.children].forEach((k) => { k.style.zoom = ""; }));
-      units.forEach((el) => Object.assign(el.style, { position: "", top: "", zIndex: "", minHeight: "", marginBottom: "", transformOrigin: "", transform: "", opacity: "", pointerEvents: "", height: "", marginTop: "", borderRadius: "" }));
+      units.forEach((el) => Object.assign(el.style, { position: "", top: "", zIndex: "", minHeight: "", marginBottom: "", transformOrigin: "", transform: "", opacity: "", pointerEvents: "", height: "", marginTop: "", borderRadius: "", transition: "" }));
       units.forEach((el) => el.removeAttribute("data-r"));
     };
   }, [version, small, root, smallOnly, settle]);

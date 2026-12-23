@@ -9,6 +9,11 @@ const steps = [
   ["02", "Have a free chat", "15 minutes. No pressure."],
   ["03", "I turn up with everything", "Your plan, at your door."],
 ];
+const book = [
+  ["Free 15-min call", "Phone or video"],
+  ["Your plan", "Built around your goals"],
+  ["Nick comes to you", "All equipment included"],
+];
 const kit = ["Dumbbells", "Kettlebells", "TRX", "Bands", "Slam balls", "Boxing"];
 const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
@@ -82,6 +87,7 @@ export default function StepsFilm({
       </div>
 
       <div className="sf-vc">
+        <div className="sf-watch"><strong>Watch: how it works</strong><span>See how Nick brings personal training to your home</span></div>
         <div className="sf-v">
           <video ref={v} src="/media/ad.mp4" poster="/media/ad-poster.jpg" muted loop playsInline preload="metadata" aria-label="Nick Kelly Fitness: how it works"
             onTimeUpdate={tick} onLoadedMetadata={tick} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
@@ -103,6 +109,10 @@ export default function StepsFilm({
             </li>
           ))}
         </ol>
+        <div className="sf-bkw">
+          <p className="sf-bk-h">How to book</p>
+          <ol className="sf-book">{book.map(([h, l], k) => <li key={h}><b aria-hidden="true">{k + 1}</b><span><strong>{h}</strong><small>{l}</small></span></li>)}</ol>
+        </div>
         <div className="sf-act">
           <EnquireButton className="x-btn x-btn-primary sf-cta" data-magnetic {...enquiry}>{cta} <Icon name="arrow" size={18} /></EnquireButton>
           <p>{note}</p>
