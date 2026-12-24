@@ -1,0 +1,167 @@
+/* About hero, chapters: footage that changes with a wipe, and a dumbbell dropped hard onto the line of each chapter. */
+.ab-hero { --hit: .74s; --fall: min(68svh, 560px); }
+
+/* --- the footage: three clips stacked; the next one wipes in from the left behind a lime edge --- */
+.ab-film .ab-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; scale: 1; translate: none; opacity: 0; z-index: 0; transition: opacity 0s linear 1.3s; }
+.ab-film .ab-vid[data-on="true"] { z-index: 1; opacity: 1; transition: none; animation: ab-reveal 1.1s cubic-bezier(.7, 0, .2, 1) both, ab-kb 16s ease-in-out 1.1s infinite alternate; }
+@keyframes ab-reveal { from { clip-path: inset(0 100% 0 0); scale: 1.14; } to { clip-path: inset(0 0 0 0); scale: 1.02; } }
+@keyframes ab-kb { from { scale: 1.02; } to { scale: 1.09; } }
+.ab-wipe { position: absolute; z-index: 2; top: 0; bottom: 0; left: 0; width: 3px; background: #c6f547; box-shadow: 0 0 26px 8px rgba(198, 245, 71, .55); pointer-events: none; animation: ab-edge 1.1s cubic-bezier(.7, 0, .2, 1) both; }
+@keyframes ab-edge { 0% { left: 0; opacity: 0; } 8%, 88% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+.ab-film::after { z-index: 3; pointer-events: none; }
+.ab-film .lg { z-index: 4; }
+
+/* --- the hit: the whole hero shakes when the weight lands --- */
+.ab-hero[data-play="true"][data-beat="0"] .ab-film, .ab-hero[data-play="true"][data-beat="0"] .ab-hero-grid { animation: ab-shake-a .6s linear var(--hit) both; }
+.ab-hero[data-play="true"][data-beat="1"] .ab-film, .ab-hero[data-play="true"][data-beat="1"] .ab-hero-grid { animation: ab-shake-b .6s linear var(--hit) both; }
+@keyframes ab-shake-a { 0%, 100% { translate: 0 0; } 8% { translate: -8px 6px; } 18% { translate: 7px -5px; } 30% { translate: -5px 4px; } 44% { translate: 3px -2px; } 60% { translate: -2px 1px; } }
+@keyframes ab-shake-b { 0%, 100% { translate: 0 0; } 8% { translate: -8px 6px; } 18% { translate: 7px -5px; } 30% { translate: -5px 4px; } 44% { translate: 3px -2px; } 60% { translate: -2px 1px; } }
+
+.ab-chapter button { overflow: visible; }
+.ab-chapter button .ab-num { font-size: .75rem; color: var(--cta-solid); }
+.ab-chapter button .ab-t { display: inline-block; transform-origin: left bottom; }
+.ab-chapter[data-on="true"] .ab-t { animation: ab-title .7s cubic-bezier(.2, 1.7, .4, 1) var(--hit) both; }
+@keyframes ab-title { from { scale: 1.35; opacity: 0; letter-spacing: .08em; } }
+
+.ab-slam { position: absolute; left: 0; top: -2px; width: 100%; height: 0; pointer-events: none; }
+.ab-bell { position: absolute; left: 0; bottom: 0; width: 66px; height: 28px; transform-origin: 50% 100%; filter: drop-shadow(0 10px 8px rgba(0, 0, 0, .6)); animation: ab-drop 1.7s linear both; }
+.ab-bell svg { display: block; width: 100%; height: 100%; }
+.b-plate { fill: #1c2a40; stroke: #8ea4c0; stroke-width: 1; }
+.b-in { fill: #26385a; }
+.b-bar { fill: #c9d4e4; }
+@keyframes ab-drop {
+  0% { translate: 0 calc(-1 * var(--fall)); rotate: -14deg; opacity: 0; animation-timing-function: cubic-bezier(.6, 0, .95, .5); }
+  5% { opacity: 1; }
+  43.5% { translate: 0 0; rotate: 0deg; scale: 1 1; animation-timing-function: linear; }
+  45% { translate: 0 0; scale: 1.2 .78; animation-timing-function: ease-out; }
+  52% { translate: 0 -18px; rotate: 4deg; scale: 1 1; animation-timing-function: ease-in; }
+  62% { translate: 0 0; rotate: 0deg; scale: 1.08 .92; animation-timing-function: ease-out; }
+  68% { translate: 0 -6px; scale: 1 1; animation-timing-function: ease-in; }
+  74%, 100% { translate: 0 0; rotate: 0deg; scale: 1 1; }
+}
+.ab-ring { position: absolute; left: -92px; top: -11px; width: 250px; height: 22px; border: 2px solid #c6f547; border-radius: 50%; opacity: 0; box-shadow: 0 0 14px rgba(198, 245, 71, .6); animation: ab-ring .9s cubic-bezier(.1, .7, .3, 1) calc(var(--hit) - .02s) both; }
+.ab-ring2 { left: -170px; top: -17px; width: 410px; height: 34px; border-width: 1.5px; animation-delay: calc(var(--hit) + .08s); }
+@keyframes ab-ring { 0% { scale: .08 .2; opacity: .95; } 100% { scale: 1.25 1; opacity: 0; } }
+.ab-glow { position: absolute; left: 0; right: 0; top: -1px; height: 3px; background: linear-gradient(90deg, #fff, #c6f547 22%, rgba(198, 245, 71, 0) 85%); box-shadow: 0 0 18px 3px rgba(198, 245, 71, .8); opacity: 0; animation: ab-glow 1s ease-out var(--hit) both; }
+@keyframes ab-glow { 0% { opacity: 1; } 100% { opacity: 0; } }
+.ab-slam b { position: absolute; left: 33px; top: -4px; width: 6px; height: 6px; border-radius: 50%; background: #dfe8f4; opacity: 0; animation: ab-dust .8s cubic-bezier(.2, .8, .3, 1) calc(var(--hit) + var(--k) * .012s) both; }
+@keyframes ab-dust { 0% { translate: 0 0; opacity: .95; scale: 1; } 100% { translate: var(--dx) var(--dy); opacity: 0; scale: .3; } }
+.ab-slam[data-still] * { animation: none !important; }
+.ab-slam[data-still] .ab-bell { opacity: 1; }
+.ab-slam[data-still] .ab-ring, .ab-slam[data-still] .ab-glow, .ab-slam[data-still] b { display: none; }
+
+/* --- sound switch, beside the main button --- */
+.ab-sound { display: inline-flex; align-items: center; gap: .7rem; min-height: 52px; padding: .4rem 1.2rem; border: 1.5px solid rgba(255, 255, 255, .4); border-radius: 99px; background: rgba(5, 12, 23, .45); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #fff; font-size: .95rem; font-weight: 700; cursor: pointer; transition: background .3s, border-color .3s; }
+.ab-sound:hover { border-color: #fff; }
+.ab-sound[aria-pressed="true"] { border-color: #c6f547; background: rgba(198, 245, 71, .14); }
+.ab-sound > span { display: flex; align-items: center; gap: 2px; height: 18px; }
+.ab-sound i { width: 3px; height: 30%; border-radius: 3px; background: #7a8ba3; }
+.ab-sound[aria-pressed="true"] i { height: 100%; background: #c6f547; animation: on-eq .7s ease-in-out calc(var(--i) * -.13s) infinite alternate; }
+
+/* --- phones and tablets: footage fills the whole hero, the words sit on a soft shade, one chapter's text at a time --- */
+@media (max-width: 899px) {
+  .ab.is-fitted .ab-hero { --fall: 52svh; }
+  .ab.is-fitted .ab-film { position: absolute; inset: 0; flex: none; height: auto; min-height: 0; z-index: -2; }
+  .ab.is-fitted .ab-film::after { background: linear-gradient(rgba(5, 12, 23, .4), transparent 22%, rgba(5, 12, 23, .35) 48%, rgba(5, 12, 23, .93) 78%, #050c17); }
+  .ab.is-fitted .ab-hero-grid { position: relative; z-index: 1; gap: .7rem; padding-inline: 16px; }
+  .ab.is-fitted .ab-hero h1 { max-width: none; font-size: clamp(1.7rem, 7.4vw, 2.7rem); }
+  .ab.is-fitted .ab-hero .ab-kicker { margin-bottom: .4rem; font-size: .66rem; }
+  .ab.is-fitted .ab-hero .ab-actions { flex-wrap: nowrap; margin-top: .8rem; gap: .5rem; }
+  .ab.is-fitted .ab-hero .ab-actions > a { flex: 1 1 0; min-width: 0; }
+  .ab.is-fitted .ab-hero .ab-actions > .ab-sound { flex: none; min-height: 52px; padding-inline: .9rem; font-size: .82rem; gap: .5rem; }
+  .ab.is-fitted .ab-sound > span i:nth-child(n+4) { display: none; }
+
+  .ab.is-fitted .ab-chapters { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .3rem .6rem; }
+  .ab.is-fitted .ab-chapter { display: contents; }
+  .ab.is-fitted .ab-chapter button { grid-row: 1; flex-direction: column; align-items: flex-start; gap: .05rem; min-height: 46px; padding: .75rem 0 .2rem; font-size: .84rem; line-height: 1.15; }
+  .ab.is-fitted .ab-chapter > p { grid-row: 2; grid-column: 1 / -1; display: none; max-height: none; }
+  .ab.is-fitted .ab-chapter[data-on="true"] > p { display: block; opacity: 1; margin-top: .3rem; padding: .75rem .9rem; border: 1px solid rgba(160, 205, 255, .2); border-radius: 16px; background: rgba(5, 12, 23, .55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-size: .9rem; line-height: 1.5; color: #fff; animation: ab-up .6s var(--ease) var(--hit) both; }
+  .ab.is-fitted .ab-bell { width: 50px; height: 21px; }
+  .ab.is-fitted .ab-ring { left: -70px; width: 190px; }
+  .ab.is-fitted .ab-ring2 { left: -130px; width: 310px; }
+  .ab.is-fitted .ab-slam b { left: 25px; }
+
+  /* the picture plaque shrinks to one slim row so the footage stays in view */
+  .ab.is-fitted .lg-shots, .ab.is-fitted .lg-rule p, .ab.is-fitted .lg-ecg { display: none; }
+  .ab.is-fitted .lg-panel { top: .5rem; padding: .45rem .8rem .5rem; gap: .3rem; }
+  .ab.is-fitted .lg-23 { font-size: 2.3rem; }
+  .ab.is-fitted .lg-year { font-size: 1.15rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ab-film .ab-vid[data-on="true"] { animation: none; }
+  .ab-wipe { display: none; }
+  .ab-hero .ab-film, .ab-hero .ab-hero-grid, .ab-chapter .ab-t { animation: none !important; }
+}
+.ab-chapter button .ab-t { font-size: inherit; color: inherit; }
+@media (max-width: 899px) {
+  .ab.is-fitted .ab-hero .ab-actions > a { width: auto; }
+  .ab.is-fitted .ab-hero .ab-actions > .ab-sound { width: auto; flex: none; }
+}
+
+/* phones: the opening words and the button are centred */
+@media (max-width: 639px) {
+  .ab.is-fitted .ab-intro { text-align: center; }
+  .ab.is-fitted .ab-hero .ab-actions { justify-content: center; }
+  .ab.is-fitted .ab-hero .ab-actions > a { flex: 0 1 auto; padding-inline: 2rem; }
+}
+@media (max-width: 639px) {
+  .ab.is-fitted .ab-intro { align-self: stretch; width: 100%; }
+  .ab.is-fitted .ab-hero .ab-actions > a { min-height: 50px; }
+  .ab.is-fitted .ab-hero-grid { padding-bottom: 1.1rem; }
+}
+
+/* "How I got here" on phones: centred heading, and 15px less empty space above it */
+@media (max-width: 639px) {
+  .ab.is-fitted .ab-ch-journey .ab-kicker, .ab.is-fitted .ab-ch-journey h2 { text-align: center; }
+  .ab.is-fitted > .ab-ch-journey > * { translate: 0 -15px; }
+}
+
+/* phones: the four places are centred too; the side rail becomes a short bar under the place that is playing */
+@media (max-width: 639px) {
+  .ab.is-fitted .ab-ch-journey .ab-steps { text-align: center; }
+  .ab.is-fitted .ab-ch-journey .ab-steps li { padding: 0 0 .7rem; }
+  .ab.is-fitted .ab-ch-journey .ab-steps li::before, .ab.is-fitted .ab-ch-journey .ab-steps li::after { display: none; }
+  .ab.is-fitted .ab-ch-journey .ab-steps button { justify-content: center; text-align: center; }
+  .ab.is-fitted .ab-ch-journey .ab-steps li > div p { text-align: center; max-width: 30rem; margin-inline: auto; }
+  .ab.is-fitted .ab-ch-journey .ab-steps li > i { left: 50%; right: auto; top: auto; bottom: .15rem; width: 70px; height: 3px; margin-left: -35px; border-radius: 3px; translate: none; transform: scaleX(0); transform-origin: left; }
+  .ab.is-fitted .ab-ch-journey .ab-steps li[data-done="true"] > i { transform: scaleX(0); }
+  .ab.is-fitted .ab-ch-journey .ab-steps li > i[data-run="true"] { animation: ab-fillx var(--ms) linear both; }
+}
+@keyframes ab-fillx { to { transform: scaleX(1); } }
+
+/* "Why over-40s" on phones: centred words, the portrait above its quote, the video button in the middle, and 15px less empty space above */
+@media (max-width: 639px) {
+  .ab.is-fitted .ab-why .ab-col { text-align: center; }
+  .ab.is-fitted .ab-why .ab-me { flex-direction: column; align-items: center; gap: .6rem; }
+  .ab.is-fitted .ab-why .ab-me img { width: 72px; height: 72px; }
+  .ab.is-fitted .ab-why .ab-me blockquote { font-size: 1.05rem; text-align: center; }
+  .ab.is-fitted .ab-why .ab-col > :last-child { margin-inline: auto; }
+  .ab.is-fitted .ab-why .ab-panels h3 { font-size: .86rem; }
+  .ab.is-fitted > .ab-why > * { translate: 0 -15px; }
+}
+
+/* "What you can expect" on phones: centred heading and buttons, and 15px less empty space above */
+@media (max-width: 639px) {
+  .ab.is-fitted .abx-head { align-items: center; text-align: center; }
+  .ab.is-fitted .abx-head .ab-kicker, .ab.is-fitted .abx-head h2 { text-align: center; }
+  .ab.is-fitted .abx .ab-actions { justify-content: center; }
+  .ab.is-fitted .abx-book { width: 100%; }
+  .ab.is-fitted > .abx > * { translate: 0 -15px; }
+}
+
+/* Client stories hero on phones: everything is centred */
+@media (max-width: 639px) {
+  .sh .sh-main { text-align: center; }
+  .sh .sh-main .ar-kicker { justify-content: center; }
+  .sh .sh-main .ar-lead, .sh .sh-main .cs-h1 { margin-inline: auto; }
+  .sh .sh-main .ar-actions { flex-direction: column; align-items: center; justify-content: center; }
+  .sh .sh-main .ar-actions > * { width: min(100%, 17rem); justify-content: center; }
+  .sh .sh-say blockquote { text-align: center; }
+  .sh .sh-say figcaption { justify-content: center; text-align: left; }
+  .sh .sh-list button { text-align: center; }
+}
+@media (max-width: 639px) {
+  .sh .sh-main .ar-actions { flex-direction: row; flex-wrap: nowrap; gap: .5rem; }
+  .sh .sh-main .ar-actions > * { flex: 1 1 auto; width: auto; min-width: 0; min-height: 46px; padding-inline: .8rem; font-size: .84rem; white-space: nowrap; gap: .4rem; }
+  .sh .sh-main .ar-kicker { color: #dff0ff; font-weight: 800; letter-spacing: .2em; text-shadow: 0 1px 10px rgba(0, 0, 0, .9), 0 0 3px rgba(0, 0, 0, .8); }
+}

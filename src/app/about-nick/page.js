@@ -4,8 +4,6 @@ import Film from "@/components/about/Film";
 import Path from "@/components/about/Path";
 import Standard from "@/components/about/Standard";
 import Why from "@/components/about/Why";
-import { EnquireButton } from "@/components/Enquiry";
-import Icon from "@/components/Icon";
 import SectionStack from "@/components/motion/SectionStack";
 import { JsonLd } from "@/components/sections";
 import { pageMeta, personSchema } from "@/lib/seo";
@@ -26,9 +24,6 @@ export default function About() {
         <nav className="ab-crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link> / <span aria-current="page">About Nick</span></nav>
         <p className="ab-kicker">About Nick · 23 years coaching</p>
         <h1><span>Nick Kelly: 23 years</span> <em>of personal training.</em></h1>
-        <div className="ab-actions">
-          <EnquireButton>Talk to Nick <Icon name="arrow" size={18} /></EnquireButton>
-        </div>
       </Film>
 
       <Path />

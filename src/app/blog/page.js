@@ -1,5 +1,7 @@
 import Link from "next/link";
-import Covers from "@/components/blog/Covers";
+import Work from "@/components/blog/Work";
+import Pics from "@/components/blog/Pics";
+import "../blog-hero.css";
 import Library from "@/components/blog/Library";
 import { EnquireButton } from "@/components/Enquiry";
 import Icon from "@/components/Icon";
@@ -29,16 +31,17 @@ export default function Blog() {
         <div className="wrap kb-two">
           <div>
             <nav className="kb-crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link> / <span aria-current="page">Knowledge hub</span></nav>
-            <p className="kb-kicker">Fitness knowledge hub</p>
-            <h1>Sensible advice for <em>fitness after 40.</em></h1>
-            <p className="kb-lead">Strength, mobility, healthy ageing and mindset, without the noise.</p>
+            <p className="kb-kicker"><span><i>Fitness knowledge hub</i></span></p>
+            <h1>Read a little. <em>Learn a lot.</em></h1>
+            <p className="kb-lead">Plain-English guides on strength, mobility, healthy ageing and mindset, each one a few minutes long.</p>
             <div className="kb-actions">
               <a className="kb-btn" href="#articles">Start reading <Icon name="arrow" size={18} /></a>
-              <EnquireButton className="kb-ghost">Get personal advice</EnquireButton>
+              <EnquireButton className="kb-ghost">Get personal advice <Icon name="arrow" size={18} /></EnquireButton>
             </div>
-            <p className="kb-facts"><b>{byDate.length}</b> articles <b>3–4</b> minutes each</p>
+            <p className="kb-facts"><b>{byDate.length}</b> articles <i aria-hidden="true">•</i> <b>3–4</b> minutes each</p>
           </div>
-          <Covers items={byDate.slice(0, 5)} />
+          <Work />
+          <Pics items={byDate.slice(0, 3)} />
         </div>
       </section>
 

@@ -66,7 +66,7 @@ export default function SectionStack({ root = ".home", smallOnly = false, settle
     // rounded top corners lapping over the one above
     if (smallOnly && !small) return round ? roundSections(home) : undefined;
     const units = [...home.children]
-      .flatMap((el) => (el.classList.contains("jn") ? [...el.children] : [el]))
+      .flatMap((el) => (el.classList.contains("jn") || el.classList.contains("unit-group") ? [...el.children] : [el]))
       .filter((el) => el.offsetHeight > 0 && !["fixed", "absolute"].includes(getComputedStyle(el).position));
     // `round` pages: a dark ground behind the stack so the rounded corners show, and a solid colour on any section that had none
     const painted = [];
