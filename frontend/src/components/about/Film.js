@@ -9,7 +9,7 @@ import Legacy from "./Legacy";
 // Every time a chapter begins, a dumbbell is dropped onto the line above it, hard: the screen shakes, a shockwave runs along the floor
 // and the dust jumps. The weight stays where it landed.
 const chapters = [
-  { tab: "Who I am", text: "I'm Nick Kelly, a private personal trainer based in Axminster. I'm approaching 50 myself, so I know staying fit and active matters more as we get older.", video: "meet-nick", pos: "62% 30%" },
+  { tab: "Who I am", text: "I'm Nick Kelly, a home personal trainer based in Axminster. I'm approaching 50 myself, so I know staying fit and active matters more as we get older.", video: "meet-nick", pos: "62% 30%" },
   { tab: "What I believe", text: "There is no standard programme, because there is no standard client. I make the programme fit you: patient progress and confidence, not punishment.", video: "kettlebell", pos: "50% 40%" },
   { tab: "My experience", text: "Coaching since 2003, ten of those years with private clients in Dubai. I know when to push, when to adapt, and when you're capable of more than you believe.", video: "jetty", pos: "50% 40%" },
 ];

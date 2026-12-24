@@ -95,7 +95,7 @@ export default function Village({ place, faqs, crumbs }) {
           <div>
             <Crumbs items={crumbs} />
             <p className="ar-kicker">{region?.name ?? "Devon"} · Covered from {hub.name}</p>
-            <h1 className="vl-h1">Personal trainer in <em>{name}.</em></h1>
+            <h1 className="vl-h1">Home personal trainer in <em>{name}.</em></h1>
             <p className="ar-lead">Private, one-to-one coaching for the over-40s, brought to your door. No gym, no travelling, just steady progress.</p>
             <HeroActions town={name} />
             <ul className="vl-facts">
@@ -114,7 +114,7 @@ export default function Village({ place, faqs, crumbs }) {
           hub={hub.name}
           count={siblings.length + 1}
           siblings={siblings.map((v) => ({ label: v.name, href: areaPath(v.slug) }))}
-          enquiry={{ train: "home", town: name, service: `Personal training in ${name}` }}
+          enquiry={{ train: "home", town: name, service: `Home personal training in ${name}` }}
         />
       </section>
 

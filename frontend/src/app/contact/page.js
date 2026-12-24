@@ -8,7 +8,7 @@ import SectionStack from "@/components/motion/SectionStack";
 
 export const metadata = pageMeta({
   title: "Contact Nick Kelly",
-  description: "Call or send a quick tap-through enquiry to Nick Kelly Fitness in Axminster.",
+  description: "Contact Nick Kelly, home personal trainer in Axminster. He comes to your home across East Devon, West Dorset and South Somerset, and coaches online.",
   path: "/contact",
 });
 

@@ -61,7 +61,7 @@ export const longD = {
           "For most people, gentle balance and mobility work is safe and beneficial. But everyone's body is different, and some situations call for professional advice before you begin. If you have a diagnosed medical condition, such as a heart problem, high blood pressure, osteoporosis, a neurological condition or diabetes, it is sensible to talk to your GP first.",
           "The same applies if you have had a recent injury, surgery or a fall, or if you suffer from regular dizziness, joint pain or unexplained weakness. Your GP can tell you whether exercise is appropriate, which movements to avoid and whether you would benefit from a referral to a physiotherapist or another specialist.",
           "A physiotherapist can be particularly valuable if you have a specific problem, such as a painful shoulder, a replaced joint or recurring balance difficulties. They can assess exactly what is going on, treat it and provide a programme of exercises tailored to your condition. Once they are happy for you to progress, a coach can help you continue safely.",
-          "Working with a personal trainer can complement this care. A good coach will begin by discussing your history privately and carefully, asking about any conditions, injuries or concerns. They will take on board any advice from your GP or physiotherapist and plan sessions accordingly, adjusting exercises and intensity to keep you safe while you build strength and confidence.",
+          "Working with a home personal trainer can complement this care. A good coach will begin by discussing your history privately and carefully, asking about any conditions, injuries or concerns. They will take on board any advice from your GP or physiotherapist and plan sessions accordingly, adjusting exercises and intensity to keep you safe while you build strength and confidence.",
           "It can be reassuring to know that someone is watching your technique and that exercises can be modified instantly if something does not feel right. Many people find that this support gives them the confidence to try movements that they would have avoided alone.",
           "None of this should put you off. The vast majority of people benefit enormously from improving their balance and mobility, and a little professional guidance at the start simply makes the process smoother. If you would like to talk it through, the free 15-minute conversation is a relaxed way to begin.",
         ],
@@ -75,8 +75,8 @@ export const longD = {
     standfirst: "Twenty-three years of coaching, from Scotland to a decade with private clients in Dubai and now to homes across East Devon. This is the story of how those years shape the way Nick Kelly coaches today.",
     faq: [
       ["How long has Nick been coaching?", "Nick began coaching in 2003, which makes 23 years of experience, including ten years with private clients in Dubai."],
-      ["Where does Nick work now?", "Nick is based in Axminster and brings personal training to clients' homes and gardens across East Devon, West Dorset and South Somerset, as well as online."],
-      ["What qualifications does Nick hold?", "Nick is a YMCA Level 3 qualified personal trainer, coaching mainly over-40s."],
+      ["Where does Nick work now?", "Nick is based in Axminster and brings home personal training to clients' homes and gardens across East Devon, West Dorset and South Somerset, as well as online."],
+      ["What qualifications does Nick hold?", "Nick is a YMCA Level 3 qualified home personal trainer, coaching mainly over-40s."],
     ],
     chapters: [
       {

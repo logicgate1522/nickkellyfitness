@@ -7,8 +7,8 @@ import { faqSchema, pageMeta } from "@/lib/seo";
 import SectionStack from "@/components/motion/SectionStack";
 
 export const metadata = pageMeta({
-  title: "Frequently Asked Questions",
-  description: "Fitness level, equipment, travel area, session length, online coaching and cost: answers before you enquire.",
+  title: "Home Personal Training FAQs: Your Questions Answered",
+  description: "Answers about home personal training with Nick Kelly: he comes to you, fitness level, equipment, travel area, session length and online coaching.",
   path: "/faqs",
 });
 

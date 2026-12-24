@@ -14,6 +14,9 @@ import { hubFor, neighbourTowns, places, regions, towns, villagesNear, areaPath 
 import { services } from "@/lib/content";
 import { breadcrumbSchema, faqSchema, pageMeta, serviceSchema } from "@/lib/seo";
 
+// Every area page is pre-built, so it is allowed to block on its params like the other dynamic pages.
+export const instant = false;
+
 export function generateStaticParams() {
   return [...Object.keys(towns), ...Object.keys(regions), ...places.filter((p) => !towns[p.slug]).map((p) => p.slug)].map((slug) => ({ slug }));
 }
@@ -24,21 +27,21 @@ export async function generateMetadata({ params }) {
   if (towns[slug]) {
     const { name } = towns[slug];
     return pageMeta({
-      title: `Personal Trainer in ${name}`,
-      description: `Private personal training in ${name} for over-40s, at your home with all equipment supplied. 23 years' experience. Free consultation.`,
+      title: `Home Personal Trainer in ${name}`,
+      description: `Home personal training in ${name} for over-40s, at your home with all equipment supplied. 23 years' experience. Free consultation.`,
       path,
     });
   }
   const vp = places.find((p) => p.slug === slug);
   if (vp && !regions[slug]) {
     return pageMeta({
-      title: `Personal Trainer in ${vp.name}`,
-      description: `Private personal training in ${vp.name} for over-40s, at your home with all equipment supplied. Covered from ${hubFor(vp).name}. 23 years' experience. Free consultation.`,
+      title: `Home Personal Trainer in ${vp.name}`,
+      description: `Home personal training in ${vp.name} for over-40s, at your home with all equipment supplied. Covered from ${hubFor(vp).name}. 23 years' experience. Free consultation.`,
       path,
     });
   }
   const r = regions[slug];
-  return r ? pageMeta({ title: `Personal Trainer in ${r.name}`, description: r.intro.slice(0, 158), path }) : {};
+  return r ? pageMeta({ title: `Home Personal Trainer in ${r.name}`, description: r.intro.slice(0, 158), path }) : {};
 }
 
 export default async function AreaPage({ params }) {
@@ -56,7 +59,7 @@ function VillagePage({ place }) {
   const path = areaPath(slug);
   const region = regions[place.region];
   const faqs = [
-    { q: `Is there a personal trainer who comes to ${name}?`, a: `Yes. Nick Kelly is a mobile personal trainer with 23 years' coaching experience, including 10 in Dubai. He covers ${name} from ${hub.name} and brings all the equipment to your home.` },
+    { q: `Is there a home personal trainer who comes to ${name}?`, a: `Yes. Nick Kelly is a mobile personal trainer with 23 years' coaching experience, including 10 in Dubai. He covers ${name} from ${hub.name} and brings all the equipment to your home.` },
     { q: `Do I need a gym or equipment at home in ${name}?`, a: "No. Everything needed for the session comes with Nick. You just need a little clear space, indoors or in the garden." },
     { q: "How long is a session and what does it cost?", a: "Sessions are focused 45-minute one-to-one visits, with partner and small-group options. Prices are on the packages page, and the first conversation is free." },
     { q: "What if the travel or times don't work?", a: "The same coaching is available online, or as a mix of the two where practical. Just ask." },
@@ -65,7 +68,7 @@ function VillagePage({ place }) {
   return (
     <ArFx>
       <JsonLd data={breadcrumbSchema(crumbs)} />
-      <JsonLd data={serviceSchema(`Personal training in ${name}`, `Private personal training at home in ${name}, covered from ${hub.name}.`, path, name)} />
+      <JsonLd data={serviceSchema(`Home personal training in ${name}`, `Personal training at your home in ${name}, covered from ${hub.name}.`, path, name)} />
       <JsonLd data={faqSchema(faqs)} />
       <Village place={place} faqs={faqs} crumbs={crumbs} />
       <SectionStack key={slug} root=".ar" settle />
@@ -82,8 +85,8 @@ function Town({ slug }) {
   const neighbours = neighbourTowns(slug);
   const path = areaPath(slug);
   const faqs = [
-    { q: `Who is a personal trainer near ${name}?`, a: `Nick Kelly is a mobile personal trainer based in Axminster with 23 years' coaching experience, including 10 in Dubai. He brings all equipment to homes in ${name} and nearby, for one-to-one, partner and small group sessions. A free 15-minute call is the first step.` },
-    { q: `Do you offer personal training at home in ${name}?`, a: `Yes. I travel from Axminster and bring the equipment. ${town.local}` },
+    { q: `Who is a home personal trainer near ${name}?`, a: `Nick Kelly is a mobile personal trainer based in Axminster with 23 years' coaching experience, including 10 in Dubai. He brings all equipment to homes in ${name} and nearby, for one-to-one, partner and small group sessions. A free 15-minute call is the first step.` },
+    { q: `Do you offer home personal training in ${name}?`, a: `Yes. I travel from Axminster and bring the equipment. ${town.local}` },
     { q: `Do I need a gym or equipment in ${name}?`, a: "No. Everything needed for the session comes with me. You just need a little clear space." },
     { q: "What if the times or travel don't work?", a: "The same coaching is available online, or as a mix of the two where practical." },
   ];
@@ -92,7 +95,7 @@ function Town({ slug }) {
   return (
     <ArFx>
       <JsonLd data={breadcrumbSchema(crumbs)} />
-      <JsonLd data={serviceSchema(`Personal training in ${name}`, town.angle, path, name)} />
+      <JsonLd data={serviceSchema(`Home personal training in ${name}`, town.angle, path, name)} />
       <JsonLd data={faqSchema(faqs)} />
       <TownPage place={place} faqs={faqs} crumbs={crumbs} />
       <SectionStack key={slug} root=".ar" settle />
@@ -104,7 +107,7 @@ function Region({ slug }) {
   const region = regions[slug];
   const path = areaPath(slug);
   const faqs = [
-    { q: `Is there a personal trainer who comes to me in ${region.name}?`, a: `Yes. Nick Kelly is a mobile personal trainer based in Axminster with 23 years' coaching experience, including 10 in Dubai. He brings all equipment to homes across ${region.name}, so there is no gym to travel to.` },
+    { q: `Is there a home personal trainer who comes to me in ${region.name}?`, a: `Yes. Nick Kelly is a mobile personal trainer based in Axminster with 23 years' coaching experience, including 10 in Dubai. He brings all equipment to homes across ${region.name}, so there is no gym to travel to.` },
     { q: `Which towns and villages in ${region.name} do you cover?`, a: "Every town and village listed on this page has its own page, and the list is a guide rather than a limit. If you are nearby, just ask." },
     { q: "Do I need a gym or equipment at home?", a: "No. Everything needed for the session comes with Nick. You just need a little clear space, indoors or in the garden." },
     { q: "What if the times or travel don't work?", a: "The same coaching is available online, or as a mix of the two where practical." },
@@ -113,7 +116,7 @@ function Region({ slug }) {
   return (
     <ArFx>
       <JsonLd data={breadcrumbSchema(crumbs)} />
-      <JsonLd data={serviceSchema(`Personal training in ${region.name}`, region.intro, path, region.name)} />
+      <JsonLd data={serviceSchema(`Home personal training in ${region.name}`, region.intro, path, region.name)} />
       <JsonLd data={faqSchema(faqs)} />
       <RegionPage slug={slug} region={region} faqs={faqs} crumbs={crumbs} />
       <SectionStack key={slug} root=".ar" settle />

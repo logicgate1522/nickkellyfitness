@@ -73,7 +73,7 @@ const fontScript = `try{var d=document.documentElement,f=localStorage.getItem("n
 export const metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Private Personal Trainer in East Devon | Nick Kelly Fitness",
+    default: "Home Personal Trainer in East Devon: Nick Comes to You | Nick Kelly Fitness",
     template: `%s | ${site.name}`,
   },
   description: site.description,

@@ -4,8 +4,8 @@ import { pageMeta } from "@/lib/seo";
 import "../book-fit.css";
 
 export const metadata = pageMeta({
-  title: "Book a Free Consultation",
-  description: "Request a free, no-obligation consultation with Nick Kelly in two quick steps. In person or online.",
+  title: "Book a Free Home Personal Training Consultation",
+  description: "Request a free, no-obligation consultation with Nick Kelly in two quick steps. Nick comes to your home, or coaches you online.",
   path: "/book",
 });
 

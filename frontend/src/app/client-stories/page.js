@@ -12,8 +12,8 @@ import { testimonials } from "@/lib/content";
 import { breadcrumbSchema, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Client Stories and Testimonials",
-  description: "What clients say about private personal training with Nick Kelly: strength, confidence, structure and a calm, private experience.",
+  title: "Home Personal Training Client Stories and Reviews",
+  description: "What clients say about home personal training with Nick Kelly: strength, confidence, structure and a calm, private experience.",
   path: "/client-stories",
 });
 

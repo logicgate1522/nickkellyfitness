@@ -77,7 +77,7 @@ export default function HeroStage({ children }) {
 
       <div className="hx-portal">
         <span className="hx-frame" aria-hidden="true" />
-        <Link href={areaPath(now.slug)} aria-label={`Personal trainer in ${now.name}`}>
+        <Link href={areaPath(now.slug)} aria-label={`Home personal trainer in ${now.name}`}>
           {shows.map((s, k) => <Image key={s.slug} src={s.photo} alt="" fill sizes="(max-width: 1100px) 60vw, 320px" loading="eager" data-on={k === i || undefined} data-was={k === (i + shows.length - 1) % shows.length || undefined} />)}
           <span className="hx-cap" key={now.slug}><small>{dist ? `About ${dist} miles from base` : "Home base"}</small><b>{now.name}</b></span>
           <span className="hx-go" aria-hidden="true"><Icon name="arrow" size={20} /></span>

@@ -21,7 +21,7 @@
 .ft-book i { color: #0b1220; animation: ft-pulse 1.8s ease-out infinite; }
 @keyframes ft-pulse { from { box-shadow: 0 0 0 0 rgba(255, 255, 255, .7); } to { box-shadow: 0 0 0 14px rgba(255, 255, 255, 0); } }
 
-.ft .logo svg path:first-child { fill: #fff; }
+.ft .logo-full { display: block; width: min(230px, 100%); height: auto; margin-bottom: .6rem; }
 .ft .logo-text strong, .ft .logo-text em { color: #fff; }
 .ft .footer-brand p { color: #a9bad0; }
 .ft .footer-tag { color: #7cc6ff; }

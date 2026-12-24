@@ -8,9 +8,17 @@ import { EnquireButton } from "./Enquiry";
 import Icon from "./Icon";
 import Logo from "./Logo";
 
+// Already on the page you clicked: glide back to the very top instead of doing nothing.
+const toTop = (e, href) => {
+  if (href !== window.location.pathname || e.metaKey || e.ctrlKey || e.shiftKey) return false;
+  e.preventDefault();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  return true;
+};
+
 const nav = [
   { href: "/", label: "Home" },
-  { href: "/private-personal-training", label: "Coaching", items: [["/private-personal-training", "Private personal training"], ["/online-personal-training", "Online coaching"], ["/packages", "Coaching programmes"]] },
+  { href: "/private-personal-training", label: "Coaching", items: [["/private-personal-training", "Home personal training"], ["/online-personal-training", "Online coaching"], ["/packages", "Coaching programmes"]] },
   { href: "/areas", label: "Areas Covered", mega: true },
   { href: "/about-nick", label: "About Nick" },
   { href: "/client-stories", label: "Stories" },
@@ -38,11 +46,26 @@ const allTowns = counties.flatMap((c) => c.towns.map((t) => ({ ...t, county: c.n
 
 // County (heading) > main town (subheading, links to its page) > the villages around it. Everything is
 // visible at once, so there is nothing to hover. A search box filters the lists.
-function AreaMenu({ onNavigate }) {
+function AreaMenu({ onNavigate, mobile = false }) {
   const [q, setQ] = useState("");
   const term = q.trim().toLowerCase();
   const hit = (t) => !term || t.name.toLowerCase().includes(term) || t.villages.some((v) => v.name.toLowerCase().includes(term));
   const shown = allTowns.filter(hit);
+  if (mobile) {
+    return (
+      <div className="am am-m">
+        {counties.map((c) => (
+          <details key={c.id} className="am-county">
+            <summary>{c.name}<small>{c.towns.length} towns</small><Icon name="chevron" size={16} /></summary>
+            <ul>
+              {c.towns.map((x) => <li key={x.slug}><Link href={areaPath(x.slug)} onClick={onNavigate}>{x.name}</Link></li>)}
+            </ul>
+            <Link className="am-all" href={`/areas/${c.id}`} onClick={onNavigate}>All of {c.name}<Icon name="arrow" size={14} /></Link>
+          </details>
+        ))}
+      </div>
+    );
+  }
   return (
     <div className="am">
       <div className="am-left">
@@ -82,7 +105,7 @@ function DesktopLinks({ pathname = "" }) {
   const blur = () => document.activeElement?.blur();
   return nav.map((item) => (
     <div className="nav-item" key={item.label}>
-      <Link href={item.href} onClick={blur} aria-current={isActive(pathname, item) ? "page" : undefined}>
+      <Link href={item.href} onClick={(e) => { toTop(e, item.href); blur(); }} aria-current={isActive(pathname, item) ? "page" : undefined}>
         {item.label}
         {(item.items || item.mega) && <Icon name="chevron" size={14} />}
       </Link>
@@ -100,10 +123,18 @@ function MobileLinks({ pathname = "", onClick }) {
   return nav.map((item, i) => item.mega ? (
     <details key={item.label} className="mm-areas" style={{ "--i": i }}>
       <summary aria-current={isActive(pathname, item) ? "page" : undefined}>{item.label}<Icon name="chevron" size={18} /></summary>
-      <AreaMenu onNavigate={onClick} />
+      <AreaMenu onNavigate={onClick} mobile />
+    </details>
+  ) : item.items ? (
+    <details key={item.label} className="mm-areas mm-sub" style={{ "--i": i }}>
+      <summary aria-current={isActive(pathname, item) ? "page" : undefined}>{item.label}<Icon name="chevron" size={18} /></summary>
+      <ul className="mm-sublist">
+        <li><Link href={item.href} onClick={onClick}>{item.label} overview</Link></li>
+        {item.items.map(([href, label]) => <li key={href}><Link href={href} onClick={onClick}>{label}</Link></li>)}
+      </ul>
     </details>
   ) : (
-    <Link key={item.label} href={item.href} onClick={onClick} style={{ "--i": i }} aria-current={isActive(pathname, item) ? "page" : undefined}>
+    <Link key={item.label} href={item.href} onClick={(e) => { toTop(e, item.href); onClick?.(e); }} style={{ "--i": i }} aria-current={isActive(pathname, item) ? "page" : undefined}>
       {item.label}
     </Link>
   ));
@@ -143,7 +174,7 @@ export default function Header() {
   return (
     <header className="header" data-scrolled={scrolled} data-open={open}>
       <div className="wrap header-inner">
-        <Link href="/" aria-label={`${site.name} home`} onClick={close}><Logo /></Link>
+        <Link href="/" aria-label={`${site.name} home`} onClick={(e) => { toTop(e, "/"); close(); }}><Logo /></Link>
         <nav className="nav-desktop" aria-label="Main">
           <Suspense fallback={<DesktopLinks />}><ActiveDesktop /></Suspense>
         </nav>
@@ -157,13 +188,8 @@ export default function Header() {
       <div id="mobile-menu" className="mobile-menu" inert={!open}>
         <nav aria-label="Mobile">
           <Suspense fallback={<MobileLinks onClick={close} />}><ActiveMobile onClick={close} /></Suspense>
-          <div className="mobile-minor">
-            {[["/private-personal-training", "Private training"], ["/online-personal-training", "Online coaching"], ["/packages", "Programmes"], ["/faqs", "FAQs"], ["/contact", "Contact"]].map(([href, label]) => (
-              <Link key={href} href={href} onClick={close}>{label}</Link>
-            ))}
-          </div>
         </nav>
-        <EnquireButton className="btn btn-primary btn-block" onClick={close}>Book a free consultation</EnquireButton>
+        <EnquireButton className="btn btn-primary btn-block mm-cta" onClick={close}>Book a Consultation <Icon name="arrow" size={18} /></EnquireButton>
       </div>
     </header>
   );

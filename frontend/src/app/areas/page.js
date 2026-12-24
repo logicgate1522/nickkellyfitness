@@ -15,8 +15,8 @@ import { places } from "@/lib/areas";
 import { breadcrumbSchema, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Areas Covered in Devon, Dorset & Somerset",
-  description: "Towns and villages within about 45 minutes of Axminster where Nick Kelly offers at-home personal training, with online coaching everywhere else.",
+  title: "Home Personal Trainer Areas: Devon, Dorset & Somerset",
+  description: "Towns and villages within about 45 minutes of Axminster where home personal trainer Nick Kelly comes to you, with online coaching everywhere else.",
   path: "/areas",
 });
 
@@ -30,7 +30,7 @@ export default function Areas() {
           <Crumbs items={[["Areas", "/areas"]]} />
           <p className="ar-kicker">Areas covered</p>
           <h1 className="hb-h1">
-            <span><span>Personal trainer</span></span> <span><span>across East Devon</span></span> <span><span><em>and beyond.</em></span></span>
+            <span><span>Home personal trainer</span></span> <span><span>across East Devon</span></span> <span><span><em>and beyond.</em></span></span>
           </h1>
           <p className="ar-lead">Around 45 minutes&apos; drive across East Devon, West Dorset and South Somerset. Further away? We train online.</p>
           <div className="ar-actions">

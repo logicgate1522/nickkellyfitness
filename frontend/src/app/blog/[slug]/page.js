@@ -81,7 +81,7 @@ export default async function Article({ params }) {
             {parts.map(({ h, id, paras, img, alt, caption, stand, quote, take, points, pair }, i) => (
               <section key={id} id={id} className="kba-part kbl-ch" data-flip={i % 2 ? "" : undefined}>
                 <figure className="kbl-fig">
-                  <Image src={img} alt={alt} fill sizes="(max-width: 1100px) 100vw, 46rem" />
+                  <Image src={img} alt={alt ?? h ?? ""} fill sizes="(max-width: 1100px) 100vw, 46rem" />
                   <span className="kbl-no" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
                   {caption && <figcaption>{caption}</figcaption>}
                 </figure>

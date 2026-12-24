@@ -86,7 +86,7 @@ export default function StepsFilm({
       </div>
 
       <div className="sf-vc">
-        <div className="sf-watch"><strong>Watch: how it works</strong><span>See how Nick brings personal training to your home</span></div>
+        <div className="sf-watch"><strong>Watch: how it works</strong><span>See how Nick brings home personal training to your home</span></div>
         <div className="sf-v">
           <video ref={v} src="/media/ad.mp4" poster="/media/ad-poster.jpg" muted loop playsInline preload="metadata" aria-label="Nick Kelly Fitness: how it works"
             onTimeUpdate={tick} onLoadedMetadata={tick} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />

@@ -11,8 +11,8 @@ import { site } from "@/lib/site";
 import SectionStack from "@/components/motion/SectionStack";
 
 export const metadata = pageMeta({
-  title: "Fitness After 40: Knowledge Hub",
-  description: "Practical guidance on strength, mobility, healthy ageing and mindset for people over 40, from Nick Kelly Fitness.",
+  title: "Blog: Fitness After 40 from a Home Personal Trainer",
+  description: "Practical guidance on strength, mobility, healthy ageing and mindset for people over 40, from Nick Kelly, a home personal trainer in Axminster, East Devon, who comes to you.",
   path: "/blog",
 });
 

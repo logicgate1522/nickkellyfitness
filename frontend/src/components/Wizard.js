@@ -132,7 +132,7 @@ export default function Wizard({ train = "", goal = "", town = "", service = "",
         <aside className="bk-side">
           <div className="bk-nick">
             <Image src="/images/nick-hero-cutout.png" alt="Nick Kelly" width={112} height={112} />
-            <p><b>Free 15-minute call</b>with Nick Kelly, private personal trainer</p>
+            <p><b>Free 15-minute call</b>with Nick Kelly, home personal trainer</p>
           </div>
           <ol>
             {stages.map(([s, sub], i) => <li key={s} data-on={i === stage} data-done={i < stage || done}><span>{i < stage || done ? <Icon name="check" size={15} /> : i + 1}</span><b>{s}<small>{sub}</small></b></li>)}
@@ -156,7 +156,7 @@ export default function Wizard({ train = "", goal = "", town = "", service = "",
             <div className="bk-step" key="what">
               <p className="bk-count">Step 1 of 3</p>
               <Heading ref={top} tabIndex={-1} className="bk-q">How would you like to train?</Heading>
-              <p className="bk-lede">Nick is a private personal trainer who <b>comes to your home or garden</b> across Axminster and East Devon, or coaches you online. Book a free 15-minute call to start.</p>
+              <p className="bk-lede">Nick is a home personal trainer who <b>comes to your home or garden</b> across Axminster and East Devon, or coaches you online. Book a free 15-minute call to start.</p>
               <div className="bk-choices" role="group" aria-label="Choose what to book">
                 {choices.map((o, i) => (
                   <button key={o.id} type="button" style={{ "--i": i }} onClick={() => { set({ service: o.id }); go(1); }}>

@@ -29,7 +29,7 @@ export default function ServiceMap({ active }) {
           const main = p.slug === "axminster" || p.slug === active;
           const left = p.slug === "dorchester";
           return (
-            <Link key={p.slug} href={areaPath(p.slug)} className="map-town" data-main={main} data-crowded={crowded.includes(p.slug) && !main} aria-label={`Personal training in ${p.name}`}>
+            <Link key={p.slug} href={areaPath(p.slug)} className="map-town" data-main={main} data-crowded={crowded.includes(p.slug) && !main} aria-label={`Home personal training in ${p.name}`}>
               <circle cx={x(p.lng)} cy={y(p.lat)} r={main ? 8 : 5} />
               <text x={x(p.lng) + (left ? -10 : 10)} y={y(p.lat) + (p.slug === "seaton" ? 14 : 4)} textAnchor={left ? "end" : "start"}>{p.name}</text>
             </Link>

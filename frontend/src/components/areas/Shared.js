@@ -33,7 +33,7 @@ export function Head({ kicker, title, children, mid, id }) {
 export function HeroActions({ town, ghost = "x-btn-outline" }) {
   return (
     <div className="ar-actions">
-      <EnquireButton className="x-btn x-btn-primary" train="home" town={town} service={`Personal training in ${town}`}>Arrange a free consultation <Icon name="arrow" size={18} /></EnquireButton>
+      <EnquireButton className="x-btn x-btn-primary" train="home" town={town} service={`Home personal training in ${town}`}>Arrange a free consultation <Icon name="arrow" size={18} /></EnquireButton>
     </div>
   );
 }
@@ -48,7 +48,7 @@ export function Book({ town, photo, position, bridge }) {
         position={position}
         name={name}
         head={<Head mid id="ar-book-h" kicker={`Training in and around ${name}`} title={<>Coaching that fits <em>your week.</em></>}>{town.angle}</Head>}
-        wizard={{ train: "home", town: name, service: `Personal training in ${name}` }}
+        wizard={{ train: "home", town: name, service: `Home personal training in ${name}` }}
       />
     </section>
   );
@@ -75,7 +75,7 @@ export function Around({ slug, name, neighbours, faqs, bridge, fx, hideNear = fa
               <li key={n.slug} data-a="up" style={{ "--i": i }}>
                 <Link href={areaPath(n.slug)}>
                   <Image src={shots[n.slug] ?? "/photos/kit-coast.jpg"} alt="" fill sizes="(max-width: 700px) 50vw, 25vw" />
-                  <span><small>About {Math.max(1, Math.round(miles(here, n)))} miles</small><b>Personal trainer {n.name}</b></span>
+                  <span><small>About {Math.max(1, Math.round(miles(here, n)))} miles</small><b>Home personal trainer {n.name}</b></span>
                   <i aria-hidden="true"><Icon name="arrow" size={18} /></i>
                 </Link>
               </li>

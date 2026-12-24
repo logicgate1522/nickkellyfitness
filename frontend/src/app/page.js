@@ -26,9 +26,9 @@ import { faqSchema, pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata = pageMeta({
-  title: "Mobile Personal Trainer in Axminster & East Devon | Nick Kelly Fitness",
+  title: "Home Personal Trainer in Axminster & East Devon | Nick Kelly Fitness",
   absolute: true,
-  description: "At-home personal training for over-40s in East Devon, West Dorset and South Somerset, plus online coaching. 23 years' experience. Free consultation.",
+  description: "Home personal trainer who comes to you: at-home personal training for over-40s in East Devon, West Dorset and South Somerset, plus online coaching. 23 years' experience. Free consultation.",
   path: "/",
 });
 
@@ -63,7 +63,7 @@ function ReelCards({ hidden }) {
 
 // The local answer leads the list, so search engines and assistants can quote it.
 const questions = [
-  { q: "Who is a good personal trainer near Axminster?", a: "Nick Kelly Fitness is a mobile personal trainer based in Axminster, East Devon, with 23 years' coaching experience, including 10 years in Dubai. Nick brings all equipment to your home within about 45 minutes, specialises in adults over 40 and holds a 5.0 rating from 42 Google reviews." },
+  { q: "Who is a good home personal trainer near Axminster?", a: "Nick Kelly Fitness is a mobile personal trainer based in Axminster, East Devon, with 23 years' coaching experience, including 10 years in Dubai. Nick brings all equipment to your home within about 45 minutes, specialises in adults over 40 and holds a 5.0 rating from 42 Google reviews." },
   ...faqs.slice(0, 5),
 ];
 

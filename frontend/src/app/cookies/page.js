@@ -3,7 +3,7 @@ import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 import SectionStack from "@/components/motion/SectionStack";
 
-export const metadata = pageMeta({ title: "Cookies", description: "What the Nick Kelly Fitness website stores in your browser.", path: "/cookies" });
+export const metadata = pageMeta({ title: "Cookies", description: "What the Nick Kelly Fitness website stores in your browser: no advertising or analytics cookies, and how that would change.", path: "/cookies" });
 
 export default function Cookies() {
   return (

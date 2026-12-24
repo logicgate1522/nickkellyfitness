@@ -23,7 +23,7 @@ export default function Why() {
           <blockquote>As I&apos;m approaching 50 myself, I know that staying fit and active becomes more important as we get older.</blockquote>
         </div>
         <p>We all get the odd ache and pain, and none of us want to lose our strength, mobility or independence as the years go by.</p>
-        <p>Personal training isn&apos;t just for younger people or those who are already in great shape. It&apos;s about looking after yourself, keeping your body moving and making sure you&apos;re able to enjoy life to the fullest.</p>
+        <p>Home personal training isn&apos;t just for younger people or those who are already in great shape. It&apos;s about looking after yourself, keeping your body moving and making sure you&apos;re able to enjoy life to the fullest.</p>
       </div>
       <ul className="ab-panels">
         {panels.map((p, i) => (

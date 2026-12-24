@@ -72,7 +72,7 @@ export const longC = {
   },
 
   "personal-trainer-east-devon-what-to-expect": {
-    standfirst: "If you have never had a personal trainer come to your home, it is natural to wonder what actually happens. Here is a calm, honest walk through a first session, from the moment before Nick arrives to the moment he leaves.",
+    standfirst: "If you have never had a home personal trainer come to your home, it is natural to wonder what actually happens. Here is a calm, honest walk through a first session, from the moment before Nick arrives to the moment he leaves.",
     faq: [
       ["Do I need to be fit to begin?", "No. Beginners are very welcome, and sessions start at a level that suits you. You do not need to be fit to start, and you do not need to buy anything."],
       ["What should I wear?", "Comfortable clothes you can move in, and supportive shoes or trainers. Nothing special is needed."],

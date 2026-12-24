@@ -24,8 +24,8 @@ async function Content({ searchParams }) {
       <section className="bf-sec ty2">
         <div className="bk ty2-card">
           <aside className="ty2-nick">
-            <Image src="/images/nick-hero-cutout.png" alt="Nick Kelly, private personal trainer" width={112} height={112} priority />
-            <p><b>Nick Kelly</b>Private personal trainer. Comes to your home or garden across Axminster &amp; East Devon, or coaches you online.</p>
+            <Image src="/images/nick-hero-cutout.png" alt="Nick Kelly, home personal trainer" width={112} height={112} priority />
+            <p><b>Nick Kelly</b>Home personal trainer. Comes to your home or garden across Axminster &amp; East Devon, or coaches you online.</p>
             <div className="ty2-facts">
               <p><b>23 years coaching</b>Since 2003, including ten in Dubai</p>
               <p><b>Built for over 40s</b>Calm, private, one-to-one</p>

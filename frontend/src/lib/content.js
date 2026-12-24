@@ -59,18 +59,18 @@ export const faqs = [
 
 export const services = {
   "home-personal-training": {
-    answer: ["Is there a personal trainer who will come to my house in East Devon?", "Yes. Nick Kelly travels to clients' homes and gardens across East Devon, West Dorset and South Somerset, bringing kettlebells, dumbbells, TRX, bands and boxing kit. Sessions last 45 minutes. You need no equipment, only room to move."],
+    answer: ["Is there a home personal trainer who will come to my house in East Devon?", "Yes. Nick Kelly travels to clients' homes and gardens across East Devon, West Dorset and South Somerset, bringing kettlebells, dumbbells, TRX, bands and boxing kit. Sessions last 45 minutes. You need no equipment, only room to move."],
     name: "At-home personal training", eyebrow: "Private · At your home", goal: "strength",
     title: "Home Personal Trainer in East Devon",
-    description: "A personal trainer who comes to your home with all equipment supplied. Private 45-minute sessions from an Axminster-based coach with 23 years' experience.",
+    description: "A home personal trainer who comes to your home with all equipment supplied. Private 45-minute sessions from an Axminster-based coach with 23 years' experience.",
     h1: "The gym comes to you.",
     lead: "Private coaching in your home, garden or chosen space, with every piece of equipment brought to your door.",
     benefits: [["No commute", "No journey, no parking, no waiting for a squat rack. The hour you save is yours."], ["No audience", "Discreet one-to-one sessions in your own space, built around you and your pace."], ["No kit to buy", "Dumbbells, kettlebells, TRX, bands, boxing and more arrive with me."]],
     body: ["Time, equipment and confidence are the reasons most people never start. Training at home removes all three.", "I arrive at a time that works for you, set up, coach a focused 45-minute session built around your body and goals, then pack down and leave. Your day carries on."],
   },
   "personal-training-over-40": {
-    name: "Personal training over 40", eyebrow: "Specialist · 40+", goal: "wellbeing",
-    title: "Personal Trainer for Over 40s",
+    name: "Home personal training over 40", eyebrow: "Specialist · 40+", goal: "wellbeing",
+    title: "Home Personal Trainer for Over 40s",
     description: "Strength, energy and confidence for men and women over 40. Private coaching at home in the South West or online, from a coach who understands this stage of life.",
     h1: "Training that respects where you are now.",
     lead: "For men and women over 40 who want to feel stronger, leaner and more like themselves again.",
@@ -78,10 +78,10 @@ export const services = {
     body: ["After 40, the answer is rarely to train like you're 25. It's to train consistently, with good technique, and progress at the right rate.", "With 23 years of coaching behind me, I know when to push, when to adapt, and when you're capable of more than you believe."],
   },
   "personal-training-over-50": {
-    answer: ["Can you recommend a personal trainer for someone over 50 in East Devon?", "Nick Kelly specialises in adults over 40 and is approaching 50 himself. He builds strength, mobility and balance at your own pace at home, in line with NHS advice to do strengthening activities on at least two days a week."],
-    name: "Personal training over 50", eyebrow: "Specialist · 50+", goal: "mobility",
-    title: "Personal Trainer for Over 50s",
-    description: "Personal training for over-50s: strength, mobility and independence, coached privately by someone approaching 50 himself. Home sessions or online.",
+    answer: ["Can you recommend a home personal trainer for someone over 50 in East Devon?", "Nick Kelly specialises in adults over 40 and is approaching 50 himself. He builds strength, mobility and balance at your own pace at home, in line with NHS advice to do strengthening activities on at least two days a week."],
+    name: "Home personal training over 50", eyebrow: "Specialist · 50+", goal: "mobility",
+    title: "Home Personal Trainer for Over 50s",
+    description: "Home personal training for over-50s: strength, mobility and independence, coached privately by someone approaching 50 himself. Home sessions or online.",
     h1: "Stay strong. Keep moving. Enjoy life.",
     lead: "Approaching 50 myself, I know why staying active matters more with every year, and how to do it sensibly.",
     benefits: [["Independence", "Get up, climb, carry and travel with ease."], ["Balance", "Steadiness is trainable, and worth training early."], ["Confidence", "Start gently, understand each movement, and build from there."]],
@@ -107,8 +107,8 @@ export const services = {
   },
   "partner-training": {
     name: "Partner training", eyebrow: "Train together", goal: "strength",
-    title: "Partner Personal Training at Home",
-    description: "Private personal training for couples or two friends, at home with all equipment supplied, across East Devon, West Dorset and South Somerset.",
+    title: "Partner Home Personal Training at Home",
+    description: "Home personal training for couples or two friends, at home with all equipment supplied, across East Devon, West Dorset and South Somerset.",
     h1: "Two people. One habit that sticks.",
     lead: "Train with your partner or a friend: shared motivation, individual coaching.",
     benefits: [["Accountability", "It's harder to skip when someone's waiting."], ["Individual levels", "Same session, different weights and progressions."], ["Time together", "A healthier date in the diary."]],
@@ -116,8 +116,8 @@ export const services = {
   },
   "small-group-training": {
     name: "Small group training", eyebrow: "Private groups of 3–4", goal: "wellbeing",
-    title: "Private Small Group Personal Training",
-    description: "Private small group personal training for three or four friends, family or colleagues, at your home or chosen space.",
+    title: "Private Small Group Home Personal Training",
+    description: "Private small group home personal training for three or four friends, family or colleagues, at your home or chosen space.",
     h1: "Your own private training group.",
     lead: "Three or four people you choose, coached properly, somewhere comfortable.",
     benefits: [["Sociable", "Encouragement built in."], ["Still personal", "Small enough to watch every rep."], ["Your venue", "A garden, a barn, a living room or a local space."]],
@@ -138,8 +138,8 @@ export const services = {
 Object.assign(services, {
   "outdoor-personal-training": {
     extra: true, name: "Outdoor training", eyebrow: "In the fresh air", goal: "wellbeing",
-    title: "Outdoor Personal Training in East Devon",
-    description: "Private outdoor personal training in your garden or a quiet local space, with all equipment brought to you across East Devon, West Dorset and South Somerset.",
+    title: "Outdoor Home Personal Training in East Devon",
+    description: "Private outdoor home personal training in your garden or a quiet local space, with all equipment brought to you across East Devon, West Dorset and South Somerset.",
     h1: "Train outside, coached privately.",
     lead: "Your garden or a quiet local spot, with every piece of kit brought to you.",
     benefits: [["Fresh air", "A change of scene that makes many people keener to turn up."], ["Your space", "Start in the garden, with no travel and no audience."], ["Weather aware", "If it turns, we move indoors and carry on."]],
@@ -147,7 +147,7 @@ Object.assign(services, {
   },
   "weight-management-support": {
     extra: true, name: "Weight management support", eyebrow: "Sustainable habits", goal: "wellbeing",
-    title: "Personal Trainer for Weight Management",
+    title: "Home Personal Trainer for Weight Management",
     description: "Strength training, habits and accountability to support sustainable weight management, coached privately at home or online. No crash diets or promises.",
     h1: "Steady habits, not crash diets.",
     lead: "Strength, activity and accountability that can support a healthier weight over time.",
@@ -201,11 +201,11 @@ export const articles = [
       ["The real goal", "It isn't about looking like anyone else. It's about keeping your choices: the walk you enjoy, the garden you look after, the holiday you want to take."],
     ],
   },
-  {"slug": "no-gym-membership-needed", "category": "Training advice", "minutes": 3, "date": "2026-12-20", "title": "Personal trainer at home or gym membership?", "description": "Cost, time, privacy and support: how training at home with a coach compares with joining a gym.", "answer": "A gym costs less each month and suits people who are confident training alone. A trainer who comes to you costs more, but includes coaching, equipment and a fixed appointment, with no travel and no audience.", "sections": [["Cost", "A membership is usually the cheaper monthly option. Coaching costs more because it is one-to-one, planned for you and brought to your door. Add any travel and joining fees to the gym figure before comparing."], ["Time", "Getting to a gym, changing and waiting for equipment all take time. At home, a 45-minute session takes 45 minutes."], ["Confidence and privacy", "Some people enjoy a busy gym. Others never go because of it. At home there is nobody watching and someone showing you what to do."], ["Which suits you?", "If you train regularly and know what you're doing, a gym may be all you need. If you keep stopping, or want to learn good technique, coaching is worth considering. Some people do both."]]},
+  {"slug": "no-gym-membership-needed", "category": "Training advice", "minutes": 3, "date": "2026-12-20", "title": "Home personal trainer at home or gym membership?", "description": "Cost, time, privacy and support: how training at home with a coach compares with joining a gym.", "answer": "A gym costs less each month and suits people who are confident training alone. A trainer who comes to you costs more, but includes coaching, equipment and a fixed appointment, with no travel and no audience.", "sections": [["Cost", "A membership is usually the cheaper monthly option. Coaching costs more because it is one-to-one, planned for you and brought to your door. Add any travel and joining fees to the gym figure before comparing."], ["Time", "Getting to a gym, changing and waiting for equipment all take time. At home, a 45-minute session takes 45 minutes."], ["Confidence and privacy", "Some people enjoy a busy gym. Others never go because of it. At home there is nobody watching and someone showing you what to do."], ["Which suits you?", "If you train regularly and know what you're doing, a gym may be all you need. If you keep stopping, or want to learn good technique, coaching is worth considering. Some people do both."]]},
   {
     slug: "how-to-choose-a-personal-trainer", category: "Choosing a coach", minutes: 4,
-    title: "How to choose a personal trainer: questions to ask before you book", seoTitle: "How to choose a personal trainer",
-    description: "Experience, fit, safety and clarity: what to ask any personal trainer before you commit.",
+    title: "How to choose a home personal trainer: questions to ask before you book", seoTitle: "How to choose a home personal trainer",
+    description: "Experience, fit, safety and clarity: what to ask any home personal trainer before you commit.",
     sections: [
       ["Who do they usually coach?", "A trainer who mostly prepares 25-year-olds for physique goals may not be the right fit for a 55-year-old who wants to move well. Ask."],
       ["How do they adapt?", "Good coaching changes with your sleep, stress, joints and history. Ask what happens when something hurts or a week goes wrong."],
@@ -282,7 +282,7 @@ export const articles = [
   {
     slug: "from-scotland-to-dubai-to-devon", category: "Nick's story", minutes: 3, date: "2026-12-14",
     title: "From Scotland to Dubai to Devon: Nick Kelly's coaching story",
-    description: "Twenty-three years of coaching, a decade with private clients in Dubai, and why Nick now brings personal training to people's homes in East Devon.",
+    description: "Twenty-three years of coaching, a decade with private clients in Dubai, and why Nick now brings home personal training to people's homes in East Devon.",
     sections: [
       ["It began in 2003", "Nick started coaching in Scotland, learning how different people train and what each of them needs."],
       ["Ten years in Dubai", "A decade with private clients, where discretion, high standards and personal attention were expected, shaped how he coaches today."],

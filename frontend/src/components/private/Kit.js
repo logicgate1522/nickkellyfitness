@@ -8,7 +8,7 @@ const photos = [
   ["/photos/client-window.jpg", "50% 45%"],
   ["/photos/kit-coast.jpg", "35% 50%"],
   ["/photos/partner-medball.jpg", "60% 40%"],
-  ["/photos/kit-coast.jpg", "55% 30%"],
+  ["/photos/coast-rack.jpg", "55% 30%"],
   ["/images/card-private.jpg", "35% 50%"],
 ];
 

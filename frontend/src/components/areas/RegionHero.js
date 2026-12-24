@@ -120,7 +120,7 @@ export default function RegionHero({ region, towns, villages, base, baseIsTown }
               </g>
             )}
             {nodes.map((n, k) => (
-              <Link key={n.slug} href={areaPath(n.slug)} className="rgh-node" data-lit={lit === n.slug} aria-label={`Personal trainer ${n.name}`}
+              <Link key={n.slug} href={areaPath(n.slug)} className="rgh-node" data-lit={lit === n.slug} aria-label={`Home personal trainer ${n.name}`}
                 onMouseEnter={() => setHover(n.slug)} onMouseLeave={() => setHover("")} onFocus={() => setHover(n.slug)} onBlur={() => setHover("")}>
                 <g transform={`translate(${n.x.toFixed(1)} ${n.y.toFixed(1)})`} style={{ "--k": k }}>
                   <circle r="30" className="rgh-hit" />

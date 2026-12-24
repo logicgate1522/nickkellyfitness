@@ -11,7 +11,7 @@ export const site = {
   email: "info@nickkellyfitness.com",
   google: { url: "https://www.google.com/maps?cid=2620445676163143119", rating: "5.0", count: 42 },
   description:
-    "Private at-home personal training for over-40s across East Devon, West Dorset and South Somerset, plus online coaching. 23 years' experience, including 10 in Dubai.",
+    "Home personal training for over-40s: Nick comes to you across East Devon, West Dorset and South Somerset, plus online coaching. 23 years' experience, including 10 in Dubai.",
 };
 
 export const primaryNav = [

@@ -27,7 +27,7 @@ export default function TownPage({ place, faqs, crumbs }) {
           <div>
             <Crumbs items={crumbs} />
             <p className="ar-kicker">{region?.name ?? "Devon"} · Mobile personal training</p>
-            <h1 className="vl-h1">Personal trainer in <em>{name}.</em></h1>
+            <h1 className="vl-h1">Home personal trainer in <em>{name}.</em></h1>
             <p className="ar-lead">{town.angle}</p>
             <HeroActions town={name} />
             <ul className="vl-facts">

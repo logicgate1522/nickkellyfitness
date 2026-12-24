@@ -12,9 +12,9 @@ import { faqs } from "@/lib/content";
 import { breadcrumbSchema, pageMeta, serviceSchema } from "@/lib/seo";
 
 
-const description = "Awaken 30, Evolve 60 and Transform 90: structured coaching programmes for over-40s, in person or online. Talk to Nick about which fits you.";
+const description = "Awaken 30, Evolve 60 and Transform 90: structured home personal training programmes for over-40s, where Nick comes to you, or online. Talk to Nick about which fits you.";
 
-export const metadata = pageMeta({ title: "Personal Training Programmes", description, path: "/packages" });
+export const metadata = pageMeta({ title: "Home Personal Training Programmes", description, path: "/packages" });
 
 const questions = [faqs[0], faqs[7], faqs[4], faqs[8]];
 
@@ -29,7 +29,7 @@ export default function ProgrammesPage() {
           <div>
             <nav className="pg-crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link> / <span aria-current="page">Programmes</span></nav>
             <p className="pg-kicker">Coaching programmes · 30 · 60 · 90 days</p>
-            <h1>Personal training <em>programmes.</em></h1>
+            <h1>Home personal training <em>programmes.</em></h1>
             <p className="pg-lead">Three programmes, one principle: a clear plan, honest accountability and progress that lasts.</p>
             <div className="pg-actions">
               <EnquireButton className="pg-btn">Discuss the right programme <Icon name="arrow" size={18} /></EnquireButton>

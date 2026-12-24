@@ -11,8 +11,8 @@ import { pageMeta, personSchema } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata = pageMeta({
-  title: "About Nick Kelly, Personal Trainer",
-  description: "Meet Nick Kelly: private personal trainer since 2003, ten years in Dubai, now coaching over-40s from Axminster and online.",
+  title: "About Nick Kelly, Home Personal Trainer",
+  description: "Meet Nick Kelly, a home personal trainer since 2003 who comes to your door. Ten years in Dubai, now coaching over-40s at home in Axminster and East Devon, and online.",
   path: "/about-nick",
 });
 
@@ -24,7 +24,7 @@ export default function About() {
       <Film>
         <nav className="ab-crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link> / <span aria-current="page">About Nick</span></nav>
         <p className="ab-kicker">About Nick · 23 years coaching</p>
-        <h1><span>Nick Kelly: 23 years</span> <em>of personal training.</em></h1>
+        <h1><span>Nick Kelly: 23 years</span> <em>of home personal training.</em></h1>
       </Film>
 
       <Intro />

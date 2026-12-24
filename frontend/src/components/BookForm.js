@@ -14,7 +14,7 @@ const times = ["Mornings", "Afternoons", "Evenings", "Weekends", "Any time"];
 const does = [
   ["Comes to you", "Nick brings every piece of kit to your home or garden in East Devon."],
   ["23 years of coaching", "Since 2003, including ten years in Dubai."],
-  ["Built for over-40s", "Calm, private, personal training that fits your life."],
+  ["Built for over-40s", "Calm, private, home personal training that fits your life."],
 ];
 const isEmail = (v) => v.includes("@");
 
@@ -56,7 +56,7 @@ export default function BookForm({ train = "", service = "" }) {
   return (
     <div className="bf">
       <aside className="bf-nick">
-        <div className="bf-photo"><Image src="/images/nick-hero-cutout.png" alt="Nick Kelly, private personal trainer" fill sizes="(min-width: 900px) 36vw, 90vw" priority /></div>
+        <div className="bf-photo"><Image src="/images/nick-hero-cutout.png" alt="Nick Kelly, home personal trainer" fill sizes="(min-width: 900px) 36vw, 90vw" priority /></div>
         <div className="bf-says">
           <p className="bf-kicker">Free 15-minute consultation</p>
           <h1>Meet Nick.</h1>

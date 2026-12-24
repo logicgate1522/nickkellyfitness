@@ -6,16 +6,16 @@ import Sequence from "../motion/Sequence";
 import QuickBook from "./QuickBook";
 
 
-const lines = ["Private personal", "trainer who", "comes to you."];
+const lines = ["Home personal", "trainer who", "comes to you."];
 const assure = ["All equipment supplied", "Home or online", "No contracts"];
 
-// One idea, instantly clear: a personal trainer who comes to you in East Devon. Nick is the picture;
+// One idea, instantly clear: a home personal trainer who comes to you in East Devon. Nick is the picture;
 // the kettlebell clip, the years chip and the booking card each sit in their own space around him.
 export default function Hero() {
   return (
     <HeroFx className="nh">
       <div className="nh-media">
-        <Image className="nh-photo" src="/images/nick-hero-cutout.png" alt="Nick Kelly, private personal trainer, in his training space" fill priority quality={80} sizes="100vw" />
+        <Image className="nh-photo" src="/images/nick-hero-cutout.png" alt="Nick Kelly, home personal trainer, in his training space" fill priority quality={80} sizes="100vw" />
         <figure className="nh-kb">
           <Sequence name="kb" count={60} ratio={1.1397} from={1} to={11} fps={9} label="Nick Kelly performing a kettlebell press" />
           <figcaption className="nh-tag">Kettlebell press</figcaption>

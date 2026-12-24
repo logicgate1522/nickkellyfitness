@@ -7,9 +7,9 @@ import { pageMeta } from "@/lib/seo";
 const description = "The equipment Nick brings to every at-home session: dumbbells, kettlebells, TRX, resistance bands, slam balls, boxing kit and more. No gym needed.";
 import SectionStack from "@/components/motion/SectionStack";
 
-export const metadata = pageMeta({ title: "Equipment Brought to Your Home", description, path: "/equipment" });
+export const metadata = pageMeta({ title: "Home Personal Training Equipment Brought to You", description, path: "/equipment" });
 
-const photos = ["detail-kettlebell", "client-mobility", "coast-bands", "kit-garden", "kit-coast", "kit-coast"];
+const photos = ["detail-kettlebell", "client-mobility", "coast-bands", "kit-garden", "coast-rack", "kit-coast"];
 
 export default function Equipment() {
   return (

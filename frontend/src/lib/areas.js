@@ -21,7 +21,7 @@ export const regions = {
   },
   "south-somerset": {
     name: "South Somerset",
-    intro: "Private personal training for Chard, Crewkerne, Ilminster, Yeovil, the surrounding villages and on towards Taunton and Wellington.",
+    intro: "Home personal training for Chard, Crewkerne, Ilminster, Yeovil, the surrounding villages and on towards Taunton and Wellington.",
     detail: "Whether you're in a market town or a hamstone village, you get the same experienced one-to-one coaching, with no commute and no crowded gym floor.",
   },
 };

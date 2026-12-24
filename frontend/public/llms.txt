@@ -1,9 +1,9 @@
 # Nick Kelly Fitness
 
-> Nick Kelly is a mobile private personal trainer based in Axminster, East Devon. He brings all equipment to clients' homes within about 45 minutes, specialises in adults over 40, and has 23 years of coaching experience including 10 years in Dubai. Online coaching is available UK-wide.
+> Nick Kelly is a mobile home personal trainer based in Axminster, East Devon. He brings all equipment to clients' homes within about 45 minutes, specialises in adults over 40, and has 23 years of coaching experience including 10 years in Dubai. Online coaching is available UK-wide.
 
 ## Pages
-- [Private personal training](https://nickkellyfitness.com/private-personal-training): one-to-one, partner and small group coaching at home
+- [Home personal training](https://nickkellyfitness.com/private-personal-training): one-to-one, partner and small group coaching at home
 - [Online personal training](https://nickkellyfitness.com/online-personal-training): coaching wherever you are
 - [Programmes](https://nickkellyfitness.com/packages): 30, 60 and 90 day programmes
 - [About Nick](https://nickkellyfitness.com/about-nick): experience and background

@@ -4,7 +4,7 @@ import { regions, towns, areaPath } from "@/lib/areas";
 import { primaryNav, site } from "@/lib/site";
 import { EnquireButton } from "./Enquiry";
 import Icon from "./Icon";
-import Logo from "./Logo";
+import { FullLogo } from "./Logo";
 
 async function Year() {
   "use cache";
@@ -24,9 +24,8 @@ export default function Footer() {
         </div>
         <div className="footer-top">
           <div className="footer-brand">
-            <Logo />
-            <p className="footer-tag">{site.tagline}</p>
-            <p>Private personal training from Axminster, and online coaching wherever you are.</p>
+            <FullLogo dark width={230} />
+            <p>Home personal training from Axminster, and online coaching wherever you are.</p>
           </div>
           <nav aria-label="Coaching">
             <h2>Coaching</h2>

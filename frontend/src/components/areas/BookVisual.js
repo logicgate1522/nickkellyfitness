@@ -1,8 +1,9 @@
 "use client";
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Icon from "../Icon";
-import Wizard from "../Wizard";
+import Link from "next/link";
+import { feelings } from "@/lib/studio";
 
 const IDLE = { key: "idle", title: "Your week, built around you", tag: "Pick a goal and watch it take shape", bars: [60, 16, 60, 16, 60, 28, 10], lines: [["Mon", "Strength", 60], ["Wed", "Balance and mobility", 60], ["Fri", "Full body", 60]] };
 const PLANS = {
@@ -19,8 +20,8 @@ const STEPS = ["Where", "Goal", "You"];
 export default function BookVisual({ head, photo, position, name, wizard }) {
   const root = useRef(null);
   const [on, setOn] = useState(false);
-  const [step, setStep] = useState(0);
-  const [picked, setPicked] = useState("");
+  const step = 0;
+  const picked = "";
   const [peek, setPeek] = useState("");
 
   useEffect(() => {
@@ -28,8 +29,6 @@ export default function BookVisual({ head, photo, position, name, wizard }) {
     io.observe(root.current);
     return () => io.disconnect();
   }, []);
-  const progress = useCallback(({ step: s, feeling }) => { setStep(s); setPicked(feeling); }, []);
-  const preview = useCallback((id) => setPeek(id), []);
 
   const plan = PLANS[peek] || PLANS[picked] || IDLE;
   const done = step === 3;
@@ -62,8 +61,20 @@ export default function BookVisual({ head, photo, position, name, wizard }) {
           </div>
         </div>
 
-        <div className="bs-form ar-wizard" data-a="up">
-          <Wizard {...wizard} onProgress={progress} onPreview={preview} />
+        <div className="bs-form ar-wizard bs-goals" data-a="up">
+          <h3>What&apos;s your main goal?</h3>
+          <p>Choose one and Nick&apos;s booking page opens with it ready.</p>
+          <ul>
+            {feelings.map((f) => (
+              <li key={f.id}>
+                <Link
+                  href={`/book?${new URLSearchParams({ train: wizard.train, service: wizard.service, feeling: f.id })}`}
+                  onMouseEnter={() => setPeek(f.id)} onMouseLeave={() => setPeek("")} onFocus={() => setPeek(f.id)} onBlur={() => setPeek("")}
+                >{f.label}<Icon name="arrow" size={16} /></Link>
+              </li>
+            ))}
+          </ul>
+          <Link className="x-btn x-btn-primary bs-go" href={`/book?${new URLSearchParams({ train: wizard.train, service: wizard.service })}`}>Book my free call <Icon name="arrow" size={18} /></Link>
         </div>
       </div>
     </div>

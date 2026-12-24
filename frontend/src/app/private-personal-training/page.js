@@ -17,9 +17,9 @@ import { equipment, faqs, services } from "@/lib/content";
 import { breadcrumbSchema, faqSchema, pageMeta, serviceSchema } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-const description = "Private personal training at your home across East Devon, West Dorset and South Somerset. All equipment supplied by a coach with 23 years' experience.";
+const description = "Home personal training at your home across East Devon, West Dorset and South Somerset. All equipment supplied by a coach with 23 years' experience.";
 
-export const metadata = pageMeta({ title: "Private Personal Training in East Devon", description, path: "/private-personal-training" });
+export const metadata = pageMeta({ title: "Home Personal Training in East Devon", description, path: "/private-personal-training" });
 
 const headline = ["Private", "personal", "training", "at", "your", "home."];
 
@@ -45,7 +45,7 @@ export default function PrivateTraining() {
   return (
     <PtFx>
       <JsonLd data={breadcrumbSchema([["Private training", "/private-personal-training"]])} />
-      <JsonLd data={serviceSchema("Private personal training", description, "/private-personal-training")} />
+      <JsonLd data={serviceSchema("Home personal training", description, "/private-personal-training")} />
       <JsonLd data={faqSchema(faqs.slice(1, 7))} />
 
       <div className="pt-first">
@@ -54,7 +54,7 @@ export default function PrivateTraining() {
           <div className="wrap pt-hero-grid">
             <div>
               <nav className="pt-crumbs" aria-label="Breadcrumb"><ol><li><Link href="/">Home</Link></li><li><span aria-current="page">Private training</span></li></ol></nav>
-              <p className="pt-kicker">Private personal training</p>
+              <p className="pt-kicker">Home personal training</p>
               <h1>{headline.map((w, i) => <span key={i} style={{ "--i": i }}>{w} </span>)}</h1>
               <p className="pt-lead">Experienced, personalised coaching for the over-40s, delivered in the privacy of your own home with all equipment provided.</p>
               <div className="pt-actions">

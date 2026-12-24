@@ -186,3 +186,19 @@ body:has(.bf-sec) .footer, body:has(.bf-sec) .mobile-bar { display: none; }
   .ty2-main .ty-tick { width: 44px; height: 44px; }
   .ty2-main .ty-actions .x-btn { min-height: 44px; }
 }
+
+/* Step 2: goal cards match step 1 (white, blue edge); the chosen one is solid blue with white text */
+.bf-sec .bk .bk-goals { gap: clamp(.7rem, 2vh, 1.1rem); grid-auto-rows: 1fr; }
+.bf-sec .bk .bk-goals button { position: relative; align-content: center; padding: 1rem 1.1rem 1rem 1.4rem; border: 1.5px solid #cfe2f8; border-radius: 18px; background: #fff; box-shadow: 0 10px 22px -18px rgba(6, 83, 168, .6); }
+.bf-sec .bk .bk-goals button::before { content: ""; position: absolute; left: 0; top: 14%; bottom: 14%; width: 5px; border-radius: 0 5px 5px 0; background: linear-gradient(180deg, #008cf0, #0653a8); }
+.bf-sec .bk .bk-goals button > span:empty, .bf-sec .bk .bk-goals button > span { display: none; }
+.bf-sec .bk .bk-goals b { font-size: 1.05rem; color: #0b1b34; }
+.bf-sec .bk .bk-goals small { color: #52627a; }
+.bf-sec .bk .bk-goals button:hover, .bf-sec .bk .bk-goals button:focus-visible { background: #f3f9ff; border-color: #008cf0; }
+.bf-sec .bk .bk-goals button:hover b, .bf-sec .bk .bk-goals button:focus-visible b { color: #0b1b34; }
+.bf-sec .bk .bk-goals button[aria-pressed="true"] { background: linear-gradient(150deg, #0b7be6, #0653a8); border-color: #0653a8; }
+.bf-sec .bk .bk-goals button[aria-pressed="true"]::before { background: #c6f547; }
+.bf-sec .bk .bk-goals button[aria-pressed="true"] b { color: #fff; }
+.bf-sec .bk .bk-goals button[aria-pressed="true"] small { color: #dbeaff; }
+.bf-sec .bk-step:has(.bk-goals) { justify-content: space-between; }
+.bf-sec .bk-call { margin-top: 0; }
