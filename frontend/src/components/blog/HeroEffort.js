@@ -1,7 +1,7 @@
 import Lifter from "@/components/private/Lifter";
 
 // Hero animation for /blog: effort. A lifter squats and presses, a heartbeat line runs underneath.
-export default function Work() {
+export default function HeroEffort() {
   return (
     <div className="kw" aria-hidden="true">
       <p className="kw-top"><b>Hard work</b><span><i />Strong</span></p>

@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 // Three of the newest articles as photo cards, for the /blog hero.
-export default function Pics({ items }) {
+export default function HeroArticleCards({ items }) {
   return (
     <ul className="kp">
       {items.map((a, n) => (

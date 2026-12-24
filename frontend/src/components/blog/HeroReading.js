@@ -10,7 +10,7 @@ const skills = [
 ];
 const lines = [86, 100, 82, 96, 70, 58];
 
-export default function Learn({ img }) {
+export default function HeroReading({ img }) {
   return (
     <div className="kh" aria-hidden="true">
       <div className="kh-page">

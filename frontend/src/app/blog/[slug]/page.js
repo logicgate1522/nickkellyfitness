@@ -8,7 +8,7 @@ import Rail from "@/components/blog/Rail";
 import CtaAside from "@/components/blog/CtaAside";
 import { blogPhoto } from "@/lib/blogPhotos";
 import { articles } from "@/lib/content";
-import { longform } from "@/lib/articleLong";
+import { longform } from "@/lib/longform";
 import { breadcrumbSchema, pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 

@@ -1,6 +1,6 @@
 import Link from "next/link";
-import Work from "@/components/blog/Work";
-import Pics from "@/components/blog/Pics";
+import HeroEffort from "@/components/blog/HeroEffort";
+import HeroArticleCards from "@/components/blog/HeroArticleCards";
 import "../blog-hero.css";
 import Library from "@/components/blog/Library";
 import { EnquireButton } from "@/components/Enquiry";
@@ -40,8 +40,8 @@ export default function Blog() {
             </div>
             <p className="kb-facts"><b>{byDate.length}</b> articles <i aria-hidden="true">•</i> <b>3–4</b> minutes each</p>
           </div>
-          <Work />
-          <Pics items={byDate.slice(0, 3)} />
+          <HeroEffort />
+          <HeroArticleCards items={byDate.slice(0, 3)} />
         </div>
       </section>
 

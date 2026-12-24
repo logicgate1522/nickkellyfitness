@@ -1,7 +1,7 @@
-import { longA } from "./articleLongA";
-import { longB } from "./articleLongB";
-import { longC } from "./articleLongC";
-import { longD } from "./articleLongD";
+import { longA } from "./partA";
+import { longB } from "./partB";
+import { longC } from "./partC";
+import { longD } from "./partD";
 
 // Long-form chapters for the articles, keyed by slug. Each chapter has its own picture, body copy, a pull quote and a takeaway.
 // Articles without an entry here fall back to their short sections (see app/blog/[slug]/page.js).
