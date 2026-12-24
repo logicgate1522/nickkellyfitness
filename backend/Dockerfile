@@ -12,7 +12,7 @@ COPY . .
 # Placeholder values exist only for this command; they are not stored in the image.
 RUN \
     DJANGO_SECRET_KEY=build LEAD_API_TOKEN=build POSTGRES_HOST=x POSTGRES_DB=x POSTGRES_USER=x POSTGRES_PASSWORD=x python manage.py collectstatic --noinput \
- && useradd --system --uid 10001 app
+ && useradd --system --create-home --uid 10001 app
 USER app
 EXPOSE 8000
 HEALTHCHECK --interval=15s --timeout=5s --start-period=20s --retries=5 \
