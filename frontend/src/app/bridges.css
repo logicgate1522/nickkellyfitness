@@ -58,7 +58,7 @@
 .br-screen { position: relative; aspect-ratio: 616 / 330; overflow: hidden; border: 8px solid #101d31; border-radius: 26px; box-shadow: 0 50px 70px -30px #000; animation: br-hover 4s ease-in-out infinite alternate; }
 .br-screen img { object-fit: cover; }
 @keyframes br-hover { to { translate: 0 -12px; } }
-.br-live { position: absolute; left: .8rem; top: .8rem; display: flex; align-items: center; gap: .45rem; padding: .25rem .8rem; border-radius: 99px; background: rgba(7, 16, 27, .8); font-size: .72rem; font-weight: 700; }
+.br-live { position: absolute; left: .8rem; top: .8rem; display: flex; align-items: center; gap: .45rem; padding: .25rem .8rem; border-radius: 99px; background: rgba(7, 16, 27, .8); font-size: .85rem; font-weight: 700; }
 .br-live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--cta-solid); animation: blink 1.2s infinite; }
 .br-eq { position: absolute; right: .9rem; bottom: .8rem; display: flex; align-items: flex-end; gap: 4px; height: 30px; }
 .br-eq i { width: 5px; height: 100%; border-radius: 3px; background: #fff; transform-origin: bottom; animation: br-eq .8s ease-in-out calc(var(--i) * -.23s) infinite alternate; }

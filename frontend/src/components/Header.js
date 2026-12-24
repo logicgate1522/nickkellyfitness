@@ -14,7 +14,7 @@ const nav = [
   { href: "/areas", label: "Areas Covered", mega: true },
   { href: "/about-nick", label: "About Nick" },
   { href: "/client-stories", label: "Stories" },
-  { href: "/blog", label: "Resources" },
+  { href: "/blog", label: "Blog" },
 ];
 
 const isActive = (pathname, item) =>
@@ -84,7 +84,7 @@ function DesktopLinks({ pathname = "" }) {
     <div className="nav-item" key={item.label}>
       <Link href={item.href} onClick={blur} aria-current={isActive(pathname, item) ? "page" : undefined}>
         {item.label}
-        {item.items && <Icon name="chevron" size={14} />}
+        {(item.items || item.mega) && <Icon name="chevron" size={14} />}
       </Link>
       {item.mega && <div className="nav-drop nav-mega"><AreaMenu onNavigate={blur} /></div>}
       {item.items && (

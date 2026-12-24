@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Film from "@/components/about/Film";
+import Intro from "@/components/about/Intro";
 import Path from "@/components/about/Path";
 import Standard from "@/components/about/Standard";
 import Why from "@/components/about/Why";
@@ -26,12 +27,14 @@ export default function About() {
         <h1><span>Nick Kelly: 23 years</span> <em>of personal training.</em></h1>
       </Film>
 
+      <Intro />
+
       <Path />
 
       <Why />
 
       <Standard />
-      <SectionStack root=".ab" smallOnly settle round />
+      <SectionStack root=".ab" settle round />
     </div>
   );
 }

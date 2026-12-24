@@ -14,6 +14,8 @@ import { site } from "@/lib/site";
 
 // Every article is built in advance. This route reads its address without a loading fallback on purpose:
 // a fallback would answer a mistyped address with "200 OK" before it could say "404 Not Found".
+import SectionStack from "@/components/motion/SectionStack";
+
 export const instant = false;
 
 export function generateStaticParams() {
@@ -36,7 +38,7 @@ export default async function Article({ params }) {
   const related = [...others.filter((x) => x.category === a.category), ...others.filter((x) => x.category !== a.category)].slice(0, 3);
 
   const long = longform[slug];
-  const pool = ["/photos/coast-bands.jpg", "/photos/kit-garden.jpg", "/photos/client-mobility.jpg", "/photos/kit-coast.jpg", "/photos/partner-plank.jpg", "/photos/client-garden-floor.jpg", "/photos/nick-courtyard.jpg", "/photos/client-overhead.jpg", "/photos/coast-press.jpg", "/photos/nick-medball.jpg", "/photos/client-window.jpg", "/photos/group-lunges.jpg", "/photos/client-bosu.jpg", "/photos/coast-rack.jpg", "/photos/nick-suspension-client.jpg", "/photos/client-pushup-home.jpg"];
+  const pool = ["/photos/coast-bands.jpg", "/photos/kit-garden.jpg", "/photos/client-mobility.jpg", "/photos/kit-coast.jpg", "/photos/partner-plank.jpg", "/photos/client-garden-floor.jpg", "/photos/client-overhead.jpg", "/photos/coast-press.jpg", "/photos/kit-garden.jpg", "/photos/client-window.jpg", "/photos/group-lunges.jpg", "/photos/client-bosu.jpg", "/photos/coast-rack.jpg", "/photos/client-pushup-home.jpg"];
   const off = [...slug].reduce((n, ch) => n + ch.charCodeAt(0), 0) % pool.length;
   const pick = (k) => pool[(off + k) % pool.length];
   const parts = long
@@ -47,12 +49,12 @@ export default async function Article({ params }) {
   return (
     <div className="kb">
       <JsonLd data={{ "@context": "https://schema.org", "@type": "Article", headline: a.title, description: a.description, url: `${site.url}/blog/${slug}`, mainEntityOfPage: `${site.url}/blog/${slug}`, image: `${site.url}/images/nick-real.jpg`, datePublished: a.date, dateModified: a.date, articleSection: a.category, author: { "@type": "Person", name: "Nick Kelly", url: `${site.url}/about-nick` }, publisher: { "@id": `${site.url}/#business` } }} />
-      <JsonLd data={breadcrumbSchema([["Knowledge hub", "/blog"], [a.title, `/blog/${slug}`]])} />
+      <JsonLd data={breadcrumbSchema([["Blog", "/blog"], [a.title, `/blog/${slug}`]])} />
 
       <header className="kba-hero">
         <div className="kba-photo"><Image src={blogPhoto(slug)} alt="" fill loading="eager" fetchPriority="high" sizes="100vw" /></div>
         <div className="wrap">
-          <nav className="kb-crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link> / <Link href="/blog">Knowledge hub</Link></nav>
+          <nav className="kb-crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link> / <Link href="/blog">Blog</Link></nav>
           <p className="kba-meta"><b>{a.category}</b>{a.minutes} min read</p>
           <h1>{a.title}</h1>
           <p className="kb-lead">{a.description}</p>
@@ -166,6 +168,7 @@ export default async function Article({ params }) {
         </div>
       </section>
       <FinalCta />
+      <SectionStack root=".kb" settle round flow />
     </div>
   );
 }

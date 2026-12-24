@@ -11,7 +11,6 @@ export default function MobileBar() {
   return (
     <aside className="mobile-bar" aria-label="Contact Nick">
       <EnquireButton className="btn btn-call" train={online ? "online" : undefined}>Book free consultation</EnquireButton>
-      <a className="btn btn-ghost" href={site.phoneHref} aria-label={`Call ${site.phoneDisplay}`}><Icon name="phone" size={18} /> Call</a>
     </aside>
   );
 }

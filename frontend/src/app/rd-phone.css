@@ -20,5 +20,5 @@
   .home.is-fitted .rd-thumb { width: 46px; height: 46px; border-radius: 10px; }
   .home.is-fitted .rd-list a { grid-template-columns: 46px minmax(0, 1fr) auto; }
   .home.is-fitted .rd-list h3 { font-size: .9rem; line-height: 1.22; }
-  .home.is-fitted .rd-list small { font-size: .7rem; }
+  .home.is-fitted .rd-list small { font-size: .85rem; }
 }

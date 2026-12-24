@@ -12,7 +12,7 @@ import { JsonLd } from "@/components/sections";
 import { breadcrumbSchema, faqSchema, pageMeta, serviceSchema } from "@/lib/seo";
 
 
-const description = "Online personal training for over-40s with Nick Kelly: live one-to-one sessions, personalised programmes and weekly check-ins, wherever you are.";
+const description = "Online personal training for over-40s with Nick Kelly: a free consultation, a personalised plan and regular check-ins, wherever you are.";
 
 export const metadata = pageMeta({ title: "Online Personal Trainer for Over 40s", description, path: "/online-personal-training" });
 
@@ -71,7 +71,7 @@ export default function Online() {
           <Ask items={faqs} />
         </div>
       </section>
-      <SectionStack root=".on" smallOnly settle round />
+      <SectionStack root=".on" settle round />
     </div>
   );
 }

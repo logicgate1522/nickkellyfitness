@@ -5,14 +5,14 @@
   .home.is-fitted .jn { margin-top: 0; }
   .home.is-fitted .sc-map .ex { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "a" "map" "b"; grid-template-rows: auto minmax(0, 1fr) auto; height: 100%; min-height: 0; background: #fff; }
   .home.is-fitted .sc-map .ex-a { padding: clamp(14px, 2.4svh, 24px) clamp(20px, 5vw, 36px) 0; background: none; }
-  .home.is-fitted .sc-map .ex-kicker { display: inline-block; margin-bottom: .55rem; padding: .22rem .6rem; border-radius: 4px; background: #0b7de0; color: #fff; font-size: .72rem; letter-spacing: .1em; }
+  .home.is-fitted .sc-map .ex-kicker { display: inline-block; margin-bottom: .55rem; padding: .22rem .6rem; border-radius: 4px; background: #0b7de0; color: #fff; font-size: .85rem; letter-spacing: .1em; }
   .home.is-fitted .sc-map .ex h2 { font-size: clamp(1.95rem, 8.4vw, 2.7rem); line-height: 1.1; }
   .home.is-fitted .sc-map .ex h2 br, .home.is-fitted .sc-map .ex-sub { display: none; }
   .home.is-fitted .sc-map .ex-search { margin-top: .7rem; }
   .home.is-fitted .sc-map .ex-field { min-height: 50px; }
   .home.is-fitted .sc-map .ex-field input { font-size: 1rem; }
   .home.is-fitted .sc-map .rr-stops b { font-size: 1.3rem; }
-  .home.is-fitted .sc-map .rr-stops span { font-size: .74rem; }
+  .home.is-fitted .sc-map .rr-stops span { font-size: .85rem; }
   .home.is-fitted .sc-map .rr { display: block; width: auto; margin: .6rem calc(-1 * clamp(20px, 5vw, 36px)) 0; }
 
   .home.is-fitted .sc-map .ex-map { grid-area: map; margin: .7rem clamp(20px, 5vw, 36px) 0; height: auto !important; min-height: 110px !important; aspect-ratio: auto !important; border-radius: 14px; }
@@ -41,7 +41,7 @@
   .home.is-fitted .sc-map .ex-field { min-height: 52px; }
   .home.is-fitted .sc-map .rr { width: 74%; margin-inline: auto; }
   .home.is-fitted .sc-map .rr-stops b { font-size: 1.35rem; }
-  .home.is-fitted .sc-map .rr-stops span { font-size: .78rem; }
+  .home.is-fitted .sc-map .rr-stops span { font-size: .85rem; }
 }
 @media (max-width: 599px) and (max-height: 700px) {
   .home.is-fitted .sc-map .ex-kicker { display: none; }

@@ -19,14 +19,6 @@ const shows = [
 ].map(([slug, name, line, photo]) => ({ slug, name, line, photo, place: find(slug) }));
 
 // What arrives with every session: each takes a turn in the dial.
-const kit = [
-  ["Kettlebells", "", <g key="kettlebell"><path d="M-7-7c-6-14 20-14 14 0" /><circle cy="4" r="12" /></g>],
-  ["Dumbbells", "", <path key="dumbbell" d="M-10 0h20M-13-9v18M-18-5v10M13-9v18M18-5v10" />],
-  ["Exercise mats", "", <g key="mat"><rect x="-17" y="-9" width="30" height="18" rx="9" /><circle cx="9" r="9" /><circle cx="9" r="3" /></g>],
-  ["Resistance bands", "", <path key="band" d="M-13-8c-10 8-2 22 13 8s23 0 13 8-24-24-26-16z" />],
-  ["45 minutes", "per session", <g key="watch"><circle cy="2" r="13" /><path d="M0 2v-7M-4-15h8M0-15v4" /></g>],
-];
-
 export default function HeroStage({ children }) {
   const { ref, step, play, still, go } = useAutoStep(shows.length, 4200);
   const i = step % shows.length;
@@ -64,12 +56,6 @@ export default function HeroStage({ children }) {
           <radialGradient id="hx-floor"><stop offset="0" stopColor="#1668b8" stopOpacity=".75" /><stop offset="1" stopColor="#0a2744" stopOpacity=".15" /></radialGradient>
         </defs>
 
-        {["M232 290 C 290 290 290 220 345 220", "M205 388 C 230 470 240 512 281 512"].map((d, k) => (
-          <g key={d}>
-            <path className="hx-link" d={d} />
-            {!still && <circle className="hx-spark" r="5"><animateMotion dur="2.6s" begin={`${k * 1.3}s`} repeatCount="indefinite" path={d} /></circle>}
-          </g>
-        ))}
 
         {/* the map floor */}
         <g transform="translate(495 512) scale(1 .46)">
@@ -86,24 +72,6 @@ export default function HeroStage({ children }) {
           <circle className="hx-hub" r="11" />
           <circle key={`p${now.slug}`} className="hx-pulse" cx={x} cy={y} r="18" />
           <circle className="hx-pin" cx={x} cy={y} r="10" />
-        </g>
-        {/* the hub in the middle: the gym that comes to you */}
-        <g transform="translate(140 310)">
-          {[0, 1].map((k) => <circle key={k} className="hx-wave" r="92" style={{ "--k": k }} />)}
-          <circle className="hx-track" r="118" />
-          <g className="hx-moons">
-            {[0, 1, 2].map((k) => <circle key={k} className="hx-moon" r={k ? 4 : 7} transform={`rotate(${k * 120}) translate(0 -118)`} />)}
-          </g>
-          <circle className="hx-disc" r="92" />
-          <circle className="hx-timer" r="92" pathLength="100" transform="rotate(-90)" />
-          {kit.map(([name, line, art], k) => (
-            <g key={name} className="hx-item" style={{ "--k": k }}>
-              <g transform="translate(0 -14) scale(2.3)"><g className="hx-icon">{art}</g></g>
-              <text className="hx-name" y={line ? 40 : 50}>{name}</text>
-              {line && <text className="hx-name hx-sub" y="60">{line}</text>}
-            </g>
-          ))}
-          <text className="hx-label" y="128">ALL KIT SUPPLIED</text>
         </g>
       </svg>
 

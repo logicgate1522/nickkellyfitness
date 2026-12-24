@@ -1,10 +1,10 @@
 // Everything the booking studio and the homepage offer a visitor to choose from, in one place.
 export const serviceOptions = [
-  { id: "1to1", title: "Private 1-to-1", sub: "At your home or garden", img: "/photos/nick-courtyard.jpg", train: "home", icon: "home" },
+  { id: "1to1", title: "Private 1-to-1", sub: "At your home or garden", img: "/photos/coast-press.jpg", train: "home", icon: "home" },
   { id: "partner", title: "Partner training", sub: "You and a partner or friend", img: "/photos/partner-medball.jpg", train: "home", icon: "people" },
   { id: "group", title: "Small private group", sub: "Three or four of you", img: "/photos/group-lunges.jpg", train: "home", icon: "people" },
   { id: "circuit", title: "Private circuit class", sub: "Stations built for your group", img: "/photos/group-mats.jpg", train: "home", icon: "bolt" },
-  { id: "online", title: "Online 1-to-1", sub: "Live on video, from anywhere", img: "/media/talk.jpg", train: "online", icon: "screen" },
+  { id: "online", title: "Online consultation", sub: "A personal plan, then regular check-ins", img: "/media/talk.jpg", train: "online", icon: "screen" },
   { id: "classes", title: "Online classes", sub: "Register your interest", img: "/media/bands.jpg", train: "classes", icon: "calendar" },
   { id: "consult", title: "Just a free chat", sub: "15 minutes, no obligation", img: "/images/nick-real.jpg", train: "unsure", icon: "chat" },
 ];

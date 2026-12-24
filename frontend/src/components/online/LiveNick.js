@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import LiveSession from "./LiveSession";
 
 // Nick talking to camera, blended straight into the hero. Signal rings leave him and arrive wherever you are.
 export default function LiveNick() {
@@ -24,11 +23,7 @@ export default function LiveNick() {
       <video ref={ref} muted loop playsInline preload="auto" poster="/media/meet-nick.jpg" aria-label="Nick Kelly talking to camera" disablePictureInPicture>
         <source src="/media/meet-nick.mp4" type="video/mp4" />
       </video>
-      <div className="ln-rings" aria-hidden="true">{[0, 1, 2, 3].map((i) => <i key={i} style={{ "--i": i }} />)}</div>
-      <LiveSession />
-
       <button type="button" className="ln-sound" onClick={toggle} aria-pressed={sound}>
-        <span aria-hidden="true">{Array.from({ length: 14 }, (_, i) => <i key={i} style={{ "--i": i }} />)}</span>
         {sound ? "Mute" : "Hear from Nick"}
       </button>
     </div>

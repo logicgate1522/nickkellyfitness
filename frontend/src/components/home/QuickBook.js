@@ -1,4 +1,5 @@
 "use client";
+import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import Icon from "../Icon";
 import { checkCoverage } from "@/lib/areas";
@@ -7,17 +8,18 @@ import { site } from "@/lib/site";
 
 const kinds = [
   { id: "home", title: "At my home", sub: "Nick comes to you", icon: "home", train: "home", service: "Private 1-to-1" },
-  { id: "online", title: "Online", sub: "Live, from anywhere", icon: "screen", train: "online", service: "Online 1-to-1" },
+  { id: "online", title: "Online", sub: "Consultation, plan and check-ins", icon: "screen", train: "online", service: "Online consultation" },
   { id: "chat", title: "Just a chat", sub: "15 minutes, free", icon: "chat", train: "unsure", service: "Free chat" },
 ];
 const whens = ["Mornings", "Afternoons", "Evenings", "Weekends", "Any time"];
-const stepIcon = { kind: "dumbbell", you: "phone" };
+const stepIcon = { kind: "home", you: "phone" };
 const stepLabel = { kind: "Choose", you: "Your details" };
 const flow = ["kind", "you"];
 const isEmail = (v) => v.includes("@");
 
 // The hero's booking card: one tap, then name and contact. Everything else is optional and folded away.
 export default function QuickBook() {
+  const router = useRouter();
   const uid = useId();
   const top = useRef(null);
   const moved = useRef(false);
@@ -52,6 +54,7 @@ export default function QuickBook() {
         campaign: Object.fromEntries([...q].filter(([k]) => k.startsWith("utm_"))),
       });
       setDelivered(res.delivered); setStatus("done"); moved.current = true;
+      router.push(`/book/thank-you?${new URLSearchParams({ name: a.name, method, delivered: res.delivered ? "1" : "0" })}`);
       track("generate_lead", { variant: "quickbook", train: kind.train });
     } catch { setStatus("error"); }
   }
@@ -63,7 +66,6 @@ export default function QuickBook() {
       {status !== "done" ? (<>
         <div className="qb-head">
           <div><em>Start here</em><strong>Book your free consultation</strong><span>Free · 15 minutes · no obligation</span></div>
-          <span className="qb-deco" aria-hidden="true"><Icon name="dumbbell" size={72} /></span>
           <ol className="qb-stepper" aria-label={`Step ${step + 1} of ${flow.length}`}>
           {flow.map((f, i) => (
             <li key={f} data-on={i === step} data-done={i < step}><span><Icon name={i < step ? "check" : stepIcon[f]} size={18} /></span><small>{stepLabel[f]}</small></li>
@@ -77,7 +79,7 @@ export default function QuickBook() {
             <p className="qb-q" ref={top} tabIndex={-1}>1. What would you like?</p>
             <div className="qb-tiles">
               {kinds.map((k) => (
-                <button key={k.id} type="button" className="qb-tile" aria-pressed={a.kind === k.id} onClick={() => { set({ kind: k.id }); go(1); }}>
+                <button key={k.id} type="button" className="qb-tile" aria-pressed={a.kind === k.id} onClick={() => router.push(`/book?${new URLSearchParams({ train: k.train, service: k.service })}`)}>
                   <span className="qb-ico" data-k={k.id}><Icon name={k.icon} size={26} /></span>
                   <span className="qb-tx"><strong>{k.title}</strong><small>{k.sub}</small></span>
                   <Icon name="arrow" size={16} className="qb-arr" />
@@ -98,7 +100,7 @@ export default function QuickBook() {
                 <div className="qb-chips" role="group" aria-label="Best time to call">{whens.map((w) => <button key={w} type="button" aria-pressed={a.when === w} onClick={() => set({ when: a.when === w ? "" : w })}>{w}</button>)}</div>
               </details>
               <input type="text" name="company" tabIndex={-1} autoComplete="off" className="hp" aria-hidden="true" />
-              {status === "error" && <p className="qb-err" role="alert">Something went wrong. Please try again or <a href={site.phoneHref}>call Nick on {site.phoneDisplay}</a>.</p>}
+              {status === "error" && <p className="qb-err" role="alert">Something went wrong. Please try again or <a href={`mailto:${site.email}`}>email Nick</a>.</p>}
               <button className="x-btn x-btn-primary qb-go" disabled={status === "sending"}>{status === "sending" ? <><span className="spinner" /> Sending</> : <>Book my free call <Icon name="arrow" size={18} /></>}</button>
               <p className="qb-fine"><Icon name="lock" size={13} /> Private. Used only to reply to you.</p>
             </form>
@@ -113,7 +115,6 @@ export default function QuickBook() {
           <span className="done-badge"><Icon name="check" size={30} /></span>
           <p className="qb-q" ref={top} tabIndex={-1}>{delivered ? `Thank you, ${a.name}.` : `Nearly there, ${a.name}.`}</p>
           <p>{delivered ? "Nick will be in touch to arrange your free call." : "The form isn't connected to Nick's inbox yet, so nothing was sent. Please call Nick to reach him now."}</p>
-          <a className="qb-call" href={site.phoneHref}><Icon name="phone" size={16} /> Or call {site.phoneDisplay}</a>
         </div>
       )}
     </div>

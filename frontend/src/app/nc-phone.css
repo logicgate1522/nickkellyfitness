@@ -7,7 +7,7 @@
   .home.is-fitted .nc-ph img { object-fit: cover; object-position: 50% 50%; }
   .home.is-fitted .nc .nc-grid { flex: 1; display: flex; min-height: 0; padding: 0; }
   .home.is-fitted .nc-copy { flex: 1; display: flex; flex-direction: column; align-items: flex-start; max-width: none; margin: 0; padding-top: 10svh; }
-  .home.is-fitted .nc-hint { display: block; order: -1; margin: 0 0 .7rem; font-size: .66rem; }
+  .home.is-fitted .nc-hint { display: block; order: -1; margin: 0 0 .7rem; font-size: .85rem; }
   .home.is-fitted .nc-list { gap: .5rem; }
   .home.is-fitted .nc-list button { font-size: clamp(1.2rem, 5.8vw, 1.65rem); }
   .home.is-fitted .nc-was { color: #86a6d0; }

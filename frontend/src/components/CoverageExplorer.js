@@ -194,7 +194,7 @@ export default function CoverageExplorer({ layout = "card", theme: startTheme = 
           ) : <div><strong>Pick a place</strong><span>Tap the map, a town above, or search.</span></div>}
         </div>
         <div className="ex-cta">
-          <EnquireButton className="x-btn x-btn-primary" train={sel ? "home" : undefined} town={sel?.name} data-magnetic>{sel ? `Book in ${sel.name}` : "Check my area and book"} <Icon name="arrow" size={18} /></EnquireButton>
+          <EnquireButton className="x-btn x-btn-primary" train={sel ? "home" : undefined} town={sel?.name} data-magnetic>{sel ? `Book in ${sel.name}` : "Book"} <Icon name="arrow" size={18} /></EnquireButton>
           {hubOf && towns[hubOf.slug] ? <Link className="x-link" href={areaPath(hubOf.slug)}>{hubOf.name} guide <Icon name="arrow" size={16} /></Link> : <Link className="x-link" href={guidesHref}>{guidesLabel} <Icon name="arrow" size={16} /></Link>}
         </div>
       </div>

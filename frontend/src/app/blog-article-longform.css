@@ -3,7 +3,7 @@
 .kbl-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; margin: 0 0 3rem; padding: 0; list-style: none; }
 .kbl-facts li { display: grid; gap: .1rem; padding: .9rem 1rem; border-radius: 18px; background: linear-gradient(160deg, #f3f8ff, #e6f1fe); border: 1px solid #d3e4f9; }
 .kbl-facts b { font-size: 1.25rem; line-height: 1.1; color: #07182e; letter-spacing: -.01em; }
-.kbl-facts span { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #5a6c86; }
+.kbl-facts span { font-size: .85rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #5a6c86; }
 @media (min-width: 700px) { .kbl-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 .kbl-ch { padding-bottom: 4rem; }
@@ -21,7 +21,7 @@
 .kbl-quote::before { content: "\201C"; position: absolute; left: .8rem; top: -.3rem; font-size: 4.6rem; line-height: 1; color: var(--cta-solid); }
 .kbl-quote p { margin: 0; font-size: clamp(1.15rem, 1rem + .5vw, 1.4rem); line-height: 1.5; font-weight: 700; color: #fff; }
 .kbl-take { display: grid; gap: .3rem; margin: 1.6rem 0 0; padding: 1.1rem 1.3rem; border-radius: 20px; background: #f3f9e4; border: 1px solid #d6ec9b; }
-.kbl-take b { font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #4c6a06; }
+.kbl-take b { font-size: .85rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #4c6a06; }
 .kbl-take p { margin: 0; font-size: 1.02rem; line-height: 1.6; font-weight: 600; color: #1d2b12; }
 @media (min-width: 1100px) { .kbl-fig { margin-inline: -3rem; } .kbl-ch[data-flip] .kbl-fig { margin-inline: -3rem; } }
 
@@ -75,7 +75,7 @@
 .kbc-ring { fill: none; stroke: #c6f547; stroke-width: 6; stroke-linecap: round; transition: stroke-dashoffset .5s var(--ease); }
 .kbc-num { fill: #fff; font-size: 19px; font-weight: 800; }
 .kbc-cap { fill: #8fb4e6; font-size: 8px; font-weight: 800; letter-spacing: .18em; }
-.kbc-kicker { margin: 0 0 .3rem; font-size: .7rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: #7cc6ff; }
+.kbc-kicker { margin: 0 0 .3rem; font-size: .85rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: #7cc6ff; }
 .kb .kbc-card h2 { margin: 0 0 .8rem; color: #fff; font-size: 1.55rem; line-height: 1.12; letter-spacing: -.02em; }
 .kbc-card h2 em { font-style: normal; color: #7cc6ff; }
 .kbc-card ul { display: grid; gap: .45rem; margin: 0 0 1.1rem; padding: 0; list-style: none; }
@@ -97,7 +97,7 @@
 .kbl-pair img { object-fit: cover; transition: scale 1.2s var(--ease); }
 .kbl-pair figure:hover img { scale: 1.07; }
 .kbl-pair figure::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(transparent 55%, rgba(5, 11, 20, .85)); }
-.kbl-pair figcaption { position: absolute; z-index: 2; inset: auto .8rem .8rem; font-size: .8rem; line-height: 1.35; font-weight: 600; color: #fff; }
+.kbl-pair figcaption { position: absolute; z-index: 2; inset: auto .8rem .8rem; font-size: .85rem; line-height: 1.35; font-weight: 600; color: #fff; }
 .kbl-cmp { margin: 1rem 0 3rem; }
 .kb .kbl-cmp h2, .kb .kbl-faq h2 { margin: 0 0 1.2rem; font-size: clamp(1.6rem, 1.2rem + 1.3vw, 2.2rem); letter-spacing: -.02em; }
 .kbl-cmp h2 em, .kbl-faq h2 em { font-style: normal; color: var(--blue); }
@@ -106,7 +106,7 @@
 .kbl-tr:first-child { border-top: 0; }
 .kbl-tr b { color: #07182e; }
 .kbl-tr span:last-child { font-weight: 700; color: #07182e; }
-.kbl-th { background: #07172b; color: #fff; font-weight: 800; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
+.kbl-th { background: #07172b; color: #fff; font-weight: 800; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; }
 .kbl-th span:last-child { color: #c6f547; }
 .kbl-faq { margin: 0 0 3rem; }
 .kbl-faq details { margin-bottom: .6rem; border-radius: 18px; background: #f5f9ff; border: 1px solid #dbe8f9; overflow: hidden; }

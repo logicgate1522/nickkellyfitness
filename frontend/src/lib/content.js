@@ -24,7 +24,7 @@ export const programmes = [
 export const steps = [
   ["We talk about your goals", "A free 15-minute phone or video call. No obligation, no hard sell. We decide together whether working together makes sense."],
   ["I create your personalised plan", "Built around your goals, your history, your schedule and your starting point, however far from the finish that feels."],
-  ["We train, at home or online", "I arrive with every piece of equipment for a focused 45-minute session, or coach you live on screen."],
+  ["We train, at home or online", "I arrive with every piece of equipment for a focused 45-minute session. If you are online, you follow your personal plan and we check in regularly."],
   ["You build lasting results", "Regular check-ins and honest adjustments, so strength and confidence keep growing."],
 ];
 
@@ -36,10 +36,10 @@ export const faqs = [
   { group: "Online", q: "I live outside your area. Can we still work together?", a: "Absolutely. The same coaching is available online, with tailored programmes, accountability and regular check-ins." },
   { group: "Sessions", q: "How long is a session?", a: "A focused 45 minutes, planned in advance so none of it is wasted." },
   { group: "Sessions", q: "Can my partner or friends join?", a: "Yes. Partner sessions and private small groups are available, each person working at their own level." },
-  { group: "Cost and payment", q: "What does it cost?", a: "One-to-one packages are £480 for 8 sessions (Awaken 30), £920 for 16 (Evolve 60) and £1,320 for 24 (Transform 90). Partner and small group prices are on the programmes page, and the free 15-minute call helps you choose." },
+  { group: "Cost and payment", q: "What does it cost?", a: "The cost depends on the programme and whether you train alone, with a partner or in a small group. Nick will talk you through the options on your free 15-minute call, with no obligation." },
   { group: "Getting started", q: "I have a medical condition or injury. Can I train?", a: "Please speak to your GP or physiotherapist about exercise first where appropriate. We'll go through your history privately before training. There's no need to put medical details in the enquiry form." },
   { group: "Cost and payment", q: "Can I pay monthly?", a: "Yes, for several packages. The programmes page shows which can be split into two, three or four monthly payments." },
-  { group: "Cost and payment", q: "What does partner or small group training cost?", a: "Partner packages start at £640 in total for 8 sessions. Small groups start at £720 for three people (£240 each) or £800 for four (£200 each)." },
+  { group: "Cost and payment", q: "What does partner or small group training cost?", a: "Training with a partner or a small group lowers the cost per person. Nick will explain how it works on your free call." },
   { group: "Cost and payment", q: "Is the first call free?", a: "Yes. It's a free 15-minute phone or video call with no obligation, where we talk about your goals and whether coaching suits you." },
   { group: "Sessions", q: "What happens in a session?", a: "A warm-up, focused strength and conditioning work and a calm finish. Exercises are adjusted as we go, according to how you move and how you feel." },
   { group: "Sessions", q: "When can we train?", a: "Sessions run Monday to Friday from 6am to 8pm, and Saturday from 6am to midday, subject to availability." },
@@ -51,7 +51,7 @@ export const faqs = [
   { group: "Over 40s and 50s", q: "Is it too late to start at 60?", a: "No. Strength and balance can be improved later in life. Start gently, build gradually and speak to your GP first if you have a health condition or haven't exercised for some time." },
   { group: "Over 40s and 50s", q: "How often should over-50s exercise?", a: "NHS guidance for adults is at least 150 minutes of moderate activity a week, plus strengthening activities on at least two days. For over-65s it also includes balance and flexibility." },
   { group: "Over 40s and 50s", q: "Is strength training safe with aching joints?", a: "Often it can be, with suitable exercises and good technique. Get advice from your GP or physiotherapist first, and tell Nick so sessions can be adapted." },
-  { group: "Online", q: "How does online coaching work?", a: "Live one-to-one video sessions or a personalised programme to follow, with regular check-ins." },
+  { group: "Online", q: "How does online coaching work?", a: "Online coaching starts with a free consultation. Nick then gives you a personalised plan to follow in your own time, and checks in with you regularly to see how it is going and adjust it." },
   { group: "Online", q: "What do I need for online coaching?", a: "A phone, tablet or laptop with a camera, a stable internet connection and a little clear space." },
   { group: "Policies", q: "What is the cancellation policy?", a: "Please give at least 24 hours' notice to cancel a session. Packages are non-refundable; this does not affect your statutory rights." },
   { group: "Policies", q: "What happens to my details?", a: "They are used to reply to your enquiry and arrange coaching, and are not sold. See the privacy notice." },
@@ -157,15 +157,6 @@ Object.assign(services, {
 });
 
 export const onlineServices = {
-  "live-one-to-one": {
-    name: "Live one-to-one sessions", train: "online",
-    title: "Live Online Personal Training Sessions",
-    description: "One-to-one live video personal training with Nick Kelly for over-40s, wherever you are.",
-    h1: "Coached live, in your own room.",
-    lead: "A private video session where I watch, correct and encourage in real time.",
-    points: ["Real-time technique coaching", "Built around the space and kit you have", "Times agreed around your diary and time zone"],
-    how: ["We set up your space and camera so I can see you clearly.", "Each session is planned in advance and coached live.", "Between sessions you follow a simple plan and check in."],
-  },
   "online-fitness-classes": {
     name: "Online fitness classes", train: "classes", upcoming: true,
     title: "Online Fitness Classes for Over 40s",
@@ -197,7 +188,6 @@ export const onlineServices = {
 
 // The first three keep the URLs of the existing blog posts.
 export const articles = [
-  {"slug": "personal-trainer-cost-devon", "category": "Choosing a coach", "minutes": 3, "date": "2026-12-20", "title": "How much does a personal trainer cost in Devon?", "description": "What affects the price of a personal trainer, and what at-home coaching with Nick Kelly costs.", "answer": "With Nick Kelly, one-to-one at-home packages start at £480 for 8 sessions over 30 days, which is £60 a session with equipment and travel included. Training with a partner or in a small group lowers the cost per person.", "sections": [["What affects the price", "Experience, session length, where you train and whether travel and equipment are included all make a difference. A gym rate may not include membership, and an online plan may not include live coaching, so compare like with like."], ["One-to-one prices", "Awaken 30 is £480 for 8 sessions, Evolve 60 is £920 for 16 and Transform 90 is £1,320 for 24. That works out at £55 to £60 a session."], ["Sharing the cost", "Partner packages start at £640 in total for 8 sessions. A group of four starts at £800, or £200 each."], ["Is it worth it?", "It depends on what has stopped you before. If it was time, travel, confidence or not knowing what to do, a planned session at home removes a lot of that. A free 15-minute call is a good way to find out before you spend anything."]]},
   {"slug": "balance-exercises-for-older-adults", "category": "Healthy ageing", "minutes": 4, "date": "2026-12-20", "title": "Balance exercises for older adults you can do at home", "seoTitle": "Balance exercises for older adults at home", "description": "Four simple balance and leg strength exercises to try at home, with support close by.", "answer": "Try standing on one leg, walking heel to toe, rising from a chair and heel raises, holding a sturdy support whenever you need it. NHS guidance advises over-65s to work on strength, balance and flexibility on at least two days a week.", "sections": [["Set up safely", "Wear supportive shoes, clear the floor and stand beside a kitchen counter or a heavy chair. If you have had a fall, feel dizzy or have a health condition, speak to your GP first."], ["Standing on one leg", "Hold your support, lift one foot slightly and stand tall for up to ten seconds. Change sides and repeat a few times."], ["Heel-to-toe walk", "Next to the counter, place one heel just in front of the other toes and walk a few slow steps, looking ahead."], ["Sit to stand and heel raises", "Stand up from a firm chair and sit down slowly, using your hands if needed. Then, holding the counter, rise onto your toes and lower with control."], ["Build gradually", "Do a little, often. Use less support only when it feels steady. Stop if you feel pain, faint or unwell."]], "sources": [["NHS: balance exercises", "https://www.nhs.uk/live-well/exercise/balance-exercises/"], ["NHS: physical activity guidelines for older adults", "https://www.nhs.uk/live-well/exercise/physical-activity-guidelines-older-adults/"]]},
   {"slug": "best-exercise-for-over-60s", "category": "Healthy ageing", "minutes": 3, "date": "2026-12-20", "title": "What is the best exercise for over 60s?", "description": "Why a mix of walking, strength and balance work serves most people better than any single exercise.", "answer": "There isn't one. A mix works best: regular moderate activity such as brisk walking, plus strength and balance work. NHS guidance for over-65s is 150 minutes of moderate activity a week and strength, balance and flexibility on at least two days.", "sections": [["Keep moving", "Walking, cycling, dancing and gardening all count. Moderate effort means you can still talk but not sing."], ["Get stronger", "Sit-to-stands, resistance bands, carrying shopping and weights all help you keep the strength that everyday life asks for."], ["Practise balance", "Short, regular practice with something to hold is a sensible start, and it pairs well with strength work."], ["Choose what you'll keep doing", "The exercise you enjoy and repeat matters more than a perfect plan. Start below what you think you can do, and speak to your GP first if you haven't exercised for some time."]], "sources": [["NHS: physical activity guidelines for older adults", "https://www.nhs.uk/live-well/exercise/physical-activity-guidelines-older-adults/"]]},
   {
@@ -265,17 +255,6 @@ export const articles = [
       ["Why variety helps", "Different tools let a session change from week to week. That keeps training interesting and lets us match the exercise to the person, rather than the person to the machine."],
       ["Space is not a barrier", "Roughly the area of a large rug is enough for most sessions. We can use a living room, a spare room, a garage or the garden."],
       ["What you don't need", "A membership, a car journey, or a garage full of kit. In-person sessions arrive with everything needed, and online sessions are planned around whatever you have."],
-    ],
-  },
-  {
-    slug: "online-personal-training-how-it-works", category: "Online coaching", minutes: 4, date: "2026-11-23",
-    title: "How online personal training works (and who it suits)",
-    description: "Live video sessions, a personalised programme and weekly check-ins: how remote coaching works, and why it can feel as personal as training in person.",
-    sections: [
-      ["Live, not pre-recorded", "In a live session I can see you, watch your technique, correct it and encourage you in real time. It's one-to-one coaching, not a generic video."],
-      ["A programme built for you", "Your plan reflects your goals, your schedule and the equipment you have, including none. It is reviewed and adjusted as life changes."],
-      ["Who it suits", "People who live outside my local area, who travel, or who simply prefer to train in their own space at times that suit them. If you're not confident with technology, we set everything up together first."],
-      ["Getting started", "It begins with a free 15-minute conversation about your goals and routine, with no obligation to continue."],
     ],
   },
   {

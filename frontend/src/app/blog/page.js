@@ -1,6 +1,4 @@
 import Link from "next/link";
-import HeroEffort from "@/components/blog/HeroEffort";
-import HeroArticleCards from "@/components/blog/HeroArticleCards";
 import "../blog-hero.css";
 import Library from "@/components/blog/Library";
 import { EnquireButton } from "@/components/Enquiry";
@@ -10,6 +8,7 @@ import { blogPhoto } from "@/lib/blogPhotos";
 import { articles } from "@/lib/content";
 import { breadcrumbSchema, pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
+import SectionStack from "@/components/motion/SectionStack";
 
 export const metadata = pageMeta({
   title: "Fitness After 40: Knowledge Hub",
@@ -24,26 +23,16 @@ const byDate = [...articles]
 export default function Blog() {
   return (
     <div className="kb">
-      <JsonLd data={breadcrumbSchema([["Knowledge hub", "/blog"]])} />
+      <JsonLd data={breadcrumbSchema([["Blog", "/blog"]])} />
       <JsonLd data={{ "@context": "https://schema.org", "@type": "Blog", name: `${site.name} Knowledge Hub`, url: `${site.url}/blog`, blogPost: byDate.map((a) => ({ "@type": "BlogPosting", headline: a.title, url: `${site.url}/blog/${a.slug}`, datePublished: a.date })) }} />
 
-      <section className="kb-hero">
-        <div className="wrap kb-two">
-          <div>
-            <nav className="kb-crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link> / <span aria-current="page">Knowledge hub</span></nav>
-            <p className="kb-kicker"><span><i>Fitness knowledge hub</i></span></p>
-            <h1>Read a little. <em>Learn a lot.</em></h1>
-            <p className="kb-lead">Plain-English guides on strength, mobility, healthy ageing and mindset, each one a few minutes long.</p>
-            <div className="kb-actions">
-              <a className="kb-btn" href="#articles">Start reading <Icon name="arrow" size={18} /></a>
-              <EnquireButton className="kb-ghost">Get personal advice <Icon name="arrow" size={18} /></EnquireButton>
-            </div>
-            <p className="kb-facts"><b>{byDate.length}</b> articles <i aria-hidden="true">•</i> <b>3–4</b> minutes each</p>
-          </div>
-          <HeroEffort />
-          <HeroArticleCards items={byDate.slice(0, 3)} />
+      <header className="kb-slim">
+        <div className="wrap">
+          <nav className="kb-crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link> / <span aria-current="page">Blog</span></nav>
+          <h1>Blog</h1>
+          <p>Plain-English guides on strength, mobility, healthy ageing and mindset, each one a few minutes long.</p>
         </div>
-      </section>
+      </header>
 
       <section className="kb-library" id="articles" aria-labelledby="kb-h">
         <div className="wrap">
@@ -53,6 +42,7 @@ export default function Blog() {
       </section>
 
       <FinalCta />
+      <SectionStack root=".kb" settle round flow smallOnly />
     </div>
   );
 }

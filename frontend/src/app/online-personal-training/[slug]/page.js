@@ -2,7 +2,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EnquireButton } from "@/components/Enquiry";
 import Icon from "@/components/Icon";
-import CoachCall from "@/components/online/CoachCall";
 import Path from "@/components/online/Path";
 import { Device } from "@/components/online/Studio";
 import { FinalCta, JsonLd } from "@/components/sections";
@@ -46,7 +45,7 @@ export default async function OnlineService({ params }) {
               <EnquireButton train={s.train} service={s.name}>{s.upcoming ? "Register my interest" : "Request a consultation"} <Icon name="arrow" /></EnquireButton>
             </div>
           </div>
-          {slug === "live-one-to-one" ? <CoachCall /> : <div className="on-visual"><Device slug={slug} /></div>}
+          <div className="on-visual"><Device slug={slug} /></div>
         </div>
       </section>
 

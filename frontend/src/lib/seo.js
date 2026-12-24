@@ -39,7 +39,6 @@ export const businessSchema = {
       name: site.name,
       url: site.url,
       image: `${site.url}/images/nick-kelly.jpg`,
-      telephone: site.phoneIntl,
       email: site.email,
       description: site.description,
       areaServed: Object.values(towns).map((t) => ({ "@type": "City", name: t.name })),

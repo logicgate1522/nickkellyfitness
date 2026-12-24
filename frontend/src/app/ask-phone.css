@@ -10,10 +10,23 @@
   .home.is-fitted .ask { gap: .6rem; }
   .home.is-fitted .ask-list { display: grid; gap: .3rem; overflow: visible; }
   .home.is-fitted .ask-list > * { flex: none; }
-  .home.is-fitted .ask-list button { min-height: 0; padding: .4rem .8rem; border-radius: 12px; font-size: .82rem; line-height: 1.22; }
+  .home.is-fitted .ask-list button { min-height: 0; padding: .4rem .8rem; border-radius: 12px; font-size: .85rem; line-height: 1.22; }
   .home.is-fitted .ask-list button[aria-pressed="true"] { translate: 0 0; }
   .home.is-fitted .ask-chat { height: auto; min-height: 0; overflow: visible; gap: .6rem; padding: .75rem; border-radius: 20px; }
   .home.is-fitted .ask-q { padding: .5rem .85rem; font-size: .85rem; }
   .home.is-fitted .ask-row img { width: 34px; height: 34px; }
-  .home.is-fitted .ask-a { padding: .6rem .85rem; font-size: .82rem; line-height: 1.45; }
+  .home.is-fitted .ask-a { padding: .6rem .85rem; font-size: .85rem; line-height: 1.45; }
+}
+
+/* Phone, v2: the answer is the star; the questions are a swipe row underneath. Everything fits one screen. */
+@media (max-width: 599px) {
+  .home.is-fitted .jn-ask .jn-head p { display: none; }
+  .home.is-fitted .ask { display: flex; flex-direction: column; gap: .7rem; }
+  .home.is-fitted .ask-chat { order: 1; }
+  .home.is-fitted .ask-list { order: 2; display: flex !important; flex-direction: row; gap: .45rem; margin-inline: 0 !important; padding: .2rem 0 .4rem 0 !important; overflow: auto hidden !important; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .home.is-fitted .ask-list::-webkit-scrollbar { display: none; }
+  .home.is-fitted .ask-list li { flex: none; max-width: 78%; scroll-snap-align: start; }
+  .home.is-fitted .ask-list button { display: flex; align-items: center; gap: .4rem; min-height: 44px; width: 100%; padding: .4rem .9rem; border-radius: 99px; font-size: .85rem; line-height: 1.2; white-space: normal; text-align: left; }
+  .home.is-fitted .ask-list button svg { flex: none; }
+  .home.is-fitted .ask-a { font-size: .92rem; line-height: 1.5; }
 }

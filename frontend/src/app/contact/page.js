@@ -4,6 +4,7 @@ import Wizard from "@/components/Wizard";
 import { SectionHead } from "@/components/sections";
 import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
+import SectionStack from "@/components/motion/SectionStack";
 
 export const metadata = pageMeta({
   title: "Contact Nick Kelly",
@@ -13,11 +14,12 @@ export const metadata = pageMeta({
 
 export default function Contact() {
   const methods = [
-    [site.phoneHref, "phone", "Call Nick", site.phoneDisplay],
+    [`mailto:${site.email}`, "chat", "Email Nick", site.email],
     [site.instagram, "people", "Instagram", "@nickkellyfitness"],
     [site.facebook, "people", "Facebook", "nickkellyfitness"],
   ];
   return (
+    <div className="stk">
     <section className="section">
       <div className="wrap contact-grid">
         <div>
@@ -42,9 +44,13 @@ export default function Contact() {
           <Wizard />
         </div>
       </div>
-      <div className="wrap" style={{ marginTop: "3rem" }}>
+    </section>
+    <section className="section section-soft">
+      <div className="wrap">
         <SectionHead eyebrow="Based in" title="Axminster, Devon">Private training within about 45 minutes&apos; drive. Online coaching everywhere else.</SectionHead>
       </div>
     </section>
+    <SectionStack root=".stk" settle round flow />
+    </div>
   );
 }

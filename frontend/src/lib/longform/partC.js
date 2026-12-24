@@ -213,83 +213,12 @@ export const longC = {
     ],
   },
 
-  "online-personal-training-how-it-works": {
-    standfirst: "Online coaching can feel surprisingly close to training in person, as long as it is live, personal and built around you. Here is how it works in practice, and who it suits best.",
-    faq: [
-      ["What do I need for an online session?", "A phone, tablet or laptop with a camera, a reasonable internet connection and a little clear floor space. We set everything up together before your first session."],
-      ["Do I need any equipment?", "No. Your programme is planned around what you have, including nothing at all. Simple, inexpensive items such as a resistance band can be added later if you wish."],
-      ["Is it as effective as training in person?", "For many people, yes. Live sessions let your coach watch your technique and correct it in real time, which is the most important part of good coaching."],
-    ],
-    chapters: [
-      {
-        h: "Live, not pre-recorded",
-        stand: "In a live session I can see you, watch your technique and correct it in real time.",
-        points: [["Real time", "Feedback and encouragement as you move."], ["One-to-one", "The session is only about you."], ["Technique checks", "Small corrections that prevent aches."], ["Two-way", "You can ask, adjust and talk throughout."]],
-        paras: [
-          "The most important thing to understand about online personal training is the difference between live coaching and pre-recorded content. The internet is full of workout videos, apps and programmes that you can follow in your own time. They can be useful, but they are not personal training. They cannot see you, cannot respond to you and cannot tell whether you are doing the exercises correctly.",
-          "A live session is completely different. You join a video call at the agreed time, and your coach is there on the screen in front of you. They can see how you move, notice if your back is rounding or your knee is drifting inwards, and give you a quiet correction before a small mistake becomes a habit. It is real coaching, delivered through a screen rather than in the room.",
-          "That live feedback is the heart of good training. Technique is what keeps exercise safe and effective, and it is notoriously difficult to judge for yourself. We cannot see our own posture while we squat, and we often feel as though we are doing something correctly when we are not. A coach watching in real time closes that gap.",
-          "The session is also conversational. You can ask questions, tell your coach if something feels wrong and discuss how you are feeling. Exercises can be adjusted on the spot, made easier or harder, swapped for alternatives or shortened if you are tired. This two-way flow is what separates coaching from simply following a video.",
-          "Encouragement matters, too. It is much easier to push through the last few repetitions when someone is counting alongside you and telling you that you can do it. Many online clients say they were surprised by how personal and motivating the sessions feel.",
-          "Sessions are typically around forty-five minutes, with a warm-up, main exercises and cool-down, just as they would be in person. The only real difference is that you are in your own home, and so is the coach, which means there is no travel for either of you and a great deal of flexibility.",
-        ],
-        quote: "It is one-to-one coaching, not a generic video. I see you, and I respond to what I see.",
-        take: "Live sessions give you real-time technique checks, adjustments and encouragement, just like training in person.",
-      },
-      {
-        h: "A programme built for you",
-        stand: "Your plan reflects your goals, your schedule and the equipment you have, including none.",
-        points: [["Your goals", "Strength, balance, weight, energy, or a bit of everything."], ["Your week", "Sessions that fit your routine."], ["Your kit", "Built around what you own, even if that is nothing."], ["Regular reviews", "Adjusted as life changes."]],
-        paras: [
-          "Alongside live sessions, online coaching includes a programme that is written for you. This is another key difference from generic apps and videos. Instead of following a plan designed for thousands of people, you receive one that reflects who you are, what you want and what your life looks like.",
-          "It begins with a conversation about your goals. Are you hoping to build strength, improve your balance, lose weight, ease a stiff back or simply feel more energetic? Do you have any injuries or health conditions to bear in mind? What has worked or failed in the past? The answers shape everything that follows, including the exercises chosen, the pace of progress and the way sessions are structured.",
-          "Your schedule matters, too. A programme that assumes you can train five times a week is no use if you can realistically manage two. Your coach plans around the days and times that suit you, and builds in flexibility for the weeks when life gets busy. A plan you can actually follow is always better than a perfect one you cannot.",
-          "Equipment is another consideration. Many people assume they need dumbbells, a bench or an expensive set-up to train at home, but this is rarely true. A good programme can be built around bodyweight exercises, household items such as a chair and a towel, and a few inexpensive additions such as a resistance band. If you already own some kit, it is used. If you do not, nothing is lost.",
-          "Crucially, the plan is not fixed. It is reviewed regularly and adjusted as you progress, as your circumstances change or as new goals emerge. If you have a bad week, injure a shoulder or go on holiday, the programme bends with you. That flexibility is what keeps people going over the longer term.",
-          "Between sessions, you may also receive short check-ins, guidance on additional movement and answers to any questions that arise. The aim is to make you feel supported throughout the week, not just for the forty-five minutes of the live session.",
-        ],
-        quote: "A plan you can follow is always better than a perfect one you cannot.",
-        take: "Your programme is written around your goals, your schedule and whatever equipment you have, then reviewed as life changes.",
-      },
-      {
-        h: "Who it suits",
-        stand: "People outside my local area, people who travel, and people who prefer their own space.",
-        points: [["Further away", "You live beyond the areas covered in person."], ["Frequent travellers", "Train from anywhere with a screen."], ["Home lovers", "You would rather train in your own space."], ["Tech beginners", "We set everything up together first."]],
-        paras: [
-          "Online coaching is not for everybody, but it suits a wider range of people than many expect. One obvious group is people who live outside the areas that Nick covers in person. If you are in a different part of the country, or even abroad, online training makes it possible to work with an experienced coach regardless of the distance.",
-          "Another group is people who travel regularly. If your work or family commitments take you away from home often, a gym membership or in-person sessions can be difficult to maintain. With online coaching, all you need is a screen, a little space and an internet connection. Your sessions can follow you to a hotel room, a holiday cottage or a relative's living room.",
-          "Some people simply prefer to train in their own space. They may enjoy the privacy, like the flexibility of choosing times that suit them or find that they concentrate better at home. For those who feel self-conscious in gyms, or who dislike travelling, the combination of home comfort and expert guidance is very appealing.",
-          "A frequent worry is technology. If you are not confident with video calls, apps or devices, you may wonder whether online training is realistic for you. In practice, it is simpler than most people expect. The first step is usually a short call to set everything up together, check your camera angle and make sure you are comfortable. After that, joining a session is as simple as clicking a link.",
-          "Online coaching can also complement in-person sessions. Some people have a block of in-person training and then continue online, or alternate between the two depending on the week. This flexibility is particularly useful for people who want ongoing support without needing a coach to travel every time.",
-          "If you are unsure whether it is right for you, a free conversation will answer your questions. Nick will tell you honestly whether he thinks online coaching suits your goals and circumstances, and what you can realistically expect.",
-        ],
-        quote: "If you are not confident with technology, we set everything up together before the first session.",
-        take: "Online coaching suits people further away, people who travel and people who prefer to train in their own space.",
-      },
-      {
-        h: "Getting started",
-        stand: "It begins with a free 15-minute conversation, with no obligation to continue.",
-        points: [["Free call", "Fifteen minutes to talk through your goals."], ["Honest advice", "Is online right for you, or in person?"], ["Simple set-up", "Camera, space and a quick test."], ["First session", "Gentle, and built around where you are today."]],
-        paras: [
-          "Starting online coaching is easier than most people imagine, and it begins with a conversation. The first step is a free fifteen-minute call, during which you can describe what you would like to achieve, ask any questions and get a sense of whether the approach feels right for you. There is no pressure and no obligation to continue.",
-          "During the call, Nick will ask about your goals, your current activity, any health conditions or injuries, and the kind of schedule you are working with. He will also be honest with you. If he thinks that online coaching is not the best option for your situation, he will say so, and might suggest a different approach.",
-          "If you decide to go ahead, the practical set-up is straightforward. You will need a device with a camera, such as a laptop, tablet or phone, a reasonable internet connection and a little clear floor space. Before your first session, you will have a short test, to check your camera angle and sound so that your coach can see you properly and you can hear them clearly.",
-          "The first live session is gentle. It is designed to help you and your coach get to know each other, to explore how you move and to establish a sensible starting level. Nobody expects you to perform perfectly. You will be shown the movements, given time to practise and encouraged along the way.",
-          "From there, the programme develops. Sessions build gradually, and you and your coach will review how things are going at regular intervals, adjusting goals and exercises as you progress. Many people are surprised by how quickly the sessions begin to feel natural and how much they come to look forward to them.",
-          "If you are curious, the free call is the best place to start. It takes fifteen minutes, costs nothing and tells you everything you need to decide whether online coaching is right for you.",
-        ],
-        quote: "Fifteen minutes, free, with no obligation. It is the easiest way to find out if online suits you.",
-        take: "Start with a free 15-minute call, then a quick tech check, then a gentle first live session.",
-      },
-    ],
-  },
-
   "couples-and-partner-personal-training-at-home": {
     standfirst: "Training together can turn fitness from a solitary chore into something shared. With the right coaching, couples and friends can work at their own levels, in their own home, and keep each other going.",
     faq: [
       ["What if one of us is much fitter than the other?", "That is very common. Each person has their own exercises, weights and progressions, so you can work side by side at completely different levels."],
       ["Can friends or family train together, not just couples?", "Yes. Two friends, relatives or neighbours, or a small private group of three or four, can train together in the same way."],
-      ["Is partner training cheaper?", "The cost per person is lower than one-to-one. Partner packages start at £640 in total for 8 sessions, and a group of four starts at £800."],
+      ["Is partner training cheaper?", "The cost per person is lower than one-to-one. Nick will explain the options on your free call."],
     ],
     chapters: [
       {
@@ -346,7 +275,7 @@ export const longC = {
           "Small groups of three or four work particularly well. They bring the social energy of a class without the crowd, and the personal attention of one-to-one coaching without the full cost. A friendly circle of neighbours, a few members of a walking group or a handful of friends from a book club can all form a natural training group.",
           "The sessions can take place at one person's home, in a shared garden or at a local venue, depending on what suits the group. The coach brings all the equipment, so there is nothing to organise beyond finding a space. For groups, a slightly larger area is helpful, but a good-sized living room or garden is usually plenty.",
           "Exercises are scaled for each person, as in a partner session. The group may perform the same movement at the same time, but each person uses their own weight, range and variation. This makes it possible for people of different ages, experience and fitness to train together comfortably, without anyone feeling out of place.",
-          "The cost is shared, which brings coaching within reach of more people. A group of four starts at £800 in total, which works out at £200 each. Partner packages start at £640 for 8 sessions. For many people, that makes private coaching a realistic option, particularly when combined with the added benefits of company and mutual encouragement.",
+          "The cost is shared, which brings coaching within reach of more people. For many people, that makes private coaching a realistic option, particularly when combined with the added benefits of company and mutual encouragement.",
           "If you are thinking of training with someone, the simplest next step is a free conversation. Tell Nick who you have in mind, where you would like to train and what you hope to achieve, and he will explain how it could work in practice.",
         ],
         quote: "A little company makes the effort lighter, the habit stronger and the cost lower.",

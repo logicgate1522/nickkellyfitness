@@ -35,7 +35,7 @@
 .rgh-lab { fill: #dbe8f8; font-size: 17px; font-weight: 800; paint-order: stroke; stroke: #071425; stroke-width: 5px; stroke-linejoin: round; transition: fill .2s; }
 .rgh-node[data-lit="true"] .rgh-dot, .rgh-node:hover .rgh-dot { fill: #c6f547; stroke: #c6f547; }
 .rgh-node[data-lit="true"] .rgh-lab, .rgh-node:hover .rgh-lab { fill: #c6f547; }
-.rgh-key { position: absolute; left: 1rem; bottom: .8rem; display: flex; align-items: center; gap: .5rem; margin: 0; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #9db9dd; }
+.rgh-key { position: absolute; left: 1rem; bottom: .8rem; display: flex; align-items: center; gap: .5rem; margin: 0; font-size: .85rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #9db9dd; }
 .rgh-key i { width: 10px; height: 10px; border-radius: 50%; border: 2.5px solid #7fc0ff; background: #0b1b34; }
 .rgh-key i.is-v { width: 6px; height: 6px; border: 0; margin-left: .6rem; background: #9fd0ff; }
 @media (prefers-reduced-motion: reduce) { .rgh *, .rgh-node g { animation: none !important; } .rgh-node g, .rgh-vil, .rgh-hull { opacity: 1 !important; scale: 1 !important; } .rgh-coast { stroke-dashoffset: 0; } }
@@ -47,7 +47,7 @@
 .rg-cards a::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(transparent 35%, rgba(5, 11, 20, .92)); }
 .rg-cards a:hover img, .rg-cards a:focus-visible img { scale: 1.09; }
 .rg-cards a > span { position: absolute; inset: auto 1rem 1rem; line-height: 1.3; }
-.rg-cards small { display: block; font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #7cc6ff; }
+.rg-cards small { display: block; font-size: .85rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #7cc6ff; }
 .rg-cards b { font-size: 1.05rem; }
 .rg-cards a > i { position: absolute; top: .8rem; right: .8rem; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--cta-bg); color: var(--on-cta); transition: rotate .4s var(--ease); }
 .rg-cards a:hover > i { rotate: -45deg; }

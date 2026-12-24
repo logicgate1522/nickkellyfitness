@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Icon from "../Icon";
 import useAutoStep from "../private/useAutoStep";
@@ -20,6 +21,7 @@ const steps = ["Find your town", "See the answer", "Get a free call"];
 
 // One job, three steps: say where you are, get a plain answer, leave a number.
 export default function CoverageFinder() {
+  const router = useRouter();
   const [q, setQ] = useState("");
   const [pick, setPick] = useState(null); // { status, label, place? }
   const [hi, setHi] = useState(0);
@@ -59,8 +61,9 @@ export default function CoverageFinder() {
     try {
       const res = await submitLead({ name: form.name, contact: form.phone, method: "Phone", train: online ? "online" : "home", town: pick.label, coverage: pick.status, sourcePage: window.location.pathname, referrer: document.referrer });
       setDelivered(res.delivered); setState("done");
+      router.push(`/book/thank-you?${new URLSearchParams({ name: form.name, method: "phone", delivered: res.delivered ? "1" : "0" })}`);
       track("generate_lead", { train: online ? "online" : "home" });
-    } catch { setState("idle"); setError("That didn't send. Please try again, or call Nick on "+site.phoneDisplay+"."); }
+    } catch { setState("idle"); setError("That didn't send. Please try again, or email Nick on "+site.email+"."); }
   }
 
   return (
@@ -115,11 +118,9 @@ export default function CoverageFinder() {
           <div className="cf-pane cf-done" key="done" aria-live="polite">
             <span className="cf-mark"><Icon name="check" size={34} /></span>
             <h3>{delivered ? `Thank you, ${form.name}.` : `Nearly there, ${form.name}.`}</h3>
-            <p>{delivered ? "Nick will ring you to arrange your free 15-minute call." : "This form isn't connected to Nick's inbox yet, so nothing was sent. Please call Nick on "+site.phoneDisplay+" instead."}</p>
+            <p>{delivered ? "Nick will ring you to arrange your free 15-minute call." : "This form isn't connected to Nick's inbox yet, so nothing was sent. Please email Nick on "+site.email+" instead."}</p>
           </div>
         )}
-
-        <p className="cf-alt">Prefer to talk? <a href={site.phoneHref}><Icon name="phone" size={15} /> {site.phoneDisplay}</a></p>
       </div>
 
       <div className="cf-map" ref={mapRef} data-picked={!!pick || undefined}>

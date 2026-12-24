@@ -34,9 +34,7 @@ export default function Ruler() {
           <span className="dist-home"><Icon name="home" size={16} /> Axminster</span>
           <i className="dist-done" />
           {list.map((p) => <i key={p.slug} className="dist-stop" style={{ left: `${(p.mi / MAX) * 100}%` }} />)}
-          <span className="dist-car">
-            <svg viewBox="0 0 64 36"><path d="M4 8h34l14 10h8v12H4z" /><path className="dist-glass" d="M38 12l9 7h-9z" /><circle cx="17" cy="30" r="5" /><circle cx="47" cy="30" r="5" /></svg>
-          </span>
+          <span className="dist-car"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /></svg></span>
           <span className="dist-flag"><Icon name="pin" size={22} />{town.name}</span>
         </div>
       </div>

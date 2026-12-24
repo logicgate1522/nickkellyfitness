@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Wizard from "@/components/Wizard";
 import { pageMeta } from "@/lib/seo";
+import "../book-fit.css";
 
 export const metadata = pageMeta({
   title: "Book a Free Consultation",
@@ -11,18 +12,17 @@ export const metadata = pageMeta({
 async function Prefilled({ searchParams }) {
   const q = await searchParams;
   const one = (v) => (typeof v === "string" ? v.slice(0, 80) : "");
-  return <Wizard train={one(q.train)} goal={one(q.goal)} town={one(q.town)} service={one(q.service)} />;
+  return <Wizard heading="h1" layout="page" train={one(q.train)} service={one(q.service)} town={one(q.town)} goal={one(q.goal)} feeling={one(q.feeling)} />;
 }
 
 export default function Book({ searchParams }) {
   return (
-    <div className="wrap book-wrap">
-      <h1 className="eyebrow">Book a free consultation</h1>
-      <div className="wizard-card">
-        <Suspense fallback={<Wizard />}>
+    <div className="stk">
+      <section className="bf-sec">
+        <Suspense fallback={<Wizard heading="h1" layout="page" />}>
           <Prefilled searchParams={searchParams} />
         </Suspense>
-      </div>
+      </section>
     </div>
   );
 }

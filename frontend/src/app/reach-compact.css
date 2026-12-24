@@ -14,7 +14,7 @@
   .pt.is-fitted .pt-area .pt-kicker { justify-content: center; }
   .pt.is-fitted .pt-area h2 { font-size: clamp(1.8rem, 7.6vw, 2.5rem); line-height: 1.05; }
   .pt.is-fitted .pt-area .pt-area-text { font-size: .9rem; line-height: 1.35; }
-  .pt.is-fitted .pt-area .pt-kicker { font-size: .7rem; }
+  .pt.is-fitted .pt-area .pt-kicker { font-size: .85rem; }
   .pt.is-fitted .pt-area .pt-facts { display: none; }
   /* the road: the same winding drive, laid on its side. The van drives along it and each stop lights as it passes */
   .pt.is-fitted .pt-area .pt-area-grid > .trip { order: 2; display: block; position: relative; justify-self: stretch; width: 100%; height: auto; scale: 1; }
@@ -26,12 +26,12 @@
   .pt.is-fitted .pt-area .trip-h ol { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
   .pt.is-fitted .pt-area .trip-h li { gap: .3rem; padding: .2rem .55rem .2rem .2rem; }
   .pt.is-fitted .pt-area .trip-h li > span { width: 26px; height: 26px; }
-  .pt.is-fitted .pt-area .trip-h li b { font-size: .74rem; white-space: nowrap; }
+  .pt.is-fitted .pt-area .trip-h li b { font-size: .85rem; white-space: nowrap; }
   /* the map takes whatever height is left */
   .pt.is-fitted .pt-area .pt-area-grid > div:has(.reach) { order: 3; display: block; flex: 1 1 0; min-height: 150px; }
   .pt.is-fitted .pt-area .reach { display: flex; flex-direction: column; height: 100%; border-radius: 20px; }
   .pt.is-fitted .pt-area .reach svg { flex: 1 1 0; min-height: 0; height: 100%; }
-  .pt.is-fitted .pt-area .reach-card { position: absolute; left: .6rem; bottom: .6rem; margin: 0; padding: .4rem .75rem; font-size: .72rem; }
+  .pt.is-fitted .pt-area .reach-card { position: absolute; left: .6rem; bottom: .6rem; margin: 0; padding: .4rem .75rem; font-size: .85rem; }
   .pt.is-fitted .pt-area .reach-card b { font-size: .85rem; }
   .pt.is-fitted .pt-area .checker { order: 4; width: 100%; min-width: 0; max-width: none; padding: .55rem; overflow: hidden; border-radius: 20px; }
   .pt.is-fitted .pt-area .checker label { display: none; }

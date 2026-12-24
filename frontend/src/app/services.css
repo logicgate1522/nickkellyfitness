@@ -36,7 +36,7 @@
   .sv-list { flex-direction: column; gap: 0; overflow: visible; padding: 0 0 0 0; border-right: 1px solid rgba(255, 255, 255, .14); padding-right: clamp(1rem, 2vw, 1.8rem); }
   .sv-g { display: block; padding-bottom: .5rem; margin-bottom: .5rem; border-bottom: 1px solid rgba(255, 255, 255, .14); }
   .sv-g:last-child { border: 0; margin: 0; padding: 0; }
-  .sv-gl { display: block; margin: .2rem 0 .3rem .2rem; color: #8ea0b6; font-size: .76rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+  .sv-gl { display: block; margin: .2rem 0 .3rem .2rem; color: #8ea0b6; font-size: .85rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
   .sv-pill { left: 0; right: auto; width: calc(100% - clamp(1rem, 2vw, 1.8rem)); translate: 0 var(--y, 0); border-radius: 8px; transition: translate .55s var(--ease), height .55s var(--ease); }
   .sv-list button { display: flex; width: 100%; min-height: 54px; padding-inline: .9rem; border-radius: 8px; font-size: 1.05rem; }
   .sv-tick { display: block; }

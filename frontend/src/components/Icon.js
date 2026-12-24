@@ -15,7 +15,6 @@ const paths = {
   chevron: "M6 9l6 6 6-6",
   trophy: "M8 4h8v6a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 14v4M8 21h8M10 18h4v3h-4z",
   globe: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18",
-  dumbbell: "M2 10v4M5 7v10h3V7zM16 7v10h3V7zM22 10v4M8 12h8",
   leaf: "M5 19C4 9 11 4 20 4c0 10-6 16-15 15zM4 21l9-10",
   layers: "M12 3l9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5",
   play: "M8 5v14l11-7z",
@@ -31,7 +30,11 @@ const paths = {
   bars: "M4 20v-6h3v6zM10.5 20V9h3v11zM17 20V4h3v16z",
 };
 
+// Only the controls people need in order to use the page are drawn. Decorative symbols (people, pins, calendars and so on) are not.
+const used = new Set(["arrow", "back", "check", "close", "x", "chevron", "plus", "play", "pause", "volume", "volume-off", "star"]);
+
 export default function Icon({ name, size = 20, className = "" }) {
+  if (!used.has(name)) return null;
   return (
     <svg className={`icon ${className}`} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d={paths[name]} />

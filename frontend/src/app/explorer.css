@@ -27,11 +27,11 @@
 .ex-cover[data-s="likely"] { box-shadow: 0 0 0 2px #0b9a5b; }
 .ex-tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; }
 .ex-tabs button { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .2rem .5rem .2rem 1rem; border-radius: 99px; background: #fff; box-shadow: 0 0 0 1px #d4e2f3; font-size: .95rem; font-weight: 600; cursor: pointer; transition: background .25s, color .25s, box-shadow .25s; }
-.ex-tabs small { display: grid; place-items: center; min-width: 28px; height: 28px; padding-inline: .4rem; border-radius: 99px; background: #e4edf8; font-size: .8rem; font-weight: 700; }
+.ex-tabs small { display: grid; place-items: center; min-width: 28px; height: 28px; padding-inline: .4rem; border-radius: 99px; background: #e4edf8; font-size: .85rem; font-weight: 700; }
 .ex-tabs button:hover { box-shadow: 0 0 0 2px var(--blue); }
 .ex-tabs button[aria-selected="true"] { background: #0a64c4; color: #fff; box-shadow: none; }
 .ex-tabs button[aria-selected="true"] small { background: rgba(255, 255, 255, .22); }
-.ex-h { margin-bottom: .6rem; color: #52627a; font-size: .78rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+.ex-h { margin-bottom: .6rem; color: #52627a; font-size: .85rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
 .ex-chips { display: flex; flex-wrap: wrap; gap: .4rem; }
 .ex-chips button, .ex-list button { min-height: 44px; padding: .2rem 1rem; border-radius: 99px; background: #fff; box-shadow: 0 0 0 1px #d4e2f3; font-size: .95rem; font-weight: 500; cursor: pointer; transition: translate .25s var(--ease), background .2s, color .2s; }
 .ex-chips button:hover, .ex-list button:hover { translate: 0 -2px; box-shadow: 0 0 0 2px var(--blue); }
@@ -107,12 +107,12 @@
 .ex-zoom { right: .9rem; bottom: calc(.9rem + 40px); }
 .ex-tools button, .ex-zoom button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--ex-ctl); color: var(--ex-ctl-fg); box-shadow: 0 10px 22px -10px rgba(0, 0, 0, .6), 0 0 0 1px rgba(128, 160, 200, .25); backdrop-filter: blur(8px); cursor: pointer; transition: translate .2s var(--ease), background .2s; }
 .ex-tools button:hover, .ex-zoom button:hover { translate: 0 -2px; }
-.ex-key { position: absolute; z-index: 4; left: .9rem; bottom: calc(.9rem + 40px); display: grid; gap: .35rem; padding: .7rem .9rem; border-radius: 14px; background: var(--ex-ctl); color: var(--ex-ctl-fg); font-size: .8rem; box-shadow: 0 0 0 1px rgba(128, 160, 200, .25); backdrop-filter: blur(8px); pointer-events: none; }
+.ex-key { position: absolute; z-index: 4; left: .9rem; bottom: calc(.9rem + 40px); display: grid; gap: .35rem; padding: .7rem .9rem; border-radius: 14px; background: var(--ex-ctl); color: var(--ex-ctl-fg); font-size: .85rem; box-shadow: 0 0 0 1px rgba(128, 160, 200, .25); backdrop-filter: blur(8px); pointer-events: none; }
 .ex-key li { display: flex; align-items: center; gap: .6rem; }
 .ex-key i { width: 14px; height: 14px; border-radius: 50%; }
 .ex-key .k-base { background: #fff; box-shadow: 0 0 0 3px var(--blue); }
 .ex-key .k-town { background: var(--ex-dot); box-shadow: 0 0 0 2px #fff; }
-.ex-hint { position: absolute; z-index: 4; top: .9rem; left: .9rem; padding: .35rem .7rem; border-radius: 99px; background: var(--ex-ctl); color: var(--ex-ctl-fg); font-size: .74rem; font-weight: 600; opacity: .85; pointer-events: none; }
+.ex-hint { position: absolute; z-index: 4; top: .9rem; left: .9rem; padding: .35rem .7rem; border-radius: 99px; background: var(--ex-ctl); color: var(--ex-ctl-fg); font-size: .85rem; font-weight: 600; opacity: .85; pointer-events: none; }
 
 /* ---- Entrance ---- */
 .ex .ex-map { transition: clip-path 1.2s cubic-bezier(.7, 0, .2, 1); clip-path: inset(0); }
@@ -183,7 +183,7 @@
 
 /* ---------- Home band: a calm white panel, the road, and one booking card ---------- */
 .ex[data-layout="band"] .ex-a, .ex[data-layout="band"] .ex-b { background: #fff; }
-.ex-kicker { margin-bottom: .6rem; font-size: .72rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--blue-deep); }
+.ex-kicker { margin-bottom: .6rem; font-size: .85rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--blue-deep); }
 .ex[data-layout="band"] h2 { line-height: 1.1; }
 .ex[data-layout="band"] .ex-field { min-height: 58px; border-radius: 99px; border-color: #dbe6f4; background: #f5f8fd; box-shadow: none; }
 .ex[data-layout="band"] .ex-field:focus-within { border-color: var(--blue); background: #fff; box-shadow: 0 14px 30px -18px rgba(0, 80, 170, .55); }

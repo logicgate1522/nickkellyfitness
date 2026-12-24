@@ -36,10 +36,9 @@ function FontToggle({ current, onPick, compact }) {
   );
 }
 
-// A comparison bar for choosing the site typeface, plus a floating switch that follows the visitor.
+// A comparison bar for choosing the site typeface.
 export default function FontSwitch() {
   const font = useSyncExternalStore(subscribeFont, () => document.documentElement.dataset.font || "manrope", () => "manrope");
-  const [floating, setFloating] = useState(false);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -49,7 +48,6 @@ export default function FontSwitch() {
       const barH = bar ? bar.offsetHeight : 0;
       root.style.setProperty("--bar-h", `${barH}px`);
       root.style.setProperty("--bar-top", `${Math.max(0, barH - window.scrollY)}px`);
-      setFloating(window.scrollY > barH + 40);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -59,7 +57,6 @@ export default function FontSwitch() {
 
   if (!site.fontCompare) return null;
   const pickFont = (id) => change("font", "nk-font", id);
-  const otherFont = font === "manrope" ? "poppins" : "manrope";
 
   return (
     <>
@@ -71,10 +68,6 @@ export default function FontSwitch() {
           </div>
         </div>
       </aside>
-      <button type="button" className="font-float" data-show={floating} tabIndex={floating ? 0 : -1} onClick={() => pickFont(otherFont)} aria-label={`Switch typeface to ${otherFont}`}>
-        <span className="fs-aa" aria-hidden="true">Aa</span>
-        <span>{font === "manrope" ? "Manrope" : "Poppins"} <em>→ try {otherFont === "manrope" ? "Manrope" : "Poppins"}</em></span>
-      </button>
     </>
   );
 }

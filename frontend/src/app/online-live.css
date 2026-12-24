@@ -2,7 +2,7 @@
 @property --rep { syntax: "<integer>"; inherits: false; initial-value: 1; }
 @property --bpm { syntax: "<integer>"; inherits: false; initial-value: 112; }
 .lv { position: absolute; z-index: 1; display: grid; gap: .55rem; width: min(100%, 330px); padding: .65rem .75rem .75rem; border-radius: 20px; border: 1px solid rgba(124, 198, 255, .32); background: rgba(7, 24, 46, .74); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #fff; box-shadow: 0 26px 50px -26px rgba(0, 0, 0, .8); pointer-events: none; }
-.lv-bar { display: flex; align-items: center; gap: .55rem; font-size: .72rem; font-weight: 700; letter-spacing: .06em; }
+.lv-bar { display: flex; align-items: center; gap: .55rem; font-size: .85rem; font-weight: 700; letter-spacing: .06em; }
 .lv-live { display: inline-flex; align-items: center; gap: .35rem; padding: .12rem .55rem; border-radius: 99px; background: #c6f547; color: #0b1220; letter-spacing: .12em; }
 .lv-live i { width: 6px; height: 6px; border-radius: 50%; background: #0b1220; animation: on-blink 1s steps(2) infinite; }
 .lv-title { color: #b9d5f5; }
@@ -33,7 +33,7 @@
 .lv-joint { fill: #07182e; stroke: #7cc6ff; stroke-width: 1.6; }
 .lv-hot { stroke: #c6f547; stroke-width: 2; animation: lv-hot 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes lv-hot { 0%, 100% { scale: 1; } 45%, 56% { scale: 1.7; fill: #c6f547; } }
-.lv-form { position: absolute; left: 7px; bottom: 7px; display: inline-flex; align-items: center; gap: .3rem; padding: .18rem .5rem .18rem .35rem; border-radius: 99px; background: #c6f547; color: #0b1220; font-size: .62rem; font-weight: 800; animation: lv-form 2.8s ease-in-out infinite; }
+.lv-form { position: absolute; left: 7px; bottom: 7px; display: inline-flex; align-items: center; gap: .3rem; padding: .18rem .5rem .18rem .35rem; border-radius: 99px; background: #c6f547; color: #0b1220; font-size: .85rem; font-weight: 800; animation: lv-form 2.8s ease-in-out infinite; }
 .lv-form svg { width: 11px; height: 11px; stroke: #0b1220; }
 @keyframes lv-form { 0%, 36%, 66%, 100% { opacity: 0; translate: 0 6px; } 46%, 58% { opacity: 1; translate: 0 0; } }
 .lv-pip { position: absolute; top: 7px; right: 7px; display: block; width: 34%; aspect-ratio: 1; overflow: hidden; border-radius: 12px; border: 2px solid #7cc6ff; background: #cfe3fb; }
@@ -42,15 +42,15 @@
 @keyframes lv-talk { to { box-shadow: 0 0 0 7px rgba(198, 245, 71, 0); } }
 .lv-side { display: grid; align-content: space-between; gap: .4rem; min-width: 0; }
 .lv-rep { display: flex; align-items: baseline; gap: .3rem; counter-reset: rep var(--rep); animation: lv-rep 22.4s steps(8, jump-none) infinite; }
-.lv-rep small { font-size: .62rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #9fc0e4; }
+.lv-rep small { font-size: .85rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #9fc0e4; }
 .lv-rep b { font-size: 2rem; line-height: 1; font-weight: 800; color: #c6f547; }
 .lv-rep b::after { content: counter(rep, decimal-leading-zero); }
-.lv-rep span { font-size: .72rem; font-weight: 700; color: #9fc0e4; }
+.lv-rep span { font-size: .85rem; font-weight: 700; color: #9fc0e4; }
 @keyframes lv-rep { from { --rep: 1; } to { --rep: 8; } }
 .lv-ecg { display: block; width: 100%; height: 34px; overflow: hidden; stroke: #7cc6ff; stroke-width: 2; -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
 .lv-ecg-run { animation: lv-ecg 2.4s linear infinite; }
 @keyframes lv-ecg { to { translate: -120px 0; } }
-.lv-bpm { display: flex; align-items: center; gap: .3rem; counter-reset: bpm var(--bpm); font-size: .7rem; font-weight: 700; color: #b9d5f5; animation: lv-bpm 5.6s ease-in-out infinite alternate; }
+.lv-bpm { display: flex; align-items: center; gap: .3rem; counter-reset: bpm var(--bpm); font-size: .85rem; font-weight: 700; color: #b9d5f5; animation: lv-bpm 5.6s ease-in-out infinite alternate; }
 .lv-bpm b { font-size: 1.05rem; color: #fff; }
 .lv-bpm b::after { content: counter(bpm); }
 .lv-bpm svg { width: 14px; height: 14px; fill: #ff6b6b; animation: lv-beat .7s ease-in-out infinite; }
@@ -67,7 +67,7 @@
   .lv-stage { aspect-ratio: auto; height: 112px; }
   .lv-rep b { font-size: 1.7rem; }
 }
-@media (min-width: 640px) and (max-width: 899px) { .lv-stage { height: 150px; } .lv-bar { font-size: .78rem; } .lv-rep b { font-size: 2.2rem; } .lv-ecg { height: 44px; } }
+@media (min-width: 640px) and (max-width: 899px) { .lv-stage { height: 150px; } .lv-bar { font-size: .85rem; } .lv-rep b { font-size: 2.2rem; } .lv-ecg { height: 44px; } }
 @media (prefers-reduced-motion: reduce) { .lv *, .lv { animation: none !important; } .lv-shin { rotate: 24deg; } .lv-thigh { rotate: -102deg; } .lv-torso { rotate: 106deg; } .lv-form { opacity: 1; } }
 
 /* phones: the hero words are 35% smaller, which frees room for a taller video behind them and lets the session card sit lower */

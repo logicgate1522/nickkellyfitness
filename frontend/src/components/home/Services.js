@@ -10,11 +10,13 @@ const detail = {
   partner: ["Two people train together, such as couples, friends or family, each with individual guidance.", ["Shared motivation", "Your own level and technique", "A healthier shared routine"]],
   group: ["Typically three to four people, with personal attention and none of the crowded gym atmosphere.", ["You choose the people", "Still personal", "At a venue that suits you"]],
   circuit: ["Structured training across different stations, scaled to everyone taking part. Subject to Nick's availability.", ["Full-body sessions", "Every station scalable", "Private to your group"]],
-  online: ["Personalised coaching for people who can't access Nick's in-person service.", ["Live video sessions", "A programme built for you", "Weekly check-ins"]],
+  online: ["A free consultation, then a personal plan from Nick, and regular check-ins to see how you are getting on.", ["A free consultation", "A plan built for you", "Regular check-ins"]],
   classes: ["Small live online classes are planned. Register your interest and hear first, with no commitment.", ["Strength and mobility", "Gentle fitness to start", "Dates to be confirmed"]],
   consult: ["A relaxed 15-minute conversation about your goals, your routine and what would help.", ["Free", "No obligation", "Phone or video"]],
 };
-const groups = [["In person", [0, 1, 2, 3]], ["Online", [4, 5]], ["", [6]]];
+// Online classes are not offered yet, so they are left out of the picker.
+const opts = serviceOptions.filter((o) => o.id !== "classes");
+const groups = [["In person", ["1to1", "partner", "group", "circuit"]], ["Online & chat", ["online", "consult"]]];
 
 // Choose how to train: a list, a photo and the detail that glide from one option to the next on their own.
 // Hover or focus pauses it; tapping an option jumps there.
@@ -24,7 +26,7 @@ export default function Services() {
   const list = useRef(null);
   useEffect(() => {
     if (hold || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = setInterval(() => setI((n) => (n + 1) % serviceOptions.length), 4800);
+    const id = setInterval(() => setI((n) => (n + 1) % opts.length), 4800);
     return () => clearInterval(id);
   }, [hold]);
   // The highlight is one pill that slides to whichever option is active.
@@ -41,7 +43,7 @@ export default function Services() {
     window.addEventListener("resize", place);
     return () => window.removeEventListener("resize", place);
   }, [i, hold]);
-  const s = serviceOptions[i];
+  const s = opts[i];
   const [text, points] = detail[s.id];
 
   return (
@@ -51,8 +53,9 @@ export default function Services() {
         {groups.map(([label, ids]) => (
           <div className="sv-g" key={label || "chat"} role="presentation">
             {label && <p className="sv-gl">{label}</p>}
-            {ids.map((n) => {
-              const o = serviceOptions[n];
+            {ids.map((id) => {
+              const n = opts.findIndex((x) => x.id === id);
+              const o = opts[n];
               return (
                 <button key={o.id} type="button" role="tab" data-n={n} aria-selected={n === i} onClick={() => setI(n)}>
                   <Icon name={o.icon} size={22} /><span>{o.title}</span><Icon name="check" size={20} className="sv-tick" />
@@ -64,7 +67,7 @@ export default function Services() {
       </div>
 
       <div className="sv-photo" aria-hidden="true">
-        {serviceOptions.map((o, n) => (
+        {opts.map((o, n) => (
           <div key={o.id} className="sv-ph" data-on={n === i} data-past={n < i}><Image src={o.img} alt="" fill sizes="(max-width: 900px) 100vw, 44vw" priority={n === 0} /></div>
         ))}
         <em key={s.id}>{s.sub}</em>

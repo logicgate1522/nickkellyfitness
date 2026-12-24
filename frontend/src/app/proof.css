@@ -46,7 +46,7 @@
 
 /* Articles */
 .kba-quick { margin-bottom: 2rem; padding: 1.4rem 1.6rem; border-radius: 20px; background: #f1f6fd; border-left: 5px solid var(--blue); }
-.kba-quick h2 { font-size: .76rem; letter-spacing: .18em; text-transform: uppercase; color: var(--blue-deep); }
+.kba-quick h2 { font-size: .85rem; letter-spacing: .18em; text-transform: uppercase; color: var(--blue-deep); }
 .kba-quick p { margin-top: .5rem; font-size: 1.1rem; }
 .kba-sources { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-bottom: .8rem; font-size: .88rem; }
 .kba-sources a { text-decoration: underline; }

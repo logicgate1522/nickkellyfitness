@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 const SHRINK = 0.06;
 const FADE = 0.55; // how far a covered section sinks into the dark ground behind it
 const HOLD = 0.35; // fully clear scrolling before the next section arrives, as a share of the screen height
-const RADIUS = 40; // corner radius of an arriving section on phones and tablets
+const RADIUS = 40; // corner radius of a section that is still arriving
 const LAP = 40; // how far each section already overlaps the one above (its rounded corners)
 
 // let a list or panel that scrolls on its own keep the wheel
@@ -46,11 +46,13 @@ const roundSections = (home) => {
 };
 
 // `smallOnly` pages keep their ordinary scrolling on desktop
-export default function SectionStack({ root = ".home", smallOnly = false, settle = false, round = false }) {
+// `flow` pages hold long text, so on phones they stack the way desktop does (sections keep their own height) instead of being squeezed into one screen each
+export default function SectionStack({ root = ".home", smallOnly = false, settle = false, round = false, flow = false }) {
   // bumped when a section is added or removed, so the stack never tracks one that has left the page
   const [version, setVersion] = useState(0);
   // phones and tablets (same query as app/fit.css): every section is exactly one screen
-  const [small, setSmall] = useState(false);
+  const [phone, setSmall] = useState(false);
+  const small = phone && !flow;
   useEffect(() => {
     const m = window.matchMedia("(max-width: 1279px), (pointer: coarse) and (max-width: 1366px)");
     const read = () => setSmall(m.matches);
@@ -103,11 +105,12 @@ export default function SectionStack({ root = ".home", smallOnly = false, settle
       let moving = false;
       const rects = units.map((el) => el.getBoundingClientRect().top);
       units.forEach((el, i) => {
-        // phones and tablets: a section arrives with rounded top corners and squares off smoothly as it settles under the header
-        if (settle && small && i > 0) {
-          // Time-based, not scroll-based: a swipe snaps a section into place in a fraction of a second, so the corners are
-          // given a target (rounded while it is still arriving, square once it is nearly there) and a transition eases them over about four seconds.
-          const r = rects[i] - head > (window.innerHeight - head) * 0.6 ? RADIUS : 0;
+        // Every section after the first arrives with rounded top corners, which square off smoothly, in step with the scroll,
+        // as its top edge meets the header (or the top of the screen) and it settles in place.
+        if (i > 0) {
+          const span = Math.max(1, (window.innerHeight - head) * 0.4);
+          const k = Math.min(1, Math.max(0, (rects[i] - tops[i]) / span));
+          const r = Math.round(RADIUS * k * k * (3 - 2 * k) * 10) / 10;
           if (el.dataset.r !== String(r)) { el.dataset.r = String(r); el.style.borderRadius = `${r}px ${r}px 0 0`; }
         }
         if (i + 1 >= units.length) return;
@@ -135,7 +138,6 @@ export default function SectionStack({ root = ".home", smallOnly = false, settle
       const screen = window.innerHeight - head - foot;
       if (small) {
         units.forEach((el, i) => {
-          if (settle) el.style.transition = "border-radius 4s cubic-bezier(.25, .1, .2, 1)";
           Object.assign(el.style, { position: "relative", top: "0px", marginTop: "0px", marginBottom: "0px", zIndex: i + 1, transform: "" });
           fit(el, screen);
         });
@@ -158,30 +160,64 @@ export default function SectionStack({ root = ".home", smallOnly = false, settle
       schedule();
     };
 
-    // Mouse-wheel smoothing, as in the original component. Touch, keys and the scrollbar stay native.
-    let goalY = 0;
-    let nowY = 0;
+    // Paging: one wheel flick or swipe moves exactly one section, eases up and settles. A section taller than the screen scrolls to
+    // its end first. A marker before each section records where it sits in the normal flow.
     let glide = 0;
-    let before = 0;
-    const stop = () => { cancelAnimationFrame(glide); glide = 0; };
-    const step = (time) => {
-      if (Math.abs(window.scrollY - nowY) > 3) return stop(); // something else moved the page: let it
-      nowY += (goalY - nowY) * (1 - Math.pow(0.88, Math.min(3, (time - before) / 16.7)));
-      before = time;
-      if (Math.abs(goalY - nowY) < 0.6) nowY = goalY;
-      window.scrollTo({ top: nowY, behavior: "instant" });
-      nowY = window.scrollY;
-      glide = Math.abs(goalY - nowY) < 1 ? 0 : requestAnimationFrame(step);
+    let busy = false;
+    const pmarks = small ? [] : units.map((el) => el.parentNode.insertBefore(Object.assign(document.createElement("i"), { className: "pg-mark", style: "display:block;height:0;pointer-events:none" }), el));
+    const geo = () => units.map((el, i) => {
+      const top = pmarks[i].getBoundingClientRect().top + window.scrollY;
+      const h = el.offsetHeight, vh = window.innerHeight - head;
+      return { a: Math.round(top - head), end: Math.round(top - head + Math.max(0, h - vh)) };
+    });
+    const stop = () => { cancelAnimationFrame(glide); glide = 0; busy = false; };
+    const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const goTo = (y) => {
+      stop(); busy = true;
+      const from = window.scrollY, dist = y - from, t0 = performance.now(), dur = Math.min(900, 520 + Math.abs(dist) * 0.12);
+      const tick = (now) => {
+        const t = Math.min(1, (now - t0) / dur);
+        window.scrollTo({ top: from + dist * ease(t), behavior: "instant" });
+        if (t < 1) glide = requestAnimationFrame(tick); else { glide = 0; setTimeout(() => { busy = false; }, 90); }
+      };
+      glide = requestAnimationFrame(tick);
+    };
+    // the section whose top we have passed, and where the next / previous stop is
+    const target = (dir, y = window.scrollY) => {
+      const g = geo();
+      let i = 0;
+      g.forEach((v, k) => { if (v.a <= y + 4) i = k; });
+      if (dir > 0) {
+        if (y < g[i].end - 4) return null; // still reading the tall section: native scroll
+        if (i + 1 < g.length) return g[i + 1].a;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        return y < max - 4 ? max : null; // past the last section: on to the footer
+      }
+      if (y > g[i].a + 4 && y <= g[i].end + 4 && g[i].end > g[i].a) return null;
+      if (y > g[i].end + 4) return g[i].end;
+      return i > 0 ? g[i - 1].a : null;
     };
     const wheel = (e) => {
       if (small || e.defaultPrevented || e.ctrlKey || e.metaKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
       if (getComputedStyle(document.body).overflowY === "hidden" || getComputedStyle(document.documentElement).overflowY === "hidden") return;
       const delta = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1);
       if (!delta || e.target.closest?.("dialog, [role='dialog']") || scrollsInside(e.target, delta)) return;
+      if (busy) { e.preventDefault(); return; }
+      if (Math.abs(delta) < 4) return;
+      const to = target(Math.sign(delta));
+      if (to === null) return;
       e.preventDefault();
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      goalY = Math.min(max, Math.max(0, (glide ? goalY : window.scrollY) + delta));
-      if (!glide) { nowY = window.scrollY; before = performance.now(); glide = requestAnimationFrame(step); }
+      goTo(to);
+    };
+    let touchY = 0, touchFrom = 0, touchOn = false;
+    const tstart = (e) => { touchY = e.touches[0].clientY; touchFrom = window.scrollY; touchOn = !small && !scrollsInside(e.target, 1) && !scrollsInside(e.target, -1); };
+    const tend = (e) => {
+      if (!touchOn) return;
+      const dy = touchY - e.changedTouches[0].clientY;
+      if (Math.abs(dy) < 40) return;
+      const to = target(Math.sign(dy), touchFrom);
+      if (to === null) return;
+      goTo(to);
     };
 
     const changes = new MutationObserver(() => setVersion((v) => v + 1));
@@ -195,8 +231,9 @@ export default function SectionStack({ root = ".home", smallOnly = false, settle
     window.visualViewport?.addEventListener("resize", measure);
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("wheel", wheel, { passive: false });
-    window.addEventListener("pointerdown", stop, { passive: true });
     window.addEventListener("keydown", stop);
+    window.addEventListener("touchstart", tstart, { passive: true });
+    window.addEventListener("touchend", tend, { passive: true });
     // Phones and tablets: one swipe moves one section. If a fling carries past a section (say the last one, straight on to the
     // footer), it is brought back to the section next to where it started.
     let rest = -1;
@@ -213,7 +250,7 @@ export default function SectionStack({ root = ".home", smallOnly = false, settle
     };
     const onSettle = () => { clearTimeout(settleTimer); settleTimer = setTimeout(settle, 160); };
     const startRest = small ? setTimeout(() => { rest = nearest(stops(), window.scrollY); }, 400) : 0;
-    if (small) window.addEventListener("scroll", onSettle, { passive: true });
+    // (CSS scroll-snap with stop:always already rests on one section per swipe; the old JS pull-back fought it and yanked people down.)
     home.classList.add("is-stacked");
     measure();
     return () => {
@@ -225,12 +262,13 @@ export default function SectionStack({ root = ".home", smallOnly = false, settle
       window.removeEventListener("orientationchange", measure);
       window.visualViewport?.removeEventListener("resize", measure);
       window.removeEventListener("scroll", schedule);
-      window.removeEventListener("scroll", onSettle);
       clearTimeout(settleTimer);
       clearTimeout(startRest);
       window.removeEventListener("wheel", wheel);
-      window.removeEventListener("pointerdown", stop);
       window.removeEventListener("keydown", stop);
+      window.removeEventListener("touchstart", tstart);
+      window.removeEventListener("touchend", tend);
+      pmarks.forEach((m) => m.remove());
       home.classList.remove("is-stacked", "is-fitted");
       painted.forEach(([el, bg]) => { el.style.background = bg; });
       marks.forEach((m) => m.remove());

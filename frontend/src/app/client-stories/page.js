@@ -6,7 +6,7 @@ import { Crumbs, Head } from "@/components/areas/Shared";
 import StoryHero from "@/components/stories/StoryHero";
 import SectionStack from "@/components/motion/SectionStack";
 import { JsonLd } from "@/components/sections";
-import { Build, Calm, Climb, Delivery } from "@/components/stories/Scenes";
+import VideoLoop from "@/components/motion/VideoLoop";
 import Reviews from "@/components/stories/Reviews";
 import { testimonials } from "@/lib/content";
 import { breadcrumbSchema, pageMeta } from "@/lib/seo";
@@ -17,17 +17,17 @@ export const metadata = pageMeta({
   path: "/client-stories",
 });
 
-// Per client: the chapter title and the words to highlight (both taken from their quote), and the illustration.
+// Per client: the chapter title, the words to highlight (both taken from their quote), and a clip of Nick's real coaching footage.
 const chapters = {
-  Angela: { title: "From rock bottom.", mark: ["rock bottom", "lost 12kg", "healthier, stronger and more positive"], Scene: Climb, film: "bandpull" },
-  Simon: { title: "The gym came to me.", mark: ["gym come to me", "focused, discreet"], Scene: Delivery, film: "jetty" },
-  Laura: { title: "Calm and private.", mark: ["calm, private atmosphere", "without stepping into a gym"], Scene: Calm, film: "bands" },
-  Brittany: { title: "Confidence I didn't think I had.", mark: ["second to none", "structure and confidence"], Scene: Build, film: "kettlebell" },
+  Angela: { title: "From rock bottom.", mark: ["rock bottom", "lost 12kg", "healthier, stronger and more positive"], film: "bandpull" },
+  Simon: { title: "The gym came to me.", mark: ["gym come to me", "focused, discreet"], film: "jetty" },
+  Laura: { title: "Calm and private.", mark: ["calm, private atmosphere", "without stepping into a gym"], film: "bands" },
+  Brittany: { title: "Confidence I didn't think I had.", mark: ["second to none", "structure and confidence"], film: "kettlebell" },
 };
 
 const marked = (quote, phrases) => quote.split(new RegExp(`(${phrases.join("|")})`)).map((part, i) => (phrases.includes(part) ? <mark key={i}>{part}</mark> : part));
 
-const shots = [["client-window", "client-pushup-home", "coast-press", "group-mats", "client-overhead", "partner-plank", "coast-bands"], ["client-garden-floor", "nick-boxing", "client-mobility", "partner-medball", "coast-lift", "client-bosu", "group-lunges"]];
+const shots = [["client-window", "client-pushup-home", "coast-press", "group-mats", "client-overhead", "partner-plank", "coast-bands"], ["client-garden-floor", "kit-coast", "client-mobility", "partner-medball", "coast-lift", "client-bosu", "group-lunges"]];
 
 export default function Stories() {
   return (
@@ -46,7 +46,7 @@ export default function Stories() {
           <Head mid id="cs-list-h" kicker="Four stories" title={<>Where they started. <em>What changed.</em></>}>Individual results vary with circumstances and commitment.</Head>
           <ol className="cs-chapters">
             {testimonials.map((t, i) => {
-              const { title, mark, Scene } = chapters[t.name];
+              const { title, mark, film } = chapters[t.name];
               return (
                 <li key={t.name} id={`story-${t.name.toLowerCase()}`} style={{ "--i": i }}>
                   <article data-a="rise" data-tone={i % 2 ? "dark" : "light"}>
@@ -56,7 +56,7 @@ export default function Stories() {
                       <blockquote><p>&ldquo;{marked(t.quote, mark)}&rdquo;</p></blockquote>
                       <p className="cs-who"><i aria-hidden="true">{t.name[0]}</i>{t.name}</p>
                     </div>
-                    <div className="cs-scene" data-k={t.name.toLowerCase()}><Scene /></div>
+                    <div className="cs-scene" data-k={t.name.toLowerCase()}><VideoLoop name={film} className="cs-film" label="Nick Kelly coaching a session" /></div>
                   </article>
                 </li>
               );
@@ -66,10 +66,10 @@ export default function Stories() {
       </section>
 
 
-      {/* Phones and tablets: each story is its own full screen, words above and its drawing below, stacking one over the next */}
+      {/* Phones and tablets: each story is its own full screen, words above and the footage below, stacking one over the next */}
       <div className="unit-group cs-sm-group">
         {testimonials.map((t, i) => {
-          const { title, mark, Scene } = chapters[t.name];
+          const { title, mark, film } = chapters[t.name];
           return (
             <section key={t.name} className="ar-sec cs-sm" id={`story-${t.name.toLowerCase()}-m`} data-tone={i % 2 ? "dark" : "light"} aria-label={`${t.name}: ${title}`}>
               {i === 0 && <p className="cs-sm-head"><b>Four stories</b>Where they started. <em>What changed.</em></p>}
@@ -80,7 +80,7 @@ export default function Stories() {
                   <blockquote><p>&ldquo;{marked(t.quote, mark)}&rdquo;</p></blockquote>
                   <p className="cs-who"><i aria-hidden="true">{t.name[0]}</i>{t.name}</p>
                 </div>
-                <div className="cs-scene" data-k={t.name.toLowerCase()}><Scene /></div>
+                <div className="cs-scene" data-k={t.name.toLowerCase()}><VideoLoop name={film} className="cs-film" label="Nick Kelly coaching a session" /></div>
               </article>
             </section>
           );
@@ -100,7 +100,7 @@ export default function Stories() {
         ))}
         <p className="cs-end"><EnquireButton className="x-btn x-btn-primary">Start your own story <Icon name="arrow" size={18} /></EnquireButton></p>
       </section>
-      <SectionStack root=".ar" smallOnly settle round />
+      <SectionStack root=".ar" settle round />
     </ArFx>
   );
 }

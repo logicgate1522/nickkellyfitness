@@ -9,13 +9,12 @@ import { onlineServices } from "@/lib/content";
 // Shown as a tree: the free call is the starting point, and three ways of training branch from it.
 const top = ["online-consultations", "You're not sure where to start", "Start here · free", "Book a free call", "/images/nick-real.jpg"];
 const ways = [
-  ["live-one-to-one", "You want me watching and correcting you", "Live on video", "Request sessions", "/photos/client-pushup-home.jpg", "50% 60%"],
   ["online-programmes", "You'd rather train in your own time", "At your pace", "Get my programme", "/photos/client-garden-floor.jpg", "40% 55%"],
   ["online-fitness-classes", "You'd enjoy training with others", "Coming soon", "Register interest", "/photos/group-mats.jpg", "40% 50%"],
 ];
 // from the middle of the top card down to the middle of each of the three
-const tabs = ["One-to-one", "Programmes", "Classes"];
-const paths = ["M600 0C600 45 200 15 200 64", "M600 0V64", "M600 0C600 45 1000 15 1000 64"];
+const tabs = ["Programmes", "Classes"];
+const paths = ["M600 0C600 45 300 15 300 64", "M600 0C600 45 900 15 900 64"];
 const MS = 3500;
 
 function Actions({ slug, cta }) {

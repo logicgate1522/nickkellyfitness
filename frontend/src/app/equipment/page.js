@@ -5,14 +5,15 @@ import { equipment } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
 
 const description = "The equipment Nick brings to every at-home session: dumbbells, kettlebells, TRX, resistance bands, slam balls, boxing kit and more. No gym needed.";
+import SectionStack from "@/components/motion/SectionStack";
 
 export const metadata = pageMeta({ title: "Equipment Brought to Your Home", description, path: "/equipment" });
 
-const photos = ["detail-kettlebell", "client-mobility", "coast-bands", "nick-medball", "nick-boxing", "kit-coast"];
+const photos = ["detail-kettlebell", "client-mobility", "coast-bands", "kit-garden", "kit-coast", "kit-coast"];
 
 export default function Equipment() {
   return (
-    <>
+    <div className="stk">
       <PageHero crumbs={[["Equipment", "/equipment"]]} eyebrow="No gym needed" title="The kit comes with me." lead="Every session arrives fully equipped. You need no equipment of your own, only a little clear space." video="kettlebell" train="home" />
       <section className="section section-soft" aria-labelledby="eq-h">
         <div className="wrap">
@@ -28,6 +29,7 @@ export default function Equipment() {
         </div>
       </section>
       <FinalCta train="home" />
-    </>
+      <SectionStack root=".stk" settle round flow />
+    </div>
   );
 }

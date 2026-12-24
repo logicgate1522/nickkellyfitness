@@ -4,9 +4,6 @@ export const site = {
   tagline: "Fitness · Mindset · Wellbeing",
   // Shows the Manrope / Poppins comparison bar. Set to false once Nick has chosen.
   fontCompare: true,
-  phoneDisplay: "07729 547724",
-  phoneHref: "tel:+447729547724",
-  phoneIntl: "+447729547724",
   instagram: "https://www.instagram.com/nickkellyfitness",
   facebook: "https://www.facebook.com/nickkellyfitnesspage",
   // Google reviews: figures from the Business Profile on 20 December 2026. Update them as new reviews arrive.

@@ -9,6 +9,22 @@ export async function POST(request) {
   let body;
   try { body = await request.json(); } catch { return Response.json({ error: "Bad request" }, { status: 400 }); }
 
+  // A follow-up from the thank-you page ("how did you hear about us"): sent as a short note, never saved as a new enquiry.
+  if (body.followUp) {
+    const who = clean(body.name, 80) || "A new enquirer";
+    const found = clean(body.found, 40);
+    if (!found) return Response.json({ error: "Missing details" }, { status: 422 });
+    const note = `Heard about Nick via: ${found}\nFrom the enquiry by: ${who}`;
+    const { LEAD_WEBHOOK_URL, RESEND_API_KEY, LEAD_TO_EMAIL, LEAD_FROM_EMAIL } = process.env;
+    const send = (url, payload, headers = {}) => fetch(url, { method: "POST", headers: { "Content-Type": "application/json", ...headers }, body: JSON.stringify(payload), signal: AbortSignal.timeout(8000) });
+    const jobs = [];
+    if (LEAD_WEBHOOK_URL) jobs.push(send(LEAD_WEBHOOK_URL, { text: note, content: note, name: who, found }));
+    if (RESEND_API_KEY && LEAD_TO_EMAIL) jobs.push(send("https://api.resend.com/emails", { from: LEAD_FROM_EMAIL || "Nick Kelly Fitness <onboarding@resend.dev>", to: [LEAD_TO_EMAIL], subject: `How ${who} found you: ${found}`, text: note }, { Authorization: `Bearer ${RESEND_API_KEY}` }));
+    if (!jobs.length) return Response.json({ delivered: false });
+    const results = await Promise.allSettled(jobs);
+    return Response.json({ delivered: results.some((r) => r.status === "fulfilled" && r.value.ok) });
+  }
+
   const lead = {
     name: clean(body.name, 80),
     contact: clean(body.contact, 120),

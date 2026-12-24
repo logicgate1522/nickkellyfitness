@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { checkCoverage } from "@/lib/areas";
 import { submitLead, track } from "@/lib/leads";
@@ -20,7 +21,7 @@ const stages = [
 // Three plain choices up front; the finer ones are optional, further down.
 const choices = [
   { id: "1to1", title: "At my home", sub: "Nick brings everything to your home or garden", icon: "home" },
-  { id: "online", title: "Online", sub: "Live 1-to-1 video sessions, wherever you are", icon: "screen" },
+  { id: "online", title: "Online", sub: "A personal plan with regular check-ins", icon: "screen" },
   { id: "consult", title: "Not sure yet", sub: "A free 15-minute chat to work out what suits you", icon: "chat" },
 ];
 // Plain goal titles for the one-tap goal step; ids match feelings so Nick's reply (mirror) still fits.
@@ -57,6 +58,7 @@ const voice = testimonials.find((t) => t.name === "Simon");
 export default function Wizard({ train = "", goal = "", town = "", service = "", feeling = "", heading = "h2", onNavigate, autoFocus = false, layout = "page", onProgress, onPreview }) {
   const Heading = heading;
   const uid = useId();
+  const router = useRouter();
   const top = useRef(null);
   const moved = useRef(false);
   const preset = serviceFromHints({ train, service });
@@ -111,6 +113,7 @@ export default function Wizard({ train = "", goal = "", town = "", service = "",
         sourcePage: window.location.pathname, referrer: document.referrer, campaign: Object.fromEntries([...q].filter(([k]) => k.startsWith("utm_"))),
       });
       moved.current = true; setResult(res); setStatus("done");
+      router.push(`/book/thank-you?${new URLSearchParams({ name: a.name, method, delivered: res.delivered ? "1" : "0" })}`);
       track("generate_lead", { service: a.service, train: trainVal, feeling: a.feeling });
     } catch { setStatus("error"); }
   }
@@ -128,15 +131,16 @@ export default function Wizard({ train = "", goal = "", town = "", service = "",
       <div className="bk-grid">
         <aside className="bk-side">
           <div className="bk-nick">
-            <Image src="/images/nick-real.jpg" alt="Nick Kelly" width={72} height={72} />
-            <p><b>Free 15-minute call</b>with Nick Kelly</p>
+            <Image src="/images/nick-hero-cutout.png" alt="Nick Kelly" width={112} height={112} />
+            <p><b>Free 15-minute call</b>with Nick Kelly, private personal trainer</p>
           </div>
           <ol>
             {stages.map(([s, sub], i) => <li key={s} data-on={i === stage} data-done={i < stage || done}><span>{i < stage || done ? <Icon name="check" size={15} /> : i + 1}</span><b>{s}<small>{sub}</small></b></li>)}
           </ol>
-          <p className="bk-direct-label">Prefer to talk?</p>
-          <div className="bk-direct">
-            <a href={site.phoneHref}><Icon name="phone" size={16} /> {site.phoneDisplay}</a>
+          <div className="bk-facts">
+            <p><span><b>Comes to you</b>Home or garden, Axminster &amp; East Devon</span></p>
+            <p><span><b>23 years coaching</b>Since 2003, including ten in Dubai</span></p>
+            <p><span><b>Built for over 40s</b>Calm, private, one-to-one</span></p>
           </div>
         </aside>
 
@@ -146,12 +150,13 @@ export default function Wizard({ train = "", goal = "", town = "", service = "",
               <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36" pathLength="100" /><path d="M24 41l11 11 21-23" pathLength="100" /></svg>
               <Heading ref={top} tabIndex={-1} className="bk-q">{result.delivered ? `Thank you, ${a.name}.` : `Nearly there, ${a.name}.`}</Heading>
               <p>Nick reads every request personally and will contact you by {method.toLowerCase()} to arrange your free call.</p>
-              {!result.delivered && <p className="bk-preview"><strong>Preview mode:</strong> the form isn&apos;t connected to Nick&apos;s inbox yet, so nothing was sent. Please call Nick on {site.phoneDisplay} to reach him now.</p>}
+              {!result.delivered && <p className="bk-preview"><strong>Preview mode:</strong> the form isn&apos;t connected to Nick&apos;s inbox yet, so nothing was sent. Please email Nick on {site.email} to reach him now.</p>}
             </div>
           ) : step === 0 ? (
             <div className="bk-step" key="what">
               <p className="bk-count">Step 1 of 3</p>
               <Heading ref={top} tabIndex={-1} className="bk-q">How would you like to train?</Heading>
+              <p className="bk-lede">Nick is a private personal trainer who <b>comes to your home or garden</b> across Axminster and East Devon, or coaches you online. Book a free 15-minute call to start.</p>
               <div className="bk-choices" role="group" aria-label="Choose what to book">
                 {choices.map((o, i) => (
                   <button key={o.id} type="button" style={{ "--i": i }} onClick={() => { set({ service: o.id }); go(1); }}>
@@ -239,7 +244,7 @@ export default function Wizard({ train = "", goal = "", town = "", service = "",
                 </div>
               </details>
               <input type="text" name="company" tabIndex={-1} autoComplete="off" className="hp" aria-hidden="true" />
-              {status === "error" && <p className="bk-err" role="alert">Something went wrong. Please try again, or <a href={site.phoneHref}>call Nick on {site.phoneDisplay}</a>.</p>}
+              {status === "error" && <p className="bk-err" role="alert">Something went wrong. Please try again, or <a href={`mailto:${site.email}`}>email Nick</a>.</p>}
               <button className="bk-btn" disabled={status === "sending"}>{status === "sending" ? <><span className="spinner" /> Sending</> : <>Request my free call <Icon name="arrow" size={18} /></>}</button>
               {feel && <p className="bk-mirror"><b>Nick:</b> {mirror[feel.id]}</p>}
               <p className="bk-fine"><Icon name="lock" size={13} /> Private. Only Nick sees this. <Link href="/privacy" onClick={onNavigate}>Privacy</Link></p>

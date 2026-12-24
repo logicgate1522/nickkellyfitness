@@ -9,8 +9,8 @@ import { site } from "@/lib/site";
 
 const steps = [
   { title: "We talk", you: "Tell me your goals, your routine, your space and your equipment.", me: "I listen, and we decide on the free call whether it suits you.", video: "talk" },
-  { title: "You get a plan", you: "Train around your own week, live with me if you want to.", me: "I write a programme that is yours, not a template.", img: "/photos/client-window.jpg", pos: "50% 40%" },
-  { title: "We check in", you: "Tell me honestly how it went.", me: "I review it and adjust what comes next.", img: "/photos/nick-courtyard.jpg", pos: "62% 50%" },
+  { title: "You get a plan", you: "Follow it around your own week, at your own pace.", me: "I write a programme that is yours, not a template.", img: "/photos/client-window.jpg", pos: "50% 40%" },
+  { title: "We check in", you: "Tell me honestly how it went.", me: "I review it and adjust what comes next.", img: "/photos/coast-press.jpg", pos: "62% 50%" },
 ];
 const MS = 5000;
 
@@ -53,7 +53,6 @@ export default function Journey() {
         </div>
         <div className="hiw-cta">
           <EnquireButton train="online">Start with a free consultation <Icon name="arrow" size={18} /></EnquireButton>
-          <a href={site.phoneHref}>or call {site.phoneDisplay}</a>
         </div>
       </div>
 

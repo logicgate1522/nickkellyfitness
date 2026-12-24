@@ -76,7 +76,6 @@ export default function StepsFilm({
   return (
     <div className="sf" ref={root} data-in={shown === null ? "init" : String(shown)}>
       <div className="sf-l">
-        <Icon name="dumbbell" size={460} className="sf-deco" />
         <p className="sf-eyebrow sf-eyebrow-l">{eyebrowL}</p>
         <h2>{title}</h2>
         <ul className="sf-pills">{pills.map((t, k) => <li key={t} style={{ "--k": k }}><Icon name="check" size={16} />{t}</li>)}</ul>

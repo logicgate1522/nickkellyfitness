@@ -8,7 +8,6 @@ import Play from "@/components/home/Play";
 import QuizTap from "@/components/home/QuizTap";
 import Services from "@/components/home/Services";
 import StepsFilm from "@/components/home/StepsFilm";
-import StickyStart from "@/components/home/StickyStart";
 import Icon from "@/components/Icon";
 import Ahead from "@/components/journey/Ahead";
 import Ask from "@/components/journey/Ask";
@@ -39,11 +38,11 @@ const reel = [
   [{ service: "Partner training" }, "/photos/partner-medball.jpg", "With a partner", "Stronger together."],
   [{ service: "Small private group" }, "/photos/group-lunges.jpg", "Small group", "Three or four of you."],
   [{ train: "home", feeling: "later" }, "/photos/coast-bands.jpg", "By the coast", "Places you love."],
-  [{ train: "home", feeling: "accountable" }, "/photos/nick-courtyard.jpg", "One-to-one", "Every rep coached."],
+  [{ train: "home", feeling: "accountable" }, "/photos/coast-press.jpg", "One-to-one", "Every rep coached."],
 ];
 const crossed = ["Gym membership", "The commute", "Crowded floors", "Being watched"];
 // One picture each for the six articles shown, all of them different.
-const photos = ["/photos/coast-lift.jpg", "/photos/kit-garden.jpg", "/photos/nick-client-portrait.jpg", "/photos/nick-courtyard.jpg", "/photos/coast-look.jpg", "/photos/coast-press.jpg"];
+const photos = ["/photos/coast-lift.jpg", "/photos/kit-garden.jpg", "/photos/coast-look.jpg", "/photos/coast-rack.jpg", "/photos/coast-look.jpg", "/photos/coast-press.jpg"];
 const reading = articles.slice(0, 6).map(({ slug, category, title, description, minutes }, i) => ({ slug, category, title, description, minutes, img: photos[i] }));
 
 function ReelCards({ hidden }) {
@@ -123,14 +122,13 @@ export default function Home() {
 
         <section className="jn-sec jn-end">
           <VideoLoop name="talk" className="fin-video" />
-          <Chapter icon={<Icon name="dumbbell" size={16} />}>Start today</Chapter>
+          <Chapter>Start today</Chapter>
           <div className="wrap ahead-grid">
             <div className="ahead-copy">
               <h2>Your strongest years are <em>still ahead.</em></h2>
               <p>It starts with a free 15-minute consultation. No obligation.</p>
               <div className="ahead-btns">
                 <EnquireButton className="x-btn x-btn-primary">Book my free consultation <Icon name="arrow" size={18} /></EnquireButton>
-                <a href={site.phoneHref}>Call {site.phoneDisplay}</a>
               </div>
               <ul className="ahead-ways">
                 {[["home", "Train at my home", { train: "home" }], ["screen", "Train online", { train: "online" }]].map(([icon, t, preset]) => (
@@ -148,7 +146,6 @@ export default function Home() {
         <div className="wrap"><Reading items={reading} /></div>
         </section>
       </div>
-      <StickyStart />
       <SectionStack settle />
     </HomeFx>
   );

@@ -8,6 +8,8 @@ import { services } from "@/lib/content";
 import { pageMeta, serviceSchema } from "@/lib/seo";
 
 // Every page is built in advance, and a mistyped address must answer 404.
+import SectionStack from "@/components/motion/SectionStack";
+
 export const instant = false;
 
 export function generateStaticParams() {
@@ -29,7 +31,8 @@ export default async function ServicePage({ params }) {
   const related = Object.entries(services).filter(([k]) => k !== service).slice(0, 4);
 
   return (
-    <>
+    <div className="stk">
+      <div className="stk-hero">
       <PageHero
         crumbs={[["Private training", "/private-personal-training"], [s.name, `/${service}`]]}
         eyebrow={s.eyebrow}
@@ -40,9 +43,10 @@ export default async function ServicePage({ params }) {
         goal={s.goal}
         service={s.name}
       />
+      <Credentials />
+      </div>
       <JsonLd data={serviceSchema(s.name, s.description, `/${service}`)} />
 
-      <Credentials />
       {s.answer && <Answer q={s.answer[0]}>{s.answer[1]}</Answer>}
 
       <section className="section">
@@ -74,6 +78,7 @@ export default async function ServicePage({ params }) {
 
       <Steps />
       <FinalCta train="home" service={s.name} />
-    </>
+      <SectionStack root=".stk" settle round flow />
+    </div>
   );
 }

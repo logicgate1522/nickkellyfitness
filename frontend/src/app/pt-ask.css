@@ -11,12 +11,12 @@
   :is(.pt, .pg, .on).is-fitted .ask { gap: .6rem; }
   :is(.pt, .pg, .on).is-fitted .ask-list { display: grid; gap: .3rem; overflow: visible; }
   :is(.pt, .pg, .on).is-fitted .ask-list > * { flex: none; }
-  :is(.pt, .pg, .on).is-fitted .ask-list button { min-height: 0; padding: .4rem .8rem; border-radius: 12px; font-size: .82rem; line-height: 1.22; }
+  :is(.pt, .pg, .on).is-fitted .ask-list button { min-height: 0; padding: .4rem .8rem; border-radius: 12px; font-size: .85rem; line-height: 1.22; }
   :is(.pt, .pg, .on).is-fitted .ask-list button[aria-pressed="true"] { translate: 0 0; }
   :is(.pt, .pg, .on).is-fitted .ask-chat { height: auto; min-height: 0; overflow: visible; gap: .6rem; padding: .75rem; border-radius: 20px; }
   :is(.pt, .pg, .on).is-fitted .ask-q { padding: .5rem .85rem; font-size: .85rem; }
   :is(.pt, .pg, .on).is-fitted .ask-row img { width: 34px; height: 34px; }
-  :is(.pt, .pg, .on).is-fitted .ask-a { padding: .6rem .85rem; font-size: .82rem; line-height: 1.45; }
+  :is(.pt, .pg, .on).is-fitted .ask-a { padding: .6rem .85rem; font-size: .85rem; line-height: 1.45; }
 }
 
 /* tablets: every question on the left, the chat on the right (as on the homepage) */

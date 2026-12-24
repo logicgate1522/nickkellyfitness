@@ -8,7 +8,7 @@
 .sc-reel { background: #fff; }
 .sc.sc-sf { display: block; min-height: 0; padding: 0; background: #060d17; overflow: clip; }
 .sf { --sp: .5; --sfh: clamp(640px, calc(100svh - var(--header-h)), 900px); position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
-.sf-eyebrow { position: relative; display: flex; align-items: center; gap: .8rem; color: #3b9dff; font-size: .8rem; font-weight: 700; letter-spacing: .34em; text-transform: uppercase; }
+.sf-eyebrow { position: relative; display: flex; align-items: center; gap: .8rem; color: #3b9dff; font-size: .85rem; font-weight: 700; letter-spacing: .34em; text-transform: uppercase; }
 .sf-eyebrow::after { content: ""; width: 44px; height: 1px; background: currentColor; opacity: .6; }
 
 /* ---- Left: the pitch ---- */
@@ -22,7 +22,7 @@
 .sf-pills li { display: inline-flex; align-items: center; gap: .45rem; padding: .42rem .8rem; border-radius: 99px; background: #fff; color: #0b1220; font-size: .9rem; font-weight: 600; box-shadow: 0 10px 20px -14px rgba(8, 40, 80, .55), 0 0 0 1px #d6e4f4; }
 .sf-pills .icon { color: #0b9a5b; }
 .sf-kit { position: relative; margin-top: .4rem; padding-top: 1.1rem; border-top: 1px solid rgba(11, 18, 32, .12); }
-.sf-kit p { margin-bottom: .6rem; color: #52627a; font-size: .78rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+.sf-kit p { margin-bottom: .6rem; color: #52627a; font-size: .85rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
 .sf-kit ul { display: flex; flex-wrap: wrap; gap: .4rem; }
 .sf-kit li { padding: .38rem .8rem; border-radius: 10px; background: #0b1220; color: #fff; font-size: .86rem; font-weight: 600; transition: translate .3s var(--ease), background .25s; }
 .sf-kit li:hover { translate: 0 -3px; background: var(--blue-deep); }

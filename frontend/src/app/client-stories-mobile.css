@@ -9,7 +9,7 @@
   .ar .cs-sm { background: linear-gradient(180deg, #f4f9ff, #e2effd); color: #0b1220; }
   .ar .cs-sm[data-tone="dark"] { background: radial-gradient(80% 60% at 50% 0, #123a69, transparent 70%), #07172b; color: #fff; }
   .cs-sm-head { margin: 0; text-align: center; font-size: 1.55rem; font-weight: 800; line-height: 1.1; letter-spacing: -.02em; }
-  .cs-sm-head b { display: block; margin-bottom: .35rem; font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; color: var(--blue); }
+  .cs-sm-head b { display: block; margin-bottom: .35rem; font-size: .85rem; letter-spacing: .22em; text-transform: uppercase; color: var(--blue); }
   .cs-sm-head em { font-style: normal; color: var(--blue); }
   .cs-sm article { display: grid; grid-template-rows: auto auto; gap: .8rem; width: min(100%, 44rem); margin-inline: auto; background: none; box-shadow: none; border-radius: 0; }
   .cs-sm .cs-words { align-items: center; gap: .55rem; padding: 0; text-align: center; }

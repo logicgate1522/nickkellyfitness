@@ -8,7 +8,7 @@
 .x-head-c { margin-inline: auto; text-align: center; }
 .x-head-c .x-tag { justify-content: center; }
 .x-head-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; max-width: none; }
-.x-tag { display: inline-flex; align-items: center; gap: .6rem; margin-bottom: 1rem; padding: .4rem .85rem .4rem .7rem; border-radius: 99px; background: #eaf5ff; color: var(--blue-deep); font-size: .74rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.x-tag { display: inline-flex; align-items: center; gap: .6rem; margin-bottom: 1rem; padding: .4rem .85rem .4rem .7rem; border-radius: 99px; background: #eaf5ff; color: var(--blue-deep); font-size: .85rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .x-tag i { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 4px rgba(0,140,255,.22); animation: blink 2s infinite; }
 .x-tag-dark { background: rgba(255,255,255,.1); color: #bfe0ff; }
 
@@ -29,9 +29,9 @@
 .x-link { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; font-weight: 700; color: var(--blue-deep); cursor: pointer; }
 .x-link-light { color: #bfe0ff; }
 .x-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.75rem; }
-.x-pill { display: inline-flex; align-items: center; gap: .45rem; padding: .35rem .8rem; border-radius: 99px; background: rgba(255,255,255,.16); backdrop-filter: blur(8px); font-size: .76rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.x-pill { display: inline-flex; align-items: center; gap: .45rem; padding: .35rem .8rem; border-radius: 99px; background: rgba(255,255,255,.16); backdrop-filter: blur(8px); font-size: .85rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .x-pill-soft { background: #eaf5ff; color: var(--blue-deep); }
-.x-fine { margin-top: 1rem; text-align: center; font-size: .8rem; color: var(--muted); }
+.x-fine { margin-top: 1rem; text-align: center; font-size: .85rem; color: var(--muted); }
 
 /* ---------- Pinned scroll stages ---------- */
 .stage { position: relative; height: var(--h, 300vh); --in: 1; }

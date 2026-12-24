@@ -83,7 +83,7 @@ export default function VillageScene({ name, hub, count, siblings, enquiry }) {
           </figure>
           <figure className="gx-card gx-c" data-on={at === 2}>
             <div className="gx-layer"><Image src="/photos/kit-coast.jpg" alt="" fill sizes="(max-width: 960px) 0px, 26vw" className="gx-media" /></div>
-            <figcaption><Icon name="dumbbell" size={14} />All the kit</figcaption>
+            <figcaption>All the kit</figcaption>
           </figure>
         </div>
       </div>

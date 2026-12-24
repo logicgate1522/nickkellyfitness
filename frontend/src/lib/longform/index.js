@@ -21,7 +21,7 @@ const first = {
       ["Privacy", "Shared floor, busy at peak times", "Just you, in your own space"],
       ["Equipment", "Large, but you queue and guess", "Chosen for you and brought along"],
       ["Programme", "Generic, or self-designed", "Built around your goals and joints"],
-      ["Technique", "Self-taught", "Coached and corrected in real time"],
+      ["Technique", "Self-taught", "Coached and corrected in person"],
     ],
     chapters: [
       {
@@ -29,7 +29,7 @@ const first = {
         img: "/photos/detail-kettlebell.jpg", alt: "A kettlebell and training kit laid out on the floor", caption: "A handful of tools covers almost everything: strength, mobility and conditioning.",
         stand: "The best home set-up is small, flexible and used every week.",
         points: [["Kettlebell or dumbbells", "One medium and one lighter weight covers most lifts, carries and presses."], ["Resistance bands", "Light, medium and strong loops cover pulls, presses and gentle mobility work."], ["Suspension trainer", "Anchors to a door or a sturdy beam, and scales by changing your body angle."], ["Slam ball", "A soft-shell ball for throws and power. Choose a weight you can lift overhead easily."], ["A good mat", "Thick enough to cushion knees and spine, so floor work feels comfortable."]],
-        pair: [["/photos/coast-rack.jpg", "Bands pack into a bag no bigger than a lunchbox."], ["/photos/nick-medball.jpg", "A slam ball brings power work into a few square feet."]],
+        pair: [["/photos/coast-rack.jpg", "Bands pack into a bag no bigger than a lunchbox."], ["/photos/kit-garden.jpg", "A slam ball brings power work into a few square feet."]],
         paras: [
           "When people picture \"training at home\" they often imagine a spare room turned into a mini gym, with a rack, a bench and a wall of weights. It is an understandable picture, because that is how gyms advertise themselves. But the truth is much simpler. Almost every fitness quality that matters as we get older, strength, balance, mobility, stamina and the confidence to move well, can be trained with a few pieces of kit that fit in a single cupboard.",
           "The core set is short. A pair of kettlebells or dumbbells gives you something to lift, carry and press. A set of resistance bands adds smooth, adjustable tension that is kind to the joints and easy to travel with. A suspension trainer such as a TRX turns your own bodyweight into a scalable workout, because you simply change your body angle to make an exercise easier or harder. A slam ball lets you add power and a little controlled fun. And a decent mat makes floor work comfortable, which matters more than it sounds.",
@@ -77,7 +77,7 @@ const first = {
         img: "/photos/kit-coast.jpg", alt: "Compact training kit packed beside a coastal path", caption: "No membership, no car journey and no shopping list: the kit travels with the coach.",
         stand: "Less to buy, less to store and fewer excuses.",
         points: [["No membership", "No monthly fee for a place you rarely visit."], ["No commute", "Time you used to spend driving goes into training and recovery."], ["No expensive kit", "Nothing to buy until you know what you will actually use."], ["No audience", "Train in your own space, at your own pace, without feeling watched."], ["No guesswork", "A plan, technique coaching and progress built in from the first session."]],
-        pair: [["/photos/nick-courtyard.jpg", "Everything for the session arrives with the coach."], ["/photos/client-bosu.jpg", "Balance work needs a wall, a mat and a little patience."]],
+        pair: [["/photos/coast-press.jpg", "Everything for the session arrives with the coach."], ["/photos/client-bosu.jpg", "Balance work needs a wall, a mat and a little patience."]],
         paras: [
           "It is just as useful to know what you can safely leave out. You do not need a gym membership, with its monthly fee, its commute and the quiet guilt of paying for something you rarely use. You do not need to drive anywhere, find a parking space or plan your day around opening hours. And you do not need a garage full of expensive equipment, because most of what the fitness industry sells is far more than a person ever requires.",
           "In particular, you do not need a machine for every muscle. Machines have their place, but they also do the balancing and stabilising for you, which means the small supporting muscles that protect your joints and keep you steady on your feet are left out. Training with free tools and your own bodyweight asks those muscles to work, which is precisely why it carries over so well into real life: carrying shopping, climbing stairs, lifting a grandchild or getting up from the floor.",
@@ -93,7 +93,7 @@ const first = {
         img: "/photos/client-garden-floor.jpg", alt: "A client working through a floor exercise in a garden", caption: "A typical 45-minute session: warm up, strength, balance and a short finisher.",
         stand: "Forty-five minutes is enough when every minute has a job.",
         points: [["0 to 8 minutes", "Warm-up: joint circles, gentle squats and a check-in on how you feel today."], ["8 to 28 minutes", "Strength: hinge, press, row and squat, with rests to breathe and reset."], ["28 to 35 minutes", "Balance and mobility: single-leg work, step-ups, hips and shoulders."], ["35 to 42 minutes", "Finisher: a short, brisk round to lift the heart rate safely."], ["42 to 45 minutes", "Cool-down: stretching, easy breathing and a plan for the week ahead."]],
-        pair: [["/photos/client-mobility.jpg", "Mobility work is where many people feel the biggest difference."], ["/photos/nick-suspension-client.jpg", "Suspension training scales to any level, from gentle to demanding."]],
+        pair: [["/photos/client-mobility.jpg", "Mobility work is where many people feel the biggest difference."], ["/photos/coast-press.jpg", "Suspension training scales to any level, from gentle to demanding."]],
         paras: [
           "To make all of this concrete, here is how a typical 45-minute at-home session might flow. It is not a script, because every plan is adjusted to the person, but it shows how a handful of tools and a small space come together into something complete.",
           "The session opens with around eight minutes of warm-up. Gentle joint circles, a few slow squats to a chair, some arm swings and a little marching on the spot raise your temperature and rehearse the movements to come. A coach uses this time to check how you feel that day, which matters more than any written plan. Sleep, stress, stiffness and energy all change from one week to the next, and the session should respond.",

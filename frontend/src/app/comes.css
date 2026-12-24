@@ -20,7 +20,7 @@
 .nc-list button:hover .nc-was, .nc-list button:focus-visible .nc-was, .nc-list button[aria-expanded="true"] .nc-was { color: #fff; }
 .nc-list button:hover .nc-was::after, .nc-list button:focus-visible .nc-was::after, .nc-list button[aria-expanded="true"] .nc-was::after { transform: scaleX(0); transform-origin: right; }
 .nc-list button:hover .nc-now, .nc-list button:focus-visible .nc-now, .nc-list button[aria-expanded="true"] .nc-now { opacity: 1; translate: 0 0; }
-.nc-hint { margin-top: .5rem; color: #7d8da1; font-size: .74rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+.nc-hint { margin-top: .5rem; color: #7d8da1; font-size: .85rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
 .nc h2 { margin-top: 1.2rem; font-size: clamp(2.6rem, 1.1rem + 5vw + 1vh, 6rem); line-height: 1; max-width: 8ch; }
 .nc h2 em { font-style: normal; color: var(--blue); }
 .nc-loc { display: flex; align-items: center; gap: .6rem; margin-top: 1.2rem; font-size: clamp(1.05rem, 1rem + .4vw, 1.3rem); font-weight: 500; }

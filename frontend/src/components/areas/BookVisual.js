@@ -8,7 +8,7 @@ const IDLE = { key: "idle", title: "Your week, built around you", tag: "Pick a g
 const PLANS = {
   returning: { key: "returning", photo: "/photos/client-mobility.jpg", title: "Get back into it", tag: "Easy start, steady build", bars: [48, 14, 58, 14, 72, 26, 10], lines: [["Mon", "Gentle re-start", 45], ["Wed", "Rebuild the basics", 60], ["Fri", "Add load, week by week", 75]] },
   stuck: { key: "stuck", photo: "/photos/client-overhead.jpg", title: "Beat a plateau", tag: "A new stimulus, measured", bars: [78, 20, 92, 18, 70, 40, 10], lines: [["Mon", "Heavier strength work", 80], ["Wed", "Tempo and power", 92], ["Fri", "Test and reset targets", 70]] },
-  later: { key: "later", photo: "/photos/nick-older-client.jpg", title: "Stay strong", tag: "Strength, balance, mobility", bars: [66, 18, 66, 18, 66, 30, 12], lines: [["Mon", "Strength", 66], ["Wed", "Balance", 58], ["Fri", "Mobility", 52]] },
+  later: { key: "later", photo: "/photos/client-mobility.jpg", title: "Stay strong", tag: "Strength, balance, mobility", bars: [66, 18, 66, 18, 66, 30, 12], lines: [["Mon", "Strength", 66], ["Wed", "Balance", 58], ["Fri", "Mobility", 52]] },
   partner: { key: "partner", photo: "/photos/partner-plank.jpg", title: "Train together", tag: "Shared effort, shared wins", bars: [70, 14, 82, 14, 76, 34, 12], lines: [["Mon", "Partner strength", 72], ["Wed", "Paired conditioning", 84], ["Fri", "Full body together", 78]] },
   accountable: { key: "accountable", photo: "/photos/client-pushup-home.jpg", title: "Stay consistent", tag: "Same slots, every week", bars: [64, 14, 64, 14, 64, 14, 12], lines: [["Mon", "Locked-in session", 64], ["Wed", "Locked-in session", 64], ["Fri", "Locked-in session", 64]] },
 };

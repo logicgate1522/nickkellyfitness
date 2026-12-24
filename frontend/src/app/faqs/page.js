@@ -4,6 +4,7 @@ import Chapter from "@/components/journey/Chapter";
 import { FinalCta, JsonLd, PageHero } from "@/components/sections";
 import { faqs } from "@/lib/content";
 import { faqSchema, pageMeta } from "@/lib/seo";
+import SectionStack from "@/components/motion/SectionStack";
 
 export const metadata = pageMeta({
   title: "Frequently Asked Questions",
@@ -16,7 +17,7 @@ const id = (g) => g.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
 export default function Faqs() {
   return (
-    <>
+    <div className="stk">
       <PageHero video="talk" crumbs={[["FAQs", "/faqs"]]} eyebrow="Questions" title="Good questions, straight answers." lead="If yours isn't here, just ask. A message is enough." cta="Ask a question" />
       <JsonLd data={faqSchema(faqs)} />
       <nav className="fq-nav wrap" aria-label="Question topics">{groups.map((g) => <a key={g} href={`#${id(g)}`}>{g}</a>)}</nav>
@@ -30,6 +31,7 @@ export default function Faqs() {
         </section>
       ))}
       <FinalCta />
-    </>
+      <SectionStack root=".stk" settle round flow />
+    </div>
   );
 }

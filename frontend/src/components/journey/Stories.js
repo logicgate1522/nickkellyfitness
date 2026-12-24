@@ -3,7 +3,7 @@ import Link from "next/link";
 import { EnquireButton } from "../Enquiry";
 import Icon from "../Icon";
 import useAutoStep from "../private/useAutoStep";
-import { proofs } from "./Proof";
+import VideoLoop from "../motion/VideoLoop";
 import Avatar from "./Avatar";
 import { testimonials } from "@/lib/content";
 import { site } from "@/lib/site";
@@ -17,13 +17,14 @@ const marks = {
 };
 const highlight = (quote, phrases = []) => quote.split(new RegExp(`(${phrases.join("|")})`)).map((part, k) => (k % 2 ? <mark key={k} style={{ "--i": (k - 1) / 2 }}>{part}</mark> : part));
 const MS = 4000;
+// A clip of Nick's own coaching beside each story (not footage of the client).
+const clips = { Angela: "bandpull", Simon: "jetty", Laura: "bands", Brittany: "kettlebell" };
 
 export default function Stories() {
   const { ref, step, play, go } = useAutoStep(testimonials.length, MS);
   // With reduced motion the hook rests on the last person until a name is chosen.
   const i = step % testimonials.length;
   const t = testimonials[i];
-  const Scene = proofs[t.name];
   const g = site.google;
   return (
     <div className="stories" ref={ref} data-play={play}>
@@ -37,15 +38,14 @@ export default function Stories() {
 
       {/* Remounted when it comes into view, so the picture plays in front of the reader. */}
       <div className="journal" key={`${t.name}-${play}`}>
-        <span className="journal-tape" aria-hidden="true" />
         <figure className="journal-page journal-words">
           <span className="stories-stars" aria-hidden="true">{[0, 1, 2, 3, 4].map((n) => <Icon key={n} name="star" size={18} />)}</span>
           <blockquote>“{highlight(t.quote, marks[t.name])}”</blockquote>
           <figcaption><b>{t.name}</b>, in their own words</figcaption>
         </figure>
         <div className="journal-page journal-proof" aria-hidden="true">
-          {Scene && <Scene />}
-          <small className="journal-illus">Illustration</small>
+          <VideoLoop name={clips[t.name]} className="journal-film" />
+          <small className="journal-illus">Nick coaching</small>
         </div>
       </div>
 

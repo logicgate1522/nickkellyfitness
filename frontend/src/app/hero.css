@@ -12,9 +12,9 @@
 .nh-kb { position: absolute; z-index: 2; left: 4%; bottom: 5cqh; width: min(28cqw, 56cqh); margin: 0; overflow: hidden; border-radius: 18px; border: 1px solid rgba(255, 255, 255, .2); background: radial-gradient(circle at 50% 38%, rgba(0, 140, 255, .3), rgba(10, 16, 24, .86) 72%); backdrop-filter: blur(8px); box-shadow: 0 22px 40px -18px rgba(0, 0, 0, .8); animation: fade-up 1s var(--ease) .9s both; }
 /* The person fills the left 60% of each frame, so the canvas is enlarged and shifted to centre him in the card. */
 .nh-kb canvas { display: block; width: 112%; max-width: none; height: auto; margin-left: 15%; }
-.nh-tag { display: flex; align-items: center; gap: .5rem; padding: .45rem .8rem; border-top: 1px solid rgba(255, 255, 255, .14); background: rgba(10, 16, 24, .55); font-size: .74rem; font-weight: 700; letter-spacing: .02em; color: #fff; }
+.nh-tag { display: flex; align-items: center; gap: .5rem; padding: .45rem .8rem; border-top: 1px solid rgba(255, 255, 255, .14); background: rgba(10, 16, 24, .55); font-size: .85rem; font-weight: 700; letter-spacing: .02em; color: #fff; }
 .nh-tag::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--pulse); animation: blink 2.2s infinite; }
-.nh-chip { position: absolute; z-index: 3; right: 4cqw; top: 8cqh; padding: .5rem .85rem; border-radius: 14px; background: #fff; color: var(--black); font-size: .74rem; font-weight: 600; line-height: 1.2; box-shadow: 0 14px 26px -12px rgba(0, 0, 0, .7); animation: fade-up 1s var(--ease) 1.3s both; }
+.nh-chip { position: absolute; z-index: 3; right: 4cqw; top: 8cqh; padding: .5rem .85rem; border-radius: 14px; background: #fff; color: var(--black); font-size: .85rem; font-weight: 600; line-height: 1.2; box-shadow: 0 14px 26px -12px rgba(0, 0, 0, .7); animation: fade-up 1s var(--ease) 1.3s both; }
 .nh-chip strong { display: block; font-size: 1.5rem; line-height: 1; color: var(--blue-deep); font-weight: var(--w-stat); }
 
 /* ---- Copy ---- */
@@ -53,15 +53,15 @@
   .nh-assure { grid-column: 1; grid-row: 2; align-self: end; margin-top: 0; }
   .nh-form { grid-column: 2; grid-row: 1 / 3; align-self: end; justify-self: end; width: min(100%, 680px); margin-top: 0; }
 }
-@media (min-width: 1280px) and (max-height: 820px) { .nh-kb { width: 27cqh; top: 8cqh; } .nh-tag { padding-block: .3rem; font-size: .7rem; } }
+@media (min-width: 1280px) and (max-height: 820px) { .nh-kb { width: 27cqh; top: 8cqh; } .nh-tag { padding-block: .3rem; font-size: .85rem; } }
 @media (min-width: 1280px) and (max-height: 760px) { .nh-sub { display: none; } .nh-bell { margin-top: .7rem; } }
 
 /* ---- Phones ---- */
 @media (max-width: 639px) {
   .nh-media { height: clamp(210px, 54vw, 260px); }
   .nh-kb { width: 40cqw; left: 12px; bottom: 12px; border-radius: 14px; }
-  .nh-tag { padding: .3rem .6rem; font-size: .66rem; }
-  .nh-chip { right: 12px; left: auto; top: auto; bottom: 12px; padding: .4rem .7rem; font-size: .68rem; }
+  .nh-tag { padding: .3rem .6rem; font-size: .85rem; }
+  .nh-chip { right: 12px; left: auto; top: auto; bottom: 12px; padding: .4rem .7rem; font-size: .85rem; }
   .nh-chip strong { font-size: 1.25rem; }
   .nh-copy { margin-top: .8rem; }
   .nh h1 { font-size: clamp(2.2rem, 10.2vw, 2.8rem); }
@@ -80,7 +80,7 @@
 .qb { position: relative; display: grid; grid-template-columns: 1fr; grid-template-areas: "head" "step" "foot"; border-radius: 24px; overflow: hidden; background: #fff; color: var(--black); box-shadow: 0 34px 70px -28px rgba(0, 0, 0, .75), 0 0 0 1px rgba(255, 255, 255, .16); scroll-margin-top: calc(var(--header-h) + 1rem); }
 .qb:focus { outline: none; }
 .qb-head { grid-area: head; position: relative; overflow: hidden; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; padding: 1rem 1.2rem; background: linear-gradient(165deg, #0b73dc, #06499a); color: #fff; }
-.qb-head em { display: inline-block; margin-bottom: .4rem; padding: .18rem .65rem; border-radius: 99px; background: #fff; color: var(--blue-deep); font-style: normal; font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.qb-head em { display: inline-block; margin-bottom: .4rem; padding: .18rem .65rem; border-radius: 99px; background: #fff; color: var(--blue-deep); font-style: normal; font-size: .85rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
 .qb-head strong { display: block; font-size: clamp(1.2rem, 1.05rem + .5vw, 1.45rem); line-height: 1.15; color: #fff; }
 .qb-head > div > span { display: block; margin-top: .3rem; font-size: .85rem; color: rgba(255, 255, 255, .85); }
 .qb-deco { position: absolute; right: -.5rem; bottom: -.8rem; color: rgba(255, 255, 255, .13); rotate: -18deg; pointer-events: none; }
@@ -101,7 +101,7 @@
 .qb-tile:hover .qb-ico { rotate: -6deg; scale: 1.06; }
 .qb-tx { display: grid; flex: 1; line-height: 1.2; }
 .qb-tx strong { font-size: 1rem; }
-.qb-tx small { font-size: .84rem; color: var(--muted); }
+.qb-tx small { font-size: .85rem; color: var(--muted); }
 .qb-arr { flex: none; color: var(--blue-deep); transition: translate .3s var(--ease); }
 .qb-tile:hover .qb-arr { translate: 4px 0; }
 .qb-chips { display: flex; flex-wrap: wrap; gap: .4rem; }
@@ -115,8 +115,8 @@
 .qb-seg button { min-height: 42px; border-radius: 10px; color: var(--muted); font-size: .9rem; font-weight: 600; cursor: pointer; }
 .qb-seg button[aria-pressed="true"] { background: #fff; color: var(--black); box-shadow: 0 2px 8px rgba(8, 8, 8, .14); }
 .qb-go { width: 100%; margin-top: .7rem; }
-.qb-err { margin-top: .3rem; font-size: .84rem; color: #b42318; }
-.qb-fine { display: flex; align-items: center; justify-content: center; gap: .4rem; margin-top: .5rem; font-size: .78rem; color: var(--muted); }
+.qb-err { margin-top: .3rem; font-size: .85rem; color: #b42318; }
+.qb-fine { display: flex; align-items: center; justify-content: center; gap: .4rem; margin-top: .5rem; font-size: .85rem; color: var(--muted); }
 .qb-foot { grid-area: foot; display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .1rem 1.1rem .7rem; font-size: .85rem; }
 .qb-foot button { display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; color: var(--muted); font-weight: 600; cursor: pointer; }
 .qb-foot button:last-child { margin-left: auto; color: var(--blue-deep); }
@@ -142,7 +142,7 @@
   .qb { border-radius: 20px; }
   .qb-head { padding: .8rem 1rem; }
   .qb-head strong { font-size: 1.15rem; }
-  .qb-head > div > span { font-size: .8rem; margin-top: .15rem; }
+  .qb-head > div > span { font-size: .85rem; margin-top: .15rem; }
   .qb-head em, .qb-deco { display: none; }
   .qb-stepper li span { width: 30px; height: 30px; }
   .qb-step { padding: .85rem 1rem .1rem; }

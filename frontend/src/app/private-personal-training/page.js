@@ -10,7 +10,6 @@ import Kit from "@/components/private/Kit";
 import Ask from "@/components/journey/Ask";
 import Chapter from "@/components/journey/Chapter";
 import Reach from "@/components/private/Reach";
-import RoadTrip from "@/components/private/RoadTrip";
 import HeroStage from "@/components/private/HeroStage";
 import SessionClock from "@/components/private/SessionClock";
 import { JsonLd } from "@/components/sections";
@@ -69,9 +68,6 @@ export default function PrivateTraining() {
             </div>
             <HeroStage />
           </div>
-          <svg className="pt-ecg" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true">
-            <path pathLength="100" d={`M0 45${"h120l14-12 14 12h20l12 18 16-56 18 66 12-28h74".repeat(4)}`} />
-          </svg>
         </section>
       </div>
 
@@ -98,17 +94,15 @@ export default function PrivateTraining() {
             <h2 id="pt-area-h">Am I <em>in reach?</em></h2>
             <p className="pt-area-text">I&apos;m based in Axminster and cover about 45 minutes&apos; drive. Check your town in seconds.</p>
             <ul className="pt-facts">
-              {[["pin", "45 min", "drive from Axminster"], ["home", "3", "counties covered"], ["dumbbell", "All kit", "brought to you"]].map(([icon, big, small]) => (
+              {[["pin", "45 min", "drive from Axminster"], ["home", "3", "counties covered"], ["home", "All kit", "brought to you"]].map(([icon, big, small]) => (
                 <li key={small}><Icon name={icon} size={20} /><b>{big}</b><span>{small}</span></li>
               ))}
             </ul>
             <CoverageChecker quick={["Honiton", "Sidmouth", "Seaton", "Lyme Regis", "Bridport", "Chard"]} />
             <div className="pt-area-cta">
               <EnquireButton className="x-btn x-btn-primary" train="home">Book a free consultation <Icon name="arrow" size={18} /></EnquireButton>
-              <a className="pt-cta-2" href={site.phoneHref}><Icon name="phone" size={18} /> Call Nick</a>
             </div>
           </div>
-          <RoadTrip />
           <div data-a="up"><Reach /></div>
         </div>
       </section>
@@ -121,7 +115,7 @@ export default function PrivateTraining() {
           <Ask items={faqs.slice(1, 7)} />
         </div>
       </section>
-      <SectionStack root=".pt" smallOnly settle />
+      <SectionStack root=".pt" settle />
     </PtFx>
   );
 }

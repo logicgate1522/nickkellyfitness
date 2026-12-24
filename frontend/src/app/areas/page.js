@@ -4,7 +4,7 @@ import CoverageFinder from "@/components/areas/CoverageFinder";
 import { EnquireButton } from "@/components/Enquiry";
 import Icon from "@/components/Icon";
 import ArFx from "@/components/areas/ArFx";
-import { CallMock, Drive, Radar } from "@/components/areas/Bridges";
+import { CallMock } from "@/components/areas/Bridges";
 import HeroStage from "@/components/areas/HeroStage";
 import Ruler from "@/components/areas/Ruler";
 import { Crumbs, Head } from "@/components/areas/Shared";
@@ -54,9 +54,7 @@ export default function Areas() {
         <Counties />
       </section>
 
-      <section className="ar-sec hb-ruler br-flank" aria-labelledby="hb-ru-h">
-        <Radar />
-        <Drive />
+      <section className="ar-sec hb-ruler" aria-labelledby="hb-ru-h">
         <div className="wrap">
           <Head mid id="hb-ru-h" kicker="How far is it?" title={<>Measure it <em>from base.</em></>} />
           <Ruler />
@@ -69,7 +67,7 @@ export default function Areas() {
           <div data-a="up">
             <p className="ar-kicker">Beyond the map</p>
             <h2 id="hb-on-h">Can&apos;t see where <em>you live?</em></h2>
-            <p>Ask anyway. If I can&apos;t travel to you, I can coach you online, live from your living room.</p>
+            <p>Ask anyway. If I can&apos;t travel to you, I can give you a personal plan online and check in with you regularly.</p>
             <div className="ar-actions">
               <EnquireButton className="x-btn x-btn-primary" train="online">Ask about online <Icon name="arrow" size={18} /></EnquireButton>
               <Link className="x-btn x-btn-outline" href="/online-personal-training">How it works</Link>
@@ -78,7 +76,7 @@ export default function Areas() {
           <CallMock />
         </div>
       </section>
-      <SectionStack root=".ar" smallOnly settle round />
+      <SectionStack root=".ar" settle round />
     </ArFx>
   );
 }

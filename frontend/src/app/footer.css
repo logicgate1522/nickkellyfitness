@@ -15,7 +15,7 @@
 .ft-act i { flex: none; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: #fff; color: #0b1220; }
 .ft-act:hover i { animation: ft-wiggle .5s ease-in-out; }
 @keyframes ft-wiggle { 25% { rotate: -16deg; } 75% { rotate: 16deg; } }
-.ft-act small { display: block; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
+.ft-act small { display: block; font-size: .85rem; letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
 .ft .ft-book { background: var(--cta-solid); border-color: transparent; color: #0b1220; }
 .ft .ft-book:hover { color: #fff; }
 .ft-book i { color: #0b1220; animation: ft-pulse 1.8s ease-out infinite; }

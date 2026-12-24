@@ -51,6 +51,8 @@ import "./about-hero-film.css";
 import "./client-stories-mobile.css";
 import "./region-page.css";
 import "./blog-article-longform.css";
+import "./hero-prestige.css";
+import "./home-phone-v2.css";
 import { CloseOnNavigate, EnquiryProvider } from "@/components/Enquiry";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";

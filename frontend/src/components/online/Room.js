@@ -1,7 +1,6 @@
-import Image from "next/image";
 import { EnquireButton } from "@/components/Enquiry";
 import Icon from "@/components/Icon";
-import Globe from "./Globe";
+import VideoLoop from "../motion/VideoLoop";
 
 
 const benefits = [
@@ -13,34 +12,24 @@ const benefits = [
 export default function Room() {
   return (
     <section className="on-sec room" aria-labelledby="on-room-h">
-      <div className="room-bg" aria-hidden="true"><i /><i /><span /></div>
       <div className="wrap room-grid">
         <div>
-          <p className="on-kicker">Live, personal, on screen</p>
-          <h2 id="on-room-h">It feels like <em>I&apos;m in the room.</em></h2>
-          <p className="on-lead">You&apos;re coached in real time. I watch your technique, correct it and encourage you, around the space and equipment you actually have.</p>
+          <p className="on-kicker">Consultation, plan, check-ins</p>
+          <h2 id="on-room-h">Personal, <em>from the first call.</em></h2>
+          <p className="on-lead">We start with a conversation about your goals. I then give you a personal plan built around your week, your space and the equipment you have, and check in with you regularly to see how it is going.</p>
           <ul className="room-cards">
             {benefits.map(([icon, title, text], i) => (
               <li key={title} style={{ "--i": i }}><span><Icon name={icon} size={22} /></span><b>{title}</b><small>{text}</small></li>
             ))}
           </ul>
           <div className="room-cta">
-            <EnquireButton train="online">Request a live session <Icon name="arrow" size={18} /></EnquireButton>
+            <EnquireButton train="online">Book a free consultation <Icon name="arrow" size={18} /></EnquireButton>
           </div>
         </div>
 
-        <div className="room-stage">
-          <div className="room-halo" aria-hidden="true" />
-          <Globe />
-          {["screen", "chat"].map((icon, i) => (
-            <div key={icon} className="room-orbit" style={{ "--i": i }} aria-hidden="true"><i><Icon name={icon} size={18} /></i></div>
-          ))}
-          <div className="room-float room-nick" aria-hidden="true">
-            <Image src="/media/nick-cutout.webp" alt="" width={46} height={46} />
-            <p><b>Nick is coaching</b><small><i />Live, one-to-one</small></p>
-          </div>
-          <div className="room-float room-cue" aria-hidden="true"><p><small>Technique</small><b>“Chest up. Lovely.”</b></p></div>
-          <div className="room-float room-done" aria-hidden="true"><span><Icon name="check" size={18} /></span><p><b>Weekly check-in</b><small>Plan adjusted</small></p></div>
+        <div className="room-stage room-plain">
+          <VideoLoop name="talk" className="room-video" label="Nick Kelly talking about online coaching" />
+          <p className="room-cap"><b>Nick Kelly</b><small>Your plan, then regular check-ins</small></p>
         </div>
       </div>
     </section>

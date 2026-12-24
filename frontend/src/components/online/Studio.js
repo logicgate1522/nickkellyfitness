@@ -5,13 +5,6 @@ const times = (n) => Array.from({ length: n }, (_, i) => i);
 
 // One little animated scene per service, in the order of onlineServices.
 const scenes = {
-  "live-one-to-one": () => (
-    <div className="scn scn-live">
-      <span className="scn-ring"><Icon name="chat" size={40} /></span>
-      <div className="scn-wave">{times(22).map((i) => <i key={i} style={{ "--i": i }} />)}</div>
-      <p>Watching, correcting, encouraging</p>
-    </div>
-  ),
   "online-fitness-classes": () => (
     <div className="scn scn-class">
       <div>{times(9).map((i) => <span key={i} style={{ "--i": i }}><Icon name="people" size={26} /></span>)}</div>

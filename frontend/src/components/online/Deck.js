@@ -73,7 +73,6 @@ export default function Deck({ items }) {
         </div>
         <div className="dk-btns">
           <EnquireButton train="online">Request a consultation <Icon name="arrow" size={18} /></EnquireButton>
-          <a href={site.phoneHref}>Call {site.phoneDisplay}</a>
         </div>
       </div>
     </div>

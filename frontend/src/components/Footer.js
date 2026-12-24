@@ -19,8 +19,7 @@ export default function Footer() {
         <div className="ft-cta">
           <p className="ft-title">Your next rep <em>starts here.</em></p>
           <div className="ft-actions">
-            <a href={site.phoneHref} className="ft-act"><i><Icon name="phone" size={24} /></i><span><small>Call Nick</small>{site.phoneDisplay}</span></a>
-            <EnquireButton className="ft-act ft-book"><i><Icon name="calendar" size={24} /></i><span><small>Free 15 minutes</small>Book a consultation</span></EnquireButton>
+            <EnquireButton className="ft-act ft-book"><span><small>Free 15 minutes</small>Book a consultation</span></EnquireButton>
           </div>
         </div>
         <div className="footer-top">
@@ -33,7 +32,7 @@ export default function Footer() {
             <h2>Coaching</h2>
             {primaryNav.map((i) => <Link key={i.href} href={i.href}>{i.label}</Link>)}
             <Link href="/client-stories">Client stories</Link>
-            <Link href="/blog">Knowledge hub</Link>
+            <Link href="/blog">Blog</Link>
             <Link href="/equipment">Equipment</Link>
             <Link href="/faqs">FAQs</Link>
           </nav>
@@ -46,17 +45,12 @@ export default function Footer() {
           </nav>
           <div>
             <h2>Contact</h2>
-            <a href={site.phoneHref}>{site.phoneDisplay}</a>
             <a href={site.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
             <a href={site.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
             <Link href="/contact">Contact page</Link>
           </div>
         </div>
         <div className="ft-mega" aria-hidden="true">
-          <svg viewBox="0 0 600 40" className="ft-bar">
-            <path d="M40 20h520" />
-            {[[62, 36], [78, 26], [522, 36], [538, 26]].map(([x, h]) => <rect key={x} x={x - 6} y={20 - h / 2} width="12" height={h} rx="4" />)}
-          </svg>
           <p>NICK KELLY</p>
         </div>
         <div className="footer-bottom">

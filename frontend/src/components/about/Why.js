@@ -1,13 +1,12 @@
 "use client";
 import Image from "next/image";
-import MeetVideo from "../motion/MeetVideo";
 import useAutoStep from "../private/useAutoStep";
 
 // The three things none of us want to lose, each as a picture. They open one after another.
 const panels = [
-  { name: "Strength", line: "To lift, carry and get up with ease.", img: "/photos/client-bosu.jpg", pos: "42% 50%" },
-  { name: "Mobility", line: "To reach, bend and turn comfortably.", img: "/photos/client-mobility.jpg", pos: "50% 30%" },
-  { name: "Independence", line: "To keep doing life your own way.", img: "/photos/partner-medball.jpg", pos: "70% 50%" },
+  { name: "Strength", line: "To lift, carry and get up with ease.", img: "/photos/client-bosu.jpg", pos: "12% 50%" },
+  { name: "Mobility", line: "To reach, bend and turn comfortably.", img: "/photos/client-mobility.jpg", pos: "50% 0%" },
+  { name: "Independence", line: "To keep doing life your own way.", img: "/photos/partner-medball.jpg", pos: "78% 0%" },
 ];
 const MS = 3000;
 
@@ -25,7 +24,6 @@ export default function Why() {
         </div>
         <p>We all get the odd ache and pain, and none of us want to lose our strength, mobility or independence as the years go by.</p>
         <p>Personal training isn&apos;t just for younger people or those who are already in great shape. It&apos;s about looking after yourself, keeping your body moving and making sure you&apos;re able to enjoy life to the fullest.</p>
-        <MeetVideo />
       </div>
       <ul className="ab-panels">
         {panels.map((p, i) => (
