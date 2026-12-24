@@ -1,0 +1,35 @@
+2:"$Sreact.fragment"
+3:"/_next/static/chunks/3-tnfsmfboyis.js"
+4:I[39756,["$3"],"default"]
+5:I[37457,["$3"],"default"]
+a:"/_next/static/chunks/01gyxbj6wzkj0.js"
+b:"/_next/static/chunks/1ajdqo6joyrxg.js"
+c:I[22016,["$a","$b"],""]
+d:I[97367,["$3"],"OutletBoundary"]
+e:"$Sreact.suspense"
+12:"ViewportBoundary"
+13:I[97367,["$3"],"$12"]
+14:"MetadataBoundary"
+15:I[97367,["$3"],"$14"]
+16:I[27201,["$3"],"IconMark"]
+7:X
+7:C
+8:X
+8:300
+8:300
+8:C
+11:X
+11:C
+9:[["children",{"s":"__PAGE__","h":114850,"d":{"r":["$","$2","c",{"children":[["$","div",null,{"className":"section","children":["$","div",null,{"className":"wrap narrow prose","children":[["$","h1",null,{"children":"Terms of coaching"}],["$","p",null,{"className":"notice","style":{"marginTop":"1.5rem"},"children":"Draft for review. Nick must check these terms before the website goes live."}],["$","h2",null,{"children":"Who we are"}],["$","p",null,{"children":["Nick Kelly Fitness, Axminster, Devon. Contact: ","07729 547724"," or ","info@nickkellyfitness.com","."]}],["$","h2",null,{"children":"Booking and payment"}],["$","p",null,{"children":["Current package prices are on the ",["$","$Lc",null,{"href":"/packages","children":"packages page"}],". Some packages can be paid in monthly instalments, as shown there."]}],["$","h2",null,{"children":"Cancellations and refunds"}],["$","p",null,{"children":"Please give at least 24 hours' notice to cancel a session. Packages are non-refundable. This does not affect your statutory rights."}],["$","h2",null,{"children":"Health and safety"}],["$","p",null,{"children":"If you have a health condition, injury or concern, speak to your GP before starting, and tell Nick privately so that sessions can be adapted. Stop and say so if anything feels wrong."}],["$","h2",null,{"children":"Results"}],["$","p",null,{"children":"Results vary with each person's circumstances and commitment, and are never guaranteed."}]]}]}],null,["$","$Ld",null,{"children":["$","$e",null,{"name":"Next.MetadataOutlet","children":"$@f"}]}]]}],"p":"$@10","v":"$11","s":"$8"}}]]
+1:[["children",{"s":"terms","h":114754,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@6","v":"$7","s":"$8"},"c":"$Q9"}]]
+18:X
+18:C
+1b:X
+1b:C
+0:{"t":{"t":{"s":"","h":114706,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L13",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#ffffff"}]]}],["$","$L15",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Terms of Coaching | Nick Kelly Fitness"}],["$","meta","1",{"name":"description","content":"Cancellation, payment and safety terms for coaching with Nick Kelly Fitness."}],["$","meta","2",{"name":"application-name","content":"Nick Kelly Fitness"}],["$","link","3",{"rel":"manifest","href":"/manifest.webmanifest"}],["$","link","4",{"rel":"canonical","href":"https://nickkellyfitness.com/terms"}],["$","meta","5",{"name":"format-detection","content":"telephone=no"}],["$","meta","6",{"property":"og:title","content":"Terms of Coaching"}],["$","meta","7",{"property":"og:description","content":"Cancellation, payment and safety terms for coaching with Nick Kelly Fitness."}],["$","meta","8",{"property":"og:url","content":"https://nickkellyfitness.com/terms"}],["$","meta","9",{"property":"og:site_name","content":"Nick Kelly Fitness"}],["$","meta","10",{"property":"og:locale","content":"en_GB"}],["$","meta","11",{"property":"og:image","content":"https://nickkellyfitness.com/opengraph-image"}],["$","meta","12",{"property":"og:type","content":"website"}],["$","meta","13",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","14",{"name":"twitter:title","content":"Terms of Coaching"}],["$","meta","15",{"name":"twitter:description","content":"Cancellation, payment and safety terms for coaching with Nick Kelly Fitness."}],["$","meta","16",{"name":"twitter:image","content":"https://nickkellyfitness.com/opengraph-image"}],["$","link","17",{"rel":"icon","href":"/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","18",{"rel":"icon","href":"/icon.svg?icon.0-2_s662qo1ii.svg","sizes":"any","type":"image/svg+xml"}],["$","$L16","19",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@17","v":"$18","s":"$8"}},"u":"$@19","a":"$@1a","b":"NaX2N6ieeu_gtHgwNsDlq","r":"$1b"}
+f:null
+19:false
+1a:[]
+6:"$undefined"
+17:"$undefined"
+10:"$undefined"

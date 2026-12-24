@@ -1,0 +1,38 @@
+/* [project]/src/app/pt-round.css [app-client] (css) */
+.pt {
+  background: #07101b;
+}
+
+.pt > section[aria-labelledby="pt-formats-h"] {
+  background: #fff;
+}
+
+.pt:not(.is-fitted) > section {
+  border-radius: 40px 40px 0 0;
+  margin-top: -40px;
+  padding-bottom: calc(clamp(3.5rem, 8vw, 6.5rem) + 40px);
+  position: relative;
+}
+
+.pt:not(.is-fitted) > .pt-sec {
+  padding-top: calc(clamp(3.5rem, 8vw, 6.5rem) + 40px);
+}
+
+.pt:not(.is-fitted) > .pt-clock, .pt:not(.is-fitted) > .pt-load {
+  padding-top: calc(clamp(2rem, 4vh, 4rem) + 40px);
+  padding-bottom: calc(clamp(2rem, 4vh, 4rem) + 40px);
+}
+
+.pt:not(.is-fitted) > .jn-sec {
+  padding-top: 40px;
+}
+
+.pt:not(.is-fitted) > .pt-load {
+  margin-top: -40px;
+}
+
+.pt:not(.is-fitted) > section:last-of-type {
+  padding-bottom: clamp(3.5rem, 8vw, 6.5rem);
+}
+
+/*# sourceMappingURL=src_app_pt-round_css_1igg3k2-ikub5._.single.css.map*/

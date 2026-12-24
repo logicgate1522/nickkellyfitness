@@ -1,0 +1,21 @@
+{
+  "devFiles": [],
+  "ampDevFiles": [],
+  "polyfillFiles": [
+    "static/chunks/0cz1d0mv5g_q7.js"
+  ],
+  "lowPriorityFiles": [],
+  "rootMainFiles": [
+    "static/chunks/1w_o-wp4pu480.js",
+    "static/chunks/0r1py9-srqer9.js",
+    "static/chunks/29im9a_q_u_l3.js",
+    "static/chunks/turbopack-27u243h3tbor7.js"
+  ],
+  "pages": {},
+  "ampFirstPages": [],
+  "rootMainFilesTree": {},
+  "pagesChunkGroupBootstrapParams": {
+    "/online-personal-training/page": {"otherChunks":["static/chunks/1w_o-wp4pu480.js","static/chunks/0r1py9-srqer9.js","static/chunks/29im9a_q_u_l3.js"],"runtimeModuleIds":[94553]}
+  },
+  "chunkLoadingGlobal": "TURBOPACK"
+}

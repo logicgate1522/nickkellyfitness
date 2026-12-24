@@ -1,0 +1,37 @@
+{
+  "status": 200,
+  "headers": {
+    "link": "</_next/static/media/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\"",
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/about-nick/layout,_N_T_/about-nick/page,_N_T_/about-nick"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/_index",
+    "/about-nick/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 114688,
+    "slots": {
+      "children": {
+        "hints": 114752,
+        "slots": {
+          "children": {
+            "hints": 114848,
+            "slots": null
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/9161910be95ec35f9de12e971eff7cf42663d6bc8dbf173c2b1de7ea53e92577/$/about-nick",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/about-nick/page"
+    },
+    "isFallback": false
+  }
+}

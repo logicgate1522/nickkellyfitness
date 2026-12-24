@@ -1,0 +1,424 @@
+/* [project]/src/app/about-legacy.css [app-client] (css) */
+@property --yr {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 2026;
+}
+
+.lg {
+  --cycle: 10s;
+  z-index: 1;
+  pointer-events: none;
+  font-size: 16px;
+  position: absolute;
+  inset: 0;
+}
+
+.lg-col {
+  gap: .9rem;
+  width: min(310px, 30vw);
+  display: grid;
+  position: absolute;
+  top: 1.4rem;
+  right: max(1.5rem, 4vw);
+}
+
+.lg-panel {
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  animation: ab-up .9s var(--ease) .3s both;
+  background: linear-gradient(160deg, #0a1e3ab8, #050c17c7);
+  border: 1px solid #a0cdff38;
+  border-radius: 26px;
+  gap: .9rem;
+  padding: 1.1rem 1.2rem 1.2rem;
+  display: grid;
+  box-shadow: 0 34px 60px -30px #000000d9;
+}
+
+.lg-head {
+  align-items: center;
+  gap: 1rem;
+  display: flex;
+}
+
+.lg-23 {
+  letter-spacing: -.04em;
+  flex: none;
+  font-size: 5.2rem;
+  font-weight: 800;
+  line-height: .9;
+  display: block;
+  position: relative;
+}
+
+.lg-23 b {
+  font-weight: 800;
+  display: block;
+}
+
+.lg-23 b:first-child {
+  color: #0000;
+  -webkit-text-stroke: 1.5px #ffffffbf;
+}
+
+.lg-23 b:last-child {
+  color: #0000;
+  background: linear-gradient(0deg, #c6f547, #4aa8ff 70%, #fff);
+  animation: lg-fill var(--cycle) cubic-bezier(.5, 0, .2, 1) infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  position: absolute;
+  inset: 0;
+}
+
+@keyframes lg-fill {
+  0% {
+    clip-path: inset(100% 0 0);
+    opacity: 1;
+  }
+
+  50%, 90% {
+    clip-path: inset(0);
+    opacity: 1;
+  }
+
+  100% {
+    clip-path: inset(0);
+    opacity: 0;
+  }
+}
+
+.lg-head p {
+  gap: .1rem;
+  margin: 0;
+  display: grid;
+}
+
+.lg-head small {
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: #9fc0e4;
+  font-size: .66rem;
+  font-weight: 800;
+}
+
+.lg-year {
+  counter-reset: yr var(--yr);
+  color: #fff;
+  animation: lg-yr var(--cycle) cubic-bezier(.5, 0, .2, 1) infinite;
+  font-size: 1.9rem;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.lg-year:after {
+  content: counter(yr);
+}
+
+@keyframes lg-yr {
+  0% {
+    --yr: 2003;
+  }
+
+  50%, 100% {
+    --yr: 2026;
+  }
+}
+
+.lg-rule {
+  gap: .5rem;
+  display: grid;
+}
+
+.lg-ticks {
+  justify-content: space-between;
+  align-items: flex-end;
+  height: 26px;
+  display: flex;
+  position: relative;
+}
+
+.lg-ticks i {
+  width: 3px;
+  height: 14px;
+  animation: lg-tick var(--cycle) linear calc(var(--k) * var(--cycle) * .5 / 23) infinite;
+  background: #a0cdff38;
+  border-radius: 3px;
+}
+
+.lg-ticks i:nth-child(5n+1) {
+  height: 22px;
+}
+
+@keyframes lg-tick {
+  0% {
+    background: #a0cdff38;
+  }
+
+  1% {
+    background: #fff;
+    box-shadow: 0 0 8px #7cc6ff;
+  }
+
+  5% {
+    box-shadow: none;
+  }
+
+  94% {
+    background: #fff;
+  }
+
+  100% {
+    background: #a0cdff38;
+  }
+}
+
+.lg-run {
+  width: 9px;
+  height: 9px;
+  animation: lg-run var(--cycle) cubic-bezier(.5, 0, .2, 1) infinite;
+  background: #c6f547;
+  border-radius: 50%;
+  margin-left: -4.5px;
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  box-shadow: 0 0 12px 2px #c6f547;
+}
+
+@keyframes lg-run {
+  0% {
+    opacity: 1;
+    left: 0;
+  }
+
+  50%, 90% {
+    opacity: 1;
+    left: 100%;
+  }
+
+  100% {
+    opacity: 0;
+    left: 100%;
+  }
+}
+
+.lg-rule p {
+  color: #9fc0e4;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  margin: .35rem 0 0;
+  font-size: .68rem;
+  font-weight: 700;
+  display: flex;
+}
+
+.lg-rule em {
+  color: #f2b661;
+  white-space: nowrap;
+  border: 1px solid #f2b6618c;
+  border-radius: 99px;
+  padding: .12rem .6rem;
+  font-style: normal;
+}
+
+.lg-shots {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+}
+
+.lg-shots li {
+  aspect-ratio: 3 / 4;
+  animation: lg-spot var(--cycle) ease-in-out calc(var(--i) * var(--cycle) / 3) infinite, lg-float 5s ease-in-out calc(var(--i) * -1.2s) infinite alternate;
+  background: #0b1b30;
+  border: 2px solid #a0cdff40;
+  border-radius: 14px;
+  position: relative;
+  overflow: hidden;
+}
+
+.lg-shots img {
+  object-fit: cover;
+  filter: saturate(.4) brightness(.8);
+  animation: lg-photo var(--cycle) ease-in-out calc(var(--i) * var(--cycle) / 3) infinite;
+}
+
+.lg-shots span {
+  letter-spacing: .08em;
+  text-align: center;
+  text-transform: uppercase;
+  color: #fff;
+  background: linear-gradient(#0000, #030810eb);
+  padding: 1.2rem .3rem .3rem;
+  font-size: .64rem;
+  font-weight: 800;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+@keyframes lg-spot {
+  0%, 36%, 100% {
+    border-color: #a0cdff40;
+    scale: 1;
+  }
+
+  4%, 30% {
+    border-color: #c6f547;
+    scale: 1.06;
+  }
+}
+
+@keyframes lg-photo {
+  0%, 36%, 100% {
+    filter: saturate(.4) brightness(.8);
+  }
+
+  4%, 30% {
+    filter: saturate(1.05) brightness();
+  }
+}
+
+@keyframes lg-float {
+  to {
+    translate: 0 -4px;
+  }
+}
+
+.lg-ecg {
+  stroke: #c6f547bf;
+  stroke-width: 2.2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px #c6f547b3);
+  opacity: .8;
+  width: 100%;
+  height: 56px;
+  position: absolute;
+  bottom: 30%;
+  left: 0;
+  right: 0;
+}
+
+.lg-ecg path {
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 180 1500;
+  animation: 4.5s linear infinite lg-beat;
+}
+
+@keyframes lg-beat {
+  from {
+    stroke-dashoffset: 180px;
+  }
+
+  to {
+    stroke-dashoffset: -1500px;
+  }
+}
+
+@media (max-width: 899px) {
+  .ab .ab-film {
+    container-type: size;
+  }
+
+  .lg-col {
+    display: contents;
+  }
+
+  .lg-panel {
+    border-radius: 20px;
+    gap: .45rem;
+    max-width: 34rem;
+    margin-inline: auto;
+    padding: .55rem .8rem .6rem;
+    position: absolute;
+    top: .6rem;
+    left: .7rem;
+    right: .7rem;
+  }
+
+  .lg-head {
+    gap: .8rem;
+  }
+
+  .lg-23 {
+    font-size: 2.9rem;
+  }
+
+  .lg-year {
+    font-size: 1.35rem;
+  }
+
+  .lg-head small {
+    font-size: .56rem;
+  }
+
+  .lg-ticks {
+    height: 20px;
+  }
+
+  .lg-ticks i {
+    height: 10px;
+  }
+
+  .lg-ticks i:nth-child(5n+1) {
+    height: 17px;
+  }
+
+  .lg-rule p {
+    margin-top: .25rem;
+    font-size: .6rem;
+  }
+
+  .lg-shots {
+    gap: .5rem;
+    max-width: 34rem;
+    margin-inline: auto;
+    position: absolute;
+    bottom: .6rem;
+    left: .7rem;
+    right: .7rem;
+  }
+
+  .lg-shots li {
+    aspect-ratio: 16 / 10;
+    border-radius: 12px;
+  }
+
+  .lg-shots span {
+    padding-top: .8rem;
+    font-size: .58rem;
+  }
+
+  .lg-ecg {
+    height: 44px;
+    bottom: 18%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lg-23 b:last-child, .lg-ticks i, .lg-run, .lg-shots li, .lg-shots img, .lg-year, .lg-ecg path {
+    animation: none !important;
+  }
+
+  .lg-23 b:last-child {
+    clip-path: none;
+  }
+
+  .lg-ticks i {
+    background: #fff;
+  }
+
+  .lg-run {
+    left: 100%;
+  }
+}
+
+/*# sourceMappingURL=src_app_about-legacy_css_1igg3k2-ikub5._.single.css.map*/

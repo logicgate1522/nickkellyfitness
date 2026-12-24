@@ -1,0 +1,35 @@
+{
+  "node": {
+    "8082ee07605d23700264d58adc1683c0a5615b96d8": {
+      "workers": {
+        "app/page": {
+          "moduleId": 51904,
+          "async": false,
+          "durability": "abdbd9b8e490e7062ceef592a9f26d61"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_0",
+      "filename": "src/components/Footer.js",
+      "durability": {
+        "abdbd9b8e490e7062ceef592a9f26d61": {
+          "codeHash": "e5cfe4b7886694f23650b6de23144251",
+          "runtimeEnvVarsRead": [
+            "NEXT_OTEL_FETCH_DISABLED",
+            "NEXT_OTEL_PERFORMANCE_PREFIX",
+            "NEXT_OTEL_VERBOSE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_MAX_SIZE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_TTL",
+            "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY"
+          ],
+          "runtimeEnvVarsExistence": [
+            "NEXT_PRIVATE_DEBUG_CACHE",
+            "NEXT_PRIVATE_DEBUG_RUNTIME_DATA",
+            "NEXT_PRIVATE_DEBUG_VALIDATION",
+            "__NEXT_DEV_SERVER"
+          ]
+        }
+      }
+    }
+  },
+  "edge": {}
+}

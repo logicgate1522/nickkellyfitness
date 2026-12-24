@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 3, "column": 0}, "map": {"version":3,"sources":["file:///Users/ismamkhan/Desktop/projects/nickkellyfitness/src/app/template.js"],"sourcesContent":["import { ViewTransition } from \"react\";\n\nexport default function Template({ children }) {\n  return (\n    <ViewTransition enter=\"page-enter\" exit=\"page-exit\" default=\"none\">\n      <div>{children}</div>\n    </ViewTransition>\n  );\n}\n"],"names":["Template","children","enter","exit","default"],"mappings":";;;;;AAAA;;;AAEe,SAASA,SAAS,EAAEC,QAAQ,EAAE;IAC3C,qBACE,8OAAC,uNAAc;QAACC,OAAM;QAAaC,MAAK;QAAYC,SAAQ;kBAC1D,cAAA,8OAAC;sBAAKH;;;;;;;;;;;AAGZ"}}]
+}

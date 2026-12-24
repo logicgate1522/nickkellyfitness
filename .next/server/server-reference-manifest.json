@@ -1,0 +1,131 @@
+{
+  "node": {
+    "8082ee07605d23700264d58adc1683c0a5615b96d8": {
+      "workers": {
+        "app/[service]/page": {
+          "moduleId": 5910,
+          "async": false,
+          "durability": "abdbd9b8e490e7062ceef592a9f26d61"
+        },
+        "app/_not-found/page": {
+          "moduleId": 98224,
+          "async": false,
+          "durability": "abdbd9b8e490e7062ceef592a9f26d61"
+        },
+        "app/about-nick/page": {
+          "moduleId": 25140,
+          "async": false,
+          "durability": "abdbd9b8e490e7062ceef592a9f26d61"
+        },
+        "app/areas/[slug]/page": {
+          "moduleId": 60931,
+          "async": false,
+          "durability": "abdbd9b8e490e7062ceef592a9f26d61"
+        },
+        "app/areas/page": {
+          "moduleId": 65961,
+          "async": false,
+          "durability": "abdbd9b8e490e7062ceef592a9f26d61"
+        },
+        "app/blog/[slug]/page": {
+          "moduleId": 3658,
+          "async": false,
+          "durability": "abdbd9b8e490e7062ceef592a9f26d61"
+        },
+        "app/blog/page": {
+          "moduleId": 56211,
+          "async": false,
+          "durability": "abdbd9b8e490e7062ceef592a9f26d61"
+        },
+        "app/book/page": {
+          "moduleId": 91818,
+          "async": false,
+          "durability": "abdbd9b8e490e7062ceef592a9f26d61"
+        },
+        "app/client-stories/page": {
+          "moduleId": 82967,
+          "async": false,
+          "durability": "abdbd9b8e490e7062ceef592a9f26d61"
+        },
+        "app/contact/page": {
+          "moduleId": 43261,
+          "async": false,
+          "durability": "abdbd9b8e490e7062ceef592a9f26d61"
+        },
+        "app/cookies/page": {
+          "moduleId": 40422,
+          "async": false,
+          "durability": "abdbd9b8e490e7062ceef592a9f26d61"
+        },
+        "app/equipment/page": {
+          "moduleId": 43789,
+          "async": false,
+          "durability": "abdbd9b8e490e7062ceef592a9f26d61"
+        },
+        "app/faqs/page": {
+          "moduleId": 91443,
+          "async": false,
+          "durability": "abdbd9b8e490e7062ceef592a9f26d61"
+        },
+        "app/online-personal-training/[slug]/page": {
+          "moduleId": 45873,
+          "async": false,
+          "durability": "abdbd9b8e490e7062ceef592a9f26d61"
+        },
+        "app/online-personal-training/page": {
+          "moduleId": 80805,
+          "async": false,
+          "durability": "abdbd9b8e490e7062ceef592a9f26d61"
+        },
+        "app/packages/page": {
+          "moduleId": 23391,
+          "async": false,
+          "durability": "abdbd9b8e490e7062ceef592a9f26d61"
+        },
+        "app/page": {
+          "moduleId": 51904,
+          "async": false,
+          "durability": "abdbd9b8e490e7062ceef592a9f26d61"
+        },
+        "app/privacy/page": {
+          "moduleId": 71082,
+          "async": false,
+          "durability": "abdbd9b8e490e7062ceef592a9f26d61"
+        },
+        "app/private-personal-training/page": {
+          "moduleId": 51570,
+          "async": false,
+          "durability": "abdbd9b8e490e7062ceef592a9f26d61"
+        },
+        "app/terms/page": {
+          "moduleId": 39503,
+          "async": false,
+          "durability": "abdbd9b8e490e7062ceef592a9f26d61"
+        }
+      },
+      "filename": "src/components/Footer.js",
+      "exportedName": "$$RSC_SERVER_CACHE_0",
+      "durability": {
+        "abdbd9b8e490e7062ceef592a9f26d61": {
+          "codeHash": "e5cfe4b7886694f23650b6de23144251",
+          "runtimeEnvVarsRead": [
+            "NEXT_OTEL_FETCH_DISABLED",
+            "NEXT_OTEL_PERFORMANCE_PREFIX",
+            "NEXT_OTEL_VERBOSE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_MAX_SIZE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_TTL",
+            "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY"
+          ],
+          "runtimeEnvVarsExistence": [
+            "NEXT_PRIVATE_DEBUG_CACHE",
+            "NEXT_PRIVATE_DEBUG_RUNTIME_DATA",
+            "NEXT_PRIVATE_DEBUG_VALIDATION",
+            "__NEXT_DEV_SERVER"
+          ]
+        }
+      }
+    }
+  },
+  "edge": {},
+  "encryptionKey": "Ho6VERJKIgkMtHfgdaBIKAqxl9ERcJyEGhpbBm+C8Bk="
+}

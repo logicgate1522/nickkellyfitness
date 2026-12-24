@@ -1,0 +1,377 @@
+/* [project]/src/app/footer.css [app-client] (css) */
+.footer.ft {
+  color: #fff;
+  background: radial-gradient(60% 40% at 80% 20%, #0069c959, #0000), #050c16;
+  border: 0;
+  padding-top: clamp(2.4rem, 5vw, 3.6rem);
+  position: relative;
+  overflow: hidden;
+}
+
+.ft-cta {
+  border-bottom: 1px solid #7cc6ff2e;
+  gap: 1.6rem;
+  margin-bottom: clamp(2.5rem, 6vw, 4rem);
+  padding-bottom: clamp(2rem, 5vw, 3rem);
+  display: grid;
+}
+
+.ft-title {
+  font-size: clamp(2.2rem, 1.2rem + 3.6vw, 4.2rem);
+  line-height: 1.05;
+  font-weight: var(--w-hero);
+  letter-spacing: var(--track);
+}
+
+.ft-title em {
+  color: var(--blue);
+  font-style: normal;
+}
+
+.ft-actions {
+  gap: .8rem;
+  display: grid;
+}
+
+.ft .ft-act {
+  isolation: isolate;
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  min-height: 80px;
+  transition: translate .35s var(--ease), border-color .3s;
+  background: #ffffff0a;
+  border: 1px solid #7cc6ff40;
+  border-radius: 22px;
+  align-items: center;
+  gap: .9rem;
+  padding: .8rem 1.2rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+
+.ft .ft-act:before {
+  content: "";
+  z-index: -1;
+  background: var(--blue-deep);
+  transition: transform .45s var(--ease);
+  position: absolute;
+  inset: 0;
+  transform: translateY(101%);
+}
+
+.ft .ft-act:hover {
+  color: #fff;
+  border-color: #0000;
+  translate: 0 -6px;
+}
+
+.ft .ft-act:hover:before {
+  transform: none;
+}
+
+.ft-act i {
+  color: #0b1220;
+  background: #fff;
+  border-radius: 50%;
+  flex: none;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  display: grid;
+}
+
+.ft-act:hover i {
+  animation: .5s ease-in-out ft-wiggle;
+}
+
+@keyframes ft-wiggle {
+  25% {
+    rotate: -16deg;
+  }
+
+  75% {
+    rotate: 16deg;
+  }
+}
+
+.ft-act small {
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  opacity: .7;
+  font-size: .72rem;
+  display: block;
+}
+
+.ft .ft-book {
+  background: var(--cta-solid);
+  color: #0b1220;
+  border-color: #0000;
+}
+
+.ft .ft-book:hover {
+  color: #fff;
+}
+
+.ft-book i {
+  color: #0b1220;
+  animation: 1.8s ease-out infinite ft-pulse;
+}
+
+@keyframes ft-pulse {
+  from {
+    box-shadow: 0 0 #ffffffb3;
+  }
+
+  to {
+    box-shadow: 0 0 0 14px #fff0;
+  }
+}
+
+.ft .logo svg path:first-child {
+  fill: #fff;
+}
+
+.ft .logo-text strong, .ft .logo-text em {
+  color: #fff;
+}
+
+.ft .footer-brand p {
+  color: #a9bad0;
+}
+
+.ft .footer-tag {
+  color: #7cc6ff;
+}
+
+.ft .footer-top h2 {
+  color: #fff;
+  align-items: center;
+  gap: .6rem;
+  display: flex;
+}
+
+.ft .footer-top h2:before {
+  content: "";
+  background: var(--cta-solid);
+  border-radius: 3px;
+  width: 18px;
+  height: 3px;
+}
+
+.ft .footer-top nav a, .ft .footer-top > div:last-child a {
+  color: #a9bad0;
+  transition: color .25s, translate .3s var(--ease);
+}
+
+.ft .footer-top nav a:before, .ft .footer-top > div:last-child a:before {
+  content: "→";
+  width: 0;
+  color: var(--cta-solid);
+  transition: width .3s var(--ease);
+  overflow: hidden;
+}
+
+.ft .footer-top a:not(.btn):hover {
+  color: #fff;
+}
+
+.ft .footer-top nav a:hover:before, .ft .footer-top > div:last-child a:hover:before {
+  width: 1.4em;
+}
+
+.ft-mega {
+  text-align: center;
+  margin-top: 2.5rem;
+}
+
+.ft-bar {
+  width: 100%;
+  height: auto;
+  margin-bottom: .8vw;
+  animation: 3s cubic-bezier(.5, 0, .3, 1) infinite ft-lift;
+  display: block;
+}
+
+.ft-bar path {
+  stroke: #cbd8e8;
+  stroke-width: 5px;
+  stroke-linecap: round;
+}
+
+.ft-bar rect {
+  fill: var(--cta-solid);
+}
+
+@keyframes ft-lift {
+  0%, 15% {
+    translate: 0 12%;
+  }
+
+  45%, 70% {
+    translate: 0 -45%;
+  }
+
+  100% {
+    translate: 0 12%;
+  }
+}
+
+.ft-mega p {
+  letter-spacing: -.02em;
+  white-space: nowrap;
+  color: #0000;
+  background: linear-gradient(100deg, #16294a 35%, #4aa8ff 50%, #16294a 65%) 100% 0 / 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  font-size: min(14.5vw, 11rem);
+  font-weight: 800;
+  line-height: .95;
+  animation: 6s linear infinite ft-shine;
+}
+
+@keyframes ft-shine {
+  to {
+    background-position: 0 0;
+  }
+}
+
+.ft .footer-bottom {
+  color: #8496ad;
+  border-color: #7cc6ff2e;
+}
+
+@media (min-width: 900px) {
+  .ft-actions {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 899px) {
+  .ft .footer-top {
+    gap: 2rem 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ft *, .ft :before {
+    animation: none !important;
+  }
+}
+
+.ft-cta {
+  gap: 1rem;
+  margin-bottom: 1.6rem;
+  padding-bottom: 1.6rem;
+}
+
+.ft-title {
+  font-size: clamp(1.7rem, 1rem + 1.6vw, 2.3rem);
+}
+
+.ft-actions {
+  gap: .6rem;
+}
+
+.ft .ft-act {
+  border-radius: 16px;
+  min-height: 60px;
+  padding: .5rem .9rem;
+  font-size: .95rem;
+}
+
+.ft-act i {
+  width: 38px;
+  height: 38px;
+}
+
+.ft-act i .icon {
+  width: 19px;
+  height: 19px;
+}
+
+.ft .footer-top {
+  gap: 1.4rem 1rem;
+}
+
+.ft .footer-brand p {
+  margin-block: .5rem;
+}
+
+.ft .footer-top h2 {
+  margin-bottom: .4rem;
+}
+
+.ft .footer-top nav a, .ft .footer-top > div:last-child a {
+  min-height: 30px;
+}
+
+.ft .footer-top nav[aria-label="Popular areas"] {
+  grid-template-columns: 1fr 1fr;
+  align-content: start;
+  column-gap: .8rem;
+  display: grid;
+}
+
+.ft .footer-top nav[aria-label="Popular areas"] h2 {
+  grid-column: 1 / -1;
+}
+
+.ft-mega {
+  margin-top: 1rem;
+}
+
+.ft-bar {
+  width: min(100%, 300px);
+  margin: 0 auto .2rem;
+}
+
+.ft-mega p {
+  font-size: min(11vw, 4.2rem);
+}
+
+.ft .footer-bottom {
+  margin-top: .8rem;
+  padding-top: .9rem;
+}
+
+.footer.ft {
+  padding-bottom: 1.2rem;
+}
+
+body:has(.mobile-bar) .footer.ft {
+  padding-bottom: 5.6rem;
+}
+
+@media (min-width: 900px) {
+  body:has(.mobile-bar) .footer.ft {
+    padding-bottom: 1.2rem;
+  }
+
+  .ft-cta {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 899px) {
+  .ft .footer-top nav a, .ft .footer-top > div:last-child a {
+    min-height: 36px;
+  }
+
+  .ft .footer-top nav[aria-label="Popular areas"] {
+    order: 1;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .ft-mega {
+    margin-top: .4rem;
+  }
+}
+
+/*# sourceMappingURL=src_app_footer_css_1igg3k2-ikub5._.single.css.map*/

@@ -1,0 +1,42 @@
+{
+  "status": 200,
+  "headers": {
+    "link": "</_next/static/media/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\"",
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/online-personal-training/layout,_N_T_/online-personal-training/[slug]/layout,_N_T_/online-personal-training/[slug]/page,_N_T_/online-personal-training/online-programmes"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/_index",
+    "/online-personal-training/$d$slug/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 114688,
+    "slots": {
+      "children": {
+        "hints": 114752,
+        "slots": {
+          "children": {
+            "hints": 114784,
+            "slots": {
+              "children": {
+                "hints": 114848,
+                "slots": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/147fc35e3d6fba7b559f5bb6f623137946097f8a8ce1ec144d171bdc817b99ef/$/online-personal-training/online-programmes",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/online-personal-training/[slug]/page"
+    },
+    "isFallback": false
+  }
+}

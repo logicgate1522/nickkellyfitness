@@ -1,0 +1,229 @@
+/* [project]/src/app/studio.css [app-client] (css) */
+.enquiry-dialog {
+  width: min(100% - 1rem, 1040px);
+}
+
+.enquiry-dialog-inner {
+  padding: 3rem clamp(.9rem, 2.5vw, 1.6rem) 1.4rem;
+}
+
+.mp {
+  --mp-bg: #eef5fc;
+  --mp-edge: #9cc3e8;
+  --mp-town: #0a5aa8;
+  --mp-vil: #6aa6dc;
+  --mp-lab: #0b1220;
+  --mp-ring: #7cb4e6;
+  background: var(--mp-bg);
+  border-radius: 22px;
+  position: relative;
+  overflow: hidden;
+}
+
+.mp-dark {
+  --mp-bg: radial-gradient(ellipse 70% 80% at 55% 50%, #0a3a66, #050b14 75%);
+  --mp-edge: #2f5f8f;
+  --mp-town: #7cc6ff;
+  --mp-vil: #3a8fe0;
+  --mp-lab: #fff;
+  --mp-ring: #3a73a8;
+}
+
+.mp svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.mp {
+  background: var(--mp-bg);
+}
+
+.mp-ring {
+  fill: none;
+  stroke: var(--mp-ring);
+  stroke-width: 1.5px;
+  stroke-dasharray: 5 9;
+}
+
+.mp-ring-in {
+  opacity: .45;
+}
+
+.mp-ring-label {
+  fill: var(--mp-ring);
+  letter-spacing: .1em;
+  text-anchor: middle;
+  text-transform: uppercase;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.mp-edge {
+  fill: none;
+  stroke: var(--mp-edge);
+  stroke-width: 1.1px;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100px;
+  opacity: .8;
+  transition: stroke .3s, opacity .3s, stroke-width .3s;
+}
+
+.mp-edge[data-town="true"] {
+  stroke-width: 1.8px;
+}
+
+.mp[data-on="true"] .mp-edge {
+  animation: mp-draw 1.4s var(--ease) var(--d) forwards;
+}
+
+.mp-edge[data-dim="true"] {
+  opacity: .12;
+}
+
+.mp-edge[data-hot="true"] {
+  stroke: var(--blue);
+  stroke-width: 2.6px;
+  opacity: 1;
+}
+
+.mp-pulse {
+  fill: #fff;
+  filter: drop-shadow(0 0 4px var(--blue));
+}
+
+.mp-node {
+  cursor: pointer;
+  outline: none;
+}
+
+.mp-hit {
+  fill: #0000;
+}
+
+.mp-dot {
+  fill: var(--mp-vil);
+  stroke: var(--mp-bg-solid, #fff);
+  stroke-width: 0;
+  transition: r .25s var(--ease), fill .25s;
+}
+
+.mp-node[data-town="true"] .mp-dot {
+  fill: var(--mp-town);
+}
+
+.mp-node[data-region="west-dorset"] .mp-dot {
+  opacity: .92;
+}
+
+.mp-node[data-dim="true"] {
+  opacity: .2;
+}
+
+.mp-node:hover .mp-dot, .mp-node[data-active="true"] .mp-dot, .mp-node:focus-visible .mp-dot {
+  fill: var(--blue);
+  r: 9px;
+}
+
+.mp-node[data-sel="true"] .mp-dot {
+  fill: var(--blue);
+  stroke: #fff;
+  stroke-width: 3px;
+  r: 10px;
+}
+
+.mp-home {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 2px;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: 2.4s ease-out infinite mp-ping;
+}
+
+.mp-node[data-main="true"] .mp-dot {
+  fill: var(--blue);
+}
+
+.mp-label {
+  fill: var(--mp-lab);
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--mp-stroke, #eef5fce6);
+  stroke-width: 4px;
+  pointer-events: none;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.mp-dark .mp-label {
+  --mp-stroke: #050b14d9;
+}
+
+.mp-readout {
+  color: var(--black);
+  background: #ffffffeb;
+  border-radius: 12px;
+  padding: .45rem .8rem;
+  font-size: .8rem;
+  line-height: 1.25;
+  display: grid;
+  position: absolute;
+  bottom: .7rem;
+  left: .8rem;
+  box-shadow: 0 10px 20px -12px #00000080;
+}
+
+.mp-readout span {
+  color: var(--muted);
+}
+
+.mp-compact .mp-readout {
+  display: none;
+}
+
+@keyframes mp-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes mp-ping {
+  from {
+    opacity: .9;
+    scale: .7;
+  }
+
+  to {
+    opacity: 0;
+    scale: 1.9;
+  }
+}
+
+@media (max-width: 640px) {
+  .mp-label {
+    stroke-width: 6px;
+    font-size: 26px;
+  }
+
+  .mp-ring-label {
+    font-size: 22px;
+  }
+
+  .mp-dot {
+    r: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-edge {
+    stroke-dashoffset: 0;
+    animation: none !important;
+  }
+
+  .mp-home {
+    animation: none;
+  }
+}
+
+/*# sourceMappingURL=src_app_studio_css_1igg3k2-ikub5._.single.css.map*/

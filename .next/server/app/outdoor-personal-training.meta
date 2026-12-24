@@ -1,0 +1,37 @@
+{
+  "status": 200,
+  "headers": {
+    "link": "</_next/static/media/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\"",
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/[service]/layout,_N_T_/[service]/page,_N_T_/outdoor-personal-training"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/_index",
+    "/$d$service/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 114688,
+    "slots": {
+      "children": {
+        "hints": 114752,
+        "slots": {
+          "children": {
+            "hints": 114848,
+            "slots": null
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/4fc48a42400e28c24d9d90c6653399ea161f7f82bce2de76604b8e7f5fd2afc2/$/outdoor-personal-training",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/[service]/page"
+    },
+    "isFallback": false
+  }
+}

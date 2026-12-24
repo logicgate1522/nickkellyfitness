@@ -1,0 +1,32 @@
+2:"$Sreact.fragment"
+3:"/_next/static/chunks/3-tnfsmfboyis.js"
+4:I[39756,["$3"],"default"]
+5:I[37457,["$3"],"default"]
+a:I[97367,["$3"],"OutletBoundary"]
+b:"$Sreact.suspense"
+f:"ViewportBoundary"
+10:I[97367,["$3"],"$f"]
+11:"MetadataBoundary"
+12:I[97367,["$3"],"$11"]
+13:I[27201,["$3"],"IconMark"]
+7:X
+7:C
+8:X
+8:300
+8:300
+8:C
+e:X
+e:C
+9:[["children",{"s":"__PAGE__","h":114850,"d":{"r":["$","$2","c",{"children":[["$","div",null,{"className":"section","children":["$","div",null,{"className":"wrap narrow prose","children":[["$","h1",null,{"children":"Privacy notice"}],["$","p",null,{"className":"notice","style":{"marginTop":"1.5rem"},"children":"Draft for review. This must be checked against how enquiries are actually stored before the website goes live."}],["$","h2",null,{"children":"Who we are"}],["$","p",null,{"children":["Nick Kelly Fitness, Axminster, Devon. Contact: ","07729 547724","."]}],["$","h2",null,{"children":"What we collect"}],["$","p",null,{"children":"The details you choose to give in an enquiry: first name, phone number or email, town or postcode, training preference, goal, and the page you enquired from. We don't ask for medical information."}],["$","h2",null,{"children":"Why, and on what basis"}],["$","p",null,{"children":"To reply to you and arrange coaching you have asked about, which is a step taken at your request before any agreement, and our legitimate interest in running the business."}],["$","h2",null,{"children":"Sharing and keeping"}],["$","p",null,{"children":"Your details are not sold. They are kept only as long as needed to handle your enquiry and any coaching that follows."}],["$","h2",null,{"children":"Cookies and tracking"}],["$","p",null,{"children":"This version of the website sets no advertising or analytics cookies. If that changes, you will be asked for consent first."}],["$","h2",null,{"children":"Your rights"}],["$","p",null,{"children":"You can ask to see, correct or delete your information, or object to its use. You can also complain to the Information Commissioner's Office (ico.org.uk)."}]]}]}],null,["$","$La",null,{"children":["$","$b",null,{"name":"Next.MetadataOutlet","children":"$@c"}]}]]}],"p":"$@d","v":"$e","s":"$8"}}]]
+1:[["children",{"s":"privacy","h":114754,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@6","v":"$7","s":"$8"},"c":"$Q9"}]]
+15:X
+15:C
+18:X
+18:C
+0:{"t":{"t":{"s":"","h":114706,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L10",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#ffffff"}]]}],["$","$L12",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Privacy | Nick Kelly Fitness"}],["$","meta","1",{"name":"description","content":"How Nick Kelly Fitness handles the details you send in an enquiry."}],["$","meta","2",{"name":"application-name","content":"Nick Kelly Fitness"}],["$","link","3",{"rel":"manifest","href":"/manifest.webmanifest"}],["$","link","4",{"rel":"canonical","href":"https://nickkellyfitness.com/privacy"}],["$","meta","5",{"name":"format-detection","content":"telephone=no"}],["$","meta","6",{"property":"og:title","content":"Privacy"}],["$","meta","7",{"property":"og:description","content":"How Nick Kelly Fitness handles the details you send in an enquiry."}],["$","meta","8",{"property":"og:url","content":"https://nickkellyfitness.com/privacy"}],["$","meta","9",{"property":"og:site_name","content":"Nick Kelly Fitness"}],["$","meta","10",{"property":"og:locale","content":"en_GB"}],["$","meta","11",{"property":"og:image","content":"https://nickkellyfitness.com/opengraph-image"}],["$","meta","12",{"property":"og:type","content":"website"}],["$","meta","13",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","14",{"name":"twitter:title","content":"Privacy"}],["$","meta","15",{"name":"twitter:description","content":"How Nick Kelly Fitness handles the details you send in an enquiry."}],["$","meta","16",{"name":"twitter:image","content":"https://nickkellyfitness.com/opengraph-image"}],["$","link","17",{"rel":"icon","href":"/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","18",{"rel":"icon","href":"/icon.svg?icon.0-2_s662qo1ii.svg","sizes":"any","type":"image/svg+xml"}],["$","$L13","19",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@14","v":"$15","s":"$8"}},"u":"$@16","a":"$@17","b":"NaX2N6ieeu_gtHgwNsDlq","r":"$18"}
+c:null
+16:false
+17:[]
+6:"$undefined"
+14:"$undefined"
+d:"$undefined"

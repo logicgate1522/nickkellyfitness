@@ -1,0 +1,38 @@
+{
+  "status": 200,
+  "headers": {
+    "link": "</_next/static/media/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\"",
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/book/layout,_N_T_/book/page,_N_T_/book"
+  },
+  "postponed": "2722:[1,{\"nextSegmentId\":3,\"rootFormatContext\":{\"insertionMode\":0,\"selectedValue\":null,\"tagScope\":0,\"viewTransition\":null},\"progressiveChunkSize\":12800,\"resumableState\":{\"idPrefix\":\"\",\"nextFormID\":0,\"streamingFormat\":0,\"instructions\":98,\"hasBody\":true,\"hasHtml\":true,\"unknownResources\":{\"font\":{\"/_next/static/media/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2\":[]}},\"dnsResources\":{},\"connectResources\":{\"default\":{},\"anonymous\":{},\"credentials\":{}},\"imageResources\":{},\"styleResources\":{\"/_next/static/chunks/2myos7bhamxqc.css\":null,\"/_next/static/chunks/2gs7wozj5casb.css\":null,\"/_next/static/chunks/3bwn8kvcy5uwd.css\":null,\"/_next/static/chunks/280dl4s_imokt.css\":null,\"/_next/static/chunks/1md8r4bzr-x59.css\":null,\"/_next/static/chunks/2avnu6eb6fzhs.css\":null},\"scriptResources\":{\"/_next/static/chunks/1w_o-wp4pu480.js\":null,\"/_next/static/chunks/0r1py9-srqer9.js\":null,\"/_next/static/chunks/29im9a_q_u_l3.js\":null,\"/_next/static/chunks/turbopack-27u243h3tbor7.js\":null,\"/_next/static/chunks/01gyxbj6wzkj0.js\":null,\"/_next/static/chunks/1ajdqo6joyrxg.js\":null,\"/_next/static/chunks/3-tnfsmfboyis.js\":null},\"moduleUnknownResources\":{},\"moduleScriptResources\":{\"/_next/static/chunks/1w_o-wp4pu480.js\":null}},\"replayNodes\":[[\"sc\",0,[[\"Context\",0,[[\"Context\",0,[[\"ServerInsertedHTMLProvider\",0,[[\"Context\",0,[[\"id\",0,[[\"aK\",0,[[\"aX\",0,[[\"aG\",0,[[\"ic\",0,[[\"Fragment\",0,[[\"Context\",2,[[\"Context\",0,[[\"Context\",0,[[\"Context\",0,[[\"Context\",0,[[\"Context\",0,[[\"Context\",0,[[\"aK\",0,[[\"aX\",0,[[\"aG\",0,[[\"au\",0,[[\"al\",0,[[\"__next_root_layout_boundary__\",1,[[\"Fragment\",\"c\",[[\"html\",1,[[\"body\",1,[[null,1,[[\"Context\",0,[[\"Fragment\",0,[[\"main\",3,[[null,0,[[\"Activity\",\"book\",[[\"Context\",\"book\",[[\"ViewTransition\",2,[[\"div\",0,[[null,0,[[\"Fragment\",0,[[\"E\",0,[[\"D\",0,[[\"Fragment\",0,[[\"n\",0,[[\"Fragment\",0,[[\"G\",0,[[\"Fragment\",0,[[null,0,[[\"m\",0,[[\"x\",0,[[\"w\",0,[[\"F\",0,[[\"Context\",0,[[\"Fragment\",\"c\",[[null,1,[[\"Activity\",\"__PAGE__\",[[\"Context\",\"__PAGE__\",[[null,2,[[\"Fragment\",0,[[\"E\",0,[[\"D\",0,[[\"Fragment\",0,[[\"n\",0,[[\"Fragment\",0,[[\"G\",0,[[\"Fragment\",0,[[null,0,[[\"Fragment\",0,[[\"x\",0,[[\"w\",0,[[\"F\",0,[[\"Context\",0,[[\"Fragment\",\"c\",[[\"div\",0,[[\"div\",1,[[\"Suspense\",0,[],0,[\"Suspense Fallback\",0,[],null],0]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],\"replaySlots\":null}]eJwdj0FvwjAMhf+LzxVy0sRNuTFtBzaxTbtNwCFNDBRBW5WwgVD/+5zdnp+f/dkPuKR+ZJg/YMcpHERMBQQfDv/eegMOnWbGitBGXVaImky0zsegyJUBvSVlm5qi20Cx3hYywjbs2DSVc0S12emSLDYUWZfKGG2VBDegaGZnIrfbDOIujfcsfvzpKmhYPfft68vittz3t4/j8nd1/H6DApLfX2AuGLnbnyRYIorbnlnq8wBzVdVOqRpJaUMzZ+sC+Da0+UVC43J6ZIG00SfxHBnEKXs+fvV9+vSjP797WZcpk3S4C+N9SByf+msXF2PmP6Zp+gPBX154",
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/_index",
+    "/book/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 16384,
+    "slots": {
+      "children": {
+        "hints": 16448,
+        "slots": {
+          "children": {
+            "hints": 16544,
+            "slots": null
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/fce6b447efed07d27b3c88a85e5621039264a727f26116601d931d887474961b/$/book",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/book/page"
+    },
+    "isFallback": false
+  }
+}

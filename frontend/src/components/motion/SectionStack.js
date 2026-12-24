@@ -174,7 +174,7 @@ export default function SectionStack({ root = ".home", smallOnly = false, settle
     const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
     const goTo = (y) => {
       stop(); busy = true;
-      const from = window.scrollY, dist = y - from, t0 = performance.now(), dur = Math.min(900, 520 + Math.abs(dist) * 0.12);
+      const from = window.scrollY, dist = y - from, t0 = performance.now(), dur = Math.min(1500, 950 + Math.abs(dist) * 0.2);
       const tick = (now) => {
         const t = Math.min(1, (now - t0) / dur);
         window.scrollTo({ top: from + dist * ease(t), behavior: "instant" });

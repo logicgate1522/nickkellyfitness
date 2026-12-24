@@ -1,0 +1,42 @@
+{
+  "status": 200,
+  "headers": {
+    "link": "</_next/static/media/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\"",
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/areas/layout,_N_T_/areas/[slug]/layout,_N_T_/areas/[slug]/page,_N_T_/areas/luppitt"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/_index",
+    "/areas/$d$slug/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 114688,
+    "slots": {
+      "children": {
+        "hints": 114752,
+        "slots": {
+          "children": {
+            "hints": 114784,
+            "slots": {
+              "children": {
+                "hints": 114848,
+                "slots": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/ef2b23539274d794ba24d8577422099520f110fd118bfdce7319ec8ef6c5d9fa/$/areas/luppitt",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/areas/[slug]/page"
+    },
+    "isFallback": false
+  }
+}

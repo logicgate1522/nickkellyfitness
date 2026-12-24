@@ -1,0 +1,842 @@
+(()=>{"use strict";(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,"[project]/node_modules/next/dist/client/image-component.js [app-client] (ecmascript) <export Image as default>",((__turbopack_context__) => {
+
+
+__turbopack_context__.s([
+    "default",
+    ()=>__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$image$2d$component$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Image"]
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$image$2d$component$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/client/image-component.js [app-client] (ecmascript)");
+}),"[project]/src/components/CountUp.js [app-client] (ecmascript)",((__turbopack_context__) => {
+
+
+__turbopack_context__.s([
+    "default",
+    ()=>CountUp
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/jsx-dev-runtime.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/index.js [app-client] (ecmascript)");
+;
+var _s = __turbopack_context__.k.signature();
+"use client";
+;
+function CountUp({ to }) {
+    _s();
+    const ref = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
+        "CountUp.useEffect": ()=>{
+            const el = ref.current;
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+            let frame;
+            const io = new IntersectionObserver({
+                "CountUp.useEffect": ([entry])=>{
+                    if (!entry.isIntersecting) return;
+                    io.disconnect();
+                    const start = performance.now();
+                    const tick = {
+                        "CountUp.useEffect.tick": (now)=>{
+                            const p = Math.min(Math.max((now - start) / 1400, 0), 1);
+                            el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
+                            if (p < 1) frame = requestAnimationFrame(tick);
+                        }
+                    }["CountUp.useEffect.tick"];
+                    frame = requestAnimationFrame(tick);
+                }
+            }["CountUp.useEffect"], {
+                threshold: 0.6
+            });
+            io.observe(el);
+            return ({
+                "CountUp.useEffect": ()=>{
+                    io.disconnect();
+                    cancelAnimationFrame(frame);
+                    el.textContent = to;
+                }
+            })["CountUp.useEffect"];
+        }
+    }["CountUp.useEffect"], [
+        to
+    ]);
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+        ref: ref,
+        children: to
+    }, void 0, false, {
+        fileName: "[project]/src/components/CountUp.js",
+        lineNumber: 31,
+        columnNumber: 10
+    }, this);
+}
+_s(CountUp, "8uVE59eA/r6b92xF80p7sH8rXLk=");
+_c = CountUp;
+var _c;
+__turbopack_context__.k.register(_c, "CountUp");
+if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {
+    __turbopack_context__.k.registerExports(__turbopack_context__.m, globalThis.$RefreshHelpers$);
+}
+}),"[project]/src/components/home/Play.js [app-client] (ecmascript)",((__turbopack_context__) => {
+
+
+__turbopack_context__.s([
+    "default",
+    ()=>Play
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/jsx-dev-runtime.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/index.js [app-client] (ecmascript)");
+;
+var _s = __turbopack_context__.k.signature();
+"use client";
+;
+function Play({ children }) {
+    _s();
+    const ref = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
+        "Play.useEffect": ()=>{
+            const el = ref.current;
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+            el.dataset.play = "wait";
+            const io = new IntersectionObserver({
+                "Play.useEffect": ([entry])=>{
+                    if (!entry.isIntersecting) return;
+                    el.dataset.play = "go";
+                    io.disconnect();
+                }
+            }["Play.useEffect"], {
+                rootMargin: "0px 0px -18% 0px"
+            });
+            io.observe(el);
+            return ({
+                "Play.useEffect": ()=>io.disconnect()
+            })["Play.useEffect"];
+        }
+    }["Play.useEffect"], []);
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+        ref: ref,
+        className: "play",
+        children: children
+    }, void 0, false, {
+        fileName: "[project]/src/components/home/Play.js",
+        lineNumber: 23,
+        columnNumber: 10
+    }, this);
+}
+_s(Play, "8uVE59eA/r6b92xF80p7sH8rXLk=");
+_c = Play;
+var _c;
+__turbopack_context__.k.register(_c, "Play");
+if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {
+    __turbopack_context__.k.registerExports(__turbopack_context__.m, globalThis.$RefreshHelpers$);
+}
+}),"[project]/src/components/home/Quote.js [app-client] (ecmascript)",((__turbopack_context__) => {
+
+
+__turbopack_context__.s([
+    "default",
+    ()=>Quote
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/jsx-dev-runtime.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$image$2d$component$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__Image__as__default$3e$__ = __turbopack_context__.i("[project]/node_modules/next/dist/client/image-component.js [app-client] (ecmascript) <export Image as default>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/index.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$content$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/content.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$Icon$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/Icon.js [app-client] (ecmascript)");
+;
+var _s = __turbopack_context__.k.signature();
+"use client";
+;
+;
+;
+;
+function Quote() {
+    _s();
+    const [index, setIndex] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(0);
+    const t = __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$content$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["testimonials"][index];
+    const go = (step)=>setIndex((index + step + __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$content$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["testimonials"].length) % __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$content$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["testimonials"].length);
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+        className: "h-quote",
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "h-quote-photo",
+                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$image$2d$component$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__Image__as__default$3e$__["default"], {
+                    src: "/images/nick-coastal-training.jpg",
+                    alt: "Nick Kelly training beside the sea",
+                    fill: true,
+                    sizes: "(max-width: 760px) 100vw, 30vw"
+                }, void 0, false, {
+                    fileName: "[project]/src/components/home/Quote.js",
+                    lineNumber: 15,
+                    columnNumber: 9
+                }, this)
+            }, void 0, false, {
+                fileName: "[project]/src/components/home/Quote.js",
+                lineNumber: 14,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("figure", {
+                "aria-live": "polite",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                        className: "h-marks",
+                        "aria-hidden": "true",
+                        children: "“"
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/home/Quote.js",
+                        lineNumber: 18,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("blockquote", {
+                        children: t.quote
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/home/Quote.js",
+                        lineNumber: 19,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("figcaption", {
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
+                                children: t.name
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/home/Quote.js",
+                                lineNumber: 20,
+                                columnNumber: 21
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                children: t.tag
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/home/Quote.js",
+                                lineNumber: 20,
+                                columnNumber: 46
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/src/components/home/Quote.js",
+                        lineNumber: 20,
+                        columnNumber: 9
+                    }, this)
+                ]
+            }, t.name, true, {
+                fileName: "[project]/src/components/home/Quote.js",
+                lineNumber: 17,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "h-arrows",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                        type: "button",
+                        onClick: ()=>go(-1),
+                        "aria-label": "Previous client story",
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$Icon$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+                            name: "back"
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/home/Quote.js",
+                            lineNumber: 23,
+                            columnNumber: 89
+                        }, this)
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/home/Quote.js",
+                        lineNumber: 23,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                        type: "button",
+                        onClick: ()=>go(1),
+                        "aria-label": "Next client story",
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$Icon$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+                            name: "arrow"
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/home/Quote.js",
+                            lineNumber: 24,
+                            columnNumber: 84
+                        }, this)
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/home/Quote.js",
+                        lineNumber: 24,
+                        columnNumber: 9
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "[project]/src/components/home/Quote.js",
+                lineNumber: 22,
+                columnNumber: 7
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "[project]/src/components/home/Quote.js",
+        lineNumber: 13,
+        columnNumber: 5
+    }, this);
+}
+_s(Quote, "x2oTrUAHknTo02Ld7gcDOqaxQ8E=");
+_c = Quote;
+var _c;
+__turbopack_context__.k.register(_c, "Quote");
+if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {
+    __turbopack_context__.k.registerExports(__turbopack_context__.m, globalThis.$RefreshHelpers$);
+}
+}),"[project]/src/lib/content.js [app-client] (ecmascript)",((__turbopack_context__) => {
+
+
+// Testimonials are quoted as published on nickkellyfitness.com.
+__turbopack_context__.s([
+    "articles",
+    ()=>articles,
+    "equipment",
+    ()=>equipment,
+    "faqs",
+    ()=>faqs,
+    "onlineServices",
+    ()=>onlineServices,
+    "programmes",
+    ()=>programmes,
+    "services",
+    ()=>services,
+    "steps",
+    ()=>steps,
+    "testimonials",
+    ()=>testimonials
+]);
+const testimonials = [
+    {
+        name: "Angela",
+        tag: "12kg lost",
+        quote: "A few months ago I hit rock bottom and knew something had to change. I have lost 12kg, improved my fitness, and gained so much more confidence. I feel healthier, stronger and more positive than I have in years."
+    },
+    {
+        name: "Simon",
+        tag: "Real progress",
+        quote: "Having the gym come to me made all the difference. Every session is focused, discreet and designed for real progress."
+    },
+    {
+        name: "Laura",
+        tag: "Strength & routine",
+        quote: "I love the calm, private atmosphere. I have gained strength, confidence and a clear routine, all without stepping into a gym."
+    },
+    {
+        name: "Brittany",
+        tag: "Structure & confidence",
+        quote: "Nick's professionalism is second to none. He has helped me build structure and confidence I didn't think I had."
+    }
+];
+const equipment = [
+    [
+        "Dumbbells & kettlebells",
+        "For building strength, muscle and fitness."
+    ],
+    [
+        "TRX suspension trainer",
+        "Bodyweight training for strength, balance and stability."
+    ],
+    [
+        "Resistance bands",
+        "For strength, mobility and flexibility."
+    ],
+    [
+        "Slam balls & wall balls",
+        "Full-body strength, power and conditioning."
+    ],
+    [
+        "Boxing",
+        "A great way to improve fitness, coordination and stamina."
+    ],
+    [
+        "Inertia Wave",
+        "Flexible ropes that challenge cardiovascular fitness and endurance."
+    ]
+];
+const programmes = [
+    {
+        name: "Awaken",
+        days: 30,
+        label: "30-day reset",
+        line: "Kickstart your progress, build momentum and feel the difference.",
+        points: [
+            "A clear starting assessment",
+            "A simple routine that fits your week",
+            "Confidence with the fundamentals"
+        ],
+        for: "You're returning after time away, or want to try coaching before committing to longer."
+    },
+    {
+        name: "Build",
+        days: 60,
+        label: "60-day progress",
+        line: "Build strength, improve fitness and create lasting habits.",
+        points: [
+            "Progressive strength programming",
+            "Regular check-ins and adjustments",
+            "Habits for energy, sleep and movement"
+        ],
+        for: "You've made a start and want visible, measurable progress."
+    },
+    {
+        name: "Transform",
+        days: 90,
+        label: "90-day transformation",
+        line: "A complete, fully supported reset of your fitness, health and wellbeing.",
+        points: [
+            "Fitness, mindset and wellbeing together",
+            "The closest accountability",
+            "A plan for life after the 90 days"
+        ],
+        for: "You want lasting change and someone alongside you for all of it."
+    }
+];
+const steps = [
+    [
+        "We talk about your goals",
+        "A free 15-minute phone or video call. No obligation, no hard sell. We decide together whether working together makes sense."
+    ],
+    [
+        "I create your personalised plan",
+        "Built around your goals, your history, your schedule and your starting point, however far from the finish that feels."
+    ],
+    [
+        "We train, at home or online",
+        "I arrive with every piece of equipment for a focused 45-minute session, or coach you live on screen."
+    ],
+    [
+        "You build lasting results",
+        "Regular check-ins and honest adjustments, so strength and confidence keep growing."
+    ]
+];
+const faqs = [
+    {
+        q: "I'm not fit at the moment. Is this for me?",
+        a: "Yes. You don't need to be fit to get started. Sessions begin where you are and progress at a pace your body can accept."
+    },
+    {
+        q: "Do I need any equipment or a home gym?",
+        a: "No. For in-person training I bring everything needed. You need a little clear floor space, in a room or the garden."
+    },
+    {
+        q: "How much space do you need?",
+        a: "Roughly the area of a large rug is enough for most sessions. We'll talk it through on the first call."
+    },
+    {
+        q: "Where do you travel?",
+        a: "I'm based in Axminster and cover around 45 minutes' drive: East Devon, West Dorset and South Somerset, with Exeter and Taunton by arrangement."
+    },
+    {
+        q: "I live outside your area. Can we still work together?",
+        a: "Absolutely. The same coaching is available online, with tailored programmes, accountability and regular check-ins."
+    },
+    {
+        q: "How long is a session?",
+        a: "A focused 45 minutes, planned in advance so none of it is wasted."
+    },
+    {
+        q: "Can my partner or friends join?",
+        a: "Yes. Partner sessions and private small groups are available, each person working at their own level."
+    },
+    {
+        q: "What does it cost?",
+        a: "Coaching is shaped around what you need, so prices are discussed on your free call, clearly and before you commit to anything."
+    },
+    {
+        q: "I have a medical condition or injury. Can I train?",
+        a: "Please speak to your GP or physiotherapist about exercise first where appropriate. We'll go through your history privately before training. There's no need to put medical details in the enquiry form."
+    }
+];
+const services = {
+    "home-personal-training": {
+        name: "At-home personal training",
+        eyebrow: "Private · At your home",
+        goal: "strength",
+        title: "Home Personal Trainer in Devon, Dorset & Somerset",
+        description: "A personal trainer who comes to your home with all equipment supplied. Private 45-minute sessions from an Axminster-based coach with 23 years' experience.",
+        h1: "The gym comes to you.",
+        lead: "Private coaching in your home, garden or chosen space, with every piece of equipment brought to your door.",
+        benefits: [
+            [
+                "No commute",
+                "No journey, no parking, no waiting for a squat rack. The hour you save is yours."
+            ],
+            [
+                "No audience",
+                "Discreet one-to-one sessions in your own space, built around you and your pace."
+            ],
+            [
+                "No kit to buy",
+                "Dumbbells, kettlebells, TRX, bands, boxing and more arrive with me."
+            ]
+        ],
+        body: [
+            "Time, equipment and confidence are the reasons most people never start. Training at home removes all three.",
+            "I arrive at a time that works for you, set up, coach a focused 45-minute session built around your body and goals, then pack down and leave. Your day carries on."
+        ]
+    },
+    "personal-training-over-40": {
+        name: "Personal training over 40",
+        eyebrow: "Specialist · 40+",
+        goal: "wellbeing",
+        title: "Personal Trainer for Over 40s | Private Coaching",
+        description: "Strength, energy and confidence for men and women over 40. Private coaching at home in the South West or online, from a coach who understands this stage of life.",
+        h1: "Training that respects where you are now.",
+        lead: "For men and women over 40 who want to feel stronger, leaner and more like themselves again.",
+        benefits: [
+            [
+                "Recovery matters",
+                "Programmes allow for sleep, stress and joints that have opinions."
+            ],
+            [
+                "Strength first",
+                "Strength training supports muscle, bone health and everyday capability."
+            ],
+            [
+                "Real life included",
+                "Work, family and travel are planned for, not treated as failures."
+            ]
+        ],
+        body: [
+            "After 40, the answer is rarely to train like you're 25. It's to train consistently, with good technique, and progress at the right rate.",
+            "With 23 years of coaching behind me, I know when to push, when to adapt, and when you're capable of more than you believe."
+        ]
+    },
+    "personal-training-over-50": {
+        name: "Personal training over 50",
+        eyebrow: "Specialist · 50+",
+        goal: "mobility",
+        title: "Fitness Coaching for Over 50s | Personal Trainer",
+        description: "Personal training for over-50s: strength, mobility and independence, coached privately by someone approaching 50 himself. Home sessions or online.",
+        h1: "Stay strong. Keep moving. Enjoy life.",
+        lead: "Approaching 50 myself, I know why staying active matters more with every year, and how to do it sensibly.",
+        benefits: [
+            [
+                "Independence",
+                "Get up, climb, carry and travel with ease."
+            ],
+            [
+                "Balance",
+                "Steadiness is trainable, and worth training early."
+            ],
+            [
+                "Confidence",
+                "Start gently, understand each movement, and build from there."
+            ]
+        ],
+        body: [
+            "We all get the odd ache and pain, and none of us want to lose strength, mobility or independence as the years go by.",
+            "Whether you're working, approaching retirement or already retired, training is tailored to you and your ability."
+        ]
+    },
+    "strength-and-mobility": {
+        name: "Strength & mobility",
+        eyebrow: "Move well",
+        goal: "mobility",
+        title: "Strength and Mobility Coaching for Over 40s",
+        description: "Coaching to build strength, improve mobility and move with more ease. In person around Axminster or live online.",
+        h1: "Move freely. Lift confidently.",
+        lead: "Strength and mobility coached together, so everyday movement feels easier.",
+        benefits: [
+            [
+                "Better range",
+                "Hips, shoulders and spine that move the way you need them to."
+            ],
+            [
+                "Usable strength",
+                "Train the patterns you use: sit, stand, push, pull, carry."
+            ],
+            [
+                "Careful progress",
+                "Technique before load, every time."
+            ]
+        ],
+        body: [
+            "Stiffness and weakness tend to arrive quietly. Regular, well-coached work is how you push back.",
+            "Each programme starts with how you move today and builds from there."
+        ]
+    },
+    "healthy-ageing": {
+        name: "Healthy ageing",
+        eyebrow: "Long-term wellbeing",
+        goal: "wellbeing",
+        title: "Fitness for Older Adults & Healthy Ageing Coaching",
+        description: "Gentle, purposeful coaching for older adults and retirees: strength, balance and confidence, delivered privately at home.",
+        h1: "Your later years deserve your strength.",
+        lead: "Purposeful, private coaching for retirees and older adults who want to stay capable and independent.",
+        benefits: [
+            [
+                "At your pace",
+                "No rushing, no comparison, no crowd."
+            ],
+            [
+                "Practical goals",
+                "Stairs, gardening, grandchildren, holidays."
+            ],
+            [
+                "Accountability",
+                "A regular, friendly appointment that keeps you going."
+            ]
+        ],
+        body: [
+            "It's never only about exercise. It's about keeping the life you enjoy available to you.",
+            "If you have a health condition, we'll work within the advice of your GP or physiotherapist."
+        ]
+    },
+    "partner-training": {
+        name: "Partner training",
+        eyebrow: "Train together",
+        goal: "strength",
+        title: "Couples & Partner Personal Training at Home",
+        description: "Private personal training for couples or two friends, at home with all equipment supplied, across East Devon, West Dorset and South Somerset.",
+        h1: "Two people. One habit that sticks.",
+        lead: "Train with your partner or a friend: shared motivation, individual coaching.",
+        benefits: [
+            [
+                "Accountability",
+                "It's harder to skip when someone's waiting."
+            ],
+            [
+                "Individual levels",
+                "Same session, different weights and progressions."
+            ],
+            [
+                "Time together",
+                "A healthier date in the diary."
+            ]
+        ],
+        body: [
+            "Partner sessions suit couples, neighbours and friends who'd rather not start alone.",
+            "Each of you gets coached on your own technique and goals."
+        ]
+    },
+    "small-group-training": {
+        name: "Small group training",
+        eyebrow: "Private groups of 3–4",
+        goal: "wellbeing",
+        title: "Private Small Group Personal Training",
+        description: "Private small group personal training for three or four friends, family or colleagues, at your home or chosen space.",
+        h1: "Your own private training group.",
+        lead: "Three or four people you choose, coached properly, somewhere comfortable.",
+        benefits: [
+            [
+                "Sociable",
+                "Encouragement built in."
+            ],
+            [
+                "Still personal",
+                "Small enough to watch every rep."
+            ],
+            [
+                "Your venue",
+                "A garden, a barn, a living room or a local space."
+            ]
+        ],
+        body: [
+            "A small private group gives you the energy of a class without the anonymity of one.",
+            "Gather the people, agree a time, and I'll bring the rest."
+        ]
+    },
+    "private-circuit-classes": {
+        name: "Private circuit classes",
+        eyebrow: "Structured sessions",
+        goal: "weight",
+        title: "Private Circuit Training Classes in East Devon",
+        description: "Structured, results-focused private circuit classes for your group, with equipment supplied and every station scaled to ability.",
+        h1: "Circuits, without the shouting.",
+        lead: "Structured, results-focused sessions for a private group, scaled to everyone taking part.",
+        benefits: [
+            [
+                "Full body",
+                "Strength and fitness in one session."
+            ],
+            [
+                "Scalable",
+                "Every station has easier and harder options."
+            ],
+            [
+                "Private",
+                "Your people only."
+            ]
+        ],
+        body: [
+            "Circuits are an efficient way to train a group. Good coaching keeps them safe and worthwhile.",
+            "Ideal for clubs, friendship groups, families and workplaces."
+        ]
+    }
+};
+const onlineServices = {
+    "live-one-to-one": {
+        name: "Live one-to-one sessions",
+        train: "online",
+        wa: "online",
+        title: "Live Online Personal Training Sessions",
+        description: "One-to-one live video personal training with Nick Kelly for over-40s, wherever you are.",
+        h1: "Coached live, in your own room.",
+        lead: "A private video session where I watch, correct and encourage in real time.",
+        points: [
+            "Real-time technique coaching",
+            "Built around the space and kit you have",
+            "Times agreed around your diary and time zone"
+        ],
+        how: [
+            "We set up your space and camera so I can see you clearly.",
+            "Each session is planned in advance and coached live.",
+            "Between sessions you follow a simple plan and check in."
+        ]
+    },
+    "online-fitness-classes": {
+        name: "Online fitness classes",
+        train: "classes",
+        wa: "classes",
+        upcoming: true,
+        title: "Online Fitness Classes for Over 40s | Register Interest",
+        description: "Register your interest in live online fitness classes and wellbeing workshops for over-40s. Dates to be announced.",
+        h1: "Online classes are on the way.",
+        lead: "Small, friendly live classes and wellbeing workshops for over-40s. Register your interest and you'll hear first.",
+        points: [
+            "Strength and mobility classes",
+            "Gentle fitness for getting started",
+            "Fitness and wellbeing workshops"
+        ],
+        how: [
+            "Tell me what you'd like to join.",
+            "Classes are scheduled around real interest.",
+            "You'll get the details before anything opens. No commitment."
+        ]
+    },
+    "online-consultations": {
+        name: "Online consultations",
+        train: "online",
+        wa: "consultation",
+        title: "Online Fitness Consultation | Request a Call",
+        description: "Request an online fitness consultation with an experienced over-40s coach: your goals, routine and next steps.",
+        h1: "A clear next step, by video.",
+        lead: "Talk through your goals, routine and obstacles with a coach of 23 years.",
+        points: [
+            "A free 15-minute introductory call",
+            "Honest advice about what would help",
+            "No obligation to continue"
+        ],
+        how: [
+            "Send a short request.",
+            "We agree a time that works.",
+            "You leave knowing what a sensible plan looks like."
+        ]
+    },
+    "online-programmes": {
+        name: "Personalised programmes",
+        train: "online",
+        wa: "online",
+        title: "Personalised Online Fitness Programmes",
+        description: "A personalised online training programme with weekly check-ins and accountability, for over-40s wherever they live.",
+        h1: "Your programme, not a template.",
+        lead: "Built around your goals and time, with regular weekly check-ins and ongoing support.",
+        points: [
+            "Your own programme",
+            "Weekly check-ins and progress reviews",
+            "Adjustments as life changes"
+        ],
+        how: [
+            "We talk about your goals and what equipment you have.",
+            "You receive a programme you can actually follow.",
+            "We review progress and adapt it together."
+        ]
+    }
+};
+const articles = [
+    {
+        slug: "Fitness-and-aging",
+        category: "Healthy ageing",
+        minutes: 4,
+        title: "Why strength training matters more as we get older",
+        description: "Muscle, balance and independence: why strength work deserves a place in your week after 40, and how to begin sensibly.",
+        sections: [
+            [
+                "What changes",
+                "From midlife, muscle and strength tend to decline gradually if nothing challenges them. You notice it in small things first: getting up from a low chair, carrying shopping, a flight of stairs that feels longer than it did."
+            ],
+            [
+                "What helps",
+                "The encouraging part is that the body keeps responding to training well into later life. UK Chief Medical Officers' guidance advises adults to do muscle-strengthening activity on at least two days a week, alongside regular aerobic activity, with balance work added for older adults."
+            ],
+            [
+                "How to start",
+                "Start with movements you already use: sitting and standing, pushing, pulling, carrying. Learn them well with light resistance. Add a little over weeks, not days. If you have a health condition, check with your GP first."
+            ],
+            [
+                "The real goal",
+                "It isn't about looking like anyone else. It's about keeping your choices: the walk you enjoy, the garden you look after, the holiday you want to take."
+            ]
+        ]
+    },
+    {
+        slug: "no-gym-membership-needed",
+        category: "Training advice",
+        minutes: 3,
+        title: "Can you get fit without joining a gym?",
+        description: "Yes. What you need for effective training at home, and where a coach makes the difference.",
+        sections: [
+            [
+                "The short answer",
+                "Yes. Muscles respond to effort, not to the building it happens in. A few pieces of well-chosen equipment and a plan will take most people a very long way."
+            ],
+            [
+                "Why gyms don't suit everyone",
+                "Travel time, busy floors and feeling watched are common reasons people stop. Removing them makes consistency far easier, and consistency is what produces results."
+            ],
+            [
+                "What an at-home session looks like",
+                "I arrive, set up in a clear space, and coach a focused 45 minutes: warm-up, strength work, conditioning suited to you, and a calm finish. Then I pack it all away."
+            ],
+            [
+                "Where coaching matters",
+                "Knowing what to do, how to do it well and when to progress is the difficult part. That's what a coach is for."
+            ]
+        ]
+    },
+    {
+        slug: "how-to-choose-a-personal-fitness-coach-near-me-key-questions-to-ask-before-you-book",
+        category: "Choosing a coach",
+        minutes: 4,
+        title: "How to choose a personal trainer: questions to ask before you book",
+        description: "Experience, fit, safety and clarity: what to ask any personal trainer before you commit.",
+        sections: [
+            [
+                "Who do they usually coach?",
+                "A trainer who mostly prepares 25-year-olds for physique goals may not be the right fit for a 55-year-old who wants to move well. Ask."
+            ],
+            [
+                "How do they adapt?",
+                "Good coaching changes with your sleep, stress, joints and history. Ask what happens when something hurts or a week goes wrong."
+            ],
+            [
+                "Are they qualified and insured?",
+                "Ask to see current qualifications, insurance and first aid. A professional will be glad you asked."
+            ],
+            [
+                "Is everything clear?",
+                "You should understand what you're buying, what it costs and how to stop, before you start. No pressure, no surprises."
+            ]
+        ]
+    },
+    {
+        slug: "getting-back-into-exercise-after-years-away",
+        category: "Mindset & wellbeing",
+        minutes: 3,
+        title: "Getting back into exercise after years away",
+        description: "How to restart without overdoing it, losing heart or comparing yourself with who you were.",
+        sections: [
+            [
+                "Start smaller than you think",
+                "Enthusiasm in week one often causes the soreness that ends week two. Leave something in the tank and come back."
+            ],
+            [
+                "Compare forwards",
+                "Measure this month against last month, not against your thirties."
+            ],
+            [
+                "Make it an appointment",
+                "A fixed time with someone else is far harder to cancel than a vague intention."
+            ],
+            [
+                "Notice the other wins",
+                "Sleep, mood and energy often improve before the mirror changes. They count."
+            ]
+        ]
+    }
+];
+if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {
+    __turbopack_context__.k.registerExports(__turbopack_context__.m, globalThis.$RefreshHelpers$);
+}
+})]);})()
+
+//# sourceMappingURL=_0gon4ha-vf3cu._.js.map

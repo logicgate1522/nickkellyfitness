@@ -1,0 +1,353 @@
+/* [project]/src/app/blog-list.css [app-client] (css) */
+.kb-library {
+  padding-block: 2rem 3.5rem;
+}
+
+.kb-library .kb-head {
+  margin-bottom: .9rem;
+}
+
+.kb-library .kb-head h2 {
+  font-size: clamp(1.7rem, 1rem + 1.6vw, 2.4rem);
+}
+
+.kb-library .kb-topics {
+  margin-bottom: 1.2rem;
+}
+
+.kl-grid {
+  --fall: -150px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+}
+
+.kl-grid > li {
+  opacity: 0;
+  translate: 0 var(--fall, -150px);
+}
+
+.kl-grid > li[data-in="true"] {
+  animation: kl-drop .8s var(--d, 0s) both;
+}
+
+@keyframes kl-drop {
+  0% {
+    opacity: 0;
+    translate: 0 var(--fall, -150px);
+    animation-timing-function: cubic-bezier(.55, 0, 1, .6);
+  }
+
+  8% {
+    opacity: 1;
+  }
+
+  56% {
+    opacity: 1;
+    animation-timing-function: cubic-bezier(.2, .7, .3, 1);
+    translate: 0;
+    scale: 1;
+  }
+
+  72% {
+    animation-timing-function: ease-in;
+    translate: 0 -10px;
+    scale: 1.01;
+  }
+
+  86% {
+    animation-timing-function: ease-out;
+    translate: 0;
+  }
+
+  93% {
+    translate: 0 -3px;
+  }
+
+  100% {
+    opacity: 1;
+    translate: 0;
+    scale: 1;
+  }
+}
+
+.kl-grid > li[data-in="true"] {
+  opacity: 1;
+  translate: 0;
+}
+
+.kl-card {
+  aspect-ratio: 3 / 4.15;
+  isolation: isolate;
+  height: 100%;
+  transition: translate .45s var(--ease), box-shadow .45s, border-color .45s;
+  background: #07182e;
+  border: 1px solid #ffffff29;
+  border-radius: 20px;
+  display: block;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 24px 40px -26px #051432d9;
+}
+
+.kl-card img {
+  object-fit: cover;
+  transition: scale 1s var(--ease);
+}
+
+.kl-card:before {
+  content: "";
+  z-index: 1;
+  background: linear-gradient(to top, #040c1af7 8%, #040c1ab8 38%, #040c1a14 68%);
+  position: absolute;
+  inset: 0;
+}
+
+.kl-card:after {
+  content: "";
+  z-index: 3;
+  transform-origin: 0;
+  height: 3px;
+  transition: transform .6s var(--ease);
+  background: linear-gradient(90deg, #3aa8ff, #c6f547);
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  transform: scaleX(0);
+}
+
+.kl-card:hover, .kl-card:focus-visible {
+  border-color: #c6f54799;
+  translate: 0 -8px;
+  box-shadow: 0 34px 50px -24px #082d64e6, 0 0 0 1px #c6f54740;
+}
+
+.kl-card:hover img {
+  scale: 1.08;
+}
+
+.kl-card:hover:after, .kl-card:focus-visible:after {
+  transform: scaleX(1);
+}
+
+.kl-no {
+  z-index: 2;
+  color: #0000;
+  -webkit-text-stroke: 1px #ffffff80;
+  font-size: 1.9rem;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 1;
+  position: absolute;
+  top: .55rem;
+  right: .8rem;
+}
+
+.kl-chip {
+  z-index: 2;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #0b1220;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  background: #ffffffeb;
+  border-radius: 99px;
+  max-width: 70%;
+  padding: .28rem .65rem;
+  font-size: .6rem;
+  font-weight: 800;
+  position: absolute;
+  top: .75rem;
+  left: .75rem;
+  overflow: hidden;
+}
+
+.kl-info {
+  z-index: 2;
+  color: #fff;
+  gap: .4rem;
+  display: grid;
+  position: absolute;
+  bottom: .85rem;
+  left: .85rem;
+  right: .85rem;
+}
+
+.kl-info em {
+  color: #c6f547;
+  align-items: center;
+  gap: .3rem;
+  font-size: .66rem;
+  font-style: normal;
+  font-weight: 700;
+  display: inline-flex;
+}
+
+.kl-info svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5px;
+  stroke-linecap: round;
+  width: 12px;
+  height: 12px;
+}
+
+.kl-info h3 {
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  min-height: 3.75em;
+  font-size: .88rem;
+  line-height: 1.25;
+  display: -webkit-box;
+  overflow: hidden;
+}
+
+.kl-desc, .kl-go, .kl-no {
+  display: none;
+}
+
+.kl-chip {
+  max-width: calc(100% - 1.5rem);
+  font-size: .55rem;
+}
+
+@media (min-width: 640px) {
+  .kl-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .kl-info h3 {
+    font-size: 1rem;
+  }
+
+  .kl-no {
+    font-size: 2.3rem;
+    display: block;
+  }
+
+  .kl-chip {
+    max-width: 70%;
+    font-size: .6rem;
+  }
+}
+
+@media (min-width: 1100px) {
+  .kl-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.2rem;
+  }
+
+  .kl-card {
+    aspect-ratio: 3 / 4;
+    border-radius: 24px;
+  }
+
+  .kl-info {
+    gap: .5rem;
+    bottom: 1.1rem;
+    left: 1.1rem;
+    right: 1.1rem;
+  }
+
+  .kl-info h3 {
+    min-height: 3.75em;
+    font-size: 1.08rem;
+  }
+
+  .kl-desc {
+    -webkit-line-clamp: 2;
+    color: #b6c6dc;
+    -webkit-box-orient: vertical;
+    font-size: .8rem;
+    line-height: 1.45;
+    display: -webkit-box;
+    overflow: hidden;
+  }
+
+  .kl-go {
+    color: #fff;
+    align-items: center;
+    gap: .5rem;
+    font-size: .8rem;
+    font-weight: 800;
+    display: inline-flex;
+  }
+
+  .kl-go b {
+    color: #0b1220;
+    width: 26px;
+    height: 26px;
+    transition: translate .35s var(--ease);
+    background: #c6f547;
+    border-radius: 50%;
+    place-items: center;
+    display: grid;
+  }
+
+  .kl-card:hover .kl-go b {
+    translate: 4px;
+  }
+}
+
+.kb.kl-shake {
+  animation: .46s linear kl-shake;
+}
+
+@keyframes kl-shake {
+  0%, 100% {
+    translate: 0;
+  }
+
+  12% {
+    translate: calc(var(--amp, 1) * -2px) calc(var(--amp, 1) * 7px);
+  }
+
+  26% {
+    translate: calc(var(--amp, 1) * 2px) calc(var(--amp, 1) * -6px);
+  }
+
+  40% {
+    translate: calc(var(--amp, 1) * -2px) calc(var(--amp, 1) * 5px);
+  }
+
+  54% {
+    translate: calc(var(--amp, 1) * 1px) calc(var(--amp, 1) * -4px);
+  }
+
+  68% {
+    translate: calc(var(--amp, 1) * -1px) calc(var(--amp, 1) * 3px);
+  }
+
+  82% {
+    translate: 0 calc(var(--amp, 1) * -1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kl-grid > li {
+    opacity: 1;
+    translate: none;
+    animation: none !important;
+  }
+
+  .kb.kl-shake {
+    animation: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .kl-grid {
+    --fall: -260px;
+  }
+
+  .kb.kl-shake {
+    --amp: 1.7;
+  }
+}
+
+/*# sourceMappingURL=src_app_blog-list_css_1igg3k2-ikub5._.single.css.map*/

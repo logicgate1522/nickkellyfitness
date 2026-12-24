@@ -1,0 +1,35 @@
+2:"$Sreact.fragment"
+3:"/_next/static/chunks/3-tnfsmfboyis.js"
+4:I[39756,["$3"],"default"]
+5:I[37457,["$3"],"default"]
+a:"/_next/static/chunks/01gyxbj6wzkj0.js"
+b:"/_next/static/chunks/1ajdqo6joyrxg.js"
+c:I[22016,["$a","$b"],""]
+d:I[97367,["$3"],"OutletBoundary"]
+e:"$Sreact.suspense"
+12:"ViewportBoundary"
+13:I[97367,["$3"],"$12"]
+14:"MetadataBoundary"
+15:I[97367,["$3"],"$14"]
+16:I[27201,["$3"],"IconMark"]
+7:X
+7:C
+8:X
+8:300
+8:300
+8:C
+11:X
+11:C
+9:[["children",{"s":"__PAGE__","h":114850,"d":{"r":["$","$2","c",{"children":[["$","div",null,{"className":"section","children":["$","div",null,{"className":"wrap narrow section-head center","children":[["$","p",null,{"className":"eyebrow","children":"Page not found"}],["$","h1",null,{"children":"That page has moved."}],["$","p",null,{"className":"lead","children":"Let's get you back on track."}],["$","div",null,{"className":"actions","style":{"justifyContent":"center"},"children":[["$","$Lc",null,{"className":"btn btn-primary","href":"/","children":"Home"}],["$","$Lc",null,{"className":"btn btn-ghost","href":"/areas","children":"Areas covered"}],["$","$Lc",null,{"className":"btn btn-ghost","href":"/contact","children":"Contact"}]]}]]}]}],null,["$","$Ld",null,{"children":["$","$e",null,{"name":"Next.MetadataOutlet","children":"$@f"}]}]]}],"p":"$@10","v":"$11","s":"$8"}}]]
+1:[["children",{"s":"/_not-found","h":114754,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@6","v":"$7","s":"$8"},"c":"$Q9"}]]
+18:X
+18:C
+1b:X
+1b:C
+0:{"t":{"t":{"s":"","h":114706,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L13",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#ffffff"}]]}],["$","$L15",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Private Personal Trainer in East Devon | Nick Kelly Fitness"}],["$","meta","1",{"name":"description","content":"Private at-home personal training for over-40s across East Devon, West Dorset and South Somerset, plus online coaching. 23 years' experience, including 10 in Dubai."}],["$","meta","2",{"name":"application-name","content":"Nick Kelly Fitness"}],["$","link","3",{"rel":"manifest","href":"/manifest.webmanifest"}],["$","meta","4",{"name":"format-detection","content":"telephone=no"}],["$","meta","5",{"property":"og:title","content":"Private Personal Trainer in East Devon | Nick Kelly Fitness"}],["$","meta","6",{"property":"og:description","content":"Private at-home personal training for over-40s across East Devon, West Dorset and South Somerset, plus online coaching. 23 years' experience, including 10 in Dubai."}],["$","meta","7",{"property":"og:image","content":"https://nickkellyfitness.com/opengraph-image?d4e1cc842df2ffe7"}],["$","meta","8",{"property":"og:image:type","content":"image/png"}],["$","meta","9",{"property":"og:image:width","content":"1200"}],["$","meta","10",{"property":"og:image:height","content":"630"}],["$","meta","11",{"property":"og:image:alt","content":"Nick Kelly Fitness: private personal training in East Devon and online"}],["$","meta","12",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","13",{"name":"twitter:title","content":"Private Personal Trainer in East Devon | Nick Kelly Fitness"}],["$","meta","14",{"name":"twitter:description","content":"Private at-home personal training for over-40s across East Devon, West Dorset and South Somerset, plus online coaching. 23 years' experience, including 10 in Dubai."}],["$","meta","15",{"name":"twitter:image","content":"https://nickkellyfitness.com/opengraph-image?d4e1cc842df2ffe7"}],["$","meta","16",{"name":"twitter:image:alt","content":"Nick Kelly Fitness: private personal training in East Devon and online"}],["$","meta","17",{"name":"twitter:image:type","content":"image/png"}],["$","meta","18",{"name":"twitter:image:width","content":"1200"}],["$","meta","19",{"name":"twitter:image:height","content":"630"}],["$","link","20",{"rel":"icon","href":"/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","21",{"rel":"icon","href":"/icon.svg?icon.0-2_s662qo1ii.svg","sizes":"any","type":"image/svg+xml"}],["$","$L16","22",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@17","v":"$18","s":"$8"}},"u":"$@19","a":"$@1a","b":"NaX2N6ieeu_gtHgwNsDlq","r":"$1b"}
+f:null
+19:false
+1a:[]
+6:"$undefined"
+17:"$undefined"
+10:"$undefined"

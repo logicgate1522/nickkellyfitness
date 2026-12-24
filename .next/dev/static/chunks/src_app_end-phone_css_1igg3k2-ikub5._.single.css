@@ -1,0 +1,59 @@
+/* [project]/src/app/end-phone.css [app-client] (css) */
+@media (max-width: 599px) {
+  .home.is-fitted .jn-end {
+    flex-direction: column;
+    justify-content: center;
+    padding: 10px 0 14px;
+    display: flex;
+  }
+
+  .home.is-fitted .jn-end .jn-chapter {
+    display: grid;
+  }
+
+  .home.is-fitted .jn-end .jn-thread {
+    height: clamp(24px, 4.5vh, 44px);
+  }
+
+  .home.is-fitted .jn-end > .wrap {
+    width: 100%;
+    padding-inline: 18px;
+  }
+
+  .home.is-fitted .jn-end .ahead-grid {
+    gap: .6rem;
+    margin-top: .6rem;
+  }
+
+  .home.is-fitted .jn-end .ahead {
+    order: -1;
+    width: min(100%, 330px, 36svh);
+    display: block;
+  }
+
+  .home.is-fitted .jn-end .ahead-copy h2 {
+    font-size: clamp(2rem, 9.5vw, 2.6rem);
+  }
+
+  .home.is-fitted .jn-end .ahead-copy > p {
+    margin-top: .5rem;
+    font-size: 1rem;
+  }
+
+  .home.is-fitted .jn-end .ahead-btns {
+    gap: .5rem;
+    margin-top: 1rem;
+  }
+
+  .home.is-fitted .jn-end .ahead-btns > * {
+    min-height: 52px;
+  }
+
+  .home.is-fitted .jn-end .ahead-ways {
+    gap: .2rem 1.2rem;
+    margin-top: .6rem;
+    display: flex;
+  }
+}
+
+/*# sourceMappingURL=src_app_end-phone_css_1igg3k2-ikub5._.single.css.map*/

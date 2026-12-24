@@ -1,0 +1,1773 @@
+(()=>{"use strict";(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,"[project]/src/components/areas/ArFx.js [app-client] (ecmascript)",((__turbopack_context__) => {
+
+
+__turbopack_context__.s([
+    "default",
+    ()=>ArFx
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/jsx-dev-runtime.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/index.js [app-client] (ecmascript)");
+;
+var _s = __turbopack_context__.k.signature();
+"use client";
+;
+function ArFx({ children }) {
+    _s();
+    const root = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
+        "ArFx.useEffect": ()=>{
+            const el = root.current;
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+            const io = new IntersectionObserver({
+                "ArFx.useEffect": (entries)=>entries.forEach({
+                        "ArFx.useEffect": (e)=>{
+                            if (e.isIntersecting) {
+                                e.target.classList.add("in");
+                                io.unobserve(e.target);
+                            }
+                        }
+                    }["ArFx.useEffect"])
+            }["ArFx.useEffect"], {
+                rootMargin: "0px 0px -10% 0px"
+            });
+            el.querySelectorAll("[data-a]").forEach({
+                "ArFx.useEffect": (n)=>io.observe(n)
+            }["ArFx.useEffect"]);
+            el.dataset.ready = "";
+            return ({
+                "ArFx.useEffect": ()=>{
+                    io.disconnect();
+                    delete el.dataset.ready;
+                }
+            })["ArFx.useEffect"];
+        }
+    }["ArFx.useEffect"], []);
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+        ref: root,
+        className: "ar",
+        children: children
+    }, void 0, false, {
+        fileName: "[project]/src/components/areas/ArFx.js",
+        lineNumber: 19,
+        columnNumber: 10
+    }, this);
+}
+_s(ArFx, "/rr7G8WhLICCHRj4HQ5x5ovssB4=");
+_c = ArFx;
+var _c;
+__turbopack_context__.k.register(_c, "ArFx");
+if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {
+    __turbopack_context__.k.registerExports(__turbopack_context__.m, globalThis.$RefreshHelpers$);
+}
+}),"[project]/src/components/motion/SectionStack.js [app-client] (ecmascript)",((__turbopack_context__) => {
+
+
+__turbopack_context__.s([
+    "default",
+    ()=>SectionStack
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/index.js [app-client] (ecmascript)");
+var _s = __turbopack_context__.k.signature();
+"use client";
+;
+// Scroll Stack (after reactbits.dev/components/scroll-stack), applied to whole page sections.
+// Each section fills the screen, stays put and fully clear for a short "hold", and only then does the next
+// one slide over it while it eases back. A section taller than the screen scrolls until its bottom is seen first.
+const SHRINK = 0.06;
+const FADE = 0.55; // how far a covered section sinks into the dark ground behind it
+const HOLD = 0.35; // fully clear scrolling before the next section arrives, as a share of the screen height
+const LAP = 40; // how far each section already overlaps the one above (its rounded corners)
+// let a list or panel that scrolls on its own keep the wheel
+const scrollsInside = (node, delta)=>{
+    for(let el = node; el && el !== document.body; el = el.parentElement){
+        if (el.scrollHeight <= el.clientHeight + 1 || !/auto|scroll/.test(getComputedStyle(el).overflowY)) continue;
+        if (delta > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0) return true;
+    }
+    return false;
+};
+function SectionStack({ root = ".home", smallOnly = false }) {
+    _s();
+    // bumped when a section is added or removed, so the stack never tracks one that has left the page
+    const [version, setVersion] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(0);
+    // phones and tablets (same query as app/fit.css): every section is exactly one screen
+    const [small, setSmall] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
+        "SectionStack.useEffect": ()=>{
+            const m = window.matchMedia("(max-width: 1023px), (pointer: coarse) and (max-width: 1366px)");
+            const read = {
+                "SectionStack.useEffect.read": ()=>setSmall(m.matches)
+            }["SectionStack.useEffect.read"];
+            read();
+            m.addEventListener("change", read);
+            return ({
+                "SectionStack.useEffect": ()=>m.removeEventListener("change", read)
+            })["SectionStack.useEffect"];
+        }
+    }["SectionStack.useEffect"], []);
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
+        "SectionStack.useEffect": ()=>{
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+            const home = document.querySelector(root);
+            if (!home || smallOnly && !small) return;
+            const units = [
+                ...home.children
+            ].flatMap({
+                "SectionStack.useEffect.units": (el)=>el.classList.contains("jn") ? [
+                        ...el.children
+                    ] : [
+                        el
+                    ]
+            }["SectionStack.useEffect.units"]).filter({
+                "SectionStack.useEffect.units": (el)=>el.offsetHeight > 0 && ![
+                        "fixed",
+                        "absolute"
+                    ].includes(getComputedStyle(el).position)
+            }["SectionStack.useEffect.units"]);
+            const shown = units.map({
+                "SectionStack.useEffect.shown": ()=>0
+            }["SectionStack.useEffect.shown"]); // eased progress, so the movement glides instead of stepping
+            let tops = [];
+            let head = 0;
+            let frame = 0;
+            // one snap point per section, so a swipe always comes to rest on a whole one
+            const marks = small ? units.map({
+                "SectionStack.useEffect": ()=>home.appendChild(Object.assign(document.createElement("i"), {
+                        className: "snap-mark"
+                    }))
+            }["SectionStack.useEffect"]) : [];
+            // shrink whatever still will not fit, as a last resort for short screens
+            const fit = {
+                "SectionStack.useEffect.fit": (el, screen)=>{
+                    const kids = [
+                        ...el.children
+                    ].filter({
+                        "SectionStack.useEffect.fit.kids": (k)=>![
+                                "absolute",
+                                "fixed"
+                            ].includes(getComputedStyle(k).position)
+                    }["SectionStack.useEffect.fit.kids"]);
+                    kids.forEach({
+                        "SectionStack.useEffect.fit": (k)=>{
+                            k.style.zoom = "";
+                        }
+                    }["SectionStack.useEffect.fit"]);
+                    el.style.height = "";
+                    el.style.minHeight = "0";
+                    for(let n = 0, z = 1; n < 4 && el.scrollHeight > screen + 1; n++){
+                        z *= Math.max(0.6, screen / el.scrollHeight);
+                        kids.forEach({
+                            "SectionStack.useEffect.fit": (k)=>{
+                                k.style.zoom = z.toFixed(3);
+                            }
+                        }["SectionStack.useEffect.fit"]);
+                    }
+                    Object.assign(el.style, {
+                        height: `${screen}px`,
+                        minHeight: `${screen}px`
+                    });
+                }
+            }["SectionStack.useEffect.fit"];
+            const update = {
+                "SectionStack.useEffect.update": ()=>{
+                    frame = 0;
+                    let moving = false;
+                    const rects = units.map({
+                        "SectionStack.useEffect.update.rects": (el)=>el.getBoundingClientRect().top
+                    }["SectionStack.useEffect.update.rects"]);
+                    units.forEach({
+                        "SectionStack.useEffect.update": (el, i)=>{
+                            if (i + 1 >= units.length) return;
+                            const bottom = tops[i] + el.offsetHeight - (small ? 0 : LAP);
+                            const goal = Math.min(1, Math.max(0, (bottom - rects[i + 1]) / Math.max(1, bottom - head)));
+                            let p = shown[i] + (goal - shown[i]) * 0.2;
+                            if (Math.abs(goal - p) < 0.002) p = goal;
+                            else moving = true;
+                            shown[i] = p;
+                            el.style.transform = p ? `scale(${(1 - p * SHRINK).toFixed(4)})` : "";
+                            // fully covered: gone, so it cannot show around the edges of the card shrinking above it
+                            el.style.opacity = !p ? "" : p > 0.999 ? "0" : (1 - p * FADE).toFixed(3);
+                            el.style.pointerEvents = p > 0.999 ? "none" : "";
+                        }
+                    }["SectionStack.useEffect.update"]);
+                    if (moving) schedule();
+                }
+            }["SectionStack.useEffect.update"];
+            const schedule = {
+                "SectionStack.useEffect.schedule": ()=>{
+                    frame ||= requestAnimationFrame(update);
+                }
+            }["SectionStack.useEffect.schedule"];
+            const measure = {
+                "SectionStack.useEffect.measure": ()=>{
+                    head = document.querySelector("header")?.offsetHeight ?? 0; // its height once the bar above it has scrolled away
+                    const bar = document.querySelector(".mobile-bar")?.offsetHeight;
+                    const foot = small ? bar ?? 0 : window.innerWidth < 900 ? 70 : 0; // the phone bar along the bottom
+                    const screen = window.innerHeight - head - foot;
+                    if (small) {
+                        units.forEach({
+                            "SectionStack.useEffect.measure": (el, i)=>{
+                                Object.assign(el.style, {
+                                    position: "relative",
+                                    top: "0px",
+                                    marginTop: "0px",
+                                    marginBottom: "0px",
+                                    zIndex: i + 1,
+                                    transform: ""
+                                });
+                                fit(el, screen);
+                            }
+                        }["SectionStack.useEffect.measure"]);
+                        // measured while still in normal flow, so wrappers and offsets are all accounted for
+                        const base = home.getBoundingClientRect().top;
+                        units.forEach({
+                            "SectionStack.useEffect.measure": (el, i)=>{
+                                marks[i].style.top = `${el.getBoundingClientRect().top - base}px`;
+                                marks[i].style.scrollMarginTop = `${head}px`;
+                            }
+                        }["SectionStack.useEffect.measure"]);
+                        units.forEach({
+                            "SectionStack.useEffect.measure": (el)=>Object.assign(el.style, {
+                                    position: "sticky",
+                                    top: `${head}px`,
+                                    transformOrigin: "50% 0"
+                                })
+                        }["SectionStack.useEffect.measure"]);
+                        tops = units.map({
+                            "SectionStack.useEffect.measure": ()=>head
+                        }["SectionStack.useEffect.measure"]);
+                        return schedule();
+                    }
+                    units.forEach({
+                        "SectionStack.useEffect.measure": (el, i)=>{
+                            const last = i === units.length - 1;
+                            Object.assign(el.style, {
+                                position: "sticky",
+                                zIndex: i + 1,
+                                minHeight: last ? "" : `${screen}px`,
+                                marginBottom: last ? "" : `${Math.round(window.innerHeight * HOLD)}px`
+                            });
+                        }
+                    }["SectionStack.useEffect.measure"]);
+                    tops = units.map({
+                        "SectionStack.useEffect.measure": (el)=>Math.min(head, window.innerHeight - foot - el.offsetHeight)
+                    }["SectionStack.useEffect.measure"]);
+                    units.forEach({
+                        "SectionStack.useEffect.measure": (el, i)=>Object.assign(el.style, {
+                                top: `${tops[i]}px`,
+                                transformOrigin: `50% ${head - tops[i]}px`
+                            })
+                    }["SectionStack.useEffect.measure"]);
+                    schedule();
+                }
+            }["SectionStack.useEffect.measure"];
+            // Mouse-wheel smoothing, as in the original component. Touch, keys and the scrollbar stay native.
+            let goalY = 0;
+            let nowY = 0;
+            let glide = 0;
+            let before = 0;
+            const stop = {
+                "SectionStack.useEffect.stop": ()=>{
+                    cancelAnimationFrame(glide);
+                    glide = 0;
+                }
+            }["SectionStack.useEffect.stop"];
+            const step = {
+                "SectionStack.useEffect.step": (time)=>{
+                    if (Math.abs(window.scrollY - nowY) > 3) return stop(); // something else moved the page: let it
+                    nowY += (goalY - nowY) * (1 - Math.pow(0.88, Math.min(3, (time - before) / 16.7)));
+                    before = time;
+                    if (Math.abs(goalY - nowY) < 0.6) nowY = goalY;
+                    window.scrollTo({
+                        top: nowY,
+                        behavior: "instant"
+                    });
+                    nowY = window.scrollY;
+                    glide = Math.abs(goalY - nowY) < 1 ? 0 : requestAnimationFrame(step);
+                }
+            }["SectionStack.useEffect.step"];
+            const wheel = {
+                "SectionStack.useEffect.wheel": (e)=>{
+                    if (small || e.defaultPrevented || e.ctrlKey || e.metaKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+                    if (getComputedStyle(document.body).overflowY === "hidden" || getComputedStyle(document.documentElement).overflowY === "hidden") return;
+                    const delta = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1);
+                    if (!delta || e.target.closest?.("dialog, [role='dialog']") || scrollsInside(e.target, delta)) return;
+                    e.preventDefault();
+                    const max = document.documentElement.scrollHeight - window.innerHeight;
+                    goalY = Math.min(max, Math.max(0, (glide ? goalY : window.scrollY) + delta));
+                    if (!glide) {
+                        nowY = window.scrollY;
+                        before = performance.now();
+                        glide = requestAnimationFrame(step);
+                    }
+                }
+            }["SectionStack.useEffect.wheel"];
+            const changes = new MutationObserver({
+                "SectionStack.useEffect": ()=>setVersion({
+                        "SectionStack.useEffect": (v)=>v + 1
+                    }["SectionStack.useEffect"])
+            }["SectionStack.useEffect"]);
+            [
+                home,
+                ...home.querySelectorAll(":scope > .jn")
+            ].forEach({
+                "SectionStack.useEffect": (el)=>changes.observe(el, {
+                        childList: true
+                    })
+            }["SectionStack.useEffect"]);
+            const sizes = new ResizeObserver(measure);
+            if (!small) units.forEach({
+                "SectionStack.useEffect": (el)=>sizes.observe(el)
+            }["SectionStack.useEffect"]);
+            else home.classList.add("is-fitted");
+            window.addEventListener("resize", measure);
+            window.addEventListener("scroll", schedule, {
+                passive: true
+            });
+            window.addEventListener("wheel", wheel, {
+                passive: false
+            });
+            window.addEventListener("pointerdown", stop, {
+                passive: true
+            });
+            window.addEventListener("keydown", stop);
+            home.classList.add("is-stacked");
+            measure();
+            return ({
+                "SectionStack.useEffect": ()=>{
+                    cancelAnimationFrame(frame);
+                    stop();
+                    sizes.disconnect();
+                    changes.disconnect();
+                    window.removeEventListener("resize", measure);
+                    window.removeEventListener("scroll", schedule);
+                    window.removeEventListener("wheel", wheel);
+                    window.removeEventListener("pointerdown", stop);
+                    window.removeEventListener("keydown", stop);
+                    home.classList.remove("is-stacked", "is-fitted");
+                    marks.forEach({
+                        "SectionStack.useEffect": (m)=>m.remove()
+                    }["SectionStack.useEffect"]);
+                    units.forEach({
+                        "SectionStack.useEffect": (el)=>[
+                                ...el.children
+                            ].forEach({
+                                "SectionStack.useEffect": (k)=>{
+                                    k.style.zoom = "";
+                                }
+                            }["SectionStack.useEffect"])
+                    }["SectionStack.useEffect"]);
+                    units.forEach({
+                        "SectionStack.useEffect": (el)=>Object.assign(el.style, {
+                                position: "",
+                                top: "",
+                                zIndex: "",
+                                minHeight: "",
+                                marginBottom: "",
+                                transformOrigin: "",
+                                transform: "",
+                                opacity: "",
+                                pointerEvents: "",
+                                height: "",
+                                marginTop: ""
+                            })
+                    }["SectionStack.useEffect"]);
+                }
+            })["SectionStack.useEffect"];
+        }
+    }["SectionStack.useEffect"], [
+        version,
+        small,
+        root,
+        smallOnly
+    ]);
+    return null;
+}
+_s(SectionStack, "QdXxHXcPk9pgk7AgppZh31wh/L4=");
+_c = SectionStack;
+var _c;
+__turbopack_context__.k.register(_c, "SectionStack");
+if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {
+    __turbopack_context__.k.registerExports(__turbopack_context__.m, globalThis.$RefreshHelpers$);
+}
+}),"[project]/src/components/private/useAutoStep.js [app-client] (ecmascript)",((__turbopack_context__) => {
+
+
+__turbopack_context__.s([
+    "default",
+    ()=>useAutoStep
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/index.js [app-client] (ecmascript)");
+var _s = __turbopack_context__.k.signature();
+"use client";
+;
+const query = "(prefers-reduced-motion: reduce)";
+const subscribe = (cb)=>{
+    const m = window.matchMedia(query);
+    m.addEventListener("change", cb);
+    return ()=>m.removeEventListener("change", cb);
+};
+function useAutoStep(count, ms, visible = 0.25) {
+    _s();
+    const ref = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
+    const [step, setStep] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(0);
+    const [play, setPlay] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
+    const [picked, setPicked] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
+    const go = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useCallback"])({
+        "useAutoStep.useCallback[go]": (n)=>{
+            setPicked(true);
+            setStep(n);
+        }
+    }["useAutoStep.useCallback[go]"], []);
+    const still = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useSyncExternalStore"])(subscribe, {
+        "useAutoStep.useSyncExternalStore[still]": ()=>window.matchMedia(query).matches
+    }["useAutoStep.useSyncExternalStore[still]"], {
+        "useAutoStep.useSyncExternalStore[still]": ()=>false
+    }["useAutoStep.useSyncExternalStore[still]"]);
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
+        "useAutoStep.useEffect": ()=>{
+            if (still) return;
+            const io = new IntersectionObserver({
+                "useAutoStep.useEffect": ([e])=>{
+                    if (e.intersectionRatio >= visible) setPlay(true);
+                    else if (e.intersectionRatio === 0) {
+                        setPlay(false);
+                        setStep(0);
+                    }
+                }
+            }["useAutoStep.useEffect"], {
+                threshold: [
+                    0,
+                    visible
+                ]
+            });
+            io.observe(ref.current);
+            return ({
+                "useAutoStep.useEffect": ()=>io.disconnect()
+            })["useAutoStep.useEffect"];
+        }
+    }["useAutoStep.useEffect"], [
+        still,
+        visible
+    ]);
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
+        "useAutoStep.useEffect": ()=>{
+            if (!play) return;
+            const id = setTimeout({
+                "useAutoStep.useEffect.id": ()=>setStep({
+                        "useAutoStep.useEffect.id": (s)=>(s + 1) % count
+                    }["useAutoStep.useEffect.id"])
+            }["useAutoStep.useEffect.id"], ms);
+            return ({
+                "useAutoStep.useEffect": ()=>clearTimeout(id)
+            })["useAutoStep.useEffect"];
+        }
+    }["useAutoStep.useEffect"], [
+        play,
+        step,
+        count,
+        ms
+    ]);
+    return {
+        ref,
+        step: still && !picked ? count - 1 : step,
+        play,
+        still,
+        go
+    };
+}
+_s(useAutoStep, "0TWEZkrrS8DQnVPerxpNNcMxClY=", false, function() {
+    return [
+        __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useSyncExternalStore"]
+    ];
+});
+if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {
+    __turbopack_context__.k.registerExports(__turbopack_context__.m, globalThis.$RefreshHelpers$);
+}
+}),"[project]/src/components/stories/Reviews.js [app-client] (ecmascript)",((__turbopack_context__) => {
+
+
+__turbopack_context__.s([
+    "default",
+    ()=>Reviews
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/jsx-dev-runtime.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/index.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$reviews$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/reviews.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$site$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/site.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$Icon$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/Icon.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$private$2f$useAutoStep$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/private/useAutoStep.js [app-client] (ecmascript)");
+;
+var _s = __turbopack_context__.k.signature();
+"use client";
+;
+;
+;
+;
+;
+// Topics are matched on the reviewers' own words.
+const topics = [
+    [
+        "All reviews",
+        /./
+    ],
+    [
+        "Confidence",
+        /confiden|nervous|comfortable|believe|doubt/i
+    ],
+    [
+        "Results",
+        /result|strength|stronger|weight|progress|difference|fitter/i
+    ],
+    [
+        "Knowledge",
+        /knowledg|experience|professional|knows/i
+    ],
+    [
+        "Home & kit",
+        /home|house|barn|equipment/i
+    ]
+];
+const MS = 7000;
+// offers "Read the full review" only when the card has actually cut the text off
+const fit = (p)=>{
+    if (!p) return;
+    const check = ()=>{
+        p.closest("figure").dataset.cut = p.scrollHeight > p.clientHeight + 2;
+    };
+    const watch = new ResizeObserver(check);
+    watch.observe(p);
+    return ()=>watch.disconnect();
+};
+const Stars = ()=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+        className: "rv-stars",
+        role: "img",
+        "aria-label": "5 out of 5 stars",
+        children: [
+            0,
+            1,
+            2,
+            3,
+            4
+        ].map((n)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$Icon$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+                name: "star",
+                size: 18
+            }, n, false, {
+                fileName: "[project]/src/components/stories/Reviews.js",
+                lineNumber: 25,
+                columnNumber: 117
+            }, ("TURBOPACK compile-time value", void 0)))
+    }, void 0, false, {
+        fileName: "[project]/src/components/stories/Reviews.js",
+        lineNumber: 25,
+        columnNumber: 21
+    }, ("TURBOPACK compile-time value", void 0));
+_c = Stars;
+const Who = ({ name, when })=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+        className: "rv-who",
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("i", {
+                "aria-hidden": "true",
+                children: name[0].toUpperCase()
+            }, void 0, false, {
+                fileName: "[project]/src/components/stories/Reviews.js",
+                lineNumber: 27,
+                columnNumber: 25
+            }, ("TURBOPACK compile-time value", void 0)),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("b", {
+                        children: name
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/stories/Reviews.js",
+                        lineNumber: 27,
+                        columnNumber: 80
+                    }, ("TURBOPACK compile-time value", void 0)),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("small", {
+                        children: [
+                            "Google review · ",
+                            when
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/src/components/stories/Reviews.js",
+                        lineNumber: 27,
+                        columnNumber: 93
+                    }, ("TURBOPACK compile-time value", void 0))
+                ]
+            }, void 0, true, {
+                fileName: "[project]/src/components/stories/Reviews.js",
+                lineNumber: 27,
+                columnNumber: 74
+            }, ("TURBOPACK compile-time value", void 0))
+        ]
+    }, void 0, true, {
+        fileName: "[project]/src/components/stories/Reviews.js",
+        lineNumber: 27,
+        columnNumber: 3
+    }, ("TURBOPACK compile-time value", void 0));
+_c1 = Who;
+function Reviews() {
+    _s();
+    const g = __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$site$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["site"].google;
+    const dialog = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
+    const strip = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
+    const [topic, setTopic] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(0);
+    const [full, setFull] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(null);
+    const [held, setHeld] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
+    const [chosen, setChosen] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
+    const list = __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$reviews$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["reviews"].filter(([, , text])=>topics[topic][1].test(text));
+    // reading (pointer or keyboard on the stage, or the pop-up) holds the current review
+    const { ref, step, play, still, go } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$private$2f$useAutoStep$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"])(list.length, held || full ? 1e9 : MS);
+    const i = still && !chosen ? 0 : step % list.length;
+    const [name, when, text] = list[i];
+    const running = play && !held && !full;
+    const show = (n)=>{
+        setChosen(true);
+        go((n + list.length) % list.length);
+    };
+    const pick = (t)=>{
+        setTopic(t);
+        setChosen(true);
+        go(0);
+    };
+    // keep the current face in view within its own strip, without moving the page
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
+        "Reviews.useEffect": ()=>{
+            const el = strip.current;
+            const face = el.children[i];
+            el.scrollTo({
+                left: face.offsetLeft - el.clientWidth / 2 + face.offsetWidth / 2,
+                behavior: "smooth"
+            });
+        }
+    }["Reviews.useEffect"], [
+        i,
+        topic
+    ]);
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
+        className: "rv",
+        "aria-labelledby": "rv-h",
+        ref: ref,
+        "data-play": play,
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "wrap rv-grid",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("header", {
+                        className: "rv-side",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: "rv-seal",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
+                                        viewBox: "0 0 200 200",
+                                        "aria-hidden": "true",
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
+                                                cx: "100",
+                                                cy: "100",
+                                                r: "88"
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/components/stories/Reviews.js",
+                                                lineNumber: 60,
+                                                columnNumber: 15
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
+                                                cx: "100",
+                                                cy: "100",
+                                                r: "88",
+                                                className: "rv-arc",
+                                                pathLength: "100"
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/components/stories/Reviews.js",
+                                                lineNumber: 61,
+                                                columnNumber: 15
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
+                                                cx: "100",
+                                                cy: "100",
+                                                r: "74",
+                                                className: "rv-ticks"
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/components/stories/Reviews.js",
+                                                lineNumber: 62,
+                                                columnNumber: 15
+                                            }, this)
+                                        ]
+                                    }, void 0, true, {
+                                        fileName: "[project]/src/components/stories/Reviews.js",
+                                        lineNumber: 59,
+                                        columnNumber: 13
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("b", {
+                                                children: g.rating
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/components/stories/Reviews.js",
+                                                lineNumber: 64,
+                                                columnNumber: 16
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Stars, {}, void 0, false, {
+                                                fileName: "[project]/src/components/stories/Reviews.js",
+                                                lineNumber: 64,
+                                                columnNumber: 33
+                                            }, this)
+                                        ]
+                                    }, void 0, true, {
+                                        fileName: "[project]/src/components/stories/Reviews.js",
+                                        lineNumber: 64,
+                                        columnNumber: 13
+                                    }, this)
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/src/components/stories/Reviews.js",
+                                lineNumber: 58,
+                                columnNumber: 11
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
+                                id: "rv-h",
+                                children: [
+                                    g.count,
+                                    " ",
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                        children: "five-star"
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/stories/Reviews.js",
+                                        lineNumber: 66,
+                                        columnNumber: 35
+                                    }, this),
+                                    " reviews on ",
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("em", {
+                                        children: "Google."
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/stories/Reviews.js",
+                                        lineNumber: 66,
+                                        columnNumber: 69
+                                    }, this)
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/src/components/stories/Reviews.js",
+                                lineNumber: 66,
+                                columnNumber: 11
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: "rv-topics",
+                                role: "group",
+                                "aria-label": "Show reviews that mention",
+                                children: topics.map(([t], k)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                        type: "button",
+                                        "aria-pressed": k === topic,
+                                        onClick: ()=>pick(k),
+                                        children: t
+                                    }, t, false, {
+                                        fileName: "[project]/src/components/stories/Reviews.js",
+                                        lineNumber: 68,
+                                        columnNumber: 37
+                                    }, this))
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/stories/Reviews.js",
+                                lineNumber: 67,
+                                columnNumber: 11
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
+                                href: g.url,
+                                target: "_blank",
+                                rel: "noopener noreferrer",
+                                children: [
+                                    "See them on Google ",
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$Icon$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+                                        name: "arrow",
+                                        size: 16
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/stories/Reviews.js",
+                                        lineNumber: 70,
+                                        columnNumber: 88
+                                    }, this)
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/src/components/stories/Reviews.js",
+                                lineNumber: 70,
+                                columnNumber: 11
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/src/components/stories/Reviews.js",
+                        lineNumber: 57,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "rv-main",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: "rv-deck",
+                                onPointerEnter: (e)=>e.pointerType === "mouse" && setHeld(true),
+                                onPointerLeave: ()=>setHeld(false),
+                                onFocus: ()=>setHeld(true),
+                                onBlur: ()=>setHeld(false),
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("figure", {
+                                    className: "rv-card",
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                            className: "rv-mark",
+                                            "aria-hidden": "true",
+                                            children: "”"
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/components/stories/Reviews.js",
+                                            lineNumber: 76,
+                                            columnNumber: 15
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Stars, {}, void 0, false, {
+                                            fileName: "[project]/src/components/stories/Reviews.js",
+                                            lineNumber: 77,
+                                            columnNumber: 15
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("blockquote", {
+                                            "data-size": text.length < 90 ? "xl" : text.length < 200 ? "l" : "m",
+                                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                ref: fit,
+                                                children: text
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/components/stories/Reviews.js",
+                                                lineNumber: 78,
+                                                columnNumber: 95
+                                            }, this)
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/components/stories/Reviews.js",
+                                            lineNumber: 78,
+                                            columnNumber: 15
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                            type: "button",
+                                            className: "rv-read",
+                                            onClick: ()=>{
+                                                setFull([
+                                                    name,
+                                                    when,
+                                                    text
+                                                ]);
+                                                dialog.current.showModal();
+                                            },
+                                            children: "Read the full review"
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/components/stories/Reviews.js",
+                                            lineNumber: 79,
+                                            columnNumber: 15
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("figcaption", {
+                                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Who, {
+                                                name: name,
+                                                when: when
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/components/stories/Reviews.js",
+                                                lineNumber: 80,
+                                                columnNumber: 27
+                                            }, this)
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/components/stories/Reviews.js",
+                                            lineNumber: 80,
+                                            columnNumber: 15
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                            className: "rv-time",
+                                            "data-on": running,
+                                            style: {
+                                                "--ms": `${MS}ms`
+                                            },
+                                            "aria-hidden": "true"
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/components/stories/Reviews.js",
+                                            lineNumber: 81,
+                                            columnNumber: 15
+                                        }, this)
+                                    ]
+                                }, `${topic}-${i}`, true, {
+                                    fileName: "[project]/src/components/stories/Reviews.js",
+                                    lineNumber: 75,
+                                    columnNumber: 13
+                                }, this)
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/stories/Reviews.js",
+                                lineNumber: 74,
+                                columnNumber: 11
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: "rv-nav",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                        type: "button",
+                                        onClick: ()=>show(i - 1),
+                                        "aria-label": "Previous review",
+                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$Icon$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+                                            name: "back"
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/components/stories/Reviews.js",
+                                            lineNumber: 86,
+                                            columnNumber: 92
+                                        }, this)
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/stories/Reviews.js",
+                                        lineNumber: 86,
+                                        columnNumber: 13
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ul", {
+                                        ref: strip,
+                                        children: list.map(([n, w], k)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
+                                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                                    type: "button",
+                                                    "aria-current": k === i,
+                                                    "aria-label": `Review by ${n}`,
+                                                    onClick: ()=>show(k),
+                                                    children: n[0].toUpperCase()
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/components/stories/Reviews.js",
+                                                    lineNumber: 89,
+                                                    columnNumber: 33
+                                                }, this)
+                                            }, n + w, false, {
+                                                fileName: "[project]/src/components/stories/Reviews.js",
+                                                lineNumber: 89,
+                                                columnNumber: 17
+                                            }, this))
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/stories/Reviews.js",
+                                        lineNumber: 87,
+                                        columnNumber: 13
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                        type: "button",
+                                        onClick: ()=>show(i + 1),
+                                        "aria-label": "Next review",
+                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$Icon$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+                                            name: "arrow"
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/components/stories/Reviews.js",
+                                            lineNumber: 92,
+                                            columnNumber: 88
+                                        }, this)
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/stories/Reviews.js",
+                                        lineNumber: 92,
+                                        columnNumber: 13
+                                    }, this)
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/src/components/stories/Reviews.js",
+                                lineNumber: 85,
+                                columnNumber: 11
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                className: "rv-count",
+                                children: [
+                                    i + 1,
+                                    " of ",
+                                    list.length,
+                                    " written reviews"
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/src/components/stories/Reviews.js",
+                                lineNumber: 94,
+                                columnNumber: 11
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/src/components/stories/Reviews.js",
+                        lineNumber: 73,
+                        columnNumber: 9
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "[project]/src/components/stories/Reviews.js",
+                lineNumber: 56,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("dialog", {
+                ref: dialog,
+                className: "rv-full",
+                "aria-label": "Full review",
+                onClose: ()=>setFull(null),
+                onClick: (e)=>e.target === dialog.current && dialog.current.close(),
+                children: full && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                            type: "button",
+                            className: "rv-x",
+                            onClick: ()=>dialog.current.close(),
+                            "aria-label": "Close review",
+                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$Icon$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+                                name: "close"
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/stories/Reviews.js",
+                                lineNumber: 101,
+                                columnNumber: 117
+                            }, this)
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/stories/Reviews.js",
+                            lineNumber: 101,
+                            columnNumber: 13
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Stars, {}, void 0, false, {
+                            fileName: "[project]/src/components/stories/Reviews.js",
+                            lineNumber: 102,
+                            columnNumber: 13
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                            className: "rv-text",
+                            children: full[2]
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/stories/Reviews.js",
+                            lineNumber: 103,
+                            columnNumber: 13
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Who, {
+                            name: full[0],
+                            when: full[1]
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/stories/Reviews.js",
+                            lineNumber: 104,
+                            columnNumber: 13
+                        }, this)
+                    ]
+                }, void 0, true, {
+                    fileName: "[project]/src/components/stories/Reviews.js",
+                    lineNumber: 100,
+                    columnNumber: 11
+                }, this)
+            }, void 0, false, {
+                fileName: "[project]/src/components/stories/Reviews.js",
+                lineNumber: 98,
+                columnNumber: 7
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "[project]/src/components/stories/Reviews.js",
+        lineNumber: 55,
+        columnNumber: 5
+    }, this);
+}
+_s(Reviews, "5+waDhaGzGoKbZqOBJ8DLmggff4=", false, function() {
+    return [
+        __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$private$2f$useAutoStep$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"]
+    ];
+});
+_c2 = Reviews;
+var _c, _c1, _c2;
+__turbopack_context__.k.register(_c, "Stars");
+__turbopack_context__.k.register(_c1, "Who");
+__turbopack_context__.k.register(_c2, "Reviews");
+if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {
+    __turbopack_context__.k.registerExports(__turbopack_context__.m, globalThis.$RefreshHelpers$);
+}
+}),"[project]/src/components/stories/StoryHero.js [app-client] (ecmascript)",((__turbopack_context__) => {
+
+
+__turbopack_context__.s([
+    "default",
+    ()=>StoryHero
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/jsx-dev-runtime.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/index.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$Enquiry$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/Enquiry.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$Icon$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/Icon.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$private$2f$useAutoStep$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/private/useAutoStep.js [app-client] (ecmascript)");
+;
+var _s = __turbopack_context__.k.signature();
+"use client";
+;
+;
+;
+;
+const HOLD = 7000;
+function StoryHero({ stories, children }) {
+    _s();
+    const { ref, step, play, still, go } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$private$2f$useAutoStep$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"])(stories.length, HOLD);
+    const films = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])([]);
+    const i = step % stories.length;
+    const now = stories[i];
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
+        "StoryHero.useEffect": ()=>{
+            films.current.forEach({
+                "StoryHero.useEffect": (v, k)=>{
+                    if (k === i && play && !still) v.play().catch({
+                        "StoryHero.useEffect": ()=>{}
+                    }["StoryHero.useEffect"]);
+                    else v.pause();
+                }
+            }["StoryHero.useEffect"]);
+        }
+    }["StoryHero.useEffect"], [
+        i,
+        play,
+        still
+    ]);
+    // Split the quote into words, remembering which belong to a highlighted phrase.
+    const marks = now.mark.map((p)=>[
+            now.quote.indexOf(p),
+            now.quote.indexOf(p) + p.length
+        ]);
+    const words = [
+        ...now.quote.matchAll(/\S+/g)
+    ].map((m)=>({
+            text: m[0],
+            hi: marks.some(([a, b])=>m.index >= a && m.index < b)
+        }));
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
+        className: "sh",
+        ref: ref,
+        "data-play": play || undefined,
+        "aria-label": "Client stories",
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "sh-films",
+                "aria-hidden": "true",
+                children: stories.map((s, k)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("video", {
+                        ref: (v)=>{
+                            films.current[k] = v;
+                        },
+                        "data-on": k === i || undefined,
+                        muted: true,
+                        loop: true,
+                        playsInline: true,
+                        preload: k ? "metadata" : "auto",
+                        poster: `/media/${s.film}.jpg`,
+                        disablePictureInPicture: true,
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("source", {
+                            src: `/media/${s.film}.mp4`,
+                            type: "video/mp4"
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/stories/StoryHero.js",
+                            lineNumber: 33,
+                            columnNumber: 13
+                        }, this)
+                    }, s.name, false, {
+                        fileName: "[project]/src/components/stories/StoryHero.js",
+                        lineNumber: 32,
+                        columnNumber: 11
+                    }, this))
+            }, void 0, false, {
+                fileName: "[project]/src/components/stories/StoryHero.js",
+                lineNumber: 30,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "wrap sh-body",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "sh-main",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                children: [
+                                    children,
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                        className: "ar-actions",
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
+                                                className: "x-btn x-btn-primary",
+                                                href: `#story-${now.name.toLowerCase()}`,
+                                                children: [
+                                                    "Read ",
+                                                    now.name,
+                                                    "'s story ",
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$Icon$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+                                                        name: "arrow",
+                                                        size: 18
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/src/components/stories/StoryHero.js",
+                                                        lineNumber: 42,
+                                                        columnNumber: 121
+                                                    }, this)
+                                                ]
+                                            }, void 0, true, {
+                                                fileName: "[project]/src/components/stories/StoryHero.js",
+                                                lineNumber: 42,
+                                                columnNumber: 15
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$Enquiry$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["EnquireButton"], {
+                                                className: "x-btn x-btn-outline",
+                                                children: "Start your own"
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/components/stories/StoryHero.js",
+                                                lineNumber: 43,
+                                                columnNumber: 15
+                                            }, this)
+                                        ]
+                                    }, void 0, true, {
+                                        fileName: "[project]/src/components/stories/StoryHero.js",
+                                        lineNumber: 41,
+                                        columnNumber: 13
+                                    }, this)
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/src/components/stories/StoryHero.js",
+                                lineNumber: 40,
+                                columnNumber: 11
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("figure", {
+                                className: "sh-say",
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("blockquote", {
+                                            "aria-label": now.quote,
+                                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                "aria-hidden": "true",
+                                                children: [
+                                                    "“",
+                                                    words.map((w, k)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                            "data-hi": w.hi || undefined,
+                                                            style: {
+                                                                "--w": k
+                                                            },
+                                                            children: [
+                                                                w.text,
+                                                                k < words.length - 1 ? " " : ""
+                                                            ]
+                                                        }, k, true, {
+                                                            fileName: "[project]/src/components/stories/StoryHero.js",
+                                                            lineNumber: 50,
+                                                            columnNumber: 67
+                                                        }, this)),
+                                                    "”"
+                                                ]
+                                            }, void 0, true, {
+                                                fileName: "[project]/src/components/stories/StoryHero.js",
+                                                lineNumber: 50,
+                                                columnNumber: 17
+                                            }, this)
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/components/stories/StoryHero.js",
+                                            lineNumber: 49,
+                                            columnNumber: 15
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("figcaption", {
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("i", {
+                                                    "aria-hidden": "true",
+                                                    children: now.name[0]
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/components/stories/StoryHero.js",
+                                                    lineNumber: 52,
+                                                    columnNumber: 27
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("b", {
+                                                            children: now.name
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/src/components/stories/StoryHero.js",
+                                                            lineNumber: 52,
+                                                            columnNumber: 72
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("small", {
+                                                            children: now.tag
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/src/components/stories/StoryHero.js",
+                                                            lineNumber: 52,
+                                                            columnNumber: 89
+                                                        }, this)
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/src/components/stories/StoryHero.js",
+                                                    lineNumber: 52,
+                                                    columnNumber: 66
+                                                }, this)
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/src/components/stories/StoryHero.js",
+                                            lineNumber: 52,
+                                            columnNumber: 15
+                                        }, this)
+                                    ]
+                                }, now.name, true, {
+                                    fileName: "[project]/src/components/stories/StoryHero.js",
+                                    lineNumber: 48,
+                                    columnNumber: 13
+                                }, this)
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/stories/StoryHero.js",
+                                lineNumber: 47,
+                                columnNumber: 11
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/src/components/stories/StoryHero.js",
+                        lineNumber: 39,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "sh-list",
+                        role: "group",
+                        "aria-label": "Choose a story",
+                        children: stories.map((s, k)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                type: "button",
+                                "aria-pressed": k === i,
+                                onClick: ()=>go(k),
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("u", {
+                                        "aria-hidden": "true",
+                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("s", {}, k === i ? `on${i}` : "off", false, {
+                                            fileName: "[project]/src/components/stories/StoryHero.js",
+                                            lineNumber: 60,
+                                            columnNumber: 37
+                                        }, this)
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/stories/StoryHero.js",
+                                        lineNumber: 60,
+                                        columnNumber: 15
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("b", {
+                                        children: s.name
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/stories/StoryHero.js",
+                                        lineNumber: 61,
+                                        columnNumber: 15
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("small", {
+                                        children: s.title
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/stories/StoryHero.js",
+                                        lineNumber: 62,
+                                        columnNumber: 15
+                                    }, this)
+                                ]
+                            }, s.name, true, {
+                                fileName: "[project]/src/components/stories/StoryHero.js",
+                                lineNumber: 59,
+                                columnNumber: 13
+                            }, this))
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/stories/StoryHero.js",
+                        lineNumber: 57,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                        className: "sh-note",
+                        children: "Footage of Nick coaching, not of the clients quoted."
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/stories/StoryHero.js",
+                        lineNumber: 66,
+                        columnNumber: 9
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "[project]/src/components/stories/StoryHero.js",
+                lineNumber: 38,
+                columnNumber: 7
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "[project]/src/components/stories/StoryHero.js",
+        lineNumber: 29,
+        columnNumber: 5
+    }, this);
+}
+_s(StoryHero, "htfBJLKEmzxwgQz1SrvBnQ7WzmQ=", false, function() {
+    return [
+        __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$private$2f$useAutoStep$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"]
+    ];
+});
+_c = StoryHero;
+var _c;
+__turbopack_context__.k.register(_c, "StoryHero");
+if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {
+    __turbopack_context__.k.registerExports(__turbopack_context__.m, globalThis.$RefreshHelpers$);
+}
+}),"[project]/src/components/stories/Thread.js [app-client] (ecmascript)",((__turbopack_context__) => {
+
+
+__turbopack_context__.s([
+    "default",
+    ()=>Thread
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/jsx-dev-runtime.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/index.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$private$2f$useAutoStep$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/private/useAutoStep.js [app-client] (ecmascript)");
+;
+var _s = __turbopack_context__.k.signature();
+"use client";
+;
+;
+// Words that come up across the quotes, and who said them. Every match is in the client's own sentence.
+const threads = [
+    [
+        "Confidence",
+        [
+            "Angela",
+            "Laura",
+            "Brittany"
+        ]
+    ],
+    [
+        "Strength",
+        [
+            "Angela",
+            "Laura"
+        ]
+    ],
+    [
+        "Privacy",
+        [
+            "Simon",
+            "Laura"
+        ]
+    ],
+    [
+        "Routine & structure",
+        [
+            "Laura",
+            "Brittany"
+        ]
+    ]
+];
+const people = [
+    [
+        "Angela",
+        15,
+        18
+    ],
+    [
+        "Simon",
+        85,
+        18
+    ],
+    [
+        "Laura",
+        15,
+        82
+    ],
+    [
+        "Brittany",
+        85,
+        82
+    ]
+];
+function Thread() {
+    _s();
+    const [picked, setPicked] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(null);
+    const { ref, step } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$private$2f$useAutoStep$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"])(threads.length, 2500);
+    const i = picked ?? step % threads.length;
+    const [word, names] = threads[i];
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+        className: "th",
+        ref: ref,
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "th-words",
+                role: "group",
+                "aria-label": "Choose a word",
+                children: threads.map(([w, who], k)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                        type: "button",
+                        "aria-pressed": k === i,
+                        onClick: ()=>setPicked(k),
+                        children: [
+                            w,
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("small", {
+                                children: [
+                                    who.length,
+                                    " of 4"
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/src/components/stories/Thread.js",
+                                lineNumber: 22,
+                                columnNumber: 124
+                            }, this)
+                        ]
+                    }, w, true, {
+                        fileName: "[project]/src/components/stories/Thread.js",
+                        lineNumber: 22,
+                        columnNumber: 39
+                    }, this))
+            }, void 0, false, {
+                fileName: "[project]/src/components/stories/Thread.js",
+                lineNumber: 21,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "th-map",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
+                        viewBox: "0 0 100 100",
+                        preserveAspectRatio: "none",
+                        "aria-hidden": "true",
+                        children: people.map(([name, x, y])=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
+                                "data-on": names.includes(name) || undefined,
+                                d: `M50 50Q${x} 50 ${x} ${y}`,
+                                pathLength: "100"
+                            }, name + i, false, {
+                                fileName: "[project]/src/components/stories/Thread.js",
+                                lineNumber: 26,
+                                columnNumber: 41
+                            }, this))
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/stories/Thread.js",
+                        lineNumber: 25,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                        className: "th-core",
+                        children: word
+                    }, word, false, {
+                        fileName: "[project]/src/components/stories/Thread.js",
+                        lineNumber: 28,
+                        columnNumber: 9
+                    }, this),
+                    people.map(([name, x, y])=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                            "data-on": names.includes(name) || undefined,
+                            style: {
+                                left: `${x}%`,
+                                top: `${y}%`
+                            },
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("i", {
+                                    "aria-hidden": "true",
+                                    children: name[0]
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/stories/Thread.js",
+                                    lineNumber: 29,
+                                    columnNumber: 140
+                                }, this),
+                                name
+                            ]
+                        }, name, true, {
+                            fileName: "[project]/src/components/stories/Thread.js",
+                            lineNumber: 29,
+                            columnNumber: 39
+                        }, this)),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                        className: "sr-only",
+                        "aria-live": picked === null ? "off" : "polite",
+                        children: [
+                            word,
+                            ": mentioned by ",
+                            names.join(", "),
+                            "."
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/src/components/stories/Thread.js",
+                        lineNumber: 30,
+                        columnNumber: 9
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "[project]/src/components/stories/Thread.js",
+                lineNumber: 24,
+                columnNumber: 7
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "[project]/src/components/stories/Thread.js",
+        lineNumber: 20,
+        columnNumber: 5
+    }, this);
+}
+_s(Thread, "jOPjeNlnWYtp7Bjw6YJL3cHLFmY=", false, function() {
+    return [
+        __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$private$2f$useAutoStep$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"]
+    ];
+});
+_c = Thread;
+var _c;
+__turbopack_context__.k.register(_c, "Thread");
+if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {
+    __turbopack_context__.k.registerExports(__turbopack_context__.m, globalThis.$RefreshHelpers$);
+}
+}),"[project]/src/lib/reviews.js [app-client] (ecmascript)",((__turbopack_context__) => {
+
+
+// Every written review on the Google Business Profile, word for word, newest first.
+// Collected 20 December 2026. Reviews that are a star rating with no text are not listed.
+__turbopack_context__.s([
+    "reviews",
+    ()=>reviews
+]);
+const reviews = [
+    [
+        "Kelly Wilson",
+        "September 2026",
+        "Nick is a great personal trainer.\nHe took the time to learn my health history, my goals and personal limitations before getting started. He is patient with my lack of co-ordination, perfects my form and explains why I am doing an exercise. He switches up my workouts all the time so it remains engaging and continues to be challenging. If something is too uncomfortable for me, Nick adapts to something else. He checks up on how I am and I feel I can reach out. I haven't been working with Nick for very long, but I am seeing results - weight loss, muscle gain and improved flexibility. I am really looking forward to seeing the difference in my health and wellbeing a few more months down the line."
+    ],
+    [
+        "Scott Edwards",
+        "July 2026",
+        "Had my first lesson with Nick the other day, he has great knowledge, works at your pace, has infectious positivity which makes you feel immediately comfortable, and he is super supportive. I can doubt myself but Nick makes me believe in myself and that I will achieve the result I am looking for.\n\nI highly recommend him."
+    ],
+    [
+        "Natalie",
+        "December 2025",
+        "Nick has been helping me to build strength and general fitness over the last 6 weeks.  He gives a lot of varied exercises which keeps you interested and can start to feel results. Look forward to see how I am at the 12 week point 😊 thanks Nick!"
+    ],
+    [
+        "Eric Briar",
+        "December 2025",
+        "5 weeks in and really noticing a difference. Thanks Nick."
+    ],
+    [
+        "Mónika Dobor",
+        "September 2025",
+        "Nick is very professional and motivating personal trainer who always listen to my goals. I appriciate how he focuses on proper form and long term progress not quick fixes.  Highly recommend him."
+    ],
+    [
+        "Julian Raby",
+        "September 2025",
+        "Nick has made a huge difference to my strength and general health. We work out twice a week and the improvements have been marked in a little over two months. .\nThe fact that he comes to our house is a huge bonus.\nRecommend Nick highly. He changes the exercises regularly to work different parts of the body. And it makes sure the sessions are not boringly repetitive.\nHe’s v good"
+    ],
+    [
+        "France Dutertre",
+        "September 2025",
+        "I absolutely recommend! Friendly, motivating, and always supportive. Training with Nick is fun and effective. Highly recommend to anyone looking to reach their fitness goals."
+    ],
+    [
+        "Chloe Murray",
+        "July 2025",
+        "Nick is SUPER lovely, very personable and knows his stuff when it comes to fitness. My Mum and I have completed PT sessions with Nick where we've worked through our fitness goals, understood exercise adjustments due to injury and the really dug deep on the importance of consistency when working out. Nick has a natural warm, welcoming and encouraging aura about him. If you're thinking about working on your fitness journey then I can't recommend Nick enough."
+    ],
+    [
+        "Hilary Charman",
+        "July 2025",
+        "I have recommended Nik to my friends and family as he was so helpful in showing me the correct way to use weights and creating a personalised workout for me to use. He's also very kind and knowledgeable and has given me ongoing advice when I've needed it."
+    ],
+    [
+        "Somer Setcomms",
+        "July 2025",
+        "Nick is a great personal trainer and adapts workouts according to need and ability. We have changed mine several times to reflect my (lack of) fitness and I’m delighted with the results. So much fitter and starting to look it too! Happy to recommend Nick!"
+    ],
+    [
+        "Nourish, Flourish And Fly",
+        "July 2025",
+        "I can’t recommend Nick highly enough.  I would refer my health coaching or massage clients to him without hesitation. His professionalism, genuine care and approachable nature make him a reliable and committed partner in supporting his clients’ physical wellness needs.\n\nHe has a rare ability to tailor each session to the individual - no cookie-cutter plans, just thoughtful, well-structured training that truly meets people where they are at.   On a personal level, he’s trustworthy, grounded and passionate about what he does.\n\nIf you want to feel stronger, more motivated and genuinely cared for, he will be a real asset to your health and fitness journey."
+    ],
+    [
+        "Phil Jarman",
+        "July 2025",
+        "Fantastic personal trainer.. years of experience  knowledge and Nick makes the workouts fun with amazing results .. thank you nick ... 🙏"
+    ],
+    [
+        "Louise Def",
+        "April 2025",
+        "Nick has been a really supportive and motivating trainer for me. I was in poor shape due to health issues before I started training and his adaptive approach and experience has really helped me to get back on my feet and improve my all round health and strength. Would highly recommend"
+    ],
+    [
+        "Pip Kalsi",
+        "March 2025",
+        "Nick was great at tailoring my sessions to support my goal. With the right mix of strength and cardio, each session was different and engaging. Would highly recommend"
+    ],
+    [
+        "Amy Bolt",
+        "February 2025",
+        "Ive had two personal training sessions with nick to help get back on track with my fitness & to try and shift some weight to help with my work. Nick is punctual, carry’s all equipment needed for you’re session, is very informative i knew no exercise’s and within a week had picked up on what i needed to be doing and am looking forward to seeing my progress going forward. Would highly recommend if you’re not a fan of going to the gym & enjoy doing exercise from the comfort of you’re home."
+    ],
+    [
+        "Jacqueline Murray",
+        "February 2025",
+        "I’ve been training with Nick for the last 4 weeks and I  can confidently he’s pushed me to be my best.I was nervous to get back into exercise but Nick has been thoroughly supportive.I have really enjoyed training with Nick and we have a good laugh."
+    ],
+    [
+        "Chris Kelly",
+        "February 2025",
+        "Can't recommend Nick highly enough. There are plenty of trainers out there who claim to know what they are doing and quite often you find that they don't. Nick not only knows what he is doing but he's a really decent guy to boot. One of the best out there."
+    ],
+    [
+        "Hugh Courtenay",
+        "February 2025",
+        "Nick is a fantastic personal trainer, if you have not used him, do so. You won't regret it, he's great."
+    ],
+    [
+        "Diane Ward",
+        "January 2025",
+        "I took HIIT classes with Nick some years ago and he made the classes so enjoyable. He helped everyone to work within their own abilities as well as encouraging us to push ourselves that bit further every time. An absolute professional and a genuinely good guy."
+    ],
+    [
+        "Louise Graham",
+        "January 2025",
+        "Nick is an exceptional personal trainer! His expertise, motivation, and personalised approach make every session both enjoyable and highly effective. He takes the time to understand your goals and creates tailored workouts to help you achieve them, while pushing you just the right amount. His positivity and energy are contagious, making even the toughest sessions feel rewarding. If you’re looking for someone who genuinely cares about your progress and overall wellbeing, Nick is the trainer for you. Highly recommend!"
+    ],
+    [
+        "Paul Mason",
+        "December 2024",
+        "Nick is a highly motivating instructor who has kick started my fitness journey. He focuses on the mind/body connection, designing a personalised program that is mentally and physically motivating every time we meet. I look forward to the sessions and can see real improvement after just 6 weeks."
+    ],
+    [
+        "Huw Gilbert",
+        "December 2024",
+        "As I’m getting ready to ring in a new year, and doing so with family as we revisit Dubai after eight years away, I’m reminded both of the importance of New Year’s resolution, and also the best one I ever made, 10 years ago when I signed up as a client of Nick Kelly, a world class personal trainer. I can’t recommend Nick more highly as a trainer, a motivator and an all around great person. I moved away from Dubai in 2016, and while I’ve never been able to regain the full strength or physique that Nick helped me achieve a decade ago, the lessons he taught me about fitness, nutrition and the mind-body-spirit connection have stayed with me and helped me live a healthy lifestyle ever since. Nick’s dedication, commitment, humor and care for each one of his clients is an absolute difference-maker when it comes to achieving the results his clients seek. Thanks Nick for all you’ve done for me and others! Happy New Year!"
+    ],
+    [
+        "Glitter Girl",
+        "December 2024",
+        "My son is an Elite Athlete and has been working with Nick since May 2024, and I can confidently say that Nick is one of the most skilled and dedicated personal trainers he has worked with. From the very first session, it was clear that  Nick is deeply passionate about helping clients achieve their fitness goals in a safe, effective, and sustainable way.\n\nNick took the time to get to know my son and understand him and what he needed to achieve through the sessions.  He designed a program that was not only tailored to my son’s needs but was also adaptable as he progressed. Nick also made sure that my son’s form was correct at every stage. Whether it was strength training, mobility work, or cardio, every session felt purposeful and aligned with my son’s objectives.\n\nNick is very good at motivating without being overbearing. He strikes a perfect balance between pushing you to do your best and respecting your limits. He was encouraging and positive and my son throughly enjoys his sessions with Nick.\n\nThanks to Nick my son has been able to build on his fitness and has seen good progress in both his strength and overall fitness.\n\nNick is always punctual, prepared, and professional."
+    ],
+    [
+        "sonalikanwar",
+        "November 2024",
+        "Nick is an exceptional trainer, who goes above and beyond to make sure you achieve results and keep them!"
+    ],
+    [
+        "Samer Jannoun",
+        "November 2024",
+        "Head the pleasure of working with Nick some time ago for PT, and I can recommend him.\n\nHe keeps workouts fresh and exciting and is knowledgeable and supportive."
+    ],
+    [
+        "Amanda Lockyer",
+        "November 2024",
+        "Nick is an excellent trainer very knowledgeable and patient.\nHe gives clear and easy advice to follow that has helped me transform my health and fitness. Highly recommended."
+    ],
+    [
+        "SARAH MILLS",
+        "November 2024",
+        "Nick brings five star personal training to all his clients. Tailor made to support everyone get fit and feel amazing"
+    ],
+    [
+        "Paul Rutherford",
+        "November 2024",
+        "As a fellow professional in the industry I can confirm that Nick Kelly is incredibly knowledgeable about exercise science and always tailors workouts to each client's individual needs, ensuring maximum results while minimizing risk.\n\nHis motivational skills are top-notch, consistently pushing clients to reach their full potential while maintaining a supportive and positive atmosphere.\n\nI have passed many clients on to him in the past and would not hesitate to do so in the future.\n\nIf you are looking for a PT in the area .... Nick Kelly should be your first choice! *****"
+    ],
+    [
+        "Jonathan Holley",
+        "November 2024",
+        "Nick really knows his stuff. We clicked immediately and he has helped me regain my fitness (and waistline!) He makes my sessions fun but keeps me working.  Different exercises and equipment mean it's never boring & always effective"
+    ],
+    [
+        "Guy Langston",
+        "November 2024",
+        "Great trainer! Flexible options - trained both my wife and I in our barn. Lots of experience and a varied, fun training programme."
+    ],
+    [
+        "Beverley Tourle",
+        "November 2024",
+        "My husband and I had the joy of working with Nick, through joint personal training sessions, at home.  Nick is good at motivating one to put in maximum effort for the session. His work-outs are varied, which kept me engaged. Overall good experience and can recommend"
+    ],
+    [
+        "Rosemary Puddepha",
+        "November 2024",
+        "My husband has been using Nick as a personal trainer for nearly a year and has found him to be very knowledgeable, encouraging and  helpful in achieving goals."
+    ],
+    [
+        "Darryl King",
+        "November 2024",
+        "Id just like to leave a review on my journey so far with Nick @NKPersonalTrainer. I could not be happier with all of the knowleadge and expertise this guy has and how far i have come in a short space of time. Im cannot  recommend Nick enough. Thanks Nick ⭐️⭐️⭐️⭐️⭐️"
+    ],
+    [
+        "Paul Hansen",
+        "November 2024",
+        "Despite being nervous about getting a personal trainer, I found Nick to be an absolute professional, with empathy and understanding in regard to my own personal situation. Nick helped me get back on track with both my physical health and with rebuilding my own confidence too. Would highly recommend to anyone looking for a 121 personal trainer."
+    ],
+    [
+        "Hugh",
+        "November 2024",
+        "Nick is an amazing personal trainer, I've worked with him for a while now and can't recommend him enough. If you want to see results then Nick is your man!"
+    ],
+    [
+        "Raman Berent",
+        "November 2024",
+        "Nick Kelly was one of the best personal trainers I had. Knowledgeable and intense, mixing cardio and strength optimally, all of it with a great sense of humour that made the sessions enjoyable. I still regularly practice some of the warm up exercises he taught me back then."
+    ],
+    [
+        "Frog DXB",
+        "November 2024",
+        "Nick helped me lose weight and motivated me to become fitter"
+    ]
+];
+if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {
+    __turbopack_context__.k.registerExports(__turbopack_context__.m, globalThis.$RefreshHelpers$);
+}
+})]);})()
+
+//# sourceMappingURL=src_0o39l9mzke8lg._.js.map

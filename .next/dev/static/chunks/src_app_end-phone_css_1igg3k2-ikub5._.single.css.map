@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 1, "column": 0}, "map": {"version":3,"sources":["turbopack:///[project]/src/app/end-phone.css"],"sourcesContent":["/* \"Your strongest years are still ahead\" on phones: the sunrise animation sits above the words, all on one screen. */\n@media (max-width: 599px) {\n  .home.is-fitted .jn-end { display: flex; flex-direction: column; justify-content: center; padding: 10px 0 14px; }\n  .home.is-fitted .jn-end .jn-chapter { display: grid; }\n  .home.is-fitted .jn-end .jn-thread { height: clamp(24px, 4.5vh, 44px); }\n  .home.is-fitted .jn-end > .wrap { width: 100%; padding-inline: 18px; }\n  .home.is-fitted .jn-end .ahead-grid { gap: .6rem; margin-top: .6rem; }\n  .home.is-fitted .jn-end .ahead { display: block; order: -1; width: min(100%, 330px, 36svh); }\n  .home.is-fitted .jn-end .ahead-copy h2 { font-size: clamp(2rem, 9.5vw, 2.6rem); }\n  .home.is-fitted .jn-end .ahead-copy > p { margin-top: .5rem; font-size: 1rem; }\n  .home.is-fitted .jn-end .ahead-btns { margin-top: 1rem; gap: .5rem; }\n  .home.is-fitted .jn-end .ahead-btns > * { min-height: 52px; }\n  .home.is-fitted .jn-end .ahead-ways { display: flex; margin-top: .6rem; gap: .2rem 1.2rem; }\n}\n"],"names":[],"mappings":"AACA;EACE;;;;;;;EACA;;;;EACA;;;;EACA;;;;;EACA;;;;;EACA;;;;;;EACA;;;;EACA;;;;;EACA;;;;;EACA;;;;EACA"}}]
+}

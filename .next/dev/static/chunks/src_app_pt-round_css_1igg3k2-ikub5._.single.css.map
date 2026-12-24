@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 1, "column": 0}, "map": {"version":3,"sources":["turbopack:///[project]/src/app/pt-round.css"],"sourcesContent":["/* /private-personal-training: every section after the hero opens with rounded top corners over the one above (as on the homepage).\n   Phones and tablets get the slow corner animation from SectionStack; these rules are the same shape for desktop. */\n.pt { background: #07101b; }\n.pt > section[aria-labelledby=\"pt-formats-h\"] { background: #fff; }\n.pt:not(.is-fitted) > section { position: relative; margin-top: -40px; border-radius: 40px 40px 0 0; padding-bottom: calc(clamp(3.5rem, 8vw, 6.5rem) + 40px); }\n.pt:not(.is-fitted) > .pt-sec { padding-top: calc(clamp(3.5rem, 8vw, 6.5rem) + 40px); }\n.pt:not(.is-fitted) > .pt-clock, .pt:not(.is-fitted) > .pt-load { padding-top: calc(clamp(2rem, 4vh, 4rem) + 40px); padding-bottom: calc(clamp(2rem, 4vh, 4rem) + 40px); }\n.pt:not(.is-fitted) > .jn-sec { padding-top: 40px; }\n.pt:not(.is-fitted) > .pt-load { margin-top: -40px; }\n/* the last section ends square against the footer */\n.pt:not(.is-fitted) > section:last-of-type { padding-bottom: clamp(3.5rem, 8vw, 6.5rem); }\n"],"names":[],"mappings":"AAEA;;;;AACA;;;;AACA;;;;;;;AACA;;;;AACA;;;;;AACA;;;;AACA;;;;AAEA"}}]
+}

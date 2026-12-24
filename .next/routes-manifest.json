@@ -1,0 +1,538 @@
+{
+  "version": 3,
+  "pages404": true,
+  "appType": "app",
+  "caseSensitive": false,
+  "basePath": "",
+  "redirects": [
+    {
+      "source": "/:path+/",
+      "destination": "/:path+",
+      "internal": true,
+      "priority": true,
+      "statusCode": 308,
+      "regex": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))/$"
+    },
+    {
+      "source": "/areas/axminster",
+      "destination": "/personal-trainer-axminster",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/areas/axminster(?:/)?$"
+    },
+    {
+      "source": "/areas/honiton",
+      "destination": "/personal-trainer-honiton",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/areas/honiton(?:/)?$"
+    },
+    {
+      "source": "/areas/sidmouth",
+      "destination": "/personal-trainer-sidmouth",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/areas/sidmouth(?:/)?$"
+    },
+    {
+      "source": "/areas/seaton",
+      "destination": "/personal-trainer-seaton",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/areas/seaton(?:/)?$"
+    },
+    {
+      "source": "/areas/lyme-regis",
+      "destination": "/personal-trainer-lyme-regis",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/areas/lyme-regis(?:/)?$"
+    },
+    {
+      "source": "/areas/bridport",
+      "destination": "/personal-trainer-bridport",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/areas/bridport(?:/)?$"
+    },
+    {
+      "source": "/areas/chard",
+      "destination": "/personal-trainer-chard",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/areas/chard(?:/)?$"
+    },
+    {
+      "source": "/areas/crewkerne",
+      "destination": "/personal-trainer-crewkerne",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/areas/crewkerne(?:/)?$"
+    },
+    {
+      "source": "/areas/exeter",
+      "destination": "/personal-trainer-exeter",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/areas/exeter(?:/)?$"
+    },
+    {
+      "source": "/areas/exmouth",
+      "destination": "/personal-trainer-exmouth",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/areas/exmouth(?:/)?$"
+    },
+    {
+      "source": "/areas/budleigh-salterton",
+      "destination": "/personal-trainer-budleigh-salterton",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/areas/budleigh-salterton(?:/)?$"
+    },
+    {
+      "source": "/areas/ottery-st-mary",
+      "destination": "/personal-trainer-ottery-st-mary",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/areas/ottery-st-mary(?:/)?$"
+    },
+    {
+      "source": "/areas/colyton",
+      "destination": "/personal-trainer-colyton",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/areas/colyton(?:/)?$"
+    },
+    {
+      "source": "/areas/charmouth",
+      "destination": "/personal-trainer-charmouth",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/areas/charmouth(?:/)?$"
+    },
+    {
+      "source": "/areas/beaminster",
+      "destination": "/personal-trainer-beaminster",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/areas/beaminster(?:/)?$"
+    },
+    {
+      "source": "/areas/ilminster",
+      "destination": "/personal-trainer-ilminster",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/areas/ilminster(?:/)?$"
+    },
+    {
+      "source": "/areas/yeovil",
+      "destination": "/personal-trainer-yeovil",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/areas/yeovil(?:/)?$"
+    },
+    {
+      "source": "/areas/taunton",
+      "destination": "/personal-trainer-taunton",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/areas/taunton(?:/)?$"
+    },
+    {
+      "source": "/areas/dorchester",
+      "destination": "/personal-trainer-dorchester",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/areas/dorchester(?:/)?$"
+    },
+    {
+      "source": "/areas/wellington",
+      "destination": "/personal-trainer-wellington",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/areas/wellington(?:/)?$"
+    },
+    {
+      "source": "/areas/south-petherton",
+      "destination": "/personal-trainer-south-petherton",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/areas/south-petherton(?:/)?$"
+    },
+    {
+      "source": "/areas/west-bay",
+      "destination": "/personal-trainer-west-bay",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/areas/west-bay(?:/)?$"
+    },
+    {
+      "source": "/personal-trainer-weymouth",
+      "destination": "/personal-trainer-dorchester",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/personal-trainer-weymouth(?:/)?$"
+    },
+    {
+      "source": "/coaching-programmes",
+      "destination": "/packages",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/coaching-programmes(?:/)?$"
+    },
+    {
+      "source": "/blog/Fitness-and-aging",
+      "destination": "/blog/fitness-after-50",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/blog/Fitness-and-aging(?:/)?$"
+    },
+    {
+      "source": "/blog/how-to-choose-a-personal-fitness-coach-near-me-key-questions-to-ask-before-you-book",
+      "destination": "/blog/how-to-choose-a-personal-trainer",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/blog/how-to-choose-a-personal-fitness-coach-near-me-key-questions-to-ask-before-you-book(?:/)?$"
+    },
+    {
+      "source": "/online-coaching",
+      "destination": "/online-personal-training",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/online-coaching(?:/)?$"
+    }
+  ],
+  "headers": [],
+  "onMatchHeaders": [],
+  "rewrites": {
+    "beforeFiles": [],
+    "afterFiles": [
+      {
+        "source": "/personal-trainer-axminster",
+        "destination": "/areas/axminster",
+        "regex": "^/personal-trainer-axminster(?:/)?$"
+      },
+      {
+        "source": "/personal-trainer-honiton",
+        "destination": "/areas/honiton",
+        "regex": "^/personal-trainer-honiton(?:/)?$"
+      },
+      {
+        "source": "/personal-trainer-sidmouth",
+        "destination": "/areas/sidmouth",
+        "regex": "^/personal-trainer-sidmouth(?:/)?$"
+      },
+      {
+        "source": "/personal-trainer-seaton",
+        "destination": "/areas/seaton",
+        "regex": "^/personal-trainer-seaton(?:/)?$"
+      },
+      {
+        "source": "/personal-trainer-lyme-regis",
+        "destination": "/areas/lyme-regis",
+        "regex": "^/personal-trainer-lyme-regis(?:/)?$"
+      },
+      {
+        "source": "/personal-trainer-bridport",
+        "destination": "/areas/bridport",
+        "regex": "^/personal-trainer-bridport(?:/)?$"
+      },
+      {
+        "source": "/personal-trainer-chard",
+        "destination": "/areas/chard",
+        "regex": "^/personal-trainer-chard(?:/)?$"
+      },
+      {
+        "source": "/personal-trainer-crewkerne",
+        "destination": "/areas/crewkerne",
+        "regex": "^/personal-trainer-crewkerne(?:/)?$"
+      },
+      {
+        "source": "/personal-trainer-exeter",
+        "destination": "/areas/exeter",
+        "regex": "^/personal-trainer-exeter(?:/)?$"
+      },
+      {
+        "source": "/personal-trainer-exmouth",
+        "destination": "/areas/exmouth",
+        "regex": "^/personal-trainer-exmouth(?:/)?$"
+      },
+      {
+        "source": "/personal-trainer-budleigh-salterton",
+        "destination": "/areas/budleigh-salterton",
+        "regex": "^/personal-trainer-budleigh-salterton(?:/)?$"
+      },
+      {
+        "source": "/personal-trainer-ottery-st-mary",
+        "destination": "/areas/ottery-st-mary",
+        "regex": "^/personal-trainer-ottery-st-mary(?:/)?$"
+      },
+      {
+        "source": "/personal-trainer-colyton",
+        "destination": "/areas/colyton",
+        "regex": "^/personal-trainer-colyton(?:/)?$"
+      },
+      {
+        "source": "/personal-trainer-charmouth",
+        "destination": "/areas/charmouth",
+        "regex": "^/personal-trainer-charmouth(?:/)?$"
+      },
+      {
+        "source": "/personal-trainer-beaminster",
+        "destination": "/areas/beaminster",
+        "regex": "^/personal-trainer-beaminster(?:/)?$"
+      },
+      {
+        "source": "/personal-trainer-ilminster",
+        "destination": "/areas/ilminster",
+        "regex": "^/personal-trainer-ilminster(?:/)?$"
+      },
+      {
+        "source": "/personal-trainer-yeovil",
+        "destination": "/areas/yeovil",
+        "regex": "^/personal-trainer-yeovil(?:/)?$"
+      },
+      {
+        "source": "/personal-trainer-taunton",
+        "destination": "/areas/taunton",
+        "regex": "^/personal-trainer-taunton(?:/)?$"
+      },
+      {
+        "source": "/personal-trainer-dorchester",
+        "destination": "/areas/dorchester",
+        "regex": "^/personal-trainer-dorchester(?:/)?$"
+      },
+      {
+        "source": "/personal-trainer-wellington",
+        "destination": "/areas/wellington",
+        "regex": "^/personal-trainer-wellington(?:/)?$"
+      },
+      {
+        "source": "/personal-trainer-south-petherton",
+        "destination": "/areas/south-petherton",
+        "regex": "^/personal-trainer-south-petherton(?:/)?$"
+      },
+      {
+        "source": "/personal-trainer-west-bay",
+        "destination": "/areas/west-bay",
+        "regex": "^/personal-trainer-west-bay(?:/)?$"
+      }
+    ],
+    "fallback": []
+  },
+  "dynamicRoutes": [
+    {
+      "page": "/areas/[slug]",
+      "regex": "^/areas/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPslug": "nxtPslug"
+      },
+      "namedRegex": "^/areas/(?<nxtPslug>[^/]+?)(?:/)?$",
+      "prefetchSegmentDataRoutes": [
+        {
+          "destination": "/areas/[slug].segments/areas/$d$slug$segment",
+          "source": "^/areas/(?<nxtPslug>[^/]+?)\\.segments/areas/\\$d\\$slug(?<segment>/__PAGE__\\.segment\\.rsc|\\.segment\\.rsc)(?:/)?$",
+          "routeKeys": {
+            "nxtPslug": "nxtPslug"
+          }
+        }
+      ]
+    },
+    {
+      "page": "/blog/[slug]",
+      "regex": "^/blog/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPslug": "nxtPslug"
+      },
+      "namedRegex": "^/blog/(?<nxtPslug>[^/]+?)(?:/)?$",
+      "prefetchSegmentDataRoutes": [
+        {
+          "destination": "/blog/[slug].segments/blog/$d$slug$segment",
+          "source": "^/blog/(?<nxtPslug>[^/]+?)\\.segments/blog/\\$d\\$slug(?<segment>/__PAGE__\\.segment\\.rsc|\\.segment\\.rsc)(?:/)?$",
+          "routeKeys": {
+            "nxtPslug": "nxtPslug"
+          }
+        }
+      ]
+    },
+    {
+      "page": "/online-personal-training/[slug]",
+      "regex": "^/online\\-personal\\-training/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPslug": "nxtPslug"
+      },
+      "namedRegex": "^/online\\-personal\\-training/(?<nxtPslug>[^/]+?)(?:/)?$",
+      "prefetchSegmentDataRoutes": [
+        {
+          "destination": "/online-personal-training/[slug].segments/online-personal-training/$d$slug$segment",
+          "source": "^/online\\-personal\\-training/(?<nxtPslug>[^/]+?)\\.segments/online\\-personal\\-training/\\$d\\$slug(?<segment>/__PAGE__\\.segment\\.rsc|\\.segment\\.rsc)(?:/)?$",
+          "routeKeys": {
+            "nxtPslug": "nxtPslug"
+          }
+        }
+      ]
+    },
+    {
+      "page": "/[service]",
+      "regex": "^/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPservice": "nxtPservice"
+      },
+      "namedRegex": "^/(?<nxtPservice>[^/]+?)(?:/)?$",
+      "prefetchSegmentDataRoutes": [
+        {
+          "destination": "/[service].segments/$d$service$segment",
+          "source": "^/(?<nxtPservice>[^/]+?)\\.segments/\\$d\\$service(?<segment>/__PAGE__\\.segment\\.rsc|\\.segment\\.rsc)(?:/)?$",
+          "routeKeys": {
+            "nxtPservice": "nxtPservice"
+          }
+        }
+      ]
+    }
+  ],
+  "staticRoutes": [
+    {
+      "page": "/",
+      "regex": "^/(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/(?:/)?$"
+    },
+    {
+      "page": "/_global-error",
+      "regex": "^/_global\\-error(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_global\\-error(?:/)?$"
+    },
+    {
+      "page": "/_not-found",
+      "regex": "^/_not\\-found(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_not\\-found(?:/)?$"
+    },
+    {
+      "page": "/about-nick",
+      "regex": "^/about\\-nick(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/about\\-nick(?:/)?$"
+    },
+    {
+      "page": "/api/lead",
+      "regex": "^/api/lead(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/lead(?:/)?$"
+    },
+    {
+      "page": "/areas",
+      "regex": "^/areas(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/areas(?:/)?$"
+    },
+    {
+      "page": "/blog",
+      "regex": "^/blog(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/blog(?:/)?$"
+    },
+    {
+      "page": "/book",
+      "regex": "^/book(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/book(?:/)?$"
+    },
+    {
+      "page": "/client-stories",
+      "regex": "^/client\\-stories(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/client\\-stories(?:/)?$"
+    },
+    {
+      "page": "/contact",
+      "regex": "^/contact(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/contact(?:/)?$"
+    },
+    {
+      "page": "/cookies",
+      "regex": "^/cookies(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/cookies(?:/)?$"
+    },
+    {
+      "page": "/equipment",
+      "regex": "^/equipment(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/equipment(?:/)?$"
+    },
+    {
+      "page": "/faqs",
+      "regex": "^/faqs(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/faqs(?:/)?$"
+    },
+    {
+      "page": "/favicon.ico",
+      "regex": "^/favicon\\.ico(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/favicon\\.ico(?:/)?$"
+    },
+    {
+      "page": "/icon.svg",
+      "regex": "^/icon\\.svg(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/icon\\.svg(?:/)?$"
+    },
+    {
+      "page": "/manifest.webmanifest",
+      "regex": "^/manifest\\.webmanifest(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/manifest\\.webmanifest(?:/)?$"
+    },
+    {
+      "page": "/online-personal-training",
+      "regex": "^/online\\-personal\\-training(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/online\\-personal\\-training(?:/)?$"
+    },
+    {
+      "page": "/opengraph-image",
+      "regex": "^/opengraph\\-image(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/opengraph\\-image(?:/)?$"
+    },
+    {
+      "page": "/packages",
+      "regex": "^/packages(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/packages(?:/)?$"
+    },
+    {
+      "page": "/privacy",
+      "regex": "^/privacy(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/privacy(?:/)?$"
+    },
+    {
+      "page": "/private-personal-training",
+      "regex": "^/private\\-personal\\-training(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/private\\-personal\\-training(?:/)?$"
+    },
+    {
+      "page": "/robots.txt",
+      "regex": "^/robots\\.txt(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/robots\\.txt(?:/)?$"
+    },
+    {
+      "page": "/sitemap.xml",
+      "regex": "^/sitemap\\.xml(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/sitemap\\.xml(?:/)?$"
+    },
+    {
+      "page": "/terms",
+      "regex": "^/terms(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/terms(?:/)?$"
+    }
+  ],
+  "dataRoutes": [],
+  "rsc": {
+    "header": "rsc",
+    "varyHeader": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "prefetchHeader": "next-router-prefetch",
+    "didPostponeHeader": "x-nextjs-postponed",
+    "contentTypeHeader": "text/x-component",
+    "suffix": ".rsc",
+    "prefetchSegmentHeader": "next-router-segment-prefetch",
+    "prefetchSegmentSuffix": ".segment.rsc",
+    "prefetchSegmentDirSuffix": ".segments",
+    "clientParamParsing": true,
+    "dynamicRSCPrerender": true
+  },
+  "rewriteHeaders": {
+    "pathHeader": "x-nextjs-rewritten-path",
+    "queryHeader": "x-nextjs-rewritten-query"
+  },
+  "ppr": {
+    "chain": {
+      "headers": {
+        "next-resume": "1"
+      }
+    }
+  }
+}

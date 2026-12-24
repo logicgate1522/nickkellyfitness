@@ -1,0 +1,424 @@
+/* [project]/src/app/hero-compact.css [app-client] (css) */
+@media (max-width: 599px), (min-width: 600px) and (max-width: 1279px) and (max-aspect-ratio: 1), (pointer: coarse) and (min-width: 600px) and (max-width: 1366px) and (max-aspect-ratio: 1) {
+  .home.is-fitted .nh {
+    background: #060d17;
+    padding: 0;
+  }
+
+  .home.is-fitted .nh-media:before, .home.is-fitted .nh-media:after {
+    display: none;
+  }
+
+  .home.is-fitted .nh .nh-bell {
+    width: 168px;
+    margin-top: .6rem;
+    display: block;
+  }
+
+  .home.is-fitted .nh .nh-form {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    display: block;
+  }
+
+  .home.is-fitted .nh-assure {
+    display: flex;
+  }
+
+  .home.is-fitted .nh-assure li {
+    gap: .4rem;
+  }
+
+  .home.is-fitted .nh-assure li:before {
+    width: 5px;
+    height: 5px;
+  }
+
+  .home.is-fitted .nh-cta .x-btn {
+    min-height: 48px;
+  }
+
+  .home.is-fitted .qb {
+    border-radius: 18px;
+    grid-template-areas: "head step"
+                         "head foot";
+  }
+
+  .home.is-fitted .qb-head {
+    flex-flow: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+  }
+
+  .home.is-fitted .qb-head em, .home.is-fitted .qb-deco {
+    display: inline-block;
+  }
+
+  .home.is-fitted .qb-deco {
+    bottom: 2.6rem;
+    right: -.4rem;
+  }
+
+  .home.is-fitted .qb-stepper {
+    margin-top: auto;
+  }
+
+  .home.is-fitted .qb-step {
+    padding-bottom: 0;
+  }
+
+  .home.is-fitted .qb-tiles {
+    gap: .35rem;
+  }
+
+  .home.is-fitted .qb-foot {
+    min-height: 0;
+    padding-block: 0 .35rem;
+  }
+}
+
+@media (max-width: 599px) {
+  .home.is-fitted .nh {
+    flex-direction: column;
+    display: flex;
+  }
+
+  .home.is-fitted .nh-media {
+    z-index: 0;
+    flex: 1 1 0;
+    height: auto;
+    min-height: 150px;
+    position: relative;
+    inset: auto;
+  }
+
+  .home.is-fitted .nh-photo {
+    object-position: 74% 6%;
+  }
+
+  .home.is-fitted .nh-tag {
+    white-space: nowrap;
+    padding: .35rem .55rem;
+    font-size: .66rem;
+  }
+
+  .home.is-fitted .nh-kb {
+    width: min(31cqw, 60cqh);
+    top: auto;
+    bottom: 14cqh;
+    left: 5cqw;
+  }
+
+  .home.is-fitted .nh-chip {
+    border-radius: 10px;
+    width: auto;
+    height: auto;
+    padding: .28rem .5rem;
+    font-size: .56rem;
+    inset: auto 3cqw 16cqh auto;
+  }
+
+  .home.is-fitted .nh-chip strong {
+    font-size: .95rem;
+  }
+
+  .home.is-fitted .nh-grid {
+    flex-direction: column;
+    flex: none;
+    gap: .7rem;
+    margin-top: -1.1rem;
+    padding: 0 20px .8rem;
+    display: flex;
+  }
+
+  .home.is-fitted .nh-copy {
+    margin: 0;
+  }
+
+  .home.is-fitted .nh h1 {
+    font-size: clamp(1.85rem, 8.6vw, 2.5rem);
+    line-height: 1.05;
+  }
+
+  .home.is-fitted .nh-lead {
+    max-width: none;
+    margin-top: .5rem;
+    font-size: .95rem;
+    line-height: 1.45;
+  }
+
+  .home.is-fitted .nh-sub {
+    margin-top: .5rem;
+    font-size: .9rem;
+  }
+
+  .home.is-fitted .nh-cta {
+    margin-top: .75rem;
+  }
+
+  .home.is-fitted .nh-cta .x-btn {
+    justify-self: start;
+    width: auto;
+    padding-inline: 1.3rem;
+    font-size: .95rem;
+  }
+
+  .home.is-fitted .nh-assure {
+    flex-wrap: wrap;
+    order: 3;
+    justify-content: center;
+    gap: .15rem .9rem;
+    margin: .15rem 0 0;
+    font-size: .72rem;
+  }
+
+  .home.is-fitted .nh .nh-form {
+    order: 2;
+  }
+
+  .home.is-fitted .qb {
+    grid-template-columns: minmax(0, 37%) minmax(0, 1fr);
+  }
+
+  .home.is-fitted .qb-head {
+    gap: .5rem;
+    padding: .75rem .7rem;
+  }
+
+  .home.is-fitted .qb-head em {
+    margin-bottom: .3rem;
+    padding: .14rem .5rem;
+    font-size: .58rem;
+  }
+
+  .home.is-fitted .qb-head strong {
+    font-size: .98rem;
+  }
+
+  .home.is-fitted .qb-head > div > span {
+    font-size: .68rem;
+  }
+
+  .home.is-fitted .qb-deco .icon {
+    width: 52px;
+    height: 52px;
+  }
+
+  .home.is-fitted .qb-stepper li span {
+    width: 26px;
+    height: 26px;
+  }
+
+  .home.is-fitted .qb-step {
+    padding: .65rem .6rem 0;
+  }
+
+  .home.is-fitted .qb-q {
+    margin-bottom: .4rem;
+    font-size: .82rem;
+  }
+
+  .home.is-fitted .qb-tile {
+    border-radius: 11px;
+    gap: .5rem;
+    min-height: 42px;
+    padding: .22rem .5rem .22rem .3rem;
+  }
+
+  .home.is-fitted .qb-ico {
+    border-radius: 9px;
+    width: 30px;
+    height: 30px;
+  }
+
+  .home.is-fitted .qb-ico .icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .home.is-fitted .qb-tx strong {
+    font-size: .8rem;
+  }
+
+  .home.is-fitted .qb-tx small {
+    font-size: .66rem;
+  }
+
+  .home.is-fitted .qb-arr .icon {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+@media (max-width: 599px) and (max-height: 700px) {
+  .home.is-fitted .nh .nh-bell, .home.is-fitted .nh-sub {
+    display: none;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 1279px) and (max-aspect-ratio: 1), (pointer: coarse) and (min-width: 600px) and (max-width: 1366px) and (max-aspect-ratio: 1) {
+  .home.is-fitted .nh {
+    grid-template: ". media" minmax(0, 1fr)
+                   "copy media"
+                   "assure media"
+                   ". media" minmax(0, 1fr)
+                   "form form"
+                   / minmax(0, 1fr) minmax(0, 1fr);
+    align-content: stretch;
+    gap: 0 clamp(1.4rem, 4vw, 2.6rem);
+    padding: clamp(1rem, 3svh, 2rem) clamp(24px, 5.2vw, 48px);
+    display: grid;
+  }
+
+  .home.is-fitted .nh .nh-form {
+    margin-top: clamp(1.2rem, 3.4svh, 2.4rem);
+  }
+
+  .home.is-fitted .nh-assure {
+    margin-top: 1rem;
+  }
+
+  .home.is-fitted .nh-grid {
+    display: contents;
+  }
+
+  .home.is-fitted .nh-copy {
+    grid-area: copy;
+    align-self: end;
+    margin: 0;
+  }
+
+  .home.is-fitted .nh-assure {
+    flex-direction: column;
+    grid-area: assure;
+    align-self: start;
+    gap: .3rem;
+    font-size: .92rem;
+  }
+
+  .home.is-fitted .nh .nh-form {
+    grid-area: form;
+    align-self: start;
+  }
+
+  .home.is-fitted .nh-media {
+    z-index: 1;
+    border-radius: 22px;
+    grid-area: media;
+    height: auto;
+    min-height: 0;
+    position: relative;
+    inset: auto;
+    overflow: hidden;
+    box-shadow: 0 30px 60px -30px #000c, 0 0 0 1px #ffffff1a;
+  }
+
+  .home.is-fitted .nh-photo {
+    object-position: 78% 10%;
+  }
+
+  .home.is-fitted .nh-kb {
+    width: min(46cqw, 40cqh);
+    top: auto;
+    bottom: 4cqh;
+    left: 4cqw;
+  }
+
+  .home.is-fitted .nh-tag {
+    white-space: nowrap;
+    padding: .4rem .6rem;
+    font-size: .7rem;
+  }
+
+  .home.is-fitted .nh-chip {
+    width: auto;
+    height: auto;
+    padding: .4rem .7rem;
+    font-size: .68rem;
+    inset: auto 4cqw 4cqh auto;
+  }
+
+  .home.is-fitted .nh-chip strong {
+    font-size: 1.2rem;
+  }
+
+  .home.is-fitted .nh h1 {
+    font-size: clamp(2rem, 5.8vw, 3.1rem);
+    line-height: 1.06;
+  }
+
+  .home.is-fitted .nh .nh-bell {
+    width: 190px;
+  }
+
+  .home.is-fitted .nh-lead {
+    max-width: 24rem;
+    margin-top: .9rem;
+    font-size: 1.02rem;
+  }
+
+  .home.is-fitted .nh-sub {
+    margin-top: .8rem;
+    font-size: .95rem;
+  }
+
+  .home.is-fitted .nh-cta {
+    margin-top: 1.1rem;
+  }
+
+  .home.is-fitted .nh-cta .x-btn {
+    white-space: nowrap;
+    justify-self: start;
+    width: auto;
+    padding-inline: 1.2rem;
+    font-size: .95rem;
+  }
+
+  .home.is-fitted .qb {
+    border-radius: 22px;
+    grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+  }
+
+  .home.is-fitted .qb-head {
+    gap: .8rem;
+    padding: 1.2rem 1.3rem;
+  }
+
+  .home.is-fitted .qb-head strong {
+    font-size: 1.4rem;
+  }
+
+  .home.is-fitted .qb-head > div > span {
+    font-size: .86rem;
+  }
+
+  .home.is-fitted .qb-deco .icon {
+    width: 76px;
+    height: 76px;
+  }
+
+  .home.is-fitted .qb-step {
+    padding: 1.1rem 1.2rem 0;
+  }
+
+  .home.is-fitted .qb-q {
+    margin-bottom: .6rem;
+    font-size: 1.05rem;
+  }
+
+  .home.is-fitted .qb-tile {
+    min-height: clamp(52px, 6.8svh, 68px);
+  }
+
+  .home.is-fitted .qb-ico {
+    width: 40px;
+    height: 40px;
+  }
+
+  .home.is-fitted .qb-foot {
+    padding-bottom: .6rem;
+  }
+}
+
+/*# sourceMappingURL=src_app_hero-compact_css_1igg3k2-ikub5._.single.css.map*/

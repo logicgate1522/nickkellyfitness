@@ -1,0 +1,107 @@
+/* [project]/src/app/st-phone.css [app-client] (css) */
+@media (max-width: 599px) {
+  .home.is-fitted .jn-stories {
+    flex-direction: column;
+    justify-content: center;
+    padding: 14px 0 12px;
+    display: flex;
+  }
+
+  .home.is-fitted .jn-stories > .wrap {
+    flex-direction: column;
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    padding-inline: 18px;
+    display: flex;
+  }
+
+  .home.is-fitted .jn-stories .jn-head {
+    flex: none;
+    margin: 0 auto .6rem;
+  }
+
+  .home.is-fitted .jn-stories .jn-head h2 {
+    font-size: clamp(1.7rem, 7.6vw, 2.1rem);
+  }
+
+  .home.is-fitted .jn-stories .jn-head p {
+    margin-top: .25rem;
+    font-size: .9rem;
+    display: block;
+  }
+
+  .home.is-fitted .jn-stories .stories {
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+  }
+
+  .home.is-fitted .jn-stories .stories-tabs {
+    flex: none;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .4rem;
+    width: 100%;
+    display: grid;
+  }
+
+  .home.is-fitted .jn-stories .stories-tabs button {
+    padding: .45rem .2rem;
+  }
+
+  .home.is-fitted .jn-stories .stories-tabs small {
+    display: none;
+  }
+
+  .home.is-fitted .jn-stories .journal {
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    margin-top: .9rem;
+    display: flex;
+  }
+
+  .home.is-fitted .jn-stories .journal-words {
+    flex: none;
+    gap: .35rem;
+    padding: .9rem 1rem .6rem;
+  }
+
+  .home.is-fitted .jn-stories .journal-words blockquote {
+    font-size: 1rem;
+  }
+
+  .home.is-fitted .jn-stories .journal-proof {
+    flex: 1;
+    min-height: 0;
+    padding: .4rem 1rem .9rem;
+    overflow: hidden;
+  }
+
+  .home.is-fitted .jn-stories .journal-illus {
+    display: none;
+  }
+
+  .home.is-fitted .jn-stories .pf {
+    zoom: .8;
+    max-width: 360px;
+    display: grid;
+  }
+
+  .home.is-fitted .jn-stories .stories-foot {
+    flex: none;
+    margin-top: .8rem;
+  }
+
+  .home.is-fitted .jn-stories .stories-foot .x-btn {
+    min-height: 48px;
+  }
+
+  .home.is-fitted .jn-stories .jn-fine {
+    margin-top: .5rem;
+    font-size: .68rem;
+  }
+}
+
+/*# sourceMappingURL=src_app_st-phone_css_1igg3k2-ikub5._.single.css.map*/
