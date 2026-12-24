@@ -31,7 +31,7 @@ The old site sends HSTS, so the certificate must exist **before** the apex and `
 
 1. Add an `A` record `api` pointing at the server.
 2. On the server, request the certificate with a DNS challenge and add the TXT records it prints:
-   `sudo certbot certonly --manual --preferred-challenges dns --cert-name nickkellyfitness.com -d nickkellyfitness.com -d www.nickkellyfitness.com -d api.nickkellyfitness.com`
+   `sudo certbot certonly --manual --preferred-challenges dns -m info@nickkellyfitness.com --agree-tos --no-eff-email --cert-name nickkellyfitness.com -d nickkellyfitness.com -d www.nickkellyfitness.com -d api.nickkellyfitness.com`
 3. `/opt/nickkellyfitness/scripts/install-nginx.sh tls`, then test with `curl --resolve`.
 4. Note the old apex and `www` values (your rollback), then point both at the server.
    Leave the MX and TXT records alone.

@@ -9,9 +9,10 @@ cd "$(dirname "$0")/.."
 ssh "$HOST" 'set -e
   [ -d /opt/nickkellyfitness ] || sudo install -d -o "$(id -un)" -g "$(id -gn)" -m 755 /opt/nickkellyfitness
   cd /opt/nickkellyfitness && mkdir -p compose env data nginx scripts backups logs acme && chmod 700 env backups'
-scp -q compose/docker-compose.prod.yml "$HOST":/opt/nickkellyfitness/compose/
-scp -q nginx/http.conf nginx/tls.conf "$HOST":/opt/nickkellyfitness/nginx/
-scp -q scripts/{deploy,rollback,ci-entry,backup,restore-test,install-nginx}.sh "$HOST":/opt/nickkellyfitness/scripts/
+# Streamed over SSH: not every server offers the SFTP subsystem that scp needs.
+COPYFILE_DISABLE=1 tar --no-xattrs -cf - compose/docker-compose.prod.yml nginx/{http,tls}.conf \
+    scripts/{deploy,rollback,ci-entry,backup,restore-test,install-nginx}.sh |
+  ssh "$HOST" 'tar -xf - --no-same-owner -C /opt/nickkellyfitness'
 ssh "$HOST" "NS=$NS bash -s" <<'REMOTE'
 set -euo pipefail
 cd /opt/nickkellyfitness

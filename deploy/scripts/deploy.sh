@@ -46,7 +46,7 @@ trap rollback ERR
 dc up -d --wait --wait-timeout 120 db
 # Back up before migrations once there is a release to protect.
 [[ ! -s $TAGS ]] || "$ROOT/scripts/backup.sh"
-dc run --rm --no-deps -T backend python manage.py migrate --noinput
+dc run --rm --no-deps -T backend python manage.py migrate --noinput </dev/null
 dc up -d --wait --wait-timeout 180 backend frontend
 healthy
 
