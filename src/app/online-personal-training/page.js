@@ -2,7 +2,8 @@ import Link from "next/link";
 import { EnquireButton } from "@/components/Enquiry";
 import Icon from "@/components/Icon";
 import Choose from "@/components/online/Choose";
-import Deck from "@/components/online/Deck";
+import Ask from "@/components/journey/Ask";
+import Chapter from "@/components/journey/Chapter";
 import Journey from "@/components/online/Journey";
 import LiveNick from "@/components/online/LiveNick";
 import Room from "@/components/online/Room";
@@ -63,12 +64,14 @@ export default function Online() {
         </div>
       </section>
 
-      <section className="on-sec dk-sec" aria-labelledby="on-faq-h">
+      <section className="jn-sec jn-ask" aria-labelledby="on-faq-h">
+        <Chapter icon={<Icon name="chat" size={16} />}>Common questions</Chapter>
         <div className="wrap">
-          <Deck items={faqs} />
+          <div className="jn-head"><h2 id="on-faq-h">Quick <em>answers.</em></h2><p>The things people ask before they start.</p></div>
+          <Ask items={faqs} />
         </div>
       </section>
-      <SectionStack root=".on" smallOnly />
+      <SectionStack root=".on" smallOnly settle round />
     </div>
   );
 }

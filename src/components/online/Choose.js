@@ -14,6 +14,7 @@ const ways = [
   ["online-fitness-classes", "You'd enjoy training with others", "Coming soon", "Register interest", "/photos/group-mats.jpg", "40% 50%"],
 ];
 // from the middle of the top card down to the middle of each of the three
+const tabs = ["One-to-one", "Programmes", "Classes"];
 const paths = ["M600 0C600 45 200 15 200 64", "M600 0V64", "M600 0C600 45 1000 15 1000 64"];
 const MS = 3500;
 
@@ -30,6 +31,7 @@ function Actions({ slug, cta }) {
 export default function Choose() {
   const { ref, step, play, still, go } = useAutoStep(ways.length + 1, MS, 0.3);
   const at = still ? 0 : step;
+  const shown = at === 0 ? 0 : at - 1; // phones and tablets show one way at a time
   const [slug, need, tag, cta, img] = top;
   return (
     <div className="pw" ref={ref} style={{ "--ms": `${MS}ms` }}>
@@ -51,12 +53,18 @@ export default function Choose() {
         {paths.map((d, i) => <path key={`lit-${d}`} className="pw-lit" data-on={at === i + 1} d={d} pathLength="100" />)}
       </svg>
 
+      <div className="pw-tabs" role="tablist" aria-label="Ways to train online">
+        {tabs.map((t, i) => (
+          <button key={t} type="button" role="tab" aria-selected={shown === i} data-on={shown === i} onClick={() => go(i + 1)}>{t}<i key={`${shown === i}-${play}`} data-run={shown === i && play} aria-hidden="true" /></button>
+        ))}
+      </div>
+
       <ul>
         {ways.map(([slug, need, tag, cta, img, pos], i) => {
           const s = onlineServices[slug];
           const on = at === i + 1;
           return (
-            <li key={slug} data-on={on} onMouseEnter={() => go(i + 1)}>
+            <li key={slug} data-on={on} data-shown={shown === i} onMouseEnter={() => go(i + 1)} onClick={() => go(i + 1)}>
               <div className="pw-pic">
                 <Image src={img} alt="" fill sizes="(max-width: 900px) 100vw, 33vw" style={{ objectPosition: pos }} />
                 <span className="pw-tag">{tag}</span>

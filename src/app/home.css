@@ -392,3 +392,10 @@
   .mobile-bar { display: none !important; }
   body:has(.mobile-bar) .footer, body:has(.mobile-bar) .footer.ft { padding-bottom: 1.5rem; }
 }
+
+/* the reel drifts by script now, and can be swiped, dragged or scrolled by hand */
+.reel-view { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; cursor: grab; -webkit-user-select: none; user-select: none; }
+.reel-view::-webkit-scrollbar { display: none; }
+.reel-view:active { cursor: grabbing; }
+.reel-view .reel-track { animation: none; }
+.reel-card img { -webkit-user-drag: none; user-drag: none; }

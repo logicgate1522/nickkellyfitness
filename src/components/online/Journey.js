@@ -1,4 +1,5 @@
 "use client";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { EnquireButton } from "../Enquiry";
 import Icon from "../Icon";
@@ -17,6 +18,32 @@ const MS = 5000;
 export default function Journey() {
   const { ref, step, play, still, go } = useAutoStep(steps.length, MS);
   const at = still ? 0 : step;
+  const row = useRef(null);
+  const auto = useRef(0);
+  // On phones and tablets the three steps sit in a swipeable row: each step slides into view on its own, and swiping picks one.
+  useEffect(() => {
+    const el = row.current;
+    if (!el || el.scrollWidth <= el.clientWidth + 4) return;
+    const li = el.children[at];
+    if (!li) return;
+    auto.current = Date.now();
+    el.scrollTo({ left: li.offsetLeft - (el.clientWidth - li.offsetWidth) / 2, behavior: still ? "auto" : "smooth" });
+  }, [at, still]);
+  useEffect(() => {
+    const el = row.current;
+    if (!el) return;
+    let t;
+    const settle = () => {
+      if (el.scrollWidth <= el.clientWidth + 4 || Date.now() - auto.current < 900) return;
+      const mid = el.scrollLeft + el.clientWidth / 2;
+      let best = 0;
+      [...el.children].forEach((c, i) => { if (Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid) < Math.abs(el.children[best].offsetLeft + el.children[best].offsetWidth / 2 - mid)) best = i; });
+      go(best);
+    };
+    const onScroll = () => { clearTimeout(t); t = setTimeout(settle, 160); };
+    el.addEventListener("scroll", onScroll, { passive: true });
+    return () => { clearTimeout(t); el.removeEventListener("scroll", onScroll); };
+  }, [go]);
   return (
     <div className="hiw" ref={ref} style={{ "--ms": `${MS}ms` }}>
       <div className="hiw-head">
@@ -30,7 +57,7 @@ export default function Journey() {
         </div>
       </div>
 
-      <ol className="hiw-row">
+      <ol className="hiw-row" ref={row}>
         {steps.map((s, i) => (
           <li key={s.title} data-on={i === at} onMouseEnter={() => go(i)}>
             <div className="hiw-media">

@@ -1,7 +1,7 @@
 "use client";
 import VideoLoop from "../motion/VideoLoop";
 import useAutoStep from "../private/useAutoStep";
-import Years from "./Years";
+import Legacy from "./Legacy";
 
 // Nick speaking to camera, in three chapters. The camera moves in or across for each one.
 // The footage here is used nowhere in the journey below.
@@ -17,8 +17,7 @@ export default function Film({ children }) {
   const at = still ? 0 : step;
   return (
     <section className="ab-hero" ref={ref} style={{ "--ms": `${MS}ms` }}>
-      <div className="ab-film" data-shot={at}><VideoLoop name="talk" label="Nick talking about his coaching" eager /></div>
-      <Years />
+      <div className="ab-film" data-shot={at}><VideoLoop name="talk" label="Nick talking about his coaching" eager /><Legacy /></div>
       <div className="wrap ab-hero-grid">
         <div className="ab-intro">{children}</div>
         <div className="ab-chapters">

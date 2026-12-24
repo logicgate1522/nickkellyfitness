@@ -78,7 +78,7 @@ export default function Areas() {
           <CallMock />
         </div>
       </section>
-      <SectionStack root=".ar" smallOnly />
+      <SectionStack root=".ar" smallOnly settle round />
     </ArFx>
   );
 }

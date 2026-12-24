@@ -18,6 +18,7 @@ import Reading from "@/components/journey/Reading";
 import Stories from "@/components/journey/Stories";
 import HomeFx from "@/components/motion/HomeFx";
 import SectionStack from "@/components/motion/SectionStack";
+import ReelScroll from "@/components/home/ReelScroll";
 import VideoLoop from "@/components/motion/VideoLoop";
 import { JsonLd } from "@/components/sections";
 import { places } from "@/lib/areas";
@@ -81,9 +82,9 @@ export default function Home() {
 
       <section className="sc sc-reel">
         <div className="wrap"><h2>Your home. Your garden. The coast.</h2></div>
-        <div className="reel-view">
-          <div className="reel-track"><ReelCards /><ReelCards hidden /></div>
-        </div>
+        <ReelScroll>
+          <div className="reel-track"><ReelCards /><ReelCards hidden /><ReelCards hidden /></div>
+        </ReelScroll>
       </section>
 
       <section className="sc sc-svc">

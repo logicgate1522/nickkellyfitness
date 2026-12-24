@@ -1,0 +1,11 @@
+/* /private-personal-training: every section after the hero opens with rounded top corners over the one above (as on the homepage).
+   Phones and tablets get the slow corner animation from SectionStack; these rules are the same shape for desktop. */
+.pt { background: #07101b; }
+.pt > section[aria-labelledby="pt-formats-h"] { background: #fff; }
+.pt:not(.is-fitted) > section { position: relative; margin-top: -40px; border-radius: 40px 40px 0 0; padding-bottom: calc(clamp(3.5rem, 8vw, 6.5rem) + 40px); }
+.pt:not(.is-fitted) > .pt-sec { padding-top: calc(clamp(3.5rem, 8vw, 6.5rem) + 40px); }
+.pt:not(.is-fitted) > .pt-clock, .pt:not(.is-fitted) > .pt-load { padding-top: calc(clamp(2rem, 4vh, 4rem) + 40px); padding-bottom: calc(clamp(2rem, 4vh, 4rem) + 40px); }
+.pt:not(.is-fitted) > .jn-sec { padding-top: 40px; }
+.pt:not(.is-fitted) > .pt-load { margin-top: -40px; }
+/* the last section ends square against the footer */
+.pt:not(.is-fitted) > section:last-of-type { padding-bottom: clamp(3.5rem, 8vw, 6.5rem); }

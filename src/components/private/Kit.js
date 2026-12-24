@@ -22,7 +22,7 @@ export default function Kit({ items }) {
       <div className="kit-gallery" data-a="up">
         <figure className="kit-photo">
           {photos.map(([src, pos], i) => <Image key={src} src={src} alt={i === shown ? items[i][0] : ""} fill sizes="(max-width: 900px) 100vw, 45vw" style={{ objectPosition: pos }} data-on={i === shown} />)}
-          <figcaption key={shown}><b>{String(shown + 1).padStart(2, "0")}</b><span>{items[shown][0]}</span></figcaption>
+          <figcaption key={shown}><b>{String(shown + 1).padStart(2, "0")}</b><span>{items[shown][0]}<small>{items[shown][1]}</small></span></figcaption>
         </figure>
         <div className="kit-thumbs">
           {photos.map(([src, pos], i) => (

@@ -1,4 +1,3 @@
-import { Answer, Credentials } from "@/components/Trust";
 import SectionStack from "@/components/motion/SectionStack";
 import Link from "next/link";
 import CoverageChecker from "@/components/CoverageChecker";
@@ -8,7 +7,8 @@ import Icon from "@/components/Icon";
 import LoadBar from "@/components/private/LoadBar";
 import PtFx from "@/components/private/PtFx";
 import Kit from "@/components/private/Kit";
-import HomeAnswers from "@/components/private/HomeAnswers";
+import Ask from "@/components/journey/Ask";
+import Chapter from "@/components/journey/Chapter";
 import Reach from "@/components/private/Reach";
 import RoadTrip from "@/components/private/RoadTrip";
 import HeroStage from "@/components/private/HeroStage";
@@ -113,21 +113,15 @@ export default function PrivateTraining() {
         </div>
       </section>
 
-      <div className="pt-about">
-      <Answer q="What is private personal training at home?">Nick Kelly comes to your home or garden in East Devon, West Dorset or South Somerset and coaches you one-to-one for 45 minutes, bringing all the equipment. Partner and small group sessions are also available.</Answer>
-      <Credentials />
-      </div>
 
-      <section className="pt-sec pt-faq" aria-labelledby="pt-faq-h">
+      <section className="jn-sec jn-ask" aria-labelledby="pt-faq-h">
+        <Chapter icon={<Icon name="chat" size={16} />}>Common questions</Chapter>
         <div className="wrap">
-          <div className="pt-head pt-mid" data-a="up">
-            <p className="pt-kicker">Questions</p>
-            <h2 id="pt-faq-h">About training <em>at home.</em></h2>
-          </div>
-          <HomeAnswers items={faqs.slice(1, 7)} />
+          <div className="jn-head"><h2 id="pt-faq-h">Quick <em>answers.</em></h2><p>The things people ask before they start.</p></div>
+          <Ask items={faqs.slice(1, 7)} />
         </div>
       </section>
-      <SectionStack root=".pt" smallOnly />
+      <SectionStack root=".pt" smallOnly settle />
     </PtFx>
   );
 }

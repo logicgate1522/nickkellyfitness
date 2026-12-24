@@ -1,4 +1,7 @@
-import { FaqList, FinalCta, JsonLd, PageHero } from "@/components/sections";
+import Icon from "@/components/Icon";
+import Ask from "@/components/journey/Ask";
+import Chapter from "@/components/journey/Chapter";
+import { FinalCta, JsonLd, PageHero } from "@/components/sections";
 import { faqs } from "@/lib/content";
 import { faqSchema, pageMeta } from "@/lib/seo";
 
@@ -16,17 +19,16 @@ export default function Faqs() {
     <>
       <PageHero video="talk" crumbs={[["FAQs", "/faqs"]]} eyebrow="Questions" title="Good questions, straight answers." lead="If yours isn't here, just ask. A message is enough." cta="Ask a question" />
       <JsonLd data={faqSchema(faqs)} />
-      <section className="section">
-        <div className="wrap narrow">
-          <nav className="fq-nav" aria-label="Question topics">{groups.map((g) => <a key={g} href={`#${id(g)}`}>{g}</a>)}</nav>
-          {groups.map((g) => (
-            <div key={g} id={id(g)} className="fq-group">
-              <h2>{g}</h2>
-              <FaqList items={faqs.filter((f) => f.group === g)} />
-            </div>
-          ))}
-        </div>
-      </section>
+      <nav className="fq-nav wrap" aria-label="Question topics">{groups.map((g) => <a key={g} href={`#${id(g)}`}>{g}</a>)}</nav>
+      {groups.map((g) => (
+        <section key={g} id={id(g)} className="jn-sec jn-ask fq-group" aria-labelledby={`${id(g)}-h`}>
+          <Chapter icon={<Icon name="chat" size={16} />}>Common questions</Chapter>
+          <div className="wrap">
+            <div className="jn-head"><h2 id={`${id(g)}-h`}>{g}</h2></div>
+            <Ask items={faqs.filter((f) => f.group === g)} />
+          </div>
+        </section>
+      ))}
       <FinalCta />
     </>
   );

@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { EnquireButton } from "@/components/Enquiry";
 import Icon from "@/components/Icon";
-import Ask from "@/components/programmes/Ask";
+import Ask from "@/components/journey/Ask";
+import Chapter from "@/components/journey/Chapter";
 import Prices from "@/components/programmes/Prices";
 import Climb from "@/components/programmes/Climb";
 import Route from "@/components/programmes/Route";
@@ -61,13 +62,14 @@ export default function ProgrammesPage() {
         </div>
       </section>
 
-      <section className="pg-sec pg-talk" aria-labelledby="pg-q-h">
+      <section className="jn-sec jn-ask" aria-labelledby="pg-q-h">
+        <Chapter icon={<Icon name="chat" size={16} />}>Common questions</Chapter>
         <div className="wrap">
-          <div className="pg-head"><p className="pg-kicker">Questions</p><h2 id="pg-q-h">Before you <em>choose.</em></h2></div>
+          <div className="jn-head"><h2 id="pg-q-h">Quick <em>answers.</em></h2><p>The things people ask before they start.</p></div>
           <Ask items={questions} />
         </div>
       </section>
-      <SectionStack root=".pg" smallOnly />
+      <SectionStack root=".pg" smallOnly settle round />
     </div>
   );
 }

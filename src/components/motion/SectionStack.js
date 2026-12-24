@@ -19,8 +19,34 @@ const scrollsInside = (node, delta) => {
   return false;
 };
 
+
+// Rounded top corners for every section after the first, with no stacking: each laps 40px over the one above.
+const roundSections = (home) => {
+  const units = [...home.children].filter((el) => !["SCRIPT", "STYLE"].includes(el.tagName) && el.offsetHeight > 0 && !["fixed", "absolute"].includes(getComputedStyle(el).position));
+  const touched = [];
+  const keep = (el) => touched.push([el, el.getAttribute("style")]);
+  const lapped = units.map((el, i) => i > 0 && parseFloat(getComputedStyle(el).marginTop) < -1); // already laps in its own CSS
+  const plan = units.map((el) => {
+    const cs = getComputedStyle(el);
+    const bare = cs.backgroundColor === "rgba(0, 0, 0, 0)" && cs.backgroundImage === "none";
+    return { pt: parseFloat(cs.paddingTop), pb: parseFloat(cs.paddingBottom), bare, pos: cs.position };
+  });
+  keep(home);
+  home.style.background = "#07101b";
+  units.forEach((el, i) => {
+    keep(el);
+    if (i < units.length - 1 && !lapped[i + 1]) el.style.paddingBottom = `${plan[i].pb + LAP}px`;
+    if (i === 0) return;
+    el.style.borderRadius = `${RADIUS}px ${RADIUS}px 0 0`;
+    if (plan[i].pos === "static") el.style.position = "relative";
+    if (plan[i].bare) el.style.background = "#fff";
+    if (!lapped[i]) { el.style.marginTop = `-${LAP}px`; el.style.paddingTop = `${plan[i].pt + LAP}px`; }
+  });
+  return () => touched.forEach(([el, st]) => (st === null ? el.removeAttribute("style") : el.setAttribute("style", st)));
+};
+
 // `smallOnly` pages keep their ordinary scrolling on desktop
-export default function SectionStack({ root = ".home", smallOnly = false, settle = false }) {
+export default function SectionStack({ root = ".home", smallOnly = false, settle = false, round = false }) {
   // bumped when a section is added or removed, so the stack never tracks one that has left the page
   const [version, setVersion] = useState(0);
   // phones and tablets (same query as app/fit.css): every section is exactly one screen
@@ -35,10 +61,23 @@ export default function SectionStack({ root = ".home", smallOnly = false, settle
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const home = document.querySelector(root);
-    if (!home || (smallOnly && !small)) return;
+    if (!home) return;
+    // wide screens of a `smallOnly` page keep ordinary scrolling, but with `round` every section after the first still opens with
+    // rounded top corners lapping over the one above
+    if (smallOnly && !small) return round ? roundSections(home) : undefined;
     const units = [...home.children]
       .flatMap((el) => (el.classList.contains("jn") ? [...el.children] : [el]))
       .filter((el) => el.offsetHeight > 0 && !["fixed", "absolute"].includes(getComputedStyle(el).position));
+    // `round` pages: a dark ground behind the stack so the rounded corners show, and a solid colour on any section that had none
+    const painted = [];
+    if (round) {
+      painted.push([home, home.style.background]);
+      home.style.background = "#07101b";
+      units.forEach((el) => {
+        const cs = getComputedStyle(el);
+        if (cs.backgroundColor === "rgba(0, 0, 0, 0)" && cs.backgroundImage === "none") { painted.push([el, el.style.background]); el.style.background = "#fff"; }
+      });
+    }
     const shown = units.map(() => 0); // eased progress, so the movement glides instead of stepping
     let tops = [];
     let head = 0;
@@ -193,11 +232,12 @@ export default function SectionStack({ root = ".home", smallOnly = false, settle
       window.removeEventListener("pointerdown", stop);
       window.removeEventListener("keydown", stop);
       home.classList.remove("is-stacked", "is-fitted");
+      painted.forEach(([el, bg]) => { el.style.background = bg; });
       marks.forEach((m) => m.remove());
       units.forEach((el) => [...el.children].forEach((k) => { k.style.zoom = ""; }));
       units.forEach((el) => Object.assign(el.style, { position: "", top: "", zIndex: "", minHeight: "", marginBottom: "", transformOrigin: "", transform: "", opacity: "", pointerEvents: "", height: "", marginTop: "", borderRadius: "", transition: "" }));
       units.forEach((el) => el.removeAttribute("data-r"));
     };
-  }, [version, small, root, smallOnly, settle]);
+  }, [version, small, root, smallOnly, settle, round]);
   return null;
 }

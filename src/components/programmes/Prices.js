@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { EnquireButton } from "../Enquiry";
 import Icon from "../Icon";
 
@@ -12,21 +12,35 @@ const groups = [
   { id: "four", label: "Group of 4", service: "Small private group", price: ["£800", "£1,520", "£2,160"], note: ["£200 per person", "£380 per person", "£540 per person"] },
 ];
 
+const sessionCost = (price, sessions) => {
+  const each = Number(price.replace(/[^0-9]/g, "")) / sessions;
+  return `£${Number.isInteger(each) ? each : each.toFixed(2)}`;
+};
+
 export default function Prices() {
   const [id, setId] = useState("one");
+  const [on, setOn] = useState(0);
+  // each package takes its turn at being the highlighted one, 2.5 seconds each, starting again on every tab
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setInterval(() => setOn((n) => (n + 1) % plans.length), 2500);
+    return () => clearInterval(t);
+  }, [id]);
   const g = groups.find((x) => x.id === id);
   return (
     <div className="pr">
       <div className="pr-tabs" role="group" aria-label="Who is training">
-        {groups.map((x) => <button key={x.id} type="button" aria-pressed={x.id === id} onClick={() => setId(x.id)}>{x.label}</button>)}
+        {groups.map((x) => <button key={x.id} type="button" aria-pressed={x.id === id} onClick={() => { setId(x.id); setOn(0); }}>{x.label}</button>)}
       </div>
       <ul className="pr-cards" key={id} aria-live="polite">
         {plans.map(([name, days, sessions], i) => (
-          <li key={name} data-mid={i === 1} style={{ "--i": i }}>
-            <h3>{name}</h3>
-            <p className="pr-meta">{days} days · {sessions} sessions</p>
-            <p className="pr-price">{g.price[i]}</p>
-            <p className="pr-note">{g.note[i]}</p>
+          <li key={name} data-on={i === on} style={{ "--i": i }} onMouseEnter={() => setOn(i)}>
+            <div className="pr-top"><h3>{name}</h3><p className="pr-meta"><span>{days} days</span><span>{sessions} sessions</span></p></div>
+            <div className="pr-mid">
+              <p className="pr-price"><b>{g.price[i]}</b></p>
+              <p className="pr-note">{g.note[i]}</p>
+              <p className="pr-each">{sessionCost(g.price[i], sessions)} a session</p>
+            </div>
             <EnquireButton className="pr-btn" service={g.service}>Ask about this <Icon name="arrow" size={16} /></EnquireButton>
           </li>
         ))}

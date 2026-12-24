@@ -36,7 +36,7 @@ export default function About() {
       <Why />
 
       <Standard />
-      <SectionStack root=".ab" smallOnly />
+      <SectionStack root=".ab" smallOnly settle round />
     </div>
   );
 }

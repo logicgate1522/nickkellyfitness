@@ -1,0 +1,89 @@
+/* Online hero: a live-session animation (a squat being coached over video) in place of the three "At home / garden / schedule" chips */
+@property --rep { syntax: "<integer>"; inherits: false; initial-value: 1; }
+@property --bpm { syntax: "<integer>"; inherits: false; initial-value: 112; }
+.lv { position: absolute; z-index: 1; display: grid; gap: .55rem; width: min(100%, 330px); padding: .65rem .75rem .75rem; border-radius: 20px; border: 1px solid rgba(124, 198, 255, .32); background: rgba(7, 24, 46, .74); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #fff; box-shadow: 0 26px 50px -26px rgba(0, 0, 0, .8); pointer-events: none; }
+.lv-bar { display: flex; align-items: center; gap: .55rem; font-size: .72rem; font-weight: 700; letter-spacing: .06em; }
+.lv-live { display: inline-flex; align-items: center; gap: .35rem; padding: .12rem .55rem; border-radius: 99px; background: #c6f547; color: #0b1220; letter-spacing: .12em; }
+.lv-live i { width: 6px; height: 6px; border-radius: 50%; background: #0b1220; animation: on-blink 1s steps(2) infinite; }
+.lv-title { color: #b9d5f5; }
+.lv-signal { display: flex; align-items: flex-end; gap: 2px; height: 12px; margin-left: auto; }
+.lv-signal i { width: 3px; border-radius: 2px; background: #c6f547; animation: lv-sig 1.8s ease-in-out calc(var(--i, 0) * .15s) infinite alternate; }
+.lv-signal i:nth-child(1) { height: 30%; } .lv-signal i:nth-child(2) { height: 55%; --i: 1; } .lv-signal i:nth-child(3) { height: 80%; --i: 2; } .lv-signal i:nth-child(4) { height: 100%; --i: 3; }
+@keyframes lv-sig { to { opacity: .35; } }
+.lv-body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: .6rem; }
+.lv-stage { position: relative; overflow: hidden; aspect-ratio: 1 / .92; border-radius: 14px; background: radial-gradient(circle at 50% 38%, #12427a, #07182e 78%); }
+.lv-stage > svg { position: absolute; inset: 0; width: 100%; height: 100%; stroke: #fff; stroke-width: 3.2; }
+.lv-floor { stroke: rgba(124, 198, 255, .45); stroke-width: 1.6; stroke-dasharray: 3 5; }
+.lv-corner { position: absolute; width: 11px; height: 11px; border: 2px solid #c6f547; opacity: .85; }
+.lv-corner:nth-of-type(1) { top: 6px; left: 6px; border-width: 2px 0 0 2px; } .lv-corner:nth-of-type(2) { top: 6px; right: 6px; border-width: 2px 2px 0 0; }
+.lv-corner:nth-of-type(3) { bottom: 6px; left: 6px; border-width: 0 0 2px 2px; } .lv-corner:nth-of-type(4) { bottom: 6px; right: 6px; border-width: 0 2px 2px 0; }
+.lv-scan { position: absolute; left: 8px; right: 8px; height: 2px; background: linear-gradient(90deg, transparent, #c6f547, transparent); box-shadow: 0 0 10px #c6f547; opacity: .7; animation: lv-scan 2.8s ease-in-out infinite; }
+@keyframes lv-scan { 0%, 100% { top: 12%; } 50% { top: 86%; } }
+/* the squat: shin, thigh and trunk each swing from their own joint, so the knees travel forward and the hips drop back */
+.lv-shin, .lv-thigh, .lv-torso { transform-origin: 0 0; }
+.lv-shin { animation: lv-shin 2.8s cubic-bezier(.45, 0, .35, 1) infinite; }
+.lv-thigh { animation: lv-thigh 2.8s cubic-bezier(.45, 0, .35, 1) infinite; }
+.lv-torso { animation: lv-torso 2.8s cubic-bezier(.45, 0, .35, 1) infinite; }
+@keyframes lv-shin { 0%, 100% { rotate: 0deg; } 45%, 56% { rotate: 24deg; } }
+@keyframes lv-thigh { 0%, 100% { rotate: 0deg; } 45%, 56% { rotate: -102deg; } }
+@keyframes lv-torso { 0%, 100% { rotate: 0deg; } 45%, 56% { rotate: 106deg; } }
+.lv-head { fill: #07182e; stroke: #fff; }
+.lv-arm { stroke: #7cc6ff; }
+.lv-kb { fill: #c6f547; stroke: none; }
+.lv-joint { fill: #07182e; stroke: #7cc6ff; stroke-width: 1.6; }
+.lv-hot { stroke: #c6f547; stroke-width: 2; animation: lv-hot 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes lv-hot { 0%, 100% { scale: 1; } 45%, 56% { scale: 1.7; fill: #c6f547; } }
+.lv-form { position: absolute; left: 7px; bottom: 7px; display: inline-flex; align-items: center; gap: .3rem; padding: .18rem .5rem .18rem .35rem; border-radius: 99px; background: #c6f547; color: #0b1220; font-size: .62rem; font-weight: 800; animation: lv-form 2.8s ease-in-out infinite; }
+.lv-form svg { width: 11px; height: 11px; stroke: #0b1220; }
+@keyframes lv-form { 0%, 36%, 66%, 100% { opacity: 0; translate: 0 6px; } 46%, 58% { opacity: 1; translate: 0 0; } }
+.lv-pip { position: absolute; top: 7px; right: 7px; display: block; width: 34%; aspect-ratio: 1; overflow: hidden; border-radius: 12px; border: 2px solid #7cc6ff; background: #cfe3fb; }
+.lv-pip img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.lv-pip i { position: absolute; right: 3px; bottom: 3px; width: 7px; height: 7px; border-radius: 50%; background: #c6f547; box-shadow: 0 0 0 0 rgba(198, 245, 71, .7); animation: lv-talk 1.4s ease-out infinite; }
+@keyframes lv-talk { to { box-shadow: 0 0 0 7px rgba(198, 245, 71, 0); } }
+.lv-side { display: grid; align-content: space-between; gap: .4rem; min-width: 0; }
+.lv-rep { display: flex; align-items: baseline; gap: .3rem; counter-reset: rep var(--rep); animation: lv-rep 22.4s steps(8, jump-none) infinite; }
+.lv-rep small { font-size: .62rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #9fc0e4; }
+.lv-rep b { font-size: 2rem; line-height: 1; font-weight: 800; color: #c6f547; }
+.lv-rep b::after { content: counter(rep, decimal-leading-zero); }
+.lv-rep span { font-size: .72rem; font-weight: 700; color: #9fc0e4; }
+@keyframes lv-rep { from { --rep: 1; } to { --rep: 8; } }
+.lv-ecg { display: block; width: 100%; height: 34px; overflow: hidden; stroke: #7cc6ff; stroke-width: 2; -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
+.lv-ecg-run { animation: lv-ecg 2.4s linear infinite; }
+@keyframes lv-ecg { to { translate: -120px 0; } }
+.lv-bpm { display: flex; align-items: center; gap: .3rem; counter-reset: bpm var(--bpm); font-size: .7rem; font-weight: 700; color: #b9d5f5; animation: lv-bpm 5.6s ease-in-out infinite alternate; }
+.lv-bpm b { font-size: 1.05rem; color: #fff; }
+.lv-bpm b::after { content: counter(bpm); }
+.lv-bpm svg { width: 14px; height: 14px; fill: #ff6b6b; animation: lv-beat .7s ease-in-out infinite; }
+@keyframes lv-bpm { from { --bpm: 112; } to { --bpm: 136; } }
+@keyframes lv-beat { 50% { scale: 1.3; } }
+
+/* desktop: where the three chips stood, to the left of Nick */
+.ln > .lv { left: 17%; top: 50%; translate: 0 -50%; width: 330px; }
+@media (min-width: 900px) and (max-width: 1279px) { .ln > .lv { left: auto; right: 3%; width: 300px; } }
+/* phones and tablets: a wide strip along the bottom of the picture, camera frame on the left and the numbers on the right */
+@media (max-width: 899px) {
+  .ln > .lv { left: 3%; right: 3%; top: auto; bottom: .6rem; translate: none; width: auto; max-width: 520px; margin-inline: auto; padding: .5rem .6rem .6rem; gap: .4rem; }
+  .lv-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .lv-stage { aspect-ratio: auto; height: 112px; }
+  .lv-rep b { font-size: 1.7rem; }
+}
+@media (min-width: 640px) and (max-width: 899px) { .lv-stage { height: 150px; } .lv-bar { font-size: .78rem; } .lv-rep b { font-size: 2.2rem; } .lv-ecg { height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .lv *, .lv { animation: none !important; } .lv-shin { rotate: 24deg; } .lv-thigh { rotate: -102deg; } .lv-torso { rotate: 106deg; } .lv-form { opacity: 1; } }
+
+/* phones: the hero words are 35% smaller, which frees room for a taller video behind them and lets the session card sit lower */
+@media (max-width: 599px) {
+  .on .on-hero h1 { font-size: calc(min(9.6vw, 5.4svh, 3.6rem) * .65); }
+  .on .on-hero .on-kicker { margin-bottom: .25rem; font-size: calc(.66rem * .65); letter-spacing: .2em; }
+  .on .on-hero .on-lead { margin-top: .4rem; font-size: calc(clamp(.84rem, 1.75svh, 1rem) * .65); line-height: 1.45; }
+  .on .on-hero-live .ln { height: 52svh; }
+}
+
+/* hero call to action: a pill, and always on one line on phones */
+.on .on-hero .on-actions .btn { border-radius: 999px; }
+@media (max-width: 599px) {
+  .on .on-hero .on-actions { width: 100%; }
+  .on .on-hero .on-actions .btn { width: 100%; justify-content: center; white-space: nowrap; padding-inline: .8rem; font-size: clamp(.78rem, 4vw, .95rem); }
+}
+
+/* phones: 15px less empty space above the hero video */
+@media (max-width: 599px) { .on .on-hero-live .ln { margin-top: -15px; } }

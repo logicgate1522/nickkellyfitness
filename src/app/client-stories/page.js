@@ -86,7 +86,7 @@ export default function Stories() {
         ))}
         <p className="cs-end"><EnquireButton className="x-btn x-btn-primary">Start your own story <Icon name="arrow" size={18} /></EnquireButton></p>
       </section>
-      <SectionStack root=".ar" smallOnly />
+      <SectionStack root=".ar" smallOnly settle round />
     </ArFx>
   );
 }

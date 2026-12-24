@@ -673,3 +673,12 @@ body:has(.ar .vl-hero) .footer.ft { margin-top: -40px; border-radius: 40px 40px 
 /* How it works, phones and tablets: the step details float between the middle and the bottom instead of sitting on the edge */
 .ar.is-fitted .vh-stage { margin-bottom: 12svh; }
 @media (min-width: 700px) { .ar.is-fitted .vh-stage { margin-bottom: 14svh; } }
+
+/* phone and tablet: hero text block centred */
+@media (max-width: 959px) {
+  .vl-hero .vl-grid > div:first-child { text-align: center; }
+  .vl-hero .ar-crumbs ol, .vl-hero .ar-kicker, .vl-hero .ar-actions, .vl-hero .vl-facts { justify-content: center; }
+  .vl-hero .ar-kicker::before { display: none; }
+  .vl-hero .ar-lead { margin-inline: auto; }
+  .vl-hero .vl-facts li { justify-items: center; text-align: center; }
+}
