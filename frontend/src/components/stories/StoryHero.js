@@ -39,7 +39,14 @@ export default function StoryHero({ stories, children }) {
         <div className="sh-main">
           <div>{children}
             <div className="ar-actions">
-              <a className="x-btn x-btn-primary" href={`#story-${now.name.toLowerCase()}`}>Read {now.name}&apos;s story <Icon name="arrow" size={18} /></a>
+              <a className="x-btn x-btn-primary" href={`#story-${now.name.toLowerCase()}`} onClick={(e) => {
+                // on phones and tablets each story is its own screen, with its own copy of the anchor
+                const key = now.name.toLowerCase();
+                const target = document.getElementById(`story-${key}`);
+                if (target && target.offsetParent !== null) return;
+                const small = document.getElementById(`story-${key}-m`);
+                if (small) { e.preventDefault(); small.scrollIntoView({ behavior: "smooth" }); }
+              }}>Read {now.name}&apos;s story <Icon name="arrow" size={18} /></a>
               <EnquireButton className="x-btn x-btn-outline">Start your own</EnquireButton>
             </div>
           </div>

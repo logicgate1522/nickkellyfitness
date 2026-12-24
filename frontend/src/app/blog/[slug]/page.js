@@ -5,8 +5,10 @@ import { EnquireButton } from "@/components/Enquiry";
 import Icon from "@/components/Icon";
 import { FinalCta, JsonLd } from "@/components/sections";
 import Rail from "@/components/blog/Rail";
+import CtaAside from "@/components/blog/CtaAside";
 import { blogPhoto } from "@/lib/blogPhotos";
 import { articles } from "@/lib/content";
+import { longform } from "@/lib/articleLong";
 import { breadcrumbSchema, pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -33,7 +35,14 @@ export default async function Article({ params }) {
   const others = articles.filter((x) => x.slug !== slug);
   const related = [...others.filter((x) => x.category === a.category), ...others.filter((x) => x.category !== a.category)].slice(0, 3);
 
-  const parts = a.sections.map(([h, p]) => ({ h, p, id: anchor(h) }));
+  const long = longform[slug];
+  const pool = ["/photos/coast-bands.jpg", "/photos/kit-garden.jpg", "/photos/client-mobility.jpg", "/photos/kit-coast.jpg", "/photos/partner-plank.jpg", "/photos/client-garden-floor.jpg", "/photos/nick-courtyard.jpg", "/photos/client-overhead.jpg", "/photos/coast-press.jpg", "/photos/nick-medball.jpg", "/photos/client-window.jpg", "/photos/group-lunges.jpg", "/photos/client-bosu.jpg", "/photos/coast-rack.jpg", "/photos/nick-suspension-client.jpg", "/photos/client-pushup-home.jpg"];
+  const off = [...slug].reduce((n, ch) => n + ch.charCodeAt(0), 0) % pool.length;
+  const pick = (k) => pool[(off + k) % pool.length];
+  const parts = long
+    ? long.chapters.map((c, i) => ({ ...c, img: c.img ?? pick(i * 3), pair: c.pair ?? [[pick(i * 3 + 1), null], [pick(i * 3 + 2), null]], id: anchor(c.h) }))
+    : a.sections.map(([h, p], i) => ({ h, paras: [p], img: pool[i % pool.length], alt: "", id: anchor(h) }));
+  const words = parts.reduce((n, c) => n + c.paras.join(" ").split(/\s+/).length, 0);
 
   return (
     <div className="kb">
@@ -60,11 +69,39 @@ export default async function Article({ params }) {
           <Rail items={parts.map(({ h, id }) => ({ h, id }))} />
           <div className="kba-text">
             {a.answer && <div className="kba-quick"><h2>The short answer</h2><p>{a.answer}</p></div>}
-            {parts.map(({ h, p, id }, i) => (
-              <section key={id} id={id} className="kba-part">
-                <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+            {long && <p className="kbl-stand">{long.standfirst}</p>}
+            <ul className="kbl-facts" aria-label="Article details">
+              <li><b>{parts.length}</b><span>chapters</span></li>
+              <li><b>{long ? Math.max(a.minutes, Math.round(words / 220)) : a.minutes}</b><span>minute read</span></li>
+              <li><b>{words.toLocaleString("en-GB")}</b><span>words</span></li>
+              <li><b>{a.category}</b><span>topic</span></li>
+            </ul>
+            {parts.map(({ h, id, paras, img, alt, caption, stand, quote, take, points, pair }, i) => (
+              <section key={id} id={id} className="kba-part kbl-ch" data-flip={i % 2 ? "" : undefined}>
+                <figure className="kbl-fig">
+                  <Image src={img} alt={alt} fill sizes="(max-width: 1100px) 100vw, 46rem" />
+                  <span className="kbl-no" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                  {caption && <figcaption>{caption}</figcaption>}
+                </figure>
                 <h2>{h}</h2>
-                <p>{p}</p>
+                {stand && <p className="kbl-lead">{stand}</p>}
+                {paras.map((t, k) => (
+                  <div key={k} className="kbl-pg">
+                    <p className={k === 0 ? "kbl-first" : undefined}>{t}</p>
+                    {quote && k === Math.floor(paras.length / 2) - 1 && <blockquote className="kbl-quote"><p>{quote}</p></blockquote>}
+                    {points && k === 2 && (
+                      <ul className="kbl-points">
+                        {points.map(([lead, text], n) => <li key={lead}><i aria-hidden="true">{n + 1}</i><b>{lead}</b><span>{text}</span></li>)}
+                      </ul>
+                    )}
+                    {pair && k === paras.length - 2 && (
+                      <div className="kbl-pair">
+                        {pair.map(([src, cap]) => <figure key={src}><Image src={src} alt="" fill sizes="(max-width: 700px) 50vw, 24rem" />{cap && <figcaption>{cap}</figcaption>}</figure>)}
+                      </div>
+                    )}
+                  </div>
+                ))}
+                {take && <aside className="kbl-take"><b>Key takeaway</b><p>{take}</p></aside>}
                 {i === 1 && (
                   <aside className="kba-cta">
                     <div>
@@ -76,6 +113,27 @@ export default async function Article({ params }) {
                 )}
               </section>
             ))}
+            {long?.compare && (
+              <section className="kbl-cmp" aria-labelledby="kbl-cmp-h">
+                <h2 id="kbl-cmp-h">Gym membership or <em>coaching at home?</em></h2>
+                <div className="kbl-table" role="table">
+                  <div role="row" className="kbl-tr kbl-th"><span role="columnheader" /><span role="columnheader">Gym membership</span><span role="columnheader">At home with Nick</span></div>
+                  {long.compare.map(([k, a1, b1]) => <div role="row" className="kbl-tr" key={k}><b role="rowheader">{k}</b><span role="cell">{a1}</span><span role="cell">{b1}</span></div>)}
+                </div>
+              </section>
+            )}
+            {long && (
+              <section className="kbl-sum" aria-labelledby="kbl-sum-h">
+                <h2 id="kbl-sum-h">The short <em>version.</em></h2>
+                <ol>{parts.map((c) => <li key={c.id}><a href={`#${c.id}`}>{c.h}</a><span>{c.take}</span></li>)}</ol>
+              </section>
+            )}
+            {long?.faq && (
+              <section className="kbl-faq" aria-labelledby="kbl-faq-h">
+                <h2 id="kbl-faq-h">Questions people <em>ask.</em></h2>
+                {long.faq.map(([q, an]) => <details key={q}><summary>{q}</summary><p>{an}</p></details>)}
+              </section>
+            )}
             {a.sources && <p className="kba-sources">Sources: {a.sources.map(([name, href]) => <a key={href} href={href} target="_blank" rel="noopener noreferrer">{name}</a>)}</p>}
             <p className="kba-note">General information, not medical advice. Check with your GP before starting if you have a health condition.</p>
             <div className="kba-author">
@@ -83,6 +141,7 @@ export default async function Article({ params }) {
               <p><strong>Nick Kelly</strong>YMCA Level 3 Personal Trainer, coaching over-40s. 23 years&apos; coaching, 10 of them in Dubai. <Link href="/about-nick">About Nick</Link></p>
             </div>
           </div>
+          <CtaAside service={a.title} />
         </div>
       </article>
 

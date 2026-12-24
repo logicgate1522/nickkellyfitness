@@ -7,7 +7,6 @@ import StoryHero from "@/components/stories/StoryHero";
 import SectionStack from "@/components/motion/SectionStack";
 import { JsonLd } from "@/components/sections";
 import { Build, Calm, Climb, Delivery } from "@/components/stories/Scenes";
-import Thread from "@/components/stories/Thread";
 import Reviews from "@/components/stories/Reviews";
 import { testimonials } from "@/lib/content";
 import { breadcrumbSchema, pageMeta } from "@/lib/seo";
@@ -42,7 +41,7 @@ export default function Stories() {
         <p className="ar-lead">Four people, four starting points. Real experiences, told by the clients themselves.</p>
       </StoryHero>
 
-      <section className="ar-sec cs-list" id="stories" aria-labelledby="cs-list-h">
+      <section className="ar-sec cs-list cs-desk" id="stories" aria-labelledby="cs-list-h">
         <div className="wrap">
           <Head mid id="cs-list-h" kicker="Four stories" title={<>Where they started. <em>What changed.</em></>}>Individual results vary with circumstances and commitment.</Head>
           <ol className="cs-chapters">
@@ -66,14 +65,29 @@ export default function Stories() {
         </div>
       </section>
 
-      <Reviews />
 
-      <section className="ar-sec cs-thread" aria-labelledby="cs-th-h">
-        <div className="wrap">
-          <Head mid id="cs-th-h" kicker="The common thread" title={<>Different people, <em>shared words.</em></>}>Tap a word to see who said it.</Head>
-          <Thread />
-        </div>
-      </section>
+      {/* Phones and tablets: each story is its own full screen, words above and its drawing below, stacking one over the next */}
+      <div className="unit-group cs-sm-group">
+        {testimonials.map((t, i) => {
+          const { title, mark, Scene } = chapters[t.name];
+          return (
+            <section key={t.name} className="ar-sec cs-sm" id={`story-${t.name.toLowerCase()}-m`} data-tone={i % 2 ? "dark" : "light"} aria-label={`${t.name}: ${title}`}>
+              {i === 0 && <p className="cs-sm-head"><b>Four stories</b>Where they started. <em>What changed.</em></p>}
+              <article>
+                <div className="cs-words">
+                  <p className="cs-tag"><span>0{i + 1}</span>{t.tag}</p>
+                  <h3>{title}</h3>
+                  <blockquote><p>&ldquo;{marked(t.quote, mark)}&rdquo;</p></blockquote>
+                  <p className="cs-who"><i aria-hidden="true">{t.name[0]}</i>{t.name}</p>
+                </div>
+                <div className="cs-scene" data-k={t.name.toLowerCase()}><Scene /></div>
+              </article>
+            </section>
+          );
+        })}
+      </div>
+
+      <Reviews />
 
       <section className="cs-reel" aria-labelledby="cs-reel-h">
         <div className="wrap">

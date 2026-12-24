@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Icon from "@/components/Icon";
 import Reveal from "@/components/Reveal";
 import ArFx from "@/components/areas/ArFx";
+import RegionPage from "@/components/areas/RegionPage";
 import TownPage from "@/components/areas/TownPage";
 import Village from "@/components/areas/Village";
 import ServiceMap from "@/components/ServiceMap";
@@ -101,40 +102,21 @@ function Town({ slug }) {
 
 function Region({ slug }) {
   const region = regions[slug];
-  const inRegion = places.filter((p) => p.region === slug);
-
+  const path = areaPath(slug);
+  const faqs = [
+    { q: `Is there a personal trainer who comes to me in ${region.name}?`, a: `Yes. Nick Kelly is a mobile personal trainer based in Axminster with 23 years' coaching experience, including 10 in Dubai. He brings all equipment to homes across ${region.name}, so there is no gym to travel to.` },
+    { q: `Which towns and villages in ${region.name} do you cover?`, a: "Every town and village listed on this page has its own page, and the list is a guide rather than a limit. If you are nearby, just ask." },
+    { q: "Do I need a gym or equipment at home?", a: "No. Everything needed for the session comes with Nick. You just need a little clear space, indoors or in the garden." },
+    { q: "What if the times or travel don't work?", a: "The same coaching is available online, or as a mix of the two where practical." },
+  ];
+  const crumbs = [["Areas", "/areas"], [region.name, path]];
   return (
-    <>
-      <PageHero
-        video="jetty"
-        crumbs={[["Areas", "/areas"], [region.name, areaPath(slug)]]}
-        eyebrow="Private personal training"
-        title={`Personal trainer in ${region.name}.`}
-        lead={region.intro}
-        train="home"
-        service={`Personal training in ${region.name}`}
-        cta="Request local training"
-      />
-      <JsonLd data={serviceSchema(`Personal training in ${region.name}`, region.intro, areaPath(slug), region.name)} />
-      <section className="section">
-        <div className="wrap split split-map">
-          <Reveal><ServiceMap /></Reveal>
-          <Reveal className="prose"><h2>Coaching across {region.name}</h2><p>{region.detail}</p></Reveal>
-        </div>
-      </section>
-      <section className="section section-soft">
-        <div className="wrap">
-          <SectionHead eyebrow="Towns" title="Choose your nearest town." />
-          <ul className="link-rows">
-            {inRegion.filter((p) => towns[p.slug]).map((p) => (
-              <li key={p.slug}><Link href={areaPath(p.slug)}><h3>{p.name}</h3><p>{towns[p.slug].angle}</p><Icon name="arrow" /></Link></li>
-            ))}
-          </ul>
-          <h3 style={{ marginTop: "2.5rem" }}>Villages and communities covered</h3>
-          <p>{inRegion.filter((p) => !towns[p.slug]).map((p) => p.name).join(", ")}.</p>
-        </div>
-      </section>
-      <FinalCta train="home" />
-    </>
+    <ArFx>
+      <JsonLd data={breadcrumbSchema(crumbs)} />
+      <JsonLd data={serviceSchema(`Personal training in ${region.name}`, region.intro, path, region.name)} />
+      <JsonLd data={faqSchema(faqs)} />
+      <RegionPage slug={slug} region={region} faqs={faqs} crumbs={crumbs} />
+      <SectionStack key={slug} root=".ar" settle />
+    </ArFx>
   );
 }
