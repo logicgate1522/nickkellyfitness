@@ -1,7 +1,8 @@
-// Receives enquiries from the website and forwards them. Configure at least one destination:
-//   LEAD_WEBHOOK_URL    any JSON webhook (Zapier, Make, n8n, a CRM, a Slack/Discord incoming webhook)
-//   RESEND_API_KEY + LEAD_TO_EMAIL (+ LEAD_FROM_EMAIL)   an email to Nick for every lead
-// With neither set the lead is only logged and the form says it is in preview mode.
+// Receives enquiries from the website. The record is kept by the backend (Django admin is the dashboard).
+//   LEAD_API_URL + LEAD_API_TOKEN   the backend that saves every enquiry
+//   LEAD_WEBHOOK_URL                optional extra notification to any JSON webhook
+//   RESEND_API_KEY + LEAD_TO_EMAIL (+ LEAD_FROM_EMAIL)   optional email for every lead
+// With nothing set the form says it is in preview mode.
 const clean = (v, n = 200) => (typeof v === "string" ? v.trim().slice(0, n) : "");
 
 export async function POST(request) {
@@ -49,21 +50,28 @@ export async function POST(request) {
   ].filter(Boolean).join("\n");
 
   const jobs = [];
-  if (process.env.LEAD_WEBHOOK_URL) {
-    jobs.push(fetch(process.env.LEAD_WEBHOOK_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...lead, text, content: text }) }));
+  const post = (url, body, headers = {}) => fetch(url, { method: "POST", headers: { "Content-Type": "application/json", ...headers }, body: JSON.stringify(body), signal: AbortSignal.timeout(8000) });
+  const { LEAD_API_URL, LEAD_API_TOKEN, LEAD_WEBHOOK_URL, RESEND_API_KEY, LEAD_TO_EMAIL, LEAD_FROM_EMAIL } = process.env;
+
+  if (LEAD_API_URL) {
+    jobs.push(post(`${LEAD_API_URL}/api/enquiries/`, lead, { Authorization: `Bearer ${LEAD_API_TOKEN}` }));
   }
-  if (process.env.RESEND_API_KEY && process.env.LEAD_TO_EMAIL) {
-    jobs.push(fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: process.env.LEAD_FROM_EMAIL || "Nick Kelly Fitness <onboarding@resend.dev>", to: [process.env.LEAD_TO_EMAIL], subject: `New enquiry: ${lead.name}`, text }),
-    }));
+  if (LEAD_WEBHOOK_URL) {
+    jobs.push(post(LEAD_WEBHOOK_URL, { ...lead, text, content: text }));
+  }
+  if (RESEND_API_KEY && LEAD_TO_EMAIL) {
+    jobs.push(post("https://api.resend.com/emails",
+      { from: LEAD_FROM_EMAIL || "Nick Kelly Fitness <onboarding@resend.dev>", to: [LEAD_TO_EMAIL], subject: `New enquiry: ${lead.name}`, text },
+      { Authorization: `Bearer ${RESEND_API_KEY}` }));
   }
   if (!jobs.length) {
-    console.log("[lead] no destination configured:\n" + text);
+    console.warn("[lead] no destination configured; enquiry not delivered");
     return Response.json({ delivered: false });
   }
   const results = await Promise.allSettled(jobs);
-  const ok = results.some((r) => r.status === "fulfilled" && r.value.ok);
+  const succeeded = (r) => r.status === "fulfilled" && r.value.ok;
+  // With a backend configured, "delivered" means it saved the record; notifications are extras.
+  const ok = LEAD_API_URL ? succeeded(results[0]) : results.some(succeeded);
+  if (results.some((r) => !succeeded(r))) console.error("[lead] a destination failed:", results.map((r) => (r.status === "fulfilled" ? r.value.status : r.reason?.name)));
   return Response.json({ delivered: ok }, { status: ok ? 200 : 502 });
 }

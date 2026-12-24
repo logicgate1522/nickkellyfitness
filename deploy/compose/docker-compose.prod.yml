@@ -1,0 +1,40 @@
+# The explicit name matters: this server hosts other stacks, and the default would be "compose".
+name: nickkellyfitness
+
+x-logging: &logging
+  driver: json-file
+  options: { max-size: "10m", max-file: "5" }
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    env_file: ../env/postgres.env
+    volumes:
+      - ../data/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    logging: *logging
+
+  backend:
+    image: ${BACKEND_IMAGE:?}
+    restart: unless-stopped
+    env_file:
+      - ../env/postgres.env
+      - ../env/backend.env
+    ports:
+      - "127.0.0.1:8040:8000"
+    depends_on:
+      db: { condition: service_healthy }
+    logging: *logging
+
+  frontend:
+    image: ${FRONTEND_IMAGE:?}
+    restart: unless-stopped
+    env_file: ../env/frontend.env
+    ports:
+      - "127.0.0.1:3040:3000"
+    logging: *logging

@@ -6,6 +6,7 @@ const oldArticle = "how-to-choose-a-personal-fitness-coach-near-me-key-questions
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  output: "standalone",
   experimental: {
     agentFeedback: true,
   },

@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+coverage
+.env*
+*.env
+.git
+.DS_Store
+*.log
+*.zip
+Dockerfile
+.dockerignore
