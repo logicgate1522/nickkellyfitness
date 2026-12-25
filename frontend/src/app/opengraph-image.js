@@ -15,7 +15,7 @@ export default async function OgImage() {
         <div style={{ display: "flex", flexDirection: "column", marginLeft: 56, flex: 1 }}>
           <div style={{ fontSize: 28, letterSpacing: 8, color: "#008cff" }}>NICK KELLY FITNESS</div>
           <div style={{ fontSize: 56, fontWeight: 700, lineHeight: 1.12, marginTop: 24 }}>Home personal trainer who comes to you.</div>
-          <div style={{ fontSize: 28, color: "#c3c9d1", marginTop: 28 }}>Fitness · Mindset · Wellbeing · East Devon and online</div>
+          <div style={{ fontSize: 28, color: "#cacaca", marginTop: 28 }}>Fitness · Mindset · Wellbeing · East Devon and online</div>
         </div>
       </div>
     ),

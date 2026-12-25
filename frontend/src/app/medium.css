@@ -7,7 +7,7 @@
   /* ---------- Hero: Nick fills the screen, the copy and the booking card sit along the bottom ---------- */
   .home.is-fitted .nh { display: flex; flex-direction: column; padding: 0; }
   .home.is-fitted .nh-media { position: absolute; inset: 0; height: auto; }
-  .home.is-fitted .nh-media::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(0deg, rgba(8, 13, 22, .98) 0%, rgba(8, 13, 22, .92) 46%, rgba(8, 13, 22, .15) 70%, rgba(8, 13, 22, .3) 100%); }
+  .home.is-fitted .nh-media::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(0deg, rgba(8, 8, 8, .98) 0%, rgba(8, 8, 8, .92) 46%, rgba(8, 8, 8, .15) 70%, rgba(8, 8, 8, .3) 100%); }
   .home.is-fitted .nh-media::after { display: none; }
   .home.is-fitted .nh-photo { object-position: 86% 12%; }
   .home.is-fitted .nh-kb { left: 4cqw; top: 3cqh; bottom: auto; width: min(24cqw, 27cqh); }
@@ -27,14 +27,14 @@
   .home.is-fitted .qb-foot { padding-bottom: .5rem; }
 
   /* ---------- How it works: film beside the steps, the pitch above ---------- */
-  .home.is-fitted .sc-sf { background: #060d17; }
-  .home.is-fitted .sf { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "l l" "vc r"; align-content: center; align-items: center; gap: clamp(1rem, 3svh, 1.8rem) clamp(1.4rem, 3.4vw, 2.8rem); height: 100%; padding: clamp(1.2rem, 3svh, 2.2rem) clamp(20px, 4vw, 44px); background: radial-gradient(ellipse 60% 50% at 85% 20%, rgba(0, 140, 255, .26), transparent 70%), #060d17; }
+  .home.is-fitted .sc-sf { background: #080808; }
+  .home.is-fitted .sf { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "l l" "vc r"; align-content: center; align-items: center; gap: clamp(1rem, 3svh, 1.8rem) clamp(1.4rem, 3.4vw, 2.8rem); height: 100%; padding: clamp(1.2rem, 3svh, 2.2rem) clamp(20px, 4vw, 44px); background: radial-gradient(ellipse 60% 50% at 85% 20%, rgba(0, 140, 255, .26), transparent 70%), #080808; }
   .home.is-fitted .sf-l { grid-area: l; display: block; min-height: 0; padding: 0; background: none; color: #fff; overflow: visible; }
   .home.is-fitted .sf-l::before, .home.is-fitted .sf-deco, .home.is-fitted .sf-kit { display: none; }
-  .home.is-fitted .sf .sf-eyebrow-l { display: flex; margin-bottom: .6rem; color: #3b9dff; }
+  .home.is-fitted .sf .sf-eyebrow-l { display: flex; margin-bottom: .6rem; color: #008cff; }
   .home.is-fitted .sf .sf-l h2 { max-width: none; color: #fff; font-size: clamp(2rem, 4.8vw, 3.2rem); line-height: 1.05; }
   .home.is-fitted .sf-br { display: none; }
-  .home.is-fitted .sf-blue { color: #3b9dff; }
+  .home.is-fitted .sf-blue { color: #008cff; }
   .home.is-fitted .sf .sf-pills { display: flex; margin-top: .9rem; }
   .home.is-fitted .sf-pills li { background: rgba(255, 255, 255, .08); color: #fff; box-shadow: none; border: 1px solid rgba(255, 255, 255, .16); }
   .home.is-fitted .sf-pills .icon { color: #008cff; }
@@ -89,7 +89,7 @@
   .home.is-fitted .jn-stories .journal { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); margin-top: clamp(.9rem, 2.4svh, 1.4rem); }
   .home.is-fitted .jn-stories .journal-page { padding: clamp(1.1rem, 3svh, 2rem) clamp(1rem, 2.4vw, 1.8rem); }
   .home.is-fitted .jn-stories .journal-words blockquote { font-size: clamp(1.05rem, 2.1vw, 1.3rem); }
-  .home.is-fitted .jn-stories .journal-proof { min-height: min(34svh, 320px); border-top: 0; border-left: 2px dashed #d6e4f4; }
+  .home.is-fitted .jn-stories .journal-proof { min-height: min(34svh, 320px); border-top: 0; border-left: 2px dashed #d9dde2; }
   .home.is-fitted .jn-stories .pf { display: grid; zoom: .8; }
   .home.is-fitted .jn-stories .stories-foot { margin-top: clamp(.8rem, 2.4svh, 1.4rem); }
 
@@ -125,7 +125,7 @@
 
   /* Where Nick travels: the panel on the left, the whole map filling the right */
   .home.is-fitted .jn { margin-top: 0; }
-  .home.is-fitted .sc-map .ex { grid-template-columns: minmax(290px, 40%) minmax(0, 1fr); grid-template-areas: ". map" "a map" "b map" ". map"; grid-template-rows: 1fr auto auto 1fr; height: 100%; min-height: 0; background: #f3f8ff; }
+  .home.is-fitted .sc-map .ex { grid-template-columns: minmax(290px, 40%) minmax(0, 1fr); grid-template-areas: ". map" "a map" "b map" ". map"; grid-template-rows: 1fr auto auto 1fr; height: 100%; min-height: 0; background: #ffffff; }
   .home.is-fitted .sc-map .ex-a, .home.is-fitted .sc-map .ex-b { background: none; }
   .home.is-fitted .sc-map .ex-a { padding: 0 clamp(1.2rem, 2.4vw, 2rem) .8rem; }
   .home.is-fitted .sc-map .ex-b { padding: .6rem clamp(1.2rem, 2.4vw, 2rem) 0; align-self: start; }
@@ -153,10 +153,10 @@
   /* ---------- Nick comes to you: the sea-front photo on the right, the copy down the dark left ---------- */
   .home.is-fitted > .play > .nc { align-content: center; padding: clamp(1rem, 4svh, 2.4rem) 0; }
   .home.is-fitted .nc-bg { inset: 0; height: auto; }
-  .home.is-fitted .nc-bg { background: linear-gradient(180deg, #050c16 0%, #0a1d35 45%, #0b2340 100%); }
+  .home.is-fitted .nc-bg { background: linear-gradient(180deg, #171717 0%, #080808 45%, #080808 100%); }
   .home.is-fitted .nc-ph { inset: auto 2% 13% auto; width: 125%; height: auto; aspect-ratio: 1672 / 941; scale: 1; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 28%, #000 78%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 28%, #000 78%, transparent 100%); }
   .home.is-fitted .nc-ph img { object-fit: cover; object-position: 50% 50%; }
-  .home.is-fitted .nc-bg::after { background: linear-gradient(90deg, #07101b 0%, rgba(7, 16, 27, .88) 26%, rgba(7, 16, 27, 0) 62%), linear-gradient(0deg, rgba(7, 16, 27, .6), transparent 24%); }
+  .home.is-fitted .nc-bg::after { background: linear-gradient(90deg, #080808 0%, rgba(8, 8, 8, .88) 26%, rgba(8, 8, 8, 0) 62%), linear-gradient(0deg, rgba(8, 8, 8, .6), transparent 24%); }
   .home.is-fitted .nc .wrap { padding-inline: clamp(24px, 4vw, 48px); }
   .home.is-fitted .nc-copy { margin: 0; max-width: 24rem; }
   .home.is-fitted .nc-list button { font-size: clamp(1.5rem, 4.4vw, 2.6rem); }
@@ -165,9 +165,9 @@
   .home.is-fitted .nc-loc { margin-top: clamp(.8rem, 2.4svh, 1.4rem); font-size: 1.05rem; }
   .home.is-fitted .nc .sc-actions { display: grid; justify-items: start; gap: .6rem; margin-top: 1.1rem; }
   .home.is-fitted .nc .sc-actions .x-btn { min-height: 50px; padding-inline: 1.3rem; font-size: 1rem; }
-  .home.is-fitted .nc-alt { display: inline-flex; background: #2f5bea; color: #fff; box-shadow: 0 14px 28px -14px rgba(47, 91, 234, .8); }
-  .home.is-fitted .nc-alt:hover { background: #3f6bff; }
-  .home.is-fitted .nc-note { display: block; margin-top: .2rem; color: #9fb0c3; font-size: .9rem; }
+  .home.is-fitted .nc-alt { display: inline-flex; background: #008cff; color: #fff; box-shadow: 0 14px 28px -14px rgba(0, 140, 255, .8); }
+  .home.is-fitted .nc-alt:hover { background: #008cff; }
+  .home.is-fitted .nc-note { display: block; margin-top: .2rem; color: #b1b1b1; font-size: .9rem; }
   .home.is-fitted .nc-note::before { content: "•"; margin-right: .5rem; }
 }
 

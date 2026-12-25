@@ -1,6 +1,6 @@
 /* Packages page. Every device: the text on a white (not yet current) step card is always dark enough to read. */
-.pg-route li:not([data-on="true"]) h3 { color: #0b1220; }
-.pg-route li:not([data-on="true"]) p, .pg.is-fitted .pg-route li[data-done="true"]:not([data-on="true"]) p { color: #475569; }
+.pg-route li:not([data-on="true"]) h3 { color: #080808; }
+.pg-route li:not([data-on="true"]) p, .pg.is-fitted .pg-route li[data-done="true"]:not([data-on="true"]) p { color: #585858; }
 
 /* Phones only */
 @media (max-width: 639px) {

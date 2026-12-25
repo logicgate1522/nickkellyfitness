@@ -2,11 +2,11 @@
    "Nick comes to you": a full-bleed photo scene. The old excuses are struck out one by one, then the answer lands.
    Each excuse can be hovered, focused or tapped to reveal what replaces it.
    ========================================================= */
-.nc { position: relative; isolation: isolate; display: block; min-height: 0; padding: clamp(2.2rem, 7vw, 3rem) 0 calc(2.6rem + 40px); background: #07101b; color: #fff; overflow: clip; }
+.nc { position: relative; isolation: isolate; display: block; min-height: 0; padding: clamp(2.2rem, 7vw, 3rem) 0 calc(2.6rem + 40px); background: #080808; color: #fff; overflow: clip; }
 .nc-bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
 .nc-ph { position: absolute; inset: 0; scale: 1.06; translate: calc(var(--mx) * -12px) calc(var(--my) * -7px); transition: translate .6s var(--ease); animation: nc-drift 20s ease-in-out infinite alternate; }
 .nc-ph img { object-fit: cover; object-position: 80% 22%; }
-.nc-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #07101b 0%, rgba(7, 16, 27, .82) 30%, rgba(7, 16, 27, 0) 60%), linear-gradient(0deg, rgba(7, 16, 27, .55), transparent 30%); pointer-events: none; }
+.nc-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #080808 0%, rgba(8, 8, 8, .82) 30%, rgba(8, 8, 8, 0) 60%), linear-gradient(0deg, rgba(8, 8, 8, .55), transparent 30%); pointer-events: none; }
 @keyframes nc-drift { from { scale: 1.06; } to { scale: 1.14; } }
 
 .nc-grid { position: relative; }
@@ -14,13 +14,13 @@
 .nc-list { display: grid; gap: .1rem; }
 .nc-list li { line-height: 1.12; }
 .nc-list button { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .2rem .9rem; padding-block: .12rem; text-align: left; color: inherit; font-size: clamp(1.5rem, .9rem + 2.6vw + .8vh, 2.9rem); font-weight: var(--w-hero); letter-spacing: var(--track); cursor: pointer; }
-.nc-was { position: relative; display: inline-block; color: #8393a8; transition: color .3s; }
+.nc-was { position: relative; display: inline-block; color: #959595; transition: color .3s; }
 .nc-was::after { content: ""; position: absolute; left: -2%; right: -2%; top: 54%; height: .09em; border-radius: 9px; background: var(--blue); transform-origin: left; transition: transform .45s var(--ease); }
-.nc-now { display: inline-flex; align-items: center; gap: .4rem; padding: .22em .7em; border-radius: 99px; background: rgba(0, 140, 255, .2); border: 1px solid rgba(93, 180, 255, .5); backdrop-filter: blur(6px); color: #fff; font-size: .4em; font-weight: 600; letter-spacing: 0; opacity: 0; translate: -10px 0; pointer-events: none; transition: opacity .3s, translate .45s var(--ease); }
+.nc-now { display: inline-flex; align-items: center; gap: .4rem; padding: .22em .7em; border-radius: 99px; background: rgba(0, 140, 255, .2); border: 1px solid rgba(0, 140, 255, .5); backdrop-filter: blur(6px); color: #fff; font-size: .4em; font-weight: 600; letter-spacing: 0; opacity: 0; translate: -10px 0; pointer-events: none; transition: opacity .3s, translate .45s var(--ease); }
 .nc-list button:hover .nc-was, .nc-list button:focus-visible .nc-was, .nc-list button[aria-expanded="true"] .nc-was { color: #fff; }
 .nc-list button:hover .nc-was::after, .nc-list button:focus-visible .nc-was::after, .nc-list button[aria-expanded="true"] .nc-was::after { transform: scaleX(0); transform-origin: right; }
 .nc-list button:hover .nc-now, .nc-list button:focus-visible .nc-now, .nc-list button[aria-expanded="true"] .nc-now { opacity: 1; translate: 0 0; }
-.nc-hint { margin-top: .5rem; color: #7d8da1; font-size: .85rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+.nc-hint { margin-top: .5rem; color: #8f8f8f; font-size: .85rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
 .nc h2 { margin-top: 1.2rem; font-size: clamp(2.6rem, 1.1rem + 5vw + 1vh, 6rem); line-height: 1; max-width: 8ch; }
 .nc h2 em { font-style: normal; color: var(--blue); }
 .nc-loc { display: flex; align-items: center; gap: .6rem; margin-top: 1.2rem; font-size: clamp(1.05rem, 1rem + .4vw, 1.3rem); font-weight: 500; }
@@ -44,7 +44,7 @@
 /* ---- Desktop: the photo fills the scene and the copy sits on its dark left ---- */
 @media (min-width: 900px) {
   .nc { display: grid; align-content: center; min-height: var(--fit); padding-block: clamp(2rem, 6vh, 4rem) calc(clamp(2rem, 6vh, 4rem) + 40px); }
-  .nc-bg::after { background: linear-gradient(90deg, #07101b 0%, rgba(7, 16, 27, .86) 26%, rgba(7, 16, 27, 0) 58%), linear-gradient(0deg, rgba(7, 16, 27, .5), transparent 28%); }
+  .nc-bg::after { background: linear-gradient(90deg, #080808 0%, rgba(8, 8, 8, .86) 26%, rgba(8, 8, 8, 0) 58%), linear-gradient(0deg, rgba(8, 8, 8, .5), transparent 28%); }
 }
 @media (min-width: 900px) and (max-height: 820px) { .nc h2 { font-size: clamp(2.4rem, 1rem + 4vw, 4.6rem); } .nc-list button { font-size: clamp(1.4rem, .9rem + 2vw, 2.3rem); } .nc-hint { display: none; } }
 
@@ -52,7 +52,7 @@
 @media (max-width: 899px) {
   .nc { padding-top: min(84vw, 440px); }
   .nc-bg { inset: 0 0 auto; height: min(104vw, 520px); }
-  .nc-bg::after { background: linear-gradient(0deg, #07101b 4%, rgba(7, 16, 27, 0) 62%); }
+  .nc-bg::after { background: linear-gradient(0deg, #080808 4%, rgba(8, 8, 8, 0) 62%); }
   .nc-ph img { object-position: 82% 18%; }
   .nc-copy { margin-top: -1.4rem; }
   .nc h2 { max-width: none; }

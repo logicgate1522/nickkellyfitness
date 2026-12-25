@@ -32,7 +32,7 @@ const roundSections = (home) => {
     return { pt: parseFloat(cs.paddingTop), pb: parseFloat(cs.paddingBottom), bare, pos: cs.position };
   });
   keep(home);
-  home.style.background = "#07101b";
+  home.style.background = "#080808";
   units.forEach((el, i) => {
     keep(el);
     if (i < units.length - 1 && !lapped[i + 1]) el.style.paddingBottom = `${plan[i].pb + LAP}px`;
@@ -74,7 +74,7 @@ export default function SectionStack({ root = ".home", smallOnly = false, settle
     const painted = [];
     if (round) {
       painted.push([home, home.style.background]);
-      home.style.background = "#07101b";
+      home.style.background = "#080808";
       units.forEach((el) => {
         const cs = getComputedStyle(el);
         if (cs.backgroundColor === "rgba(0, 0, 0, 0)" && cs.backgroundImage === "none") { painted.push([el, el.style.background]); el.style.background = "#fff"; }

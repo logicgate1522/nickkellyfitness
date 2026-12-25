@@ -2,7 +2,7 @@
    Choose how you want to train: list | photo | detail on a dark band. One pill slides down the list, the photos
    cross-fade with a slow settle, and the detail rises in line by line. It advances on its own; hover pauses it.
    ========================================================= */
-.sc.sc-svc { background: #07101b; color: #fff; }
+.sc.sc-svc { background: #080808; color: #fff; }
 .sc-svc h2, .sc-svc .sc-head { max-width: none; }
 .sc-svc h2 em { font-style: normal; color: var(--blue); }
 .sv { display: grid; gap: 1.2rem; margin-top: clamp(1rem, 3vh, 2rem); }
@@ -12,19 +12,19 @@
 .sv-gl { display: none; }
 .sv-pill { position: absolute; z-index: 0; left: 0; top: 0; width: var(--w, 0); height: var(--h, 0); translate: var(--x, 0) 0; border-radius: 99px; background: var(--blue-deep); box-shadow: 0 14px 28px -14px rgba(0, 140, 255, .8); transition: translate .55s var(--ease), width .55s var(--ease), height .55s var(--ease); }
 .sv-list button span { white-space: nowrap; }
-.sv-list button { position: relative; z-index: 1; display: flex; flex: none; align-items: center; gap: .6rem; min-height: 48px; padding: .2rem 1rem; border-radius: 99px; color: #c9d6e6; font-size: .98rem; font-weight: 600; text-align: left; cursor: pointer; transition: color .35s; }
+.sv-list button { position: relative; z-index: 1; display: flex; flex: none; align-items: center; gap: .6rem; min-height: 48px; padding: .2rem 1rem; border-radius: 99px; color: #d9dde2; font-size: .98rem; font-weight: 600; text-align: left; cursor: pointer; transition: color .35s; }
 .sv-list button[aria-selected="true"] { color: #fff; }
 .sv-tick { display: none; margin-left: auto; opacity: 0; scale: .5; transition: opacity .35s, scale .5s var(--ease); }
 
-.sv-photo { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 26px; background: #0b1624; box-shadow: 0 40px 70px -36px #000, 0 0 0 1px rgba(255, 255, 255, .1); }
+.sv-photo { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 26px; background: #080808; box-shadow: 0 40px 70px -36px #000, 0 0 0 1px rgba(255, 255, 255, .1); }
 .sv-ph { position: absolute; inset: 0; opacity: 0; scale: 1.1; transition: opacity 1s ease, scale 6s var(--ease); }
 .sv-ph[data-on="true"] { opacity: 1; scale: 1; z-index: 1; }
 .sv-ph img { object-fit: cover; }
-.sv-photo em { position: absolute; z-index: 2; left: 1rem; bottom: 1rem; padding: .45rem 1rem; border-radius: 99px; background: rgba(8, 12, 18, .78); backdrop-filter: blur(8px); font-size: .88rem; font-style: normal; font-weight: 600; animation: sv-rise .7s var(--ease) .15s both; }
+.sv-photo em { position: absolute; z-index: 2; left: 1rem; bottom: 1rem; padding: .45rem 1rem; border-radius: 99px; background: rgba(8, 8, 8, .78); backdrop-filter: blur(8px); font-size: .88rem; font-style: normal; font-weight: 600; animation: sv-rise .7s var(--ease) .15s both; }
 
 .sv-body { align-self: center; animation: sv-rise .7s var(--ease) both; }
 .sv-body h3 { font-size: clamp(1.9rem, 1.2rem + 2.4vw, 3.2rem); line-height: 1.05; letter-spacing: var(--track); }
-.sv-body p { margin-top: .8rem; max-width: 34rem; color: #b9c6d6; font-size: clamp(1.02rem, .98rem + .3vw, 1.2rem); animation: sv-rise .7s var(--ease) .08s both; }
+.sv-body p { margin-top: .8rem; max-width: 34rem; color: #c8c8c8; font-size: clamp(1.02rem, .98rem + .3vw, 1.2rem); animation: sv-rise .7s var(--ease) .08s both; }
 .sv-body ul { display: grid; gap: .7rem; margin-block: 1.3rem 1.6rem; }
 .sv-body li { display: flex; align-items: center; gap: .8rem; font-size: 1.12rem; font-weight: 500; animation: sv-rise .7s var(--ease) calc(.18s + var(--k) * .09s) both; }
 .sv-body li .icon { color: var(--blue); }
@@ -36,7 +36,7 @@
   .sv-list { flex-direction: column; gap: 0; overflow: visible; padding: 0 0 0 0; border-right: 1px solid rgba(255, 255, 255, .14); padding-right: clamp(1rem, 2vw, 1.8rem); }
   .sv-g { display: block; padding-bottom: .5rem; margin-bottom: .5rem; border-bottom: 1px solid rgba(255, 255, 255, .14); }
   .sv-g:last-child { border: 0; margin: 0; padding: 0; }
-  .sv-gl { display: block; margin: .2rem 0 .3rem .2rem; color: #8ea0b6; font-size: .85rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+  .sv-gl { display: block; margin: .2rem 0 .3rem .2rem; color: #a2a2a2; font-size: .85rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
   .sv-pill { left: 0; right: auto; width: calc(100% - clamp(1rem, 2vw, 1.8rem)); translate: 0 var(--y, 0); border-radius: 8px; transition: translate .55s var(--ease), height .55s var(--ease); }
   .sv-list button { display: flex; width: 100%; min-height: 54px; padding-inline: .9rem; border-radius: 8px; font-size: 1.05rem; }
   .sv-tick { display: block; }

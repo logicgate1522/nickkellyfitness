@@ -7,7 +7,7 @@
 
 /* ---------- shared by both ---------- */
 @media (max-width: 599px), (min-width: 600px) and (max-width: 1279px) and (max-aspect-ratio: 1/1), (pointer: coarse) and (min-width: 600px) and (max-width: 1366px) and (max-aspect-ratio: 1/1) {
-  .home.is-fitted .nh { padding: 0; background: #060d17; }
+  .home.is-fitted .nh { padding: 0; background: #080808; }
   .home.is-fitted .nh-media::before, .home.is-fitted .nh-media::after { display: none; }
   .home.is-fitted .nh .nh-bell { display: block; width: 168px; margin-top: .6rem; }
   .home.is-fitted .nh .nh-form { display: block; margin: 0; max-width: none; width: 100%; }

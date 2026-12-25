@@ -6,8 +6,8 @@
 
 
 /* ---------- Coverage map ---------- */
-.mp { --mp-bg: #eef5fc; --mp-edge: #9cc3e8; --mp-town: #0a5aa8; --mp-vil: #6aa6dc; --mp-lab: #0b1220; --mp-ring: #7cb4e6; position: relative; border-radius: 22px; background: var(--mp-bg); overflow: hidden; }
-.mp-dark { --mp-bg: radial-gradient(ellipse 70% 80% at 55% 50%, #0a3a66, #050b14 75%); --mp-edge: #2f5f8f; --mp-town: #7cc6ff; --mp-vil: #3a8fe0; --mp-lab: #fff; --mp-ring: #3a73a8; }
+.mp { --mp-bg: #ffffff; --mp-edge: #008cff; --mp-town: #008cff; --mp-vil: #008cff; --mp-lab: #080808; --mp-ring: #008cff; position: relative; border-radius: 22px; background: var(--mp-bg); overflow: hidden; }
+.mp-dark { --mp-bg: radial-gradient(ellipse 70% 80% at 55% 50%, #171717, #080808 75%); --mp-edge: #008cff; --mp-town: #008cff; --mp-vil: #008cff; --mp-lab: #fff; --mp-ring: #008cff; }
 .mp svg { display: block; width: 100%; height: auto; }
 .mp { background: var(--mp-bg); }
 .mp-ring { fill: none; stroke: var(--mp-ring); stroke-width: 1.5; stroke-dasharray: 5 9; }
@@ -29,8 +29,8 @@
 .mp-node[data-sel="true"] .mp-dot { fill: var(--blue); stroke: #fff; stroke-width: 3; r: 10px; }
 .mp-home { fill: none; stroke: var(--blue); stroke-width: 2; animation: mp-ping 2.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
 .mp-node[data-main="true"] .mp-dot { fill: var(--blue); }
-.mp-label { fill: var(--mp-lab); font-size: 17px; font-weight: 700; text-anchor: middle; paint-order: stroke; stroke: var(--mp-stroke, rgba(238,245,252,.9)); stroke-width: 4px; pointer-events: none; }
-.mp-dark .mp-label { --mp-stroke: rgba(5,11,20,.85); }
+.mp-label { fill: var(--mp-lab); font-size: 17px; font-weight: 700; text-anchor: middle; paint-order: stroke; stroke: var(--mp-stroke, rgba(255, 255, 255,.9)); stroke-width: 4px; pointer-events: none; }
+.mp-dark .mp-label { --mp-stroke: rgba(8, 8, 8,.85); }
 .mp-readout { position: absolute; left: .8rem; bottom: .7rem; display: grid; padding: .45rem .8rem; border-radius: 12px; background: rgba(255,255,255,.92); color: var(--black); font-size: .85rem; line-height: 1.25; box-shadow: 0 10px 20px -12px rgba(0,0,0,.5); }
 .mp-readout span { color: var(--muted); }
 .mp-compact .mp-readout { display: none; }

@@ -53,7 +53,7 @@ export default function HeroStage({ children }) {
       <div className="hx" onPointerMove={tilt} onPointerLeave={level}>
       <svg className="hx-art" viewBox="0 0 720 640" aria-hidden="true">
         <defs>
-          <radialGradient id="hx-floor"><stop offset="0" stopColor="#1668b8" stopOpacity=".75" /><stop offset="1" stopColor="#0a2744" stopOpacity=".15" /></radialGradient>
+          <radialGradient id="hx-floor"><stop offset="0" stopColor="#008cff" stopOpacity=".75" /><stop offset="1" stopColor="#080808" stopOpacity=".15" /></radialGradient>
         </defs>
 
 

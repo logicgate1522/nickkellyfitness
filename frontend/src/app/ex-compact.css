@@ -5,7 +5,7 @@
   .home.is-fitted .jn { margin-top: 0; }
   .home.is-fitted .sc-map .ex { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "a" "map" "b"; grid-template-rows: auto minmax(0, 1fr) auto; height: 100%; min-height: 0; background: #fff; }
   .home.is-fitted .sc-map .ex-a { padding: clamp(14px, 2.4svh, 24px) clamp(20px, 5vw, 36px) 0; background: none; }
-  .home.is-fitted .sc-map .ex-kicker { display: inline-block; margin-bottom: .55rem; padding: .22rem .6rem; border-radius: 4px; background: #0b7de0; color: #fff; font-size: .85rem; letter-spacing: .1em; }
+  .home.is-fitted .sc-map .ex-kicker { display: inline-block; margin-bottom: .55rem; padding: .22rem .6rem; border-radius: 4px; background: #008cff; color: #fff; font-size: .85rem; letter-spacing: .1em; }
   .home.is-fitted .sc-map .ex h2 { font-size: clamp(1.95rem, 8.4vw, 2.7rem); line-height: 1.1; }
   .home.is-fitted .sc-map .ex h2 br, .home.is-fitted .sc-map .ex-sub { display: none; }
   .home.is-fitted .sc-map .ex-search { margin-top: .7rem; }
@@ -20,18 +20,18 @@
   .home.is-fitted .sc-map .ex-zoom, .home.is-fitted .sc-map .ex-key { bottom: .6rem; right: .6rem; }
   .home.is-fitted .sc-map .ex-tools button, .home.is-fitted .sc-map .ex-zoom button { width: 36px; height: 36px; border-radius: 10px; }
 
-  .home.is-fitted .sc-map .ex-b { grid-area: b; display: flex; flex-wrap: wrap; align-items: center; align-content: start; margin: .7rem clamp(20px, 5vw, 36px) clamp(12px, 2.2svh, 22px); padding: .8rem 1rem .75rem; border-radius: 18px; background: #07182e; }
+  .home.is-fitted .sc-map .ex-b { grid-area: b; display: flex; flex-wrap: wrap; align-items: center; align-content: start; margin: .7rem clamp(20px, 5vw, 36px) clamp(12px, 2.2svh, 22px); padding: .8rem 1rem .75rem; border-radius: 18px; background: #080808; }
   .home.is-fitted .sc-map .ex-card { order: 1; flex: 1 0 100%; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: #fff; }
   .home.is-fitted .sc-map .ex-card strong { font-size: 1.25rem; }
   .home.is-fitted .sc-map .ex-card span { font-size: .95rem; }
-  .home.is-fitted .sc-map .ex-card .icon { width: 20px; height: 20px; color: #5db4ff; }
+  .home.is-fitted .sc-map .ex-card .icon { width: 20px; height: 20px; color: #008cff; }
   .home.is-fitted .sc-map .ex-cta { display: contents; }
   .home.is-fitted .sc-map .ex-cta .x-btn { order: 2; flex: 1 0 100%; width: 100%; min-height: 52px; margin: .7rem 0 .15rem; justify-content: center; font-size: 1.05rem; }
-  .home.is-fitted .sc-map .ex-cta .x-link { order: 3; min-height: 30px; padding: 0; color: #8fd0ff; font-size: .95rem; }
-  .home.is-fitted .sc-map .ex-all { display: inline-flex; order: 4; min-height: 30px; margin: 0 0 0 .55rem; color: #8fd0ff; font-size: .95rem; }
-  .home.is-fitted .sc-map .ex-all::before { content: "•"; margin-right: .55rem; color: #6e87a6; }
+  .home.is-fitted .sc-map .ex-cta .x-link { order: 3; min-height: 30px; padding: 0; color: #d9dde2; font-size: .95rem; }
+  .home.is-fitted .sc-map .ex-all { display: inline-flex; order: 4; min-height: 30px; margin: 0 0 0 .55rem; color: #d9dde2; font-size: .95rem; }
+  .home.is-fitted .sc-map .ex-all::before { content: "•"; margin-right: .55rem; color: #8a8a8a; }
   .home.is-fitted .sc-map .ex-list { order: 5; flex: 1 0 100%; max-height: 22svh; overflow-y: auto; }
-  .home.is-fitted .sc-map .ex-list button { color: #cfe3f7; }
+  .home.is-fitted .sc-map .ex-list button { color: #d9dde2; }
 }
 @media (min-width: 600px) and (max-width: 1279px) and (max-aspect-ratio: 1/1) {
   .home.is-fitted .sc-map .ex-card strong { font-size: 1.15rem; }

@@ -26,9 +26,9 @@
 .ab-slam { position: absolute; left: 0; top: -2px; width: 100%; height: 0; pointer-events: none; }
 .ab-bell { position: absolute; left: 0; bottom: 0; width: 66px; height: 28px; transform-origin: 50% 100%; filter: drop-shadow(0 10px 8px rgba(0, 0, 0, .6)); animation: ab-drop 1.7s linear both; }
 .ab-bell svg { display: block; width: 100%; height: 100%; }
-.b-plate { fill: #1c2a40; stroke: #8ea4c0; stroke-width: 1; }
-.b-in { fill: #26385a; }
-.b-bar { fill: #c9d4e4; }
+.b-plate { fill: #080808; stroke: #a7a7a7; stroke-width: 1; }
+.b-in { fill: #080808; }
+.b-bar { fill: #d9dde2; }
 @keyframes ab-drop {
   0% { translate: 0 calc(-1 * var(--fall)); rotate: -14deg; opacity: 0; animation-timing-function: cubic-bezier(.6, 0, .95, .5); }
   5% { opacity: 1; }
@@ -44,25 +44,25 @@
 @keyframes ab-ring { 0% { scale: .08 .2; opacity: .95; } 100% { scale: 1.25 1; opacity: 0; } }
 .ab-glow { position: absolute; left: 0; right: 0; top: -1px; height: 3px; background: linear-gradient(90deg, #fff, #008cff 22%, rgba(0, 140, 255, 0) 85%); box-shadow: 0 0 18px 3px rgba(0, 140, 255, .8); opacity: 0; animation: ab-glow 1s ease-out var(--hit) both; }
 @keyframes ab-glow { 0% { opacity: 1; } 100% { opacity: 0; } }
-.ab-slam b { position: absolute; left: 33px; top: -4px; width: 6px; height: 6px; border-radius: 50%; background: #dfe8f4; opacity: 0; animation: ab-dust .8s cubic-bezier(.2, .8, .3, 1) calc(var(--hit) + var(--k) * .012s) both; }
+.ab-slam b { position: absolute; left: 33px; top: -4px; width: 6px; height: 6px; border-radius: 50%; background: #d9dde2; opacity: 0; animation: ab-dust .8s cubic-bezier(.2, .8, .3, 1) calc(var(--hit) + var(--k) * .012s) both; }
 @keyframes ab-dust { 0% { translate: 0 0; opacity: .95; scale: 1; } 100% { translate: var(--dx) var(--dy); opacity: 0; scale: .3; } }
 .ab-slam[data-still] * { animation: none !important; }
 .ab-slam[data-still] .ab-bell { opacity: 1; }
 .ab-slam[data-still] .ab-ring, .ab-slam[data-still] .ab-glow, .ab-slam[data-still] b { display: none; }
 
 /* --- sound switch, beside the main button --- */
-.ab-sound { display: inline-flex; align-items: center; gap: .7rem; min-height: 52px; padding: .4rem 1.2rem; border: 1.5px solid rgba(255, 255, 255, .4); border-radius: 99px; background: rgba(5, 12, 23, .45); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #fff; font-size: .95rem; font-weight: 700; cursor: pointer; transition: background .3s, border-color .3s; }
+.ab-sound { display: inline-flex; align-items: center; gap: .7rem; min-height: 52px; padding: .4rem 1.2rem; border: 1.5px solid rgba(255, 255, 255, .4); border-radius: 99px; background: rgba(8, 8, 8, .45); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #fff; font-size: .95rem; font-weight: 700; cursor: pointer; transition: background .3s, border-color .3s; }
 .ab-sound:hover { border-color: #fff; }
 .ab-sound[aria-pressed="true"] { border-color: #008cff; background: rgba(0, 140, 255, .14); }
 .ab-sound > span { display: flex; align-items: center; gap: 2px; height: 18px; }
-.ab-sound i { width: 3px; height: 30%; border-radius: 3px; background: #7a8ba3; }
+.ab-sound i { width: 3px; height: 30%; border-radius: 3px; background: #8e8e8e; }
 .ab-sound[aria-pressed="true"] i { height: 100%; background: #008cff; animation: on-eq .7s ease-in-out calc(var(--i) * -.13s) infinite alternate; }
 
 /* --- phones and tablets: footage fills the whole hero, the words sit on a soft shade, one chapter's text at a time --- */
 @media (max-width: 899px) {
   .ab.is-fitted .ab-hero { --fall: 52svh; }
   .ab.is-fitted .ab-film { position: absolute; inset: 0; flex: none; height: auto; min-height: 0; z-index: -2; }
-  .ab.is-fitted .ab-film::after { background: linear-gradient(rgba(5, 12, 23, .4), transparent 22%, rgba(5, 12, 23, .35) 48%, rgba(5, 12, 23, .93) 78%, #050c17); }
+  .ab.is-fitted .ab-film::after { background: linear-gradient(rgba(8, 8, 8, .4), transparent 22%, rgba(8, 8, 8, .35) 48%, rgba(8, 8, 8, .93) 78%, #080808); }
   .ab.is-fitted .ab-hero-grid { position: relative; z-index: 1; gap: .7rem; padding-inline: 16px; }
   .ab.is-fitted .ab-hero h1 { max-width: none; font-size: clamp(1.7rem, 7.4vw, 2.7rem); }
   .ab.is-fitted .ab-hero .ab-kicker { margin-bottom: .4rem; font-size: .85rem; }
@@ -75,7 +75,7 @@
   .ab.is-fitted .ab-chapter { display: contents; }
   .ab.is-fitted .ab-chapter button { grid-row: 1; flex-direction: column; align-items: flex-start; gap: .05rem; min-height: 46px; padding: .75rem 0 .2rem; font-size: .85rem; line-height: 1.15; }
   .ab.is-fitted .ab-chapter > p { grid-row: 2; grid-column: 1 / -1; display: none; max-height: none; }
-  .ab.is-fitted .ab-chapter[data-on="true"] > p { display: block; opacity: 1; margin-top: .3rem; padding: .75rem .9rem; border: 1px solid rgba(160, 205, 255, .2); border-radius: 16px; background: rgba(5, 12, 23, .55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-size: .9rem; line-height: 1.5; color: #fff; animation: ab-up .6s var(--ease) var(--hit) both; }
+  .ab.is-fitted .ab-chapter[data-on="true"] > p { display: block; opacity: 1; margin-top: .3rem; padding: .75rem .9rem; border: 1px solid rgba(217, 221, 226, .2); border-radius: 16px; background: rgba(8, 8, 8, .55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-size: .9rem; line-height: 1.5; color: #fff; animation: ab-up .6s var(--ease) var(--hit) both; }
   .ab.is-fitted .ab-bell { width: 50px; height: 21px; }
   .ab.is-fitted .ab-ring { left: -70px; width: 190px; }
   .ab.is-fitted .ab-ring2 { left: -130px; width: 310px; }
@@ -163,5 +163,5 @@
 @media (max-width: 639px) {
   .sh .sh-main .ar-actions { flex-direction: row; flex-wrap: nowrap; gap: .5rem; }
   .sh .sh-main .ar-actions > * { flex: 1 1 auto; width: auto; min-width: 0; min-height: 46px; padding-inline: .8rem; font-size: .85rem; white-space: nowrap; gap: .4rem; }
-  .sh .sh-main .ar-kicker { color: #dff0ff; font-weight: 800; letter-spacing: .2em; text-shadow: 0 1px 10px rgba(0, 0, 0, .9), 0 0 3px rgba(0, 0, 0, .8); }
+  .sh .sh-main .ar-kicker { color: #ffffff; font-weight: 800; letter-spacing: .2em; text-shadow: 0 1px 10px rgba(0, 0, 0, .9), 0 0 3px rgba(0, 0, 0, .8); }
 }
