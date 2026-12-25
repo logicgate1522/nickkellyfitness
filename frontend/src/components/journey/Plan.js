@@ -8,7 +8,7 @@ import useAutoStep from "../private/useAutoStep";
 // Each programme has its own clip of Nick: setting up, then pulling, then pressing overhead.
 const plans = [
   { name: "Awaken", gains: ["A first routine", "Momentum", "Confidence"], video: "bands", shows: "Nick setting up resistance bands by the sea", days: 30, text: "Establish momentum. A first routine, and the confidence to keep going." },
-  { name: "Evolve", gains: ["Consistency", "Stronger habits", "Progress that lasts"], video: "bandpull", shows: "Nick pulling resistance bands by the sea", days: 60, text: "Develop consistency. Strengthen the habits that make progress last." },
+  { name: "Build", gains: ["Consistency", "Stronger habits", "Progress that lasts"], video: "bandpull", shows: "Nick pulling resistance bands by the sea", days: 60, text: "Develop consistency. Strengthen the habits that make progress last." },
   { name: "Transform", gains: ["Sustainable change", "Closer personal support"], video: "kettlebell", shows: "Nick pressing kettlebells overhead on the beach", days: 90, text: "Sustainable change, with longer and closer personal support." },
 ];
 
@@ -48,7 +48,7 @@ export default function Plan() {
             <small>{o.text}</small>
           </button>
         ))}
-        <EnquireButton className="x-btn x-btn-primary" service={`${p.name} ${p.days}`}>Talk to Nick about {p.name} <Icon name="arrow" size={18} /></EnquireButton>
+        <EnquireButton className="x-btn x-btn-primary" service={`${p.name} ${p.days}`}>Book a free consultation <Icon name="arrow" size={18} /></EnquireButton>
       </div>
     </div>
   );

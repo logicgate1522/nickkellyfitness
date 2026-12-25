@@ -168,9 +168,9 @@ div[data-on="true"] .pg-reply > p { animation: pg-pop .5s cubic-bezier(.4, 1.4, 
    No red on this page: its accent is lime. Dark text on lime, and --lime-ink, a deeper lime,
    for lines on light backgrounds where the bright one would vanish.
    ===================================================================================== */
-.pg { --cta-solid: #c6f547; --pulse: #c6f547; --cta-rgb: 198, 245, 71; --cta-bg: #c6f547; --on-cta: #0b1220; --cta-hover: #b1e02f; --lime-ink: #5f8a00; }
-li[data-done="true"] .pg-num { color: #0b1220; }
+.pg { --cta-solid: #008cff; --pulse: #008cff; --cta-rgb: 0, 140, 255; --cta-bg: #008cff; --on-cta: #fff; --cta-hover: #0072d6; --lime-ink: #0069c9; }
+li[data-done="true"] .pg-num { color: #fff; }
 .pg-scene .pg-tick { stroke: var(--lime-ink); }
 .pg-tabs i, .pg-chat button i { box-shadow: 0 0 0 1px rgba(11, 28, 49, .22); }
-body:has(.pg) .ft { --cta-solid: #c6f547; }
-body:has(.pg) .ft-bar rect { fill: #c6f547; }
+body:has(.pg) .ft { --cta-solid: #008cff; }
+body:has(.pg) .ft-bar rect { fill: #008cff; }

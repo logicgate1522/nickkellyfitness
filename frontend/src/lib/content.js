@@ -17,7 +17,7 @@ export const equipment = [
 
 export const programmes = [
   { name: "Awaken", days: 30, label: "30-day reset", line: "Kickstart your progress, build momentum and feel the difference.", points: ["A clear starting assessment", "A simple routine that fits your week", "Confidence with the fundamentals"], for: "You're returning after time away, or want to try coaching before committing to longer." },
-  { name: "Evolve", days: 60, label: "60-day progress", line: "Build strength, improve fitness and create lasting habits.", points: ["Progressive strength programming", "Regular check-ins and adjustments", "Habits for energy, sleep and movement"], for: "You've made a start and want visible, measurable progress." },
+  { name: "Build", days: 60, label: "60-day progress", line: "Build strength, improve fitness and create lasting habits.", points: ["Progressive strength programming", "Regular check-ins and adjustments", "Habits for energy, sleep and movement"], for: "You've made a start and want visible, measurable progress." },
   { name: "Transform", days: 90, label: "90-day transformation", line: "A complete, fully supported reset of your fitness, health and wellbeing.", points: ["Fitness, mindset and wellbeing together", "The closest accountability", "A plan for life after the 90 days"], for: "You want lasting change and someone alongside you for all of it." },
 ];
 
@@ -32,7 +32,7 @@ export const faqs = [
   { group: "Getting started", q: "I'm not fit at the moment. Is this for me?", a: "Yes. You don't need to be fit to get started. Sessions begin where you are and progress at a pace your body can accept." },
   { group: "Getting started", q: "Do I need any equipment or a home gym?", a: "No. For in-person training I bring everything needed. You need a little clear floor space, in a room or the garden." },
   { group: "Getting started", q: "How much space do you need?", a: "Roughly the area of a large rug is enough for most sessions. We'll talk it through on the first call." },
-  { group: "Areas", q: "Where do you travel?", a: "I'm based in Axminster and cover around 45 minutes' drive: East Devon, West Dorset and South Somerset, with Exeter and Taunton by arrangement." },
+  { group: "Areas", q: "Where do you travel?", a: "I'm based in Axminster and cover around 45 minutes' drive: East Devon (including Exeter), West Dorset and South Somerset, with Taunton by arrangement." },
   { group: "Online", q: "I live outside your area. Can we still work together?", a: "Absolutely. The same coaching is available online, with tailored programmes, accountability and regular check-ins." },
   { group: "Sessions", q: "How long is a session?", a: "A focused 45 minutes, planned in advance so none of it is wasted." },
   { group: "Sessions", q: "Can my partner or friends join?", a: "Yes. Partner sessions and private small groups are available, each person working at their own level." },

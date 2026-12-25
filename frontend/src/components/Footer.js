@@ -19,7 +19,7 @@ export default function Footer() {
         <div className="ft-cta">
           <p className="ft-title">Your next rep <em>starts here.</em></p>
           <div className="ft-actions">
-            <EnquireButton className="ft-act ft-book"><span><small>Free 15 minutes</small>Book a consultation</span></EnquireButton>
+            <EnquireButton className="ft-act ft-book"><span>Book a free consultation</span></EnquireButton>
           </div>
         </div>
         <div className="footer-top">

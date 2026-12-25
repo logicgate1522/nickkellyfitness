@@ -39,7 +39,7 @@ export default function TownHero({ town, items, kind }) {
         <div className="th-sweep" aria-hidden="true" style={{ "--p": `${PERIOD}s` }} />
         <svg className="th-svg" viewBox="0 0 760 700" role="group" aria-label={`${town.name} and the ${word} Nick covers around it`}>
           <defs>
-            <radialGradient id="thc-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#c6f547" stopOpacity=".5" /><stop offset="1" stopColor="#c6f547" stopOpacity="0" /></radialGradient>
+            <radialGradient id="thc-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#008cff" stopOpacity=".5" /><stop offset="1" stopColor="#008cff" stopOpacity="0" /></radialGradient>
           </defs>
           <clipPath id="thc-clip"><circle cx={CX} cy={CY} r={R} /></clipPath>
           <circle cx={CX} cy={CY} r={R} className="th-outer" pathLength="1" />

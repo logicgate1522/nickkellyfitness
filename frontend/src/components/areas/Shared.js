@@ -33,7 +33,7 @@ export function Head({ kicker, title, children, mid, id }) {
 export function HeroActions({ town, ghost = "x-btn-outline" }) {
   return (
     <div className="ar-actions">
-      <EnquireButton className="x-btn x-btn-primary" train="home" town={town} service={`Home personal training in ${town}`}>Arrange a free consultation <Icon name="arrow" size={18} /></EnquireButton>
+      <EnquireButton className="x-btn x-btn-primary" train="home" town={town} service={`Home personal training in ${town}`}>Book a free consultation <Icon name="arrow" size={18} /></EnquireButton>
     </div>
   );
 }

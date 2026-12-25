@@ -50,7 +50,7 @@ export default function Stories() {
       </div>
 
       <div className="stories-foot">
-        <EnquireButton className="x-btn x-btn-primary">Start your own story <Icon name="arrow" size={18} /></EnquireButton>
+        <EnquireButton className="x-btn x-btn-primary">Book a free consultation <Icon name="arrow" size={18} /></EnquireButton>
         <a className="jn-link" href={g.url} target="_blank" rel="noopener noreferrer">{g.rating && g.count ? `${g.rating} from ${g.count} Google reviews` : "Read our Google reviews"} <Icon name="arrow" size={16} /></a>
         <Link className="jn-link" href="/client-stories">More stories <Icon name="arrow" size={16} /></Link>
       </div>

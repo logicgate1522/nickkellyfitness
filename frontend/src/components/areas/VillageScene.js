@@ -67,7 +67,7 @@ export default function VillageScene({ name, hub, count, siblings, enquiry }) {
             ))}
           </ol>
           <div className="gx-act">
-            <EnquireButton className="x-btn x-btn-primary gx-cta" {...enquiry}>Book in {name} <Icon name="arrow" size={18} /></EnquireButton>
+            <EnquireButton className="x-btn x-btn-primary gx-cta" {...enquiry}>Book a free consultation in {name} <Icon name="arrow" size={18} /></EnquireButton>
             <span>Free · 15 minutes · no obligation</span>
           </div>
         </div>

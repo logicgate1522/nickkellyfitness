@@ -52,7 +52,7 @@ export default function Journey() {
           <h2 id="on-how-h">The same standard, <em>on screen.</em></h2>
         </div>
         <div className="hiw-cta">
-          <EnquireButton train="online">Start with a free consultation <Icon name="arrow" size={18} /></EnquireButton>
+          <EnquireButton train="online">Book a free consultation <Icon name="arrow" size={18} /></EnquireButton>
         </div>
       </div>
 

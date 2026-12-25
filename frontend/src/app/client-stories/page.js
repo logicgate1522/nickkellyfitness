@@ -41,6 +41,8 @@ export default function Stories() {
         <p className="ar-lead">Four people, four starting points. Real experiences, told by the clients themselves.</p>
       </StoryHero>
 
+      <Reviews />
+
       <section className="ar-sec cs-list cs-desk" id="stories" aria-labelledby="cs-list-h">
         <div className="wrap">
           <Head mid id="cs-list-h" kicker="Four stories" title={<>Where they started. <em>What changed.</em></>}>Individual results vary with circumstances and commitment.</Head>
@@ -87,8 +89,6 @@ export default function Stories() {
         })}
       </div>
 
-      <Reviews />
-
       <section className="cs-reel" aria-labelledby="cs-reel-h">
         <div className="wrap">
           <Head mid id="cs-reel-h" kicker="Inside a session" title={<>What the work <em>looks like.</em></>}>Photos from coaching sessions. They are not pictures of the clients quoted above.</Head>
@@ -98,7 +98,7 @@ export default function Stories() {
             {[0, 1].map((k) => <ul key={k}>{row.map((s) => <li key={s}><Image src={`/photos/${s}.jpg`} alt="" fill sizes="340px" /></li>)}</ul>)}
           </div>
         ))}
-        <p className="cs-end"><EnquireButton className="x-btn x-btn-primary">Start your own story <Icon name="arrow" size={18} /></EnquireButton></p>
+        <p className="cs-end"><EnquireButton className="x-btn x-btn-primary">Book a free consultation <Icon name="arrow" size={18} /></EnquireButton></p>
       </section>
       <SectionStack root=".ar" settle round />
     </ArFx>

@@ -12,7 +12,7 @@
   .home.is-fitted .sf-blue { display: block; color: #1a6fd6; }
   .home.is-fitted .sf .sf-pills { display: flex; gap: .35rem; margin-top: .6rem; }
   .home.is-fitted .sf-pills li { padding: .22rem .55rem; gap: .3rem; background: #fff; color: #0b1220; border: 0; font-size: .85rem; box-shadow: 0 0 0 1px #d6e4f4; }
-  .home.is-fitted .sf-pills .icon { width: 11px; height: 11px; color: #0b9a5b; }
+  .home.is-fitted .sf-pills .icon { width: 11px; height: 11px; color: #0069c9; }
   .home.is-fitted .sf .sf-l .sf-kit { display: flex; align-items: center; gap: .5rem; margin-top: .65rem; padding: .5rem 0; border-block: 1px solid rgba(11, 18, 32, .12); }
   .home.is-fitted .sf-kit p { flex: none; margin: 0; font-size: .85rem; letter-spacing: .08em; }
   .home.is-fitted .sf-kit ul { flex-wrap: nowrap; gap: .25rem; min-width: 0; overflow: hidden; }

@@ -87,7 +87,7 @@ export default function RegionHero({ region, towns, villages, base, baseIsTown }
         <svg className="rgh-svg" viewBox={`0 0 ${VW} ${VH}`} role="group" aria-label={`${region.name}: the towns Nick covers, and the villages around them`}>
           <defs>
             <clipPath id="rgh-clip"><rect width={VW} height={VH} rx="30" /></clipPath>
-            <radialGradient id="rgh-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#c6f547" stopOpacity=".55" /><stop offset="1" stopColor="#c6f547" stopOpacity="0" /></radialGradient>
+            <radialGradient id="rgh-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#008cff" stopOpacity=".55" /><stop offset="1" stopColor="#008cff" stopOpacity="0" /></radialGradient>
             <linearGradient id="rgh-land" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#0f2c52" /><stop offset="1" stopColor="#0a2140" /></linearGradient>
           </defs>
           <g clipPath="url(#rgh-clip)">

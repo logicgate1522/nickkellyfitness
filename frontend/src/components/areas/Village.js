@@ -48,7 +48,7 @@ function Route({ hub, place, list }) {
     <svg className="vl-route" viewBox="0 0 580 350" role="group" aria-label={`Villages covered from ${hub.name}. You are on ${place.name}.`}>
       <defs>
         <pattern id="vl-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="rgba(255,255,255,.06)" strokeWidth="1" /></pattern>
-        <linearGradient id="vl-line" x1="0" x2="1"><stop offset="0" stopColor="#c6f547" /><stop offset="1" stopColor="#e6ff8f" /></linearGradient>
+        <linearGradient id="vl-line" x1="0" x2="1"><stop offset="0" stopColor="#008cff" /><stop offset="1" stopColor="#66b8ff" /></linearGradient>
       </defs>
       <rect width="580" height="350" rx="22" fill="url(#vl-grid)" />
       {nodes.filter((n) => n !== on).map((n) => <path key={n.v.slug} d={line(n)} className="vl-spoke" />)}

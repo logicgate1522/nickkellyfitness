@@ -3,10 +3,10 @@
 // "none" keeps the original all-blue look.
 export const accents = [
   { id: "none", name: "None", note: "Original blue", dot: "linear-gradient(135deg, #008cff 50%, #0058a8 50%)" },
-  { id: "coral", name: "Coral", note: "Warm and friendly", dot: "#ff6374" },
-  { id: "red", name: "Signal red", note: "Bold and urgent", dot: "#d90429" },
-  { id: "orange", name: "Orange", note: "Energy without aggression", dot: "#ff9845" },
-  { id: "raspberry", name: "Raspberry", note: "Distinctive, still warm", dot: "#d6246e" },
+  { id: "coral", name: "Coral", note: "Warm and friendly", dot: "#008cff" },
+  { id: "red", name: "Signal red", note: "Bold and urgent", dot: "#008cff" },
+  { id: "orange", name: "Orange", note: "Energy without aggression", dot: "#008cff" },
+  { id: "raspberry", name: "Raspberry", note: "Distinctive, still warm", dot: "#008cff" },
 ];
 export const accentIds = accents.map((a) => a.id);
-export const defaultAccent = "coral";
+export const defaultAccent = "none";

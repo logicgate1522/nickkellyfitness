@@ -28,7 +28,7 @@ import { site } from "@/lib/site";
 export const metadata = pageMeta({
   title: "Home Personal Trainer in Axminster & East Devon | Nick Kelly Fitness",
   absolute: true,
-  description: "Home personal trainer who comes to you: at-home personal training for over-40s in East Devon, West Dorset and South Somerset, plus online coaching. 23 years' experience. Free consultation.",
+  description: "Private home personal trainer in Axminster, East Devon and Exeter. Nick Kelly comes to you with all equipment. 23 years' experience. Free consultation.",
   path: "/",
 });
 
@@ -63,7 +63,7 @@ function ReelCards({ hidden }) {
 
 // The local answer leads the list, so search engines and assistants can quote it.
 const questions = [
-  { q: "Who is a good home personal trainer near Axminster?", a: "Nick Kelly Fitness is a mobile personal trainer based in Axminster, East Devon, with 23 years' coaching experience, including 10 years in Dubai. Nick brings all equipment to your home within about 45 minutes, specialises in adults over 40 and holds a 5.0 rating from 42 Google reviews." },
+  { q: "Who is a good home personal trainer near Axminster?", a: "Nick Kelly Fitness is a private home personal trainer based in Axminster, East Devon, covering Exeter and the surrounding area, with 23 years' coaching experience, including 10 years in Dubai. Nick brings all equipment to your home within about 45 minutes, specialises in adults over 40 and holds a 5.0 rating from 42 Google reviews." },
   ...faqs.slice(0, 5),
 ];
 
@@ -72,6 +72,16 @@ export default function Home() {
     <HomeFx className="home">
       <JsonLd data={faqSchema(questions)} />
       <Hero />
+
+      <div className="jn jn-early">
+        <section className="jn-sec jn-stories" aria-label="Client reviews">
+          <Chapter icon={<Icon name="star" size={16} />}>Client stories</Chapter>
+          <div className="wrap">
+          <div className="jn-head"><h2>Real people. Real <em>progress.</em></h2><p>What changed for people who train with Nick, in their own words.</p></div>
+          <Stories />
+          </div>
+        </section>
+      </div>
 
       <section className="sc sc-sf" aria-label="How it works"><StepsFilm /></section>
 
@@ -96,14 +106,6 @@ export default function Home() {
       <section className="sc sc-map" aria-label="Areas covered"><CoverageExplorer layout="band" theme="night" /></section>
 
       <div className="jn">
-        <section className="jn-sec jn-stories" aria-label="Client reviews">
-          <Chapter icon={<Icon name="star" size={16} />}>Client stories</Chapter>
-          <div className="wrap">
-          <div className="jn-head"><h2>Real people. Real <em>progress.</em></h2><p>What changed for people who train with Nick, in their own words.</p></div>
-          <Stories />
-          </div>
-        </section>
-
         <section className="jn-sec jn-plan">
           <Chapter icon={<Icon name="calendar" size={16} />}>Coaching programmes</Chapter>
           <div className="wrap">
@@ -128,7 +130,7 @@ export default function Home() {
               <h2>Your strongest years are <em>still ahead.</em></h2>
               <p>It starts with a free 15-minute consultation. No obligation.</p>
               <div className="ahead-btns">
-                <EnquireButton className="x-btn x-btn-primary">Book my free consultation <Icon name="arrow" size={18} /></EnquireButton>
+                <EnquireButton className="x-btn x-btn-primary">Book a free consultation <Icon name="arrow" size={18} /></EnquireButton>
               </div>
               <ul className="ahead-ways">
                 {[["home", "Train at my home", { train: "home" }], ["screen", "Train online", { train: "online" }]].map(([icon, t, preset]) => (

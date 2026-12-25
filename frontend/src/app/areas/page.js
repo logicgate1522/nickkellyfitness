@@ -16,7 +16,7 @@ import { breadcrumbSchema, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
   title: "Home Personal Trainer Areas: Devon, Dorset & Somerset",
-  description: "Towns and villages within about 45 minutes of Axminster where home personal trainer Nick Kelly comes to you, with online coaching everywhere else.",
+  description: "Home personal training across East Devon from Axminster to Exeter, plus West Dorset and South Somerset. Nick Kelly comes to you; online coaching elsewhere.",
   path: "/areas",
 });
 
@@ -34,7 +34,7 @@ export default function Areas() {
           </h1>
           <p className="ar-lead">Around 45 minutes&apos; drive across East Devon, West Dorset and South Somerset. Further away? We train online.</p>
           <div className="ar-actions">
-            <EnquireButton className="x-btn x-btn-primary" train="home">Request local training <Icon name="arrow" size={18} /></EnquireButton>
+            <EnquireButton className="x-btn x-btn-primary" train="home">Book a free consultation <Icon name="arrow" size={18} /></EnquireButton>
             <a className="x-btn x-btn-outline" href="#map"><Icon name="pin" size={18} /> Find my town</a>
           </div>
         </HeroStage>
@@ -69,7 +69,7 @@ export default function Areas() {
             <h2 id="hb-on-h">Can&apos;t see where <em>you live?</em></h2>
             <p>Ask anyway. If I can&apos;t travel to you, I can give you a personal plan online and check in with you regularly.</p>
             <div className="ar-actions">
-              <EnquireButton className="x-btn x-btn-primary" train="online">Ask about online <Icon name="arrow" size={18} /></EnquireButton>
+              <EnquireButton className="x-btn x-btn-primary" train="online">Book a free consultation <Icon name="arrow" size={18} /></EnquireButton>
               <Link className="x-btn x-btn-outline" href="/online-personal-training">How it works</Link>
             </div>
           </div>

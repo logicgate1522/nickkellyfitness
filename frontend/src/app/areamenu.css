@@ -54,8 +54,8 @@
 .am-sub { display: flex; flex-wrap: wrap; gap: .35rem; padding: .2rem .4rem .8rem; }
 .am-sub a { padding: .3rem .8rem; border-radius: 99px; background: #eef4fb; font-size: .86rem; font-weight: 600; color: #3b4f6a; }
 .am-sub a:hover { background: var(--blue); color: #fff; }
-.am-go { display: inline-flex; align-items: center; justify-content: space-between; gap: .6rem; margin-top: .3rem; padding: .8rem 1.1rem; border-radius: 99px; background: #c6f547; color: #0b1220; font-size: .88rem; font-weight: 800; }
-.am-go:hover { background: #b1e02f; }
+.am-go { display: inline-flex; align-items: center; justify-content: space-between; gap: .6rem; margin-top: .3rem; padding: .8rem 1.1rem; border-radius: 99px; background: #008cff; color: #fff; font-size: .88rem; font-weight: 800; }
+.am-go:hover { background: #0072d6; }
 
 /* phone and tablet menu */
 .mm-areas { border-bottom: 1px solid #eef0f3; opacity: 0; transform: translateY(14px); transition: opacity .35s, transform .45s var(--ease); transition-delay: calc(var(--i) * 45ms); }

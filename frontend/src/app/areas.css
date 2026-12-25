@@ -233,8 +233,8 @@
 .cf-steps span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #eef4fc; }
 .cf-steps li[data-on] { border-color: var(--cta-solid); color: #0b1220; }
 .cf-steps li[data-on] span { background: var(--cta-solid); color: var(--on-cta); animation: cf-nudge 2s ease-in-out infinite; }
-.cf-steps li[data-done] { border-color: #1f9d63; color: #0b1220; }
-.cf-steps li[data-done] span { background: #1f9d63; color: #fff; }
+.cf-steps li[data-done] { border-color: #008cff; color: #0b1220; }
+.cf-steps li[data-done] span { background: #008cff; color: #fff; }
 @keyframes cf-nudge { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--cta-solid) 45%, transparent); } 60% { box-shadow: 0 0 0 10px transparent; } }
 .cf-pane { display: grid; align-content: start; gap: 1.1rem; animation: cf-in .55s var(--ease) both; }
 @keyframes cf-in { from { opacity: 0; translate: 0 22px; } }
@@ -258,7 +258,7 @@
 .cf-chips button:hover { translate: 0 -3px; background: #0b1c31; color: #fff; }
 .cf-answer { display: flex; gap: 1rem; align-items: flex-start; padding: 1.2rem; border-radius: 20px; background: #edf9f2; outline: 0; }
 .cf-answer[data-s="outside"], .cf-answer[data-s="unsure"] { background: #eef6ff; }
-.cf-mark { display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 50%; background: #1f9d63; color: #fff; animation: cf-pop .6s cubic-bezier(.3, 1.8, .5, 1) .15s both; }
+.cf-mark { display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 50%; background: #008cff; color: #fff; animation: cf-pop .6s cubic-bezier(.3, 1.8, .5, 1) .15s both; }
 .cf-answer:not([data-s="covered"], [data-s="likely"]) .cf-mark { background: var(--blue); }
 @keyframes cf-pop { from { scale: 0; rotate: -45deg; } }
 .cf-pane .cf-answer h3 { font-size: 1.3rem; margin-bottom: .25rem; }
@@ -394,7 +394,7 @@
 .dist-road p { display: flex; justify-content: space-between; margin: 2.4rem -30px 0; font-size: .9rem; font-weight: 700; }
 .dist-road p span { display: flex; align-items: center; gap: .4rem; }
 .dist-end { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .9rem 1.6rem; }
-.dist-end p { display: flex; align-items: center; gap: .5rem; font-weight: 700; color: #8fe3b4; }
+.dist-end p { display: flex; align-items: center; gap: .5rem; font-weight: 700; color: #008cff; }
 .dist-fine { font-size: .85rem; color: #8aa6c6; }
 @media (max-width: 599px) { .dist-pick button { padding-inline: .85rem; font-size: .88rem; } }
 @media (prefers-reduced-motion: reduce) { .dist *, .dist { animation: none !important; transition: none !important; } }

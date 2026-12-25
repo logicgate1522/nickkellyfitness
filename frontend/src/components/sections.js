@@ -29,7 +29,7 @@ function Words({ text }) {
 }
 
 // Shared hero for inner pages. Pass `video` (a clip name from /public/media) for moving footage of Nick.
-export function PageHero({ crumbs, eyebrow, title, lead, image = "/images/nick-coastal-training.jpg", alt = "Nick Kelly training with a resistance cable beside the sea", position, video, chip, train, goal, town, service, cta = "Enquire about this", status }) {
+export function PageHero({ crumbs, eyebrow, title, lead, image = "/images/nick-coastal-training.jpg", alt = "Nick Kelly training with a resistance cable beside the sea", position, video, chip, train, goal, town, service, cta = "Book a free consultation", status }) {
   return (
     <section className="page-hero">
       <JsonLd data={breadcrumbSchema(crumbs)} />
@@ -71,7 +71,7 @@ export function Steps() {
           <SectionHead eyebrow="How to get started" title="Four calm, simple steps.">
             A flexible, effective approach to help you build strength, improve your health and feel better every day.
           </SectionHead>
-          <Reveal><EnquireButton>Start with a free call <Icon name="arrow" /></EnquireButton></Reveal>
+          <Reveal><EnquireButton>Book a free consultation <Icon name="arrow" /></EnquireButton></Reveal>
         </div>
         <ol className="steps">
           {steps.map(([title, text], i) => (
@@ -97,7 +97,7 @@ export function Programmes({ detailed }) {
           <p>{p.line}</p>
           <ul>{p.points.map((x) => <li key={x}><Icon name="check" size={18} /> {x}</li>)}</ul>
           {detailed && <p className="programme-for"><strong>Right for you if:</strong> {p.for}</p>}
-          <EnquireButton className={`btn ${i === 1 ? "btn-light" : "btn-ghost"} btn-block`} service={`${p.name} ${p.days}`}>Discuss {p.name}</EnquireButton>
+          <EnquireButton className={`btn ${i === 1 ? "btn-light" : "btn-ghost"} btn-block`} service={`${p.name} ${p.days}`}>Book a free consultation</EnquireButton>
         </Reveal>
       ))}
     </div>

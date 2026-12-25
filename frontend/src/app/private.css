@@ -64,15 +64,15 @@
 .pt-clock { background: #f2f7ff; }
 
 .st { display: block; width: min(100%, 900px, 82svh); height: auto; margin-inline: auto; overflow: hidden; border-radius: 28px; background: linear-gradient(#cfe6ff, #f8fbff 85%); box-shadow: 0 30px 50px -36px rgba(8, 40, 80, .7); stroke-linecap: round; stroke-linejoin: round; }
-.st-sun { fill: #ffd27a; animation: st-sun 1.5s ease-in-out infinite alternate; transform-origin: 80px 66px; }
+.st-sun { fill: #66b8ff; animation: st-sun 1.5s ease-in-out infinite alternate; transform-origin: 80px 66px; }
 .st-cloud { fill: #fff; animation: st-cloud 9s ease-in-out infinite alternate; }
 .st-road { fill: #1c2a3d; }
 .st-lane { stroke: #fff; stroke-width: 3; stroke-dasharray: 24 22; opacity: .5; }
 .st-wall { fill: #fff; }
 .st-roof { fill: var(--ink); }
 .st-win { fill: #bcd9f7; transition: fill 0.25s; }
-.st[data-s="2"] .st-win { fill: #ffd27a; }
-.st-hall { fill: #ffd27a; }
+.st[data-s="2"] .st-win { fill: #66b8ff; }
+.st-hall { fill: #66b8ff; }
 .st-door { fill: var(--blue-deep); transform-origin: 573px 0; transition: scale 0.3s var(--ease); }
 .st[data-s="1"] .st-door { scale: .15 1; transition-delay: 0.85s; }
 .st[data-s="2"] .st-door { scale: .15 1; }
@@ -115,7 +115,7 @@
 .st-train text { fill: var(--ink); font-size: 27px; font-weight: 800; text-anchor: middle; }
 .st-train .st-small { fill: #52627a; font-size: 11px; letter-spacing: .2em; }
 .st-done { opacity: 0; }
-.st-done circle { fill: #0b9a5b; }
+.st-done circle { fill: #0069c9; }
 .st-done path { fill: none; stroke: #fff; stroke-width: 5; }
 .st[data-s="3"] .st-done { animation: st-pop 0.3s cubic-bezier(.3, 1.6, .5, 1) 0.7s both; }
 .pt-clock[data-play="false"] .st * { animation-play-state: paused; }
@@ -258,11 +258,11 @@
 .pt-lift-body path, .pt-lift-body circle { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
 .pt-lift-body circle { stroke-width: 5; fill: #0a1a2e; }
 .pt-lift-bar-line { stroke: #dfe9f6; stroke-width: 5; stroke-linecap: round; fill: none; }
-.pt-lift-plate { fill: #c6f547; } .pt-lift-plate2 { fill: #8fb82a; }
-.pt-lift-shock { fill: none; stroke: #c6f547; stroke-width: 2; transform-box: fill-box; transform-origin: center; opacity: 0; animation: pt-shock 3.2s ease-out infinite; }
-.pt-lift-strain path { fill: none; stroke: #c6f547; stroke-width: 3; stroke-linecap: round; opacity: 0; animation: pt-lift-strain 3.2s ease-in-out infinite; }
+.pt-lift-plate { fill: #008cff; } .pt-lift-plate2 { fill: #008cff; }
+.pt-lift-shock { fill: none; stroke: #008cff; stroke-width: 2; transform-box: fill-box; transform-origin: center; opacity: 0; animation: pt-shock 3.2s ease-out infinite; }
+.pt-lift-strain path { fill: none; stroke: #008cff; stroke-width: 3; stroke-linecap: round; opacity: 0; animation: pt-lift-strain 3.2s ease-in-out infinite; }
 .pt-lift-sweat { fill: #7cc6ff; opacity: 0; animation: pt-sweat 3.2s ease-in infinite; animation-delay: calc(var(--i) * .08s); }
-.pt-lift-track { fill: rgba(124, 198, 255, .18); } .pt-lift-fill { fill: #c6f547; }
+.pt-lift-track { fill: rgba(124, 198, 255, .18); } .pt-lift-fill { fill: #008cff; }
 .pt-lift-meter text { fill: #7cc6ff; font-size: 9px; font-weight: 700; letter-spacing: .24em; text-anchor: middle; }
 @media (min-width: 1280px) {
   .pt-lift { display: block; position: absolute; top: 6%; bottom: 6%; right: calc(100% - 1.2rem); width: 7.4rem; pointer-events: none; }
@@ -483,9 +483,9 @@
 
 /* hero circle: 65px from the right edge of the screen (the page gutter is 80px), lime ring and meter */
 @media (min-width: 1024px) { .pt-first .pt-stage { margin-left: auto; margin-right: -15px; } }
-.pt-ring circle { stroke: #c6f547; }
-.pt-badge { background: #0b1c31; border: 1px solid rgba(198, 245, 71, .35); }
-.pt-badge i { background: #c6f547; }
+.pt-ring circle { stroke: #008cff; }
+.pt-badge { background: #0b1c31; border: 1px solid rgba(0, 140, 255, .35); }
+.pt-badge i { background: #008cff; }
 .pt-badge span { color: #e6f1ff; }
 
 /* the lift sits in the middle of the gap between the headline and the circle, whatever the screen width:
@@ -494,7 +494,7 @@
   .pt-first .pt-lift { --w: 7.4rem; --h1: min(5.2rem, 4.9vw, 9svh); width: var(--w); right: calc(100% + (100vw - 145px - 100% - 7.56 * var(--h1)) / 2 - var(--w) / 2); }
 }
 @media (min-width: 1700px) { .pt-first .pt-lift { --w: 9rem; } }
-.pt-ecg path { stroke: #c6f547; filter: drop-shadow(0 0 6px rgba(198, 245, 71, .55)); }
+.pt-ecg path { stroke: #008cff; filter: drop-shadow(0 0 6px rgba(0, 140, 255, .55)); }
 
 /* =====================================================================================
    Phones and tablets (under 1280px): one balanced composition, the lift beside a large circle.
@@ -560,30 +560,30 @@
 @media (min-width: 640px) and (max-width: 1279px) and (orientation: landscape) and (max-height: 560px) { .pt .pt-first .pt-lead, .pt .pt-first .pt-stats { display: none; } }
 
 /* "A session, step by step": lime wherever this section used the red accent */
-.pt-clock .pt-kicker::before { background: #c6f547; box-shadow: 0 0 0 1px rgba(11, 28, 49, .28); }
-.pt-clock .st-stripe { fill: #c6f547; }
-.pt-clock .st-fill { stroke: #c6f547; }
+.pt-clock .pt-kicker::before { background: #008cff; box-shadow: 0 0 0 1px rgba(11, 28, 49, .28); }
+.pt-clock .st-stripe { fill: #008cff; }
+.pt-clock .st-fill { stroke: #008cff; }
 .pt-clock .st-track { fill: #0b1c31; stroke: rgba(255, 255, 255, .16); }
 .pt-clock .st-train text { fill: #fff; }
 .pt-clock .st-train .st-small { fill: #9fb8d6; }
-.pt-clock .pt-stages li > i { background: #c6f547; }
+.pt-clock .pt-stages li > i { background: #008cff; }
 
 /* =====================================================================================
    No red anywhere on this page: its accent is lime. --lime-ink is a deeper lime for small text
    and icons on light backgrounds, where the bright one would disappear.
    ===================================================================================== */
-.pt { --cta-solid: #c6f547; --pulse: #c6f547; --cta-rgb: 198, 245, 71; --cta-bg: #c6f547; --on-cta: #0b1220; --cta-hover: #b1e02f; --lime-ink: #5f8a00; }
+.pt { --cta-solid: #008cff; --pulse: #008cff; --cta-rgb: 0, 140, 255; --cta-bg: #008cff; --on-cta: #fff; --cta-hover: #0072d6; --lime-ink: #0069c9; }
 .pt-kicker::before { box-shadow: 0 0 0 1px rgba(11, 28, 49, .28); }
 .pt-facts svg, .reach-card svg { color: var(--lime-ink); }
 .kit-list li[data-on="true"] small { color: var(--lime-ink); }
 .kit-list li::after { height: 3px; box-shadow: 0 0 0 1px rgba(11, 28, 49, .25); }
-.kit-thumbs button[aria-pressed="true"] { box-shadow: 0 0 0 3px #c6f547, 0 0 0 4.5px rgba(11, 28, 49, .3); }
+.kit-thumbs button[aria-pressed="true"] { box-shadow: 0 0 0 3px #008cff, 0 0 0 4.5px rgba(11, 28, 49, .3); }
 .fm-w::after { box-shadow: 0 0 0 1px rgba(11, 28, 49, .25); }
 .haq .ha-red, .haq .ha-red * { stroke: var(--lime-ink); }
-@keyframes trip-arrive { 0%, 28%, 100% { scale: 1; } 10% { scale: 1.12; box-shadow: 0 0 0 3px #c6f547, 0 0 0 4.5px rgba(11, 28, 49, .3), 0 22px 34px -18px rgba(8, 50, 110, .55); } }
+@keyframes trip-arrive { 0%, 28%, 100% { scale: 1; } 10% { scale: 1.12; box-shadow: 0 0 0 3px #008cff, 0 0 0 4.5px rgba(11, 28, 49, .3), 0 22px 34px -18px rgba(8, 50, 110, .55); } }
 
 /* the shared footer's barbell, on this page only */
-body:has(.pt) .ft-bar rect { fill: #c6f547; }
+body:has(.pt) .ft-bar rect { fill: #008cff; }
 
 /* the footer's heading lines and link arrows use the site accent: lime on these two pages */
-body:has(.pt) .ft, body:has(.on) .ft { --cta-solid: #c6f547; }
+body:has(.pt) .ft, body:has(.on) .ft { --cta-solid: #008cff; }

@@ -1,15 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import Icon from "../Icon";
+import { site } from "@/lib/site";
 import HeroFx from "../motion/HeroFx";
 import Sequence from "../motion/Sequence";
 import QuickBook from "./QuickBook";
 
 
-const lines = ["Home personal", "trainer who", "comes to you."];
-const assure = ["All equipment supplied", "Home or online", "No contracts"];
+const lines = ["Private home", "personal training", "in Axminster", "& East Devon."];
+const assure = ["Nick comes to you", "All equipment supplied", "Free 15-minute consultation"];
 
-// One idea, instantly clear: a home personal trainer who comes to you in East Devon. Nick is the picture;
+// One idea, instantly clear: private home personal training in Axminster and East Devon. Nick is the picture;
 // the kettlebell clip, the years chip and the booking card each sit in their own space around him.
 export default function Hero() {
   return (
@@ -30,8 +31,8 @@ export default function Hero() {
               <span key={t} style={{ "--i": i }}>{t}</span>
             ))}
           </h1>
-          <p className="nh-lead">Personal coaching for adults over 40, at your home or online.</p>
-          <p className="nh-sub"><Icon name="pin" size={20} /> Axminster &amp; East Devon</p>
+          <p className="nh-lead">Nick Kelly brings the whole session to your home, with every piece of equipment. One-to-one coaching for adults over 40, with 23 years&apos; experience.</p>
+          <p className="nh-sub"><a href={site.google.url} target="_blank" rel="noopener noreferrer"><Icon name="star" size={18} /> {site.google.rating} from {site.google.count} Google reviews</a></p>
           <div className="nh-cta">
             <Link className="x-btn x-btn-call" href="/book" data-magnetic>Book a free consultation <Icon name="arrow" size={18} /></Link>
           </div>

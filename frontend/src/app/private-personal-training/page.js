@@ -58,7 +58,7 @@ export default function PrivateTraining() {
               <h1>{headline.map((w, i) => <span key={i} style={{ "--i": i }}>{w} </span>)}</h1>
               <p className="pt-lead">Experienced, personalised coaching for the over-40s, delivered in the privacy of your own home with all equipment provided.</p>
               <div className="pt-actions">
-                <EnquireButton className="x-btn x-btn-primary" train="home">Request local training <Icon name="arrow" size={18} /></EnquireButton>
+                <EnquireButton className="x-btn x-btn-primary" train="home">Book a free consultation <Icon name="arrow" size={18} /></EnquireButton>
               </div>
               <ul className="pt-stats">
                 <li><strong>23</strong> years coaching</li>

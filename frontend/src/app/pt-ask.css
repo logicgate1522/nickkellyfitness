@@ -31,4 +31,4 @@
 :is(.pt, .pg, .on).is-fitted .jn-ask { display: flex; flex-direction: column; justify-content: center; }
 
 /* the same lime tag icon as the homepage, on every page that shows the Quick answers block */
-.jn-ask .jn-chapter p span { background: #c6f547; color: #0b1220; }
+.jn-ask .jn-chapter p span { background: #008cff; color: #fff; }

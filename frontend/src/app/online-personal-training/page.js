@@ -41,7 +41,7 @@ export default function Online() {
             <h1>{words.map((w, i) => <span key={w} className="on-word" style={{ "--i": i }}>{w} </span>)}<em className="on-word" style={{ "--i": 3 }}>wherever you are.</em></h1>
             <p className="on-lead">Personalised fitness, strength and wellbeing support with Nick Kelly, from the comfort of your own home. No geographical restrictions on enquiries.</p>
             <div className="on-actions">
-              <EnquireButton train="online">Request an online consultation <Icon name="arrow" /></EnquireButton>
+              <EnquireButton train="online">Book a free consultation <Icon name="arrow" /></EnquireButton>
             </div>
           </div>
         </div>

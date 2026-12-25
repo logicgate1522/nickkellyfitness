@@ -60,7 +60,7 @@ export default async function Article({ params }) {
           <p className="kb-lead">{a.description}</p>
           <div className="kb-actions">
             <a className="kb-btn" href={`#${parts[0].id}`}>Start reading <Icon name="arrow" size={18} /></a>
-            <EnquireButton className="kb-ghost">Get personal advice</EnquireButton>
+            <EnquireButton className="kb-ghost">Book a free consultation</EnquireButton>
           </div>
           <p className="kba-by"><Image src="/images/nick-real.jpg" alt="" width={44} height={44} />By Nick Kelly, YMCA Level 3 Personal Trainer{a.date && <> · Updated <time dateTime={a.date}>{new Date(a.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time></>}</p>
         </div>

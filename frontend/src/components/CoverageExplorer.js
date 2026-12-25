@@ -174,7 +174,7 @@ export default function CoverageExplorer({ layout = "card", theme: startTheme = 
               {cover.status === "outside" && <><strong>{cover.label} is outside the regular home-training area.</strong> Online coaching reaches you anywhere.</>}
               {cover.status === "unsure" && <><strong>Not sure about {cover.label}.</strong> Ask Nick, or train online.</>}
             </p>
-            <EnquireButton className="x-btn x-btn-ghost" train={cover.status === "outside" ? "online" : "home"} town={cover.label}>{cover.status === "outside" ? "Ask about online" : "Ask Nick"} <Icon name="arrow" size={16} /></EnquireButton>
+            <EnquireButton className="x-btn x-btn-ghost" train={cover.status === "outside" ? "online" : "home"} town={cover.label}>Book a free consultation <Icon name="arrow" size={16} /></EnquireButton>
           </div>
         )}
         {layout === "band" ? <RegionRoad tabs={tabs} region={region} onPick={pickRegion} /> : (
@@ -194,7 +194,7 @@ export default function CoverageExplorer({ layout = "card", theme: startTheme = 
           ) : <div><strong>Pick a place</strong><span>Tap the map, a town above, or search.</span></div>}
         </div>
         <div className="ex-cta">
-          <EnquireButton className="x-btn x-btn-primary" train={sel ? "home" : undefined} town={sel?.name} data-magnetic>{sel ? `Book in ${sel.name}` : "Book"} <Icon name="arrow" size={18} /></EnquireButton>
+          <EnquireButton className="x-btn x-btn-primary" train={sel ? "home" : undefined} town={sel?.name} data-magnetic>{sel ? `Book a free consultation in ${sel.name}` : "Book a free consultation"} <Icon name="arrow" size={18} /></EnquireButton>
           {hubOf && towns[hubOf.slug] ? <Link className="x-link" href={areaPath(hubOf.slug)}>{hubOf.name} guide <Icon name="arrow" size={16} /></Link> : <Link className="x-link" href={guidesHref}>{guidesLabel} <Icon name="arrow" size={16} /></Link>}
         </div>
       </div>
@@ -245,7 +245,7 @@ export default function CoverageExplorer({ layout = "card", theme: startTheme = 
           <div className="ex-pop" style={{ left: popLeft, top: Math.max(78, py) }} data-sel={sel?.slug === cur.slug} key={cur.slug}>
             <strong>{cur.name}</strong>
             <span>{regionLabels[cur.region]}{cur.slug === "axminster" ? " · Nick's home base" : ` · about ${Math.max(1, Math.round(miles(HUB, cur)))} miles from Axminster`}</span>
-            {sel?.slug === cur.slug && <EnquireButton className="ex-pop-go" train="home" town={cur.name}>Book here <Icon name="arrow" size={14} /></EnquireButton>}
+            {sel?.slug === cur.slug && <EnquireButton className="ex-pop-go" train="home" town={cur.name}>Book a free consultation <Icon name="arrow" size={14} /></EnquireButton>}
             <i style={{ left: `calc(50% + ${px - popLeft}px)` }} />
           </div>
         ); })()}

@@ -152,7 +152,7 @@
 .sticky-start { position: fixed; z-index: 33; left: 50%; bottom: 18px; display: none; align-items: center; gap: 1.2rem; padding: .6rem .6rem .6rem 1.3rem; border-radius: 99px; background: var(--ink); color: #fff; box-shadow: 0 24px 50px -16px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.12); translate: -50% 30px; opacity: 0; pointer-events: none; cursor: pointer; transition: opacity .35s, translate .45s var(--ease); }
 .sticky-start[data-show="true"] { opacity: 1; translate: -50% 0; pointer-events: auto; }
 .sticky-start span { display: inline-flex; align-items: center; gap: .5rem; font-size: .85rem; color: #c5d0dc; }
-.sticky-start span i { width: 7px; height: 7px; border-radius: 50%; background: #38d27a; animation: blink 1.6s infinite; }
+.sticky-start span i { width: 7px; height: 7px; border-radius: 50%; background: #008cff; animation: blink 1.6s infinite; }
 .sticky-start strong { display: inline-flex; align-items: center; gap: .5rem; padding: .65rem 1.1rem; border-radius: 99px; background: var(--blue-deep); font-size: .92rem; }
 
 /* tilt + spotlight on interactive cards (set by GSAP) */

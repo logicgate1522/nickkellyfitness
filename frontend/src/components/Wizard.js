@@ -62,7 +62,7 @@ export default function Wizard({ train = "", goal = "", town = "", service = "",
   const top = useRef(null);
   const moved = useRef(false);
   const preset = serviceFromHints({ train, service });
-  const programme = /awaken/i.test(service) ? "awaken" : /evolve/i.test(service) ? "evolve" : /transform/i.test(service) ? "transform" : "";
+  const programme = /awaken/i.test(service) ? "awaken" : /build/i.test(service) ? "build" : /transform/i.test(service) ? "transform" : "";
   const [a, setA] = useState({ service: preset, feeling: feelings.some((f) => f.id === feeling) ? feeling : "", town, time: "", name: "", reply: "Phone", contact: "", byEmail: false, found: "" });
   const [step, setStep] = useState(preset ? (a.feeling ? 2 : 1) : 0);
   const [errors, setErrors] = useState({});

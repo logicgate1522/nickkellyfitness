@@ -8,7 +8,7 @@
 .br .br-fill-blue { fill: var(--blue); }
 .br .br-fill-white { fill: #fff; }
 .br .br-fill-navy { fill: #0b1c31; }
-.br .br-fill-sun { fill: #ffd27a; }
+.br .br-fill-sun { fill: #66b8ff; }
 .br .br-fill-green { fill: #6fae80; }
 .br .br-nostroke { stroke: none; }
 .br .br-faint { stroke: rgba(80, 150, 230, .3); stroke-width: 2; }
@@ -116,7 +116,7 @@
 @keyframes br-cross { from { left: -160px; } to { left: 100%; } }
 @keyframes br-rumble { to { translate: 0 -2px; } }
 .br .br-spoke { stroke: #fff; }
-.br-trunk { stroke: #7a5a3a; stroke-width: 8; stroke-dasharray: 100; animation: br-grow 6s ease-in-out infinite; }
+.br-trunk { stroke: #008cff; stroke-width: 8; stroke-dasharray: 100; animation: br-grow 6s ease-in-out infinite; }
 @keyframes br-grow { 0% { stroke-dashoffset: 100; } 45%, 90% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 100; } }
 .br-leaf { animation: br-leaf 6s cubic-bezier(.3, 1.7, .5, 1) calc(var(--i) * .3s) infinite both; }
 @keyframes br-leaf { 0% { scale: 0; } 18%, 68% { scale: 1; } 80%, 100% { scale: 0; } }
@@ -139,7 +139,7 @@
 @keyframes br-rock { from { rotate: -5deg; } to { rotate: 5deg; } }
 .br-light { --br-ink: #0b1c31; position: absolute; right: 3%; top: 2.5rem; width: 150px; height: 300px; }
 .br .br-beam { transform-origin: 90px 70px; animation: br-beam 3s ease-in-out infinite alternate; }
-.br .br-beam path { fill: rgba(255, 196, 80, .35); stroke: none; }
+.br .br-beam path { fill: rgba(0, 140, 255, .35); stroke: none; }
 @keyframes br-beam { from { scale: .15 1; opacity: .3; } to { scale: 1 1; opacity: 1; } }
 .br-glassbg { fill: #fff; stroke: none; }
 .br .br-wave { fill: #9fd0ff; stroke: none; animation: br-wave 2.4s linear infinite; }
@@ -169,7 +169,7 @@
 @keyframes br-tip { from { rotate: -13deg; } to { rotate: 13deg; } }
 .br-pan { transform-box: fill-box; transform-origin: 50% 0; animation: br-untip 3.2s cubic-bezier(.45, 0, .55, 1) infinite alternate; }
 @keyframes br-untip { from { rotate: 13deg; } to { rotate: -13deg; } }
-.br .br-fossil { stroke: #a9763c; stroke-width: 4; stroke-dasharray: 100; animation: br-grow 6s ease-in-out calc(var(--i) * .9s) infinite both; }
+.br .br-fossil { stroke: #008cff; stroke-width: 4; stroke-dasharray: 100; animation: br-grow 6s ease-in-out calc(var(--i) * .9s) infinite both; }
 .br-hammer { transform-origin: -40px 40px; animation: br-hammer 1.6s cubic-bezier(.6, 0, .9, .4) infinite; }
 @keyframes br-hammer { 0%, 100% { rotate: -28deg; } 60% { rotate: 8deg; } }
 

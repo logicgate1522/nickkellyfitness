@@ -3,21 +3,21 @@
 @property --bpm { syntax: "<integer>"; inherits: false; initial-value: 112; }
 .lv { position: absolute; z-index: 1; display: grid; gap: .55rem; width: min(100%, 330px); padding: .65rem .75rem .75rem; border-radius: 20px; border: 1px solid rgba(124, 198, 255, .32); background: rgba(7, 24, 46, .74); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #fff; box-shadow: 0 26px 50px -26px rgba(0, 0, 0, .8); pointer-events: none; }
 .lv-bar { display: flex; align-items: center; gap: .55rem; font-size: .85rem; font-weight: 700; letter-spacing: .06em; }
-.lv-live { display: inline-flex; align-items: center; gap: .35rem; padding: .12rem .55rem; border-radius: 99px; background: #c6f547; color: #0b1220; letter-spacing: .12em; }
+.lv-live { display: inline-flex; align-items: center; gap: .35rem; padding: .12rem .55rem; border-radius: 99px; background: #008cff; color: #fff; letter-spacing: .12em; }
 .lv-live i { width: 6px; height: 6px; border-radius: 50%; background: #0b1220; animation: on-blink 1s steps(2) infinite; }
 .lv-title { color: #b9d5f5; }
 .lv-signal { display: flex; align-items: flex-end; gap: 2px; height: 12px; margin-left: auto; }
-.lv-signal i { width: 3px; border-radius: 2px; background: #c6f547; animation: lv-sig 1.8s ease-in-out calc(var(--i, 0) * .15s) infinite alternate; }
+.lv-signal i { width: 3px; border-radius: 2px; background: #008cff; animation: lv-sig 1.8s ease-in-out calc(var(--i, 0) * .15s) infinite alternate; }
 .lv-signal i:nth-child(1) { height: 30%; } .lv-signal i:nth-child(2) { height: 55%; --i: 1; } .lv-signal i:nth-child(3) { height: 80%; --i: 2; } .lv-signal i:nth-child(4) { height: 100%; --i: 3; }
 @keyframes lv-sig { to { opacity: .35; } }
 .lv-body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: .6rem; }
 .lv-stage { position: relative; overflow: hidden; aspect-ratio: 1 / .92; border-radius: 14px; background: radial-gradient(circle at 50% 38%, #12427a, #07182e 78%); }
 .lv-stage > svg { position: absolute; inset: 0; width: 100%; height: 100%; stroke: #fff; stroke-width: 3.2; }
 .lv-floor { stroke: rgba(124, 198, 255, .45); stroke-width: 1.6; stroke-dasharray: 3 5; }
-.lv-corner { position: absolute; width: 11px; height: 11px; border: 2px solid #c6f547; opacity: .85; }
+.lv-corner { position: absolute; width: 11px; height: 11px; border: 2px solid #008cff; opacity: .85; }
 .lv-corner:nth-of-type(1) { top: 6px; left: 6px; border-width: 2px 0 0 2px; } .lv-corner:nth-of-type(2) { top: 6px; right: 6px; border-width: 2px 2px 0 0; }
 .lv-corner:nth-of-type(3) { bottom: 6px; left: 6px; border-width: 0 0 2px 2px; } .lv-corner:nth-of-type(4) { bottom: 6px; right: 6px; border-width: 0 2px 2px 0; }
-.lv-scan { position: absolute; left: 8px; right: 8px; height: 2px; background: linear-gradient(90deg, transparent, #c6f547, transparent); box-shadow: 0 0 10px #c6f547; opacity: .7; animation: lv-scan 2.8s ease-in-out infinite; }
+.lv-scan { position: absolute; left: 8px; right: 8px; height: 2px; background: linear-gradient(90deg, transparent, #008cff, transparent); box-shadow: 0 0 10px #008cff; opacity: .7; animation: lv-scan 2.8s ease-in-out infinite; }
 @keyframes lv-scan { 0%, 100% { top: 12%; } 50% { top: 86%; } }
 /* the squat: shin, thigh and trunk each swing from their own joint, so the knees travel forward and the hips drop back */
 .lv-shin, .lv-thigh, .lv-torso { transform-origin: 0 0; }
@@ -29,21 +29,21 @@
 @keyframes lv-torso { 0%, 100% { rotate: 0deg; } 45%, 56% { rotate: 106deg; } }
 .lv-head { fill: #07182e; stroke: #fff; }
 .lv-arm { stroke: #7cc6ff; }
-.lv-kb { fill: #c6f547; stroke: none; }
+.lv-kb { fill: #008cff; stroke: none; }
 .lv-joint { fill: #07182e; stroke: #7cc6ff; stroke-width: 1.6; }
-.lv-hot { stroke: #c6f547; stroke-width: 2; animation: lv-hot 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-@keyframes lv-hot { 0%, 100% { scale: 1; } 45%, 56% { scale: 1.7; fill: #c6f547; } }
-.lv-form { position: absolute; left: 7px; bottom: 7px; display: inline-flex; align-items: center; gap: .3rem; padding: .18rem .5rem .18rem .35rem; border-radius: 99px; background: #c6f547; color: #0b1220; font-size: .85rem; font-weight: 800; animation: lv-form 2.8s ease-in-out infinite; }
+.lv-hot { stroke: #008cff; stroke-width: 2; animation: lv-hot 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes lv-hot { 0%, 100% { scale: 1; } 45%, 56% { scale: 1.7; fill: #008cff; } }
+.lv-form { position: absolute; left: 7px; bottom: 7px; display: inline-flex; align-items: center; gap: .3rem; padding: .18rem .5rem .18rem .35rem; border-radius: 99px; background: #008cff; color: #fff; font-size: .85rem; font-weight: 800; animation: lv-form 2.8s ease-in-out infinite; }
 .lv-form svg { width: 11px; height: 11px; stroke: #0b1220; }
 @keyframes lv-form { 0%, 36%, 66%, 100% { opacity: 0; translate: 0 6px; } 46%, 58% { opacity: 1; translate: 0 0; } }
 .lv-pip { position: absolute; top: 7px; right: 7px; display: block; width: 34%; aspect-ratio: 1; overflow: hidden; border-radius: 12px; border: 2px solid #7cc6ff; background: #cfe3fb; }
 .lv-pip img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.lv-pip i { position: absolute; right: 3px; bottom: 3px; width: 7px; height: 7px; border-radius: 50%; background: #c6f547; box-shadow: 0 0 0 0 rgba(198, 245, 71, .7); animation: lv-talk 1.4s ease-out infinite; }
-@keyframes lv-talk { to { box-shadow: 0 0 0 7px rgba(198, 245, 71, 0); } }
+.lv-pip i { position: absolute; right: 3px; bottom: 3px; width: 7px; height: 7px; border-radius: 50%; background: #008cff; box-shadow: 0 0 0 0 rgba(0, 140, 255, .7); animation: lv-talk 1.4s ease-out infinite; }
+@keyframes lv-talk { to { box-shadow: 0 0 0 7px rgba(0, 140, 255, 0); } }
 .lv-side { display: grid; align-content: space-between; gap: .4rem; min-width: 0; }
 .lv-rep { display: flex; align-items: baseline; gap: .3rem; counter-reset: rep var(--rep); animation: lv-rep 22.4s steps(8, jump-none) infinite; }
 .lv-rep small { font-size: .85rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #9fc0e4; }
-.lv-rep b { font-size: 2rem; line-height: 1; font-weight: 800; color: #c6f547; }
+.lv-rep b { font-size: 2rem; line-height: 1; font-weight: 800; color: #008cff; }
 .lv-rep b::after { content: counter(rep, decimal-leading-zero); }
 .lv-rep span { font-size: .85rem; font-weight: 700; color: #9fc0e4; }
 @keyframes lv-rep { from { --rep: 1; } to { --rep: 8; } }
@@ -53,7 +53,7 @@
 .lv-bpm { display: flex; align-items: center; gap: .3rem; counter-reset: bpm var(--bpm); font-size: .85rem; font-weight: 700; color: #b9d5f5; animation: lv-bpm 5.6s ease-in-out infinite alternate; }
 .lv-bpm b { font-size: 1.05rem; color: #fff; }
 .lv-bpm b::after { content: counter(bpm); }
-.lv-bpm svg { width: 14px; height: 14px; fill: #ff6b6b; animation: lv-beat .7s ease-in-out infinite; }
+.lv-bpm svg { width: 14px; height: 14px; fill: #008cff; animation: lv-beat .7s ease-in-out infinite; }
 @keyframes lv-bpm { from { --bpm: 112; } to { --bpm: 136; } }
 @keyframes lv-beat { 50% { scale: 1.3; } }
 

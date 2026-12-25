@@ -29,7 +29,7 @@ export default function Standard() {
         <div className="abx-book">
           <p>Meet me on a free 15-minute call.</p>
           <div className="ab-actions">
-            <EnquireButton>Book my free call <Icon name="arrow" size={18} /></EnquireButton>
+            <EnquireButton>Book a free consultation <Icon name="arrow" size={18} /></EnquireButton>
           </div>
         </div>
       </div>

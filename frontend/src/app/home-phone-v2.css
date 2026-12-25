@@ -6,7 +6,7 @@
   .home.is-fitted .qb { display: block; border-radius: 20px; background: #fff; }
   .home.is-fitted .qb-head { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3rem; padding: .8rem 1rem; text-align: center; background: linear-gradient(110deg, #0b6fd6, #0653a8); border-radius: 20px 20px 0 0; }
   .home.is-fitted .qb-head > div { display: flex; flex-direction: column; align-items: center; gap: .3rem; min-width: 0; }
-  .home.is-fitted .qb-head em { display: inline-block; margin: 0; padding: .12rem .55rem; border-radius: 99px; background: #c6f547; color: #0b1220; font-size: .72rem; font-style: normal; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+  .home.is-fitted .qb-head em { display: inline-block; margin: 0; padding: .12rem .55rem; border-radius: 99px; background: #008cff; color: #fff; font-size: .72rem; font-style: normal; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
   .home.is-fitted .qb-head strong { max-width: 14ch; font-size: 1.25rem; line-height: 1.15; white-space: normal; text-wrap: balance; }
   .home.is-fitted .qb-head > div > span { width: 100%; font-size: .8rem; opacity: .85; }
   .home.is-fitted .qb-stepper { display: none; }
@@ -147,7 +147,7 @@
   .home.is-fitted .rd { flex: 1; justify-content: space-evenly; margin-top: .4rem; }
   .home.is-fitted .rd-feature { height: min(30svh, 230px); border-radius: 22px; box-shadow: 0 24px 40px -26px rgba(6, 83, 168, .7); }
   .home.is-fitted .rd-feature .rd-text { background: linear-gradient(180deg, transparent 15%, rgba(6, 30, 66, .94) 100%); }
-  .home.is-fitted .rd-meta b { background: #c6f547; color: #0b1220; }
+  .home.is-fitted .rd-meta b { background: #008cff; color: #fff; }
   .home.is-fitted .rd-list { gap: .55rem; }
   .home.is-fitted .rd-list li { position: relative; border-radius: 16px; background: #fff; box-shadow: 0 10px 22px -18px rgba(6, 83, 168, .6), 0 0 0 1px #d6e6fa; overflow: hidden; }
   .home.is-fitted .rd-list li::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(180deg, #008cf0, #0653a8); opacity: 0; }

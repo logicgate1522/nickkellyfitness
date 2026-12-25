@@ -179,7 +179,7 @@ export default function Header() {
           <Suspense fallback={<DesktopLinks />}><ActiveDesktop /></Suspense>
         </nav>
         <div className="header-actions">
-          <EnquireButton className="btn btn-primary btn-sm header-cta">Book a Consultation <Icon name="arrow" size={16} /></EnquireButton>
+          <EnquireButton className="btn btn-primary btn-sm header-cta">Book a free consultation <Icon name="arrow" size={16} /></EnquireButton>
           <button type="button" className="burger" aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>
             <span /><span />
           </button>
@@ -189,7 +189,7 @@ export default function Header() {
         <nav aria-label="Mobile">
           <Suspense fallback={<MobileLinks onClick={close} />}><ActiveMobile onClick={close} /></Suspense>
         </nav>
-        <EnquireButton className="btn btn-primary btn-block mm-cta" onClick={close}>Book a Consultation <Icon name="arrow" size={18} /></EnquireButton>
+        <EnquireButton className="btn btn-primary btn-block mm-cta" onClick={close}>Book a free consultation <Icon name="arrow" size={18} /></EnquireButton>
       </div>
     </header>
   );

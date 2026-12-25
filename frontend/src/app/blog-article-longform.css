@@ -20,8 +20,8 @@
 .kbl-quote { position: relative; margin: 2rem 0 2.2rem; padding: 1.6rem 1.6rem 1.6rem 2.6rem; border-radius: 24px; background: radial-gradient(120% 160% at 0 0, #123a69, #07172b); color: #fff; }
 .kbl-quote::before { content: "\201C"; position: absolute; left: .8rem; top: -.3rem; font-size: 4.6rem; line-height: 1; color: var(--cta-solid); }
 .kbl-quote p { margin: 0; font-size: clamp(1.15rem, 1rem + .5vw, 1.4rem); line-height: 1.5; font-weight: 700; color: #fff; }
-.kbl-take { display: grid; gap: .3rem; margin: 1.6rem 0 0; padding: 1.1rem 1.3rem; border-radius: 20px; background: #f3f9e4; border: 1px solid #d6ec9b; }
-.kbl-take b { font-size: .85rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #4c6a06; }
+.kbl-take { display: grid; gap: .3rem; margin: 1.6rem 0 0; padding: 1.1rem 1.3rem; border-radius: 20px; background: #f3f9e4; border: 1px solid #008cff; }
+.kbl-take b { font-size: .85rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #0069c9; }
 .kbl-take p { margin: 0; font-size: 1.02rem; line-height: 1.6; font-weight: 600; color: #1d2b12; }
 @media (min-width: 1100px) { .kbl-fig { margin-inline: -3rem; } .kbl-ch[data-flip] .kbl-fig { margin-inline: -3rem; } }
 
@@ -36,7 +36,7 @@
 
 /* a thin bar that fills as the page is read */
 @supports (animation-timeline: scroll()) {
-  .kb::before { content: ""; position: fixed; z-index: 60; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, #008cff, #c6f547); transform-origin: 0 50%; scale: 0 1; animation: kbl-read linear both; animation-timeline: scroll(root); }
+  .kb::before { content: ""; position: fixed; z-index: 60; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, #008cff, #008cff); transform-origin: 0 50%; scale: 0 1; animation: kbl-read linear both; animation-timeline: scroll(root); }
   @keyframes kbl-read { to { scale: 1 1; } }
 }
 @media (max-width: 639px) { .kbl-fig { border-radius: 22px; } .kbl-no { font-size: 2.4rem; } .kbl-pg p { font-size: 1.04rem; } }
@@ -67,12 +67,12 @@
 .kbc-handle { fill: none; stroke: #0b3a78; stroke-width: 6; stroke-linecap: round; }
 .kbc-bellbody { stroke: rgba(255, 255, 255, .25); stroke-width: 1.5; }
 .kbc-shine { fill: rgba(255, 255, 255, .55); }
-.kbc-pivot { fill: #c6f547; }
-.kbc-ecgline { fill: none; stroke: #c6f547; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; filter: drop-shadow(0 0 4px rgba(198, 245, 71, .8)); }
+.kbc-pivot { fill: #008cff; }
+.kbc-ecgline { fill: none; stroke: #008cff; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; filter: drop-shadow(0 0 4px rgba(0, 140, 255, .8)); }
 .kbc-trace { animation: kbc-ecg 3.6s linear infinite; }
 @keyframes kbc-ecg { to { translate: -360px 0; } }
 .kbc-ringbed { fill: rgba(7, 23, 43, .7); stroke: rgba(127, 192, 255, .22); stroke-width: 6; }
-.kbc-ring { fill: none; stroke: #c6f547; stroke-width: 6; stroke-linecap: round; transition: stroke-dashoffset .5s var(--ease); }
+.kbc-ring { fill: none; stroke: #008cff; stroke-width: 6; stroke-linecap: round; transition: stroke-dashoffset .5s var(--ease); }
 .kbc-num { fill: #fff; font-size: 19px; font-weight: 800; }
 .kbc-cap { fill: #8fb4e6; font-size: 8px; font-weight: 800; letter-spacing: .18em; }
 .kbc-kicker { margin: 0 0 .3rem; font-size: .85rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: #7cc6ff; }
@@ -80,7 +80,7 @@
 .kbc-card h2 em { font-style: normal; color: #7cc6ff; }
 .kbc-card ul { display: grid; gap: .45rem; margin: 0 0 1.1rem; padding: 0; list-style: none; }
 .kbc-card li { display: flex; align-items: center; gap: .55rem; font-size: .92rem; color: #d3e3f8; }
-.kbc-card li svg { flex: none; color: #c6f547; }
+.kbc-card li svg { flex: none; color: #008cff; }
 .kbc-card .kb-btn { width: 100%; justify-content: center; min-height: 48px; white-space: nowrap; font-size: .92rem; padding-inline: 1rem; }
 .kbc-call { display: block; margin-top: .8rem; text-align: center; font-size: .88rem; font-weight: 700; color: #9cc4f0; }
 @media (prefers-reduced-motion: reduce) { .kbc-swing, .kbc-trace, .kbc-shadow { animation: none; } }
@@ -107,7 +107,7 @@
 .kbl-tr b { color: #07182e; }
 .kbl-tr span:last-child { font-weight: 700; color: #07182e; }
 .kbl-th { background: #07172b; color: #fff; font-weight: 800; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; }
-.kbl-th span:last-child { color: #c6f547; }
+.kbl-th span:last-child { color: #008cff; }
 .kbl-faq { margin: 0 0 3rem; }
 .kbl-faq details { margin-bottom: .6rem; border-radius: 18px; background: #f5f9ff; border: 1px solid #dbe8f9; overflow: hidden; }
 .kbl-faq summary { position: relative; padding: 1rem 3rem 1rem 1.2rem; font-weight: 800; color: #07182e; cursor: pointer; list-style: none; }

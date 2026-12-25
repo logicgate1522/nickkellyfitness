@@ -1,4 +1,5 @@
-import { Manrope, Poppins } from "next/font/google";
+import { Poppins } from "next/font/google";
+import Script from "next/script";
 import { Suspense } from "react";
 import "./globals.css";
 import "./kit.css";
@@ -56,7 +57,6 @@ import "./home-phone-v2.css";
 import { CloseOnNavigate, EnquiryProvider } from "@/components/Enquiry";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
-import FontSwitch from "@/components/FontSwitch";
 import MobileBar from "@/components/MobileBar";
 import ScrollProgress from "@/components/ScrollProgress";
 import { JsonLd } from "@/components/sections";
@@ -64,16 +64,15 @@ import { businessSchema } from "@/lib/seo";
 import { defaultAccent } from "@/lib/accents";
 import { site } from "@/lib/site";
 
-const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
-const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-poppins", display: "swap", preload: false });
+const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], variable: "--font-poppins", display: "swap" });
 
 // Applies the saved typeface before first paint so the page never flashes the other one.
-const fontScript = `try{var d=document.documentElement,f=localStorage.getItem("nk-font");if(f==="poppins"||f==="manrope")d.dataset.font=f}catch(e){}`;
+const fontScript = `try{localStorage.removeItem("nk-font")}catch(e){}`;
 
 export const metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Home Personal Trainer in East Devon: Nick Comes to You | Nick Kelly Fitness",
+    default: "Home Personal Trainer in Axminster & East Devon | Nick Kelly Fitness",
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -85,13 +84,12 @@ export const viewport = { themeColor: "#ffffff" };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en-GB" className={`${manrope.variable} ${poppins.variable}`} data-font="manrope" data-accent={defaultAccent} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en-GB" className={poppins.variable} data-font="poppins" data-accent={defaultAccent} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: fontScript }} /></head>
       <body>
         <a className="skip-link" href="#main">Skip to content</a>
         <EnquiryProvider>
           <ScrollProgress />
-          <FontSwitch />
           <Header />
           <main id="main">{children}</main>
           <Footer />
@@ -99,6 +97,10 @@ export default function RootLayout({ children }) {
           <Suspense><CloseOnNavigate /></Suspense>
         </EnquiryProvider>
         <JsonLd data={businessSchema} />
+        {/* Tracking: set NEXT_PUBLIC_GTM_ID (for example GTM-XXXXXXX) and every enquiry event the site already pushes reaches Google Tag Manager. */}
+        {process.env.NEXT_PUBLIC_GTM_ID && (
+          <Script id="gtm" strategy="afterInteractive">{`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',${JSON.stringify(process.env.NEXT_PUBLIC_GTM_ID)});`}</Script>
+        )}
       </body>
     </html>
   );

@@ -29,7 +29,7 @@ export default function Rail({ items }) {
       </nav>
       <div className="kba-ask">
         <p>Questions about your own training?</p>
-        <EnquireButton className="kb-btn">Ask Nick</EnquireButton>
+        <EnquireButton className="kb-btn">Book a free consultation</EnquireButton>
       </div>
     </aside>
   );

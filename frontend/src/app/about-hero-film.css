@@ -6,7 +6,7 @@
 .ab-film .ab-vid[data-on="true"] { z-index: 1; opacity: 1; transition: none; animation: ab-reveal 1.1s cubic-bezier(.7, 0, .2, 1) both, ab-kb 16s ease-in-out 1.1s infinite alternate; }
 @keyframes ab-reveal { from { clip-path: inset(0 100% 0 0); scale: 1.14; } to { clip-path: inset(0 0 0 0); scale: 1.02; } }
 @keyframes ab-kb { from { scale: 1.02; } to { scale: 1.09; } }
-.ab-wipe { position: absolute; z-index: 2; top: 0; bottom: 0; left: 0; width: 3px; background: #c6f547; box-shadow: 0 0 26px 8px rgba(198, 245, 71, .55); pointer-events: none; animation: ab-edge 1.1s cubic-bezier(.7, 0, .2, 1) both; }
+.ab-wipe { position: absolute; z-index: 2; top: 0; bottom: 0; left: 0; width: 3px; background: #008cff; box-shadow: 0 0 26px 8px rgba(0, 140, 255, .55); pointer-events: none; animation: ab-edge 1.1s cubic-bezier(.7, 0, .2, 1) both; }
 @keyframes ab-edge { 0% { left: 0; opacity: 0; } 8%, 88% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
 .ab-film::after { z-index: 3; pointer-events: none; }
 .ab-film .lg { z-index: 4; }
@@ -39,10 +39,10 @@
   68% { translate: 0 -6px; scale: 1 1; animation-timing-function: ease-in; }
   74%, 100% { translate: 0 0; rotate: 0deg; scale: 1 1; }
 }
-.ab-ring { position: absolute; left: -92px; top: -11px; width: 250px; height: 22px; border: 2px solid #c6f547; border-radius: 50%; opacity: 0; box-shadow: 0 0 14px rgba(198, 245, 71, .6); animation: ab-ring .9s cubic-bezier(.1, .7, .3, 1) calc(var(--hit) - .02s) both; }
+.ab-ring { position: absolute; left: -92px; top: -11px; width: 250px; height: 22px; border: 2px solid #008cff; border-radius: 50%; opacity: 0; box-shadow: 0 0 14px rgba(0, 140, 255, .6); animation: ab-ring .9s cubic-bezier(.1, .7, .3, 1) calc(var(--hit) - .02s) both; }
 .ab-ring2 { left: -170px; top: -17px; width: 410px; height: 34px; border-width: 1.5px; animation-delay: calc(var(--hit) + .08s); }
 @keyframes ab-ring { 0% { scale: .08 .2; opacity: .95; } 100% { scale: 1.25 1; opacity: 0; } }
-.ab-glow { position: absolute; left: 0; right: 0; top: -1px; height: 3px; background: linear-gradient(90deg, #fff, #c6f547 22%, rgba(198, 245, 71, 0) 85%); box-shadow: 0 0 18px 3px rgba(198, 245, 71, .8); opacity: 0; animation: ab-glow 1s ease-out var(--hit) both; }
+.ab-glow { position: absolute; left: 0; right: 0; top: -1px; height: 3px; background: linear-gradient(90deg, #fff, #008cff 22%, rgba(0, 140, 255, 0) 85%); box-shadow: 0 0 18px 3px rgba(0, 140, 255, .8); opacity: 0; animation: ab-glow 1s ease-out var(--hit) both; }
 @keyframes ab-glow { 0% { opacity: 1; } 100% { opacity: 0; } }
 .ab-slam b { position: absolute; left: 33px; top: -4px; width: 6px; height: 6px; border-radius: 50%; background: #dfe8f4; opacity: 0; animation: ab-dust .8s cubic-bezier(.2, .8, .3, 1) calc(var(--hit) + var(--k) * .012s) both; }
 @keyframes ab-dust { 0% { translate: 0 0; opacity: .95; scale: 1; } 100% { translate: var(--dx) var(--dy); opacity: 0; scale: .3; } }
@@ -53,10 +53,10 @@
 /* --- sound switch, beside the main button --- */
 .ab-sound { display: inline-flex; align-items: center; gap: .7rem; min-height: 52px; padding: .4rem 1.2rem; border: 1.5px solid rgba(255, 255, 255, .4); border-radius: 99px; background: rgba(5, 12, 23, .45); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #fff; font-size: .95rem; font-weight: 700; cursor: pointer; transition: background .3s, border-color .3s; }
 .ab-sound:hover { border-color: #fff; }
-.ab-sound[aria-pressed="true"] { border-color: #c6f547; background: rgba(198, 245, 71, .14); }
+.ab-sound[aria-pressed="true"] { border-color: #008cff; background: rgba(0, 140, 255, .14); }
 .ab-sound > span { display: flex; align-items: center; gap: 2px; height: 18px; }
 .ab-sound i { width: 3px; height: 30%; border-radius: 3px; background: #7a8ba3; }
-.ab-sound[aria-pressed="true"] i { height: 100%; background: #c6f547; animation: on-eq .7s ease-in-out calc(var(--i) * -.13s) infinite alternate; }
+.ab-sound[aria-pressed="true"] i { height: 100%; background: #008cff; animation: on-eq .7s ease-in-out calc(var(--i) * -.13s) infinite alternate; }
 
 /* --- phones and tablets: footage fills the whole hero, the words sit on a soft shade, one chapter's text at a time --- */
 @media (max-width: 899px) {

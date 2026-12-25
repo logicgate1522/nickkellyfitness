@@ -77,7 +77,7 @@ export default function Services() {
         <h3>{s.title}</h3>
         <p>{text}</p>
         <ul>{points.map((p, k) => <li key={p} style={{ "--k": k }}><Icon name="check" size={20} />{p}</li>)}</ul>
-        <EnquireButton className="x-btn x-btn-primary" train={s.train} service={s.title} data-magnetic>Book this <Icon name="arrow" size={18} /></EnquireButton>
+        <EnquireButton className="x-btn x-btn-primary" train={s.train} service={s.title} data-magnetic>Book a free consultation <Icon name="arrow" size={18} /></EnquireButton>
       </div>
     </div>
   );

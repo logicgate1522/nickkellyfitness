@@ -24,7 +24,7 @@
 .ex-suggest .icon { color: var(--blue-deep); }
 .ex-suggest small { margin-left: auto; color: #52627a; }
 .ex-cover { display: grid; gap: .6rem; justify-items: start; margin-top: .8rem; padding: .9rem 1rem; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px #d4e2f3; font-size: .95rem; animation: step-in .3s var(--ease); }
-.ex-cover[data-s="likely"] { box-shadow: 0 0 0 2px #0b9a5b; }
+.ex-cover[data-s="likely"] { box-shadow: 0 0 0 2px #0069c9; }
 .ex-tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; }
 .ex-tabs button { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .2rem .5rem .2rem 1rem; border-radius: 99px; background: #fff; box-shadow: 0 0 0 1px #d4e2f3; font-size: .95rem; font-weight: 600; cursor: pointer; transition: background .25s, color .25s, box-shadow .25s; }
 .ex-tabs small { display: grid; place-items: center; min-width: 28px; height: 28px; padding-inline: .4rem; border-radius: 99px; background: #e4edf8; font-size: .85rem; font-weight: 700; }

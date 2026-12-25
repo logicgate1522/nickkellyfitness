@@ -20,7 +20,7 @@
 .sf-blue { color: var(--blue); }
 .sf-pills { position: relative; display: flex; flex-wrap: wrap; gap: .4rem; }
 .sf-pills li { display: inline-flex; align-items: center; gap: .45rem; padding: .42rem .8rem; border-radius: 99px; background: #fff; color: #0b1220; font-size: .9rem; font-weight: 600; box-shadow: 0 10px 20px -14px rgba(8, 40, 80, .55), 0 0 0 1px #d6e4f4; }
-.sf-pills .icon { color: #0b9a5b; }
+.sf-pills .icon { color: #0069c9; }
 .sf-kit { position: relative; margin-top: .4rem; padding-top: 1.1rem; border-top: 1px solid rgba(11, 18, 32, .12); }
 .sf-kit p { margin-bottom: .6rem; color: #52627a; font-size: .85rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
 .sf-kit ul { display: flex; flex-wrap: wrap; gap: .4rem; }

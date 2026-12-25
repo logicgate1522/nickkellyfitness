@@ -50,7 +50,7 @@ export default function Stage() {
               <p className="pg-line">{p.line}</p>
               <ul>{p.points.map((x, k) => <li key={x} style={{ "--k": k }}><Icon name="check" size={18} /> {x}</li>)}</ul>
               <p className="pg-for"><strong>Right for you if</strong>{p.for}</p>
-              <EnquireButton className="pg-btn" service={`${p.name} ${p.days}`}>Discuss {p.name} <Icon name="arrow" size={18} /></EnquireButton>
+              <EnquireButton className="pg-btn" service={`${p.name} ${p.days}`}>Book a free consultation <Icon name="arrow" size={18} /></EnquireButton>
             </div>
           </article>
         ))}

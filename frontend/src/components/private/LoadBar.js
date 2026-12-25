@@ -28,7 +28,7 @@ export default function LoadBar() {
             </li>
           ))}
         </ol>
-        <EnquireButton className="x-btn x-btn-primary" train="home">Start with a free call <Icon name="arrow" size={18} /></EnquireButton>
+        <EnquireButton className="x-btn x-btn-primary" train="home">Book a free consultation <Icon name="arrow" size={18} /></EnquireButton>
       </div>
     </section>
   );

@@ -20,7 +20,7 @@ export default function Ask({ items }) {
         <div className="pg-offer">
           <p>Not sure which programme? Let&apos;s talk.<span>A free 15-minute conversation about your goals. No obligation and no hard sell.</span></p>
           <div>
-            <EnquireButton className="pg-btn">Book my free call <Icon name="arrow" size={18} /></EnquireButton>
+            <EnquireButton className="pg-btn">Book a free consultation <Icon name="arrow" size={18} /></EnquireButton>
           </div>
         </div>
       </div>

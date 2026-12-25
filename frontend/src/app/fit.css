@@ -569,7 +569,7 @@
   .pt.is-fitted .kit-list li[data-on="true"] { background: #07182e; border-color: #07182e; }
   .pt.is-fitted .kit-list button { align-items: center; gap: .55rem; padding: .6rem .7rem; }
   .pt.is-fitted .kit-list small { font-size: .85rem; }
-  .pt.is-fitted .kit-list li[data-on="true"] small { color: #c6f547; }
+  .pt.is-fitted .kit-list li[data-on="true"] small { color: #008cff; }
   .pt.is-fitted .kit-list h3 { font-size: .86rem; line-height: 1.2; }
   .pt.is-fitted .kit-list li[data-on="true"] h3 { color: #fff; translate: none; }
   .pt.is-fitted .kit-list p { display: none; }

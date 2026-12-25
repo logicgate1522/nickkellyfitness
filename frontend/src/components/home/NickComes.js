@@ -39,8 +39,8 @@ export default function NickComes() {
           <h2>Nick comes <em>to you.</em></h2>
           <p className="nc-loc"><Icon name="pin" size={20} /> Within about 45 minutes of Axminster</p>
           <div className="sc-actions">
-            <EnquireButton className="x-btn x-btn-primary" train="home" data-magnetic>Book at my home <Icon name="arrow" size={18} /></EnquireButton>
-            <EnquireButton className="x-btn nc-alt">Start in 30 seconds <Icon name="arrow" size={18} /></EnquireButton>
+            <EnquireButton className="x-btn x-btn-primary" train="home" data-magnetic>Book a free consultation <Icon name="arrow" size={18} /></EnquireButton>
+            <EnquireButton className="x-btn nc-alt">Book a free consultation <Icon name="arrow" size={18} /></EnquireButton>
             <p className="nc-note">Free 15-minute consultation</p>
           </div>
         </div>

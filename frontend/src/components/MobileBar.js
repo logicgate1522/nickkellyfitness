@@ -10,7 +10,7 @@ export default function MobileBar() {
   const online = pathname.startsWith("/online");
   return (
     <aside className="mobile-bar" aria-label="Contact Nick">
-      <EnquireButton className="btn btn-call" train={online ? "online" : undefined}>Book free consultation</EnquireButton>
+      <EnquireButton className="btn btn-call" train={online ? "online" : undefined}>Book a free consultation</EnquireButton>
     </aside>
   );
 }

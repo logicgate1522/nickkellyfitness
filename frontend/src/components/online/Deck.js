@@ -72,7 +72,7 @@ export default function Deck({ items }) {
           <p>Start with a free 15-minute call. No obligation to continue.</p>
         </div>
         <div className="dk-btns">
-          <EnquireButton train="online">Request a consultation <Icon name="arrow" size={18} /></EnquireButton>
+          <EnquireButton train="online">Book a free consultation <Icon name="arrow" size={18} /></EnquireButton>
         </div>
       </div>
     </div>

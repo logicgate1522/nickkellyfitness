@@ -47,7 +47,7 @@ export default function StoryHero({ stories, children }) {
                 const small = document.getElementById(`story-${key}-m`);
                 if (small) { e.preventDefault(); small.scrollIntoView({ behavior: "smooth" }); }
               }}>Read {now.name}&apos;s story <Icon name="arrow" size={18} /></a>
-              <EnquireButton className="x-btn x-btn-outline">Start your own</EnquireButton>
+              <EnquireButton className="x-btn x-btn-outline">Book a free consultation</EnquireButton>
             </div>
           </div>
 

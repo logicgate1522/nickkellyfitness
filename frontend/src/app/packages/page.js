@@ -3,6 +3,7 @@ import { EnquireButton } from "@/components/Enquiry";
 import Icon from "@/components/Icon";
 import Ask from "@/components/journey/Ask";
 import Chapter from "@/components/journey/Chapter";
+import Included from "@/components/programmes/Included";
 import Climb from "@/components/programmes/Climb";
 import Route from "@/components/programmes/Route";
 import Stage from "@/components/programmes/Stage";
@@ -12,7 +13,7 @@ import { faqs } from "@/lib/content";
 import { breadcrumbSchema, pageMeta, serviceSchema } from "@/lib/seo";
 
 
-const description = "Awaken 30, Evolve 60 and Transform 90: structured home personal training programmes for over-40s, where Nick comes to you, or online. Talk to Nick about which fits you.";
+const description = "Awaken 30, Build 60 and Transform 90: structured home personal training programmes for over-40s, where Nick comes to you, or online. Talk to Nick about which fits you.";
 
 export const metadata = pageMeta({ title: "Home Personal Training Programmes", description, path: "/packages" });
 
@@ -32,14 +33,21 @@ export default function ProgrammesPage() {
             <h1>Home personal training <em>programmes.</em></h1>
             <p className="pg-lead">Three programmes, one principle: a clear plan, honest accountability and progress that lasts.</p>
             <div className="pg-actions">
-              <EnquireButton className="pg-btn">Discuss the right programme <Icon name="arrow" size={18} /></EnquireButton>
+              <EnquireButton className="pg-btn">Book a free consultation <Icon name="arrow" size={18} /></EnquireButton>
             </div>
           </div>
           <Climb />
         </div>
       </section>
 
-      <section className="pg-sec pg-first" aria-labelledby="pg-pick-h">
+      <section className="pg-sec pg-first pg-inc" id="included" aria-labelledby="pg-inc-h">
+        <div className="wrap">
+          <div className="pg-head"><p className="pg-kicker">What&apos;s included</p><h2 id="pg-inc-h">Awaken 30, Build 60, <em>Transform 90.</em></h2><p>Three ways to work with Nick at home. Choose the length that fits where you are.</p></div>
+          <Included />
+        </div>
+      </section>
+
+      <section className="pg-sec" aria-labelledby="pg-pick-h">
         <div className="wrap">
           <div className="pg-head"><p className="pg-kicker">Choose with guidance</p><h2 id="pg-pick-h">30, 60 or <em>90 days.</em></h2><p>You don&apos;t need to decide now. We&apos;ll work out the right fit on your free call.</p></div>
           <Stage />
@@ -50,7 +58,7 @@ export default function ProgrammesPage() {
         <div className="wrap">
           <div className="pg-head"><p className="pg-kicker">How to get started</p><h2 id="pg-steps-h">Four calm, <em>simple steps.</em></h2><p>A flexible, effective approach to help you build strength, improve your health and feel better every day.</p></div>
           <Route />
-          <div className="pg-actions pg-mid"><EnquireButton className="pg-btn">Start with a free call <Icon name="arrow" size={18} /></EnquireButton></div>
+          <div className="pg-actions pg-mid"><EnquireButton className="pg-btn">Book a free consultation <Icon name="arrow" size={18} /></EnquireButton></div>
         </div>
       </section>
 
@@ -61,7 +69,7 @@ export default function ProgrammesPage() {
           <Ask items={questions} />
         </div>
       </section>
-      <SectionStack root=".pg" settle round />
+      <SectionStack root=".pg" settle round flow />
     </div>
   );
 }

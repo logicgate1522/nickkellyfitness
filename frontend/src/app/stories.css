@@ -20,7 +20,7 @@
 .cs-who { display: flex; align-items: center; gap: .8rem; font-weight: 800; }
 .cs-scene { position: relative; display: grid; place-items: center; min-height: 300px; padding: 1.5rem; background: radial-gradient(circle at 50% 45%, #d9ecff, #eef6ff 70%); --cs-ink: #0b1220; color: #0b1220; }
 .cs-scene svg { width: 100%; max-width: 560px; height: auto; max-height: 100%; overflow: visible; fill: none; stroke: var(--cs-ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
-.cs-scene .cs-fill { fill: #fff; } .cs-scene .cs-blue { fill: var(--blue); } .cs-scene .cs-accent { fill: var(--cta-solid); } .cs-scene .cs-dark { fill: #0b1c31; } .cs-scene .cs-sun { fill: #ffd27a; } .cs-scene .cs-lit { fill: #ffe3a8; }
+.cs-scene .cs-fill { fill: #fff; } .cs-scene .cs-blue { fill: var(--blue); } .cs-scene .cs-accent { fill: var(--cta-solid); } .cs-scene .cs-dark { fill: #0b1c31; } .cs-scene .cs-sun { fill: #66b8ff; } .cs-scene .cs-lit { fill: #008cff; }
 .cs-scene text { fill: #0b1220; stroke: none; font-size: 19px; font-weight: 800; text-anchor: middle; }
 .cs-scene text.cs-on { fill: #fff; }
 .cs-scene .cs-track { stroke: rgba(11, 28, 49, .22); }

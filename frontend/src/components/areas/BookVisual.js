@@ -74,7 +74,7 @@ export default function BookVisual({ head, photo, position, name, wizard }) {
               </li>
             ))}
           </ul>
-          <Link className="x-btn x-btn-primary bs-go" href={`/book?${new URLSearchParams({ train: wizard.train, service: wizard.service })}`}>Book my free call <Icon name="arrow" size={18} /></Link>
+          <Link className="x-btn x-btn-primary bs-go" href={`/book?${new URLSearchParams({ train: wizard.train, service: wizard.service })}`}>Book a free consultation <Icon name="arrow" size={18} /></Link>
         </div>
       </div>
     </div>

@@ -49,7 +49,7 @@ export default function CoverageChecker({ quick = [] }) {
               {result.status === "covered" && towns[result.hub.slug] && (
                 <Link className="text-link" href={areaPath(result.hub.slug)}>See {result.hub.name} coaching</Link>
               )}
-              {result.status === "unsure" && <EnquireButton className="text-link" train="online">Ask about online instead</EnquireButton>}
+              {result.status === "unsure" && <EnquireButton className="text-link" train="online">Book a free consultation</EnquireButton>}
             </div>
           </div>
         )}

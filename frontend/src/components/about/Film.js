@@ -58,7 +58,7 @@ export default function Film({ children }) {
         <div className="ab-intro">
           {children}
           <div className="ab-actions">
-            <EnquireButton>Talk to Nick <Icon name="arrow" size={18} /></EnquireButton>
+            <EnquireButton>Book a free consultation <Icon name="arrow" size={18} /></EnquireButton>
           </div>
         </div>
         <div className="ab-chapters">

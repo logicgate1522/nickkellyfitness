@@ -37,7 +37,7 @@
   .home.is-fitted .sf-blue { color: #3b9dff; }
   .home.is-fitted .sf .sf-pills { display: flex; margin-top: .9rem; }
   .home.is-fitted .sf-pills li { background: rgba(255, 255, 255, .08); color: #fff; box-shadow: none; border: 1px solid rgba(255, 255, 255, .16); }
-  .home.is-fitted .sf-pills .icon { color: #5fe0a2; }
+  .home.is-fitted .sf-pills .icon { color: #008cff; }
   .home.is-fitted .sf .sf-vc { grid-area: vc; display: block; padding: 0; background: none; }
   .home.is-fitted .sf-v { height: min(60svh, 600px); }
   .home.is-fitted .sf-r { grid-area: r; display: block; min-height: 0; padding: 0; background: none; overflow: visible; }

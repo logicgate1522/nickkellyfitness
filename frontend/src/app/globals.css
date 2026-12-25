@@ -12,21 +12,21 @@
   /* Primary-action colour. Defaults to the brand blue; the accent switcher (data-accent on <html>) overrides these. */
   --cta-solid: #0069c9; --cta-bg: linear-gradient(100deg, #0072d6, #0058a8); --cta-hover: #0058a8; --cta-rgb: 0, 105, 201; --on-cta: #fff; --pulse: #7cc6ff;
   --header-h: 76px;
-  --bar-h: 44px;
-  --bar-top: 44px;
-  /* Typeface system. Weights follow the Manrope / Poppins specification. */
-  --f: var(--font-manrope), system-ui, sans-serif;
+  --bar-h: 0px;   /* the font compare bar is gone */
+  --bar-top: 0px;
+  /* Typeface system: Poppins only. */
+  --f: var(--font-poppins), system-ui, sans-serif;
   --w-hero: 800; --w-h2: 700; --w-sub: 600; --w-body: 400; --w-nav: 500; --w-btn: 600; --w-stat: 800; --track: -.03em;
 }
-html[data-accent="coral"] { --cta-solid: #d63b48; --cta-bg: #d63b48; --cta-hover: #bd2f3b; --cta-rgb: 214, 59, 72; --pulse: #ff6374; }
-html[data-accent="red"] { --cta-solid: #d90429; --cta-bg: #d90429; --cta-hover: #b80322; --cta-rgb: 217, 4, 41; --pulse: #ff3355; }
-html[data-accent="orange"] { --cta-solid: #c4510a; --cta-bg: #c4510a; --cta-hover: #a84508; --cta-rgb: 196, 81, 10; --pulse: #ff9845; }
-html[data-accent="raspberry"] { --cta-solid: #cb2068; --cta-bg: #cb2068; --cta-hover: #a81a55; --cta-rgb: 203, 32, 104; --pulse: #ff4d94; }
+html[data-accent="coral"] { --cta-solid: #008cff; --cta-bg: #008cff; --cta-hover: #008cff; --cta-rgb: 214, 59, 72; --pulse: #008cff; }
+html[data-accent="red"] { --cta-solid: #008cff; --cta-bg: #008cff; --cta-hover: #008cff; --cta-rgb: 217, 4, 41; --pulse: #008cff; }
+html[data-accent="orange"] { --cta-solid: #008cff; --cta-bg: #008cff; --cta-hover: #0b1b34; --cta-rgb: 196, 81, 10; --pulse: #008cff; }
+html[data-accent="raspberry"] { --cta-solid: #008cff; --cta-bg: #008cff; --cta-hover: #008cff; --cta-rgb: 203, 32, 104; --pulse: #008cff; }
 /* Lime is reserved for booking buttons: every link to /book, the form submit buttons, and nothing else. */
-a[href^="/book"]:not(.lead-tile, .text-link), a[href="#book"], button.bk-btn, button.qb-go, .cf-form .x-btn { --cta-solid: #c6f547; --cta-bg: #c6f547; --cta-hover: #b1e02f; --cta-rgb: 198, 245, 71; --on-cta: #0b1220; --pulse: #c6f547; }
-a[href^="/book"]:not(.lead-tile, .text-link, .ft-act), a[href="#book"], button.bk-btn, button.qb-go, .cf-form .x-btn { color: #0b1220; }
-a[href^="/book"]:is(.x-btn-outline, .x-btn-ghost, .pw-cta, .pr-btn, .kb-ghost, .kb-btn) { background: #c6f547; border-color: #c6f547; color: #0b1220; }
-a[href^="/book"]:is(.x-btn-outline, .x-btn-ghost, .pw-cta, .pr-btn, .kb-ghost, .kb-btn):hover { background: #b1e02f; border-color: #b1e02f; color: #0b1220; }
+a[href^="/book"]:not(.lead-tile, .text-link), a[href="#book"], button.bk-btn, button.qb-go, .cf-form .x-btn { --cta-solid: #008cff; --cta-bg: #008cff; --cta-hover: #0072d6; --cta-rgb: 0, 140, 255; --on-cta: #fff; --pulse: #008cff; }
+a[href^="/book"]:not(.lead-tile, .text-link, .ft-act), a[href="#book"], button.bk-btn, button.qb-go, .cf-form .x-btn { color: #fff; }
+a[href^="/book"]:is(.x-btn-outline, .x-btn-ghost, .pw-cta, .pr-btn, .kb-ghost, .kb-btn) { background: #008cff; border-color: #008cff; color: #fff; }
+a[href^="/book"]:is(.x-btn-outline, .x-btn-ghost, .pw-cta, .pr-btn, .kb-ghost, .kb-btn):hover { background: #0072d6; border-color: #0072d6; color: #fff; }
 html[data-font="poppins"] {
   --f: var(--font-poppins), system-ui, sans-serif;
   --w-hero: 700; --w-h2: 600; --w-sub: 500; --w-nav: 500; --w-btn: 600; --w-stat: 700; --track: -.022em;
@@ -78,7 +78,7 @@ html[data-font="poppins"] {
   .btn-light { background: #fff; color: var(--black); }
   .btn-outline-light { border-color: rgba(255,255,255,.4); color: #fff; }
   .btn-outline-light:hover { border-color: #fff; }
-  .btn-whatsapp { background: #0b6e4f; color: #fff; }
+  .btn-whatsapp { background: #0069c9; color: #fff; }
   .btn-sm { min-height: 44px; padding: .5rem 1.1rem; font-size: .9rem; }
   .btn-block { width: 100%; }
   .btn:disabled { opacity: .7; cursor: wait; transform: none; }
@@ -105,7 +105,7 @@ html[data-font="poppins"] {
   .nav-drop a:hover { background: #f5f7fa; }
   .nav-drop a::after { display: none; }
   .header-wa { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-width: 44px; height: 44px; padding-inline: .75rem; border: 1px solid #e4e8ee; border-radius: 99px; font-size: .85rem; font-weight: 700; }
-  .header-wa .icon { color: #1faa53; }
+  .header-wa .icon { color: #008cff; }
   .header-wa span { display: none; }
   .nav-desktop a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 2px; background: var(--blue); transform: scaleX(0); transform-origin: right; transition: transform .35s var(--ease); }
   .nav-desktop a:hover::after, .nav-desktop a[aria-current]::after { transform: scaleX(1); transform-origin: left; }
@@ -184,7 +184,7 @@ html[data-font="poppins"] {
   .call-window img { object-fit: cover; }
   .path:hover .call-window { transform: translateY(-8px); }
   .call-live { position: absolute; top: .6rem; left: .6rem; display: flex; align-items: center; gap: .4rem; font-size: .85rem; font-weight: 600; background: rgba(8,8,8,.75); padding: .25rem .6rem; border-radius: 99px; }
-  .call-live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #38d27a; animation: blink 1.8s infinite; }
+  .call-live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #008cff; animation: blink 1.8s infinite; }
 
   .formats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin-top: 2.5rem; border-top: 1px solid var(--grey); }
   .formats a { display: block; height: 100%; padding: 1.4rem 1rem; border-bottom: 1px solid var(--grey); position: relative; transition: background .3s; }
@@ -527,7 +527,7 @@ html[data-font="poppins"] .programme h3 { font-size: 1.8rem; }
 .font-bar p span { color: #aab3bf; }
 .fs-toggle { display: inline-flex; padding: 3px; border-radius: 99px; background: #1d232b; }
 .fs-toggle button { display: inline-flex; align-items: center; gap: .45rem; min-height: 32px; padding: 0 .9rem; border-radius: 99px; font-size: .85rem; font-weight: 600; color: #cdd3db; cursor: pointer; transition: background .25s, color .25s; }
-.fs-toggle button[data-f="manrope"] { font-family: var(--font-manrope), sans-serif; }
+
 .fs-toggle button[data-f="poppins"] { font-family: var(--font-poppins), sans-serif; }
 .fs-toggle button[aria-pressed="true"] { background: var(--blue); color: #fff; }
 .fs-aa { font-size: .85rem; opacity: .8; }
