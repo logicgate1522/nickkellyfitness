@@ -14,7 +14,7 @@ export const metadata = pageMeta({
 
 export default function Contact() {
   const methods = [
-    [`mailto:${site.email}`, "chat", "Email Nick", site.email],
+    [`mailto:${site.email}`, "chat", "Email me", site.email],
     [site.instagram, "people", "Instagram", "@nickkellyfitness"],
     [site.facebook, "people", "Facebook", "nickkellyfitness"],
   ];

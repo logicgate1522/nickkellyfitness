@@ -87,7 +87,7 @@ export default function Village({ place, faqs, crumbs }) {
   const fromBase = miles(HUB, place);
   const siblings = villagesNear(hub.slug).filter((v) => v.slug !== place.slug);
   const near = [hub, ...neighbourTowns(hub.slug, 3)];
-  const town = { name, angle: `${name} sits close to ${hub.name}, so Nick can bring a fully equipped session to your home or garden. Strength, balance, mobility or confidence: everything is planned around you, in your own space.` };
+  const town = { name, angle: `${name} sits close to ${hub.name}, so I can bring a fully equipped session to your home or garden. Strength, balance, mobility or confidence: everything is planned around you, in your own space.` };
   return (
     <>
       <section className="ar-hero vl-hero">

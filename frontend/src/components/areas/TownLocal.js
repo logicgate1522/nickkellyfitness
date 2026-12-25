@@ -3,7 +3,7 @@ import Icon from "../Icon";
 import VideoLoop from "../motion/VideoLoop";
 import TownExperience from "./TownExperience";
 
-// A bento of the local picture: Nick's film, the town in his words, the 23 years, and the garden or the living room.
+// A bento of the local picture: my film, the town in my words, the 23 years, and the garden or the living room.
 export default function TownLocal({ name, town, photo }) {
   return (
     <div className="wrap tl">

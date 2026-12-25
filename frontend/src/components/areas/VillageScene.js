@@ -6,7 +6,7 @@ import { EnquireButton } from "../Enquiry";
 import Icon from "../Icon";
 import VideoLoop from "../motion/VideoLoop";
 
-// "At a glance" as a cinematic scene. Nick's footage plays full-bleed behind the section; three framed shots sit on
+// "At a glance" as a cinematic scene. My footage plays full-bleed behind the section; three framed shots sit on
 // separate depths and drift with the pointer; the three facts form a timeline that lights up in turn, and the shot
 // that belongs to the lit fact steps forward. The villages around the town scroll slowly along the bottom.
 export default function VillageScene({ name, hub, count, siblings, enquiry }) {

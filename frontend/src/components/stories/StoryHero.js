@@ -7,7 +7,7 @@ import useAutoStep from "../private/useAutoStep";
 const HOLD = 7000;
 
 // The hero as a story player: one client at a time, their words arriving as they might be spoken,
-// over footage of Nick coaching. `stories` is [{ name, tag, quote, title, mark, film }].
+// over footage of I coaching. `stories` is [{ name, tag, quote, title, mark, film }].
 export default function StoryHero({ stories, children }) {
   const { ref, step, play, still, go } = useAutoStep(stories.length, HOLD);
   const films = useRef([]);
@@ -70,7 +70,7 @@ export default function StoryHero({ stories, children }) {
             </button>
           ))}
         </div>
-        <p className="sh-note">Footage of Nick coaching, not of the clients quoted.</p>
+        <p className="sh-note">Footage of me coaching, not of the clients quoted.</p>
       </div>
     </section>
   );

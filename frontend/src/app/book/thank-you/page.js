@@ -9,8 +9,8 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = { ...pageMeta({ title: "Thank you", description: "Your consultation request has been received.", path: "/book/thank-you" }), robots: { index: false, follow: false } };
 
 const next = [
-  ["Nick reads your request", "Every enquiry is read by Nick himself, not a call centre."],
-  ["He gets in touch", "By your chosen method, to arrange a free 15-minute conversation."],
+  ["I read your request", "Every enquiry is read by me, not a call centre."],
+  ["I get in touch", "By your chosen method, to arrange a free 15-minute conversation."],
   ["You decide", "No obligation. If it feels right, you plan your first session together."],
 ];
 
@@ -25,7 +25,7 @@ async function Content({ searchParams }) {
         <div className="bk ty2-card">
           <aside className="ty2-nick">
             <Image src="/images/nick-hero-cutout.png" alt="Nick Kelly, home personal trainer" width={112} height={112} priority />
-            <p><b>Nick Kelly</b>Home personal trainer. Comes to your home or garden across Axminster &amp; East Devon, or coaches you online.</p>
+            <p><b>Nick Kelly</b>Home personal trainer. I come to your home or garden across Axminster &amp; East Devon, or coach you online.</p>
             <div className="ty2-facts">
               <p><b>23 years coaching</b>Since 2003, including ten in Dubai</p>
               <p><b>Built for over 40s</b>Calm, private, one-to-one</p>
@@ -34,7 +34,7 @@ async function Content({ searchParams }) {
           <div className="ty2-main">
             <span className="ty-tick" aria-hidden="true"><Icon name="check" size={34} /></span>
             <h1>{`Thank you${name ? `, ${name}` : ""}.`}</h1>
-            <p className="ty2-lead">Nick will contact you by {method} to arrange your free 15-minute call.</p>
+            <p className="ty2-lead">I will contact you by {method} to arrange your free 15-minute call.</p>
             <ol className="ty2-steps">
               {next.map(([t, d], i) => <li key={t}><b>{i + 1}</b><span><strong>{t}</strong>{d}</span></li>)}
             </ol>

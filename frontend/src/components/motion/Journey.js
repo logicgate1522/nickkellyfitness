@@ -2,7 +2,7 @@
 import Image from "next/image";
 import Stage from "./Stage";
 
-// A pinned timeline: as the page scrolls, each chapter of Nick's career comes into focus.
+// A pinned timeline: as the page scrolls, each chapter of my career comes into focus.
 export default function Journey({ items }) {
   const n = items.length;
   return (

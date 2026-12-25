@@ -30,7 +30,7 @@ export default function Blog() {
         <div className="wrap">
           <nav className="kb-crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link> / <span aria-current="page">Blog</span></nav>
           <h1>Blog</h1>
-          <p>Plain-English guides on strength, mobility, healthy ageing and mindset, each one a few minutes long.</p>
+          <p>I write plain-English guides on strength, mobility, healthy ageing and mindset, each one a few minutes long.</p>
         </div>
       </header>
 

@@ -5,7 +5,7 @@ import Icon from "../Icon";
 import useAutoStep from "../private/useAutoStep";
 
 
-// A question is asked, Nick types, the answer arrives. Then the next one.
+// A question is asked, I type, the answer arrives. Then the next one.
 export default function Ask({ items }) {
   const [pick, setPick] = useState(null);
   const { ref, step, still } = useAutoStep(items.length * 6, 1100);

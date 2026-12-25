@@ -28,7 +28,7 @@ const nav = [
 const isActive = (pathname, item) =>
   item.href === "/" ? pathname === "/" : (item.items?.map(([href]) => href) ?? [item.href]).some((href) => pathname.startsWith(href)) || (item.href === "/areas" && pathname.startsWith("/personal-trainer-"));
 
-// Every town with its own page, grouped by county, with the villages around each one. Nick's four
+// Every town with its own page, grouped by county, with the villages around each one. My four
 // most-asked-for towns lead, then the rest in alphabetical order.
 const lead = ["axminster", "honiton", "sidmouth", "lyme-regis", "bridport", "chard"];
 const countyOf = (region) => (region === "exeter" ? "east-devon" : region);

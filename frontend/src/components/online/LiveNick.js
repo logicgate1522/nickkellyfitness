@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
-// Nick talking to camera, blended straight into the hero. Signal rings leave him and arrive wherever you are.
+// I talking to camera, blended straight into the hero. Signal rings leave me and arrive wherever you are.
 export default function LiveNick() {
   const ref = useRef(null);
   const [sound, setSound] = useState(false);
@@ -24,7 +24,7 @@ export default function LiveNick() {
         <source src="/media/meet-nick.mp4" type="video/mp4" />
       </video>
       <button type="button" className="ln-sound" onClick={toggle} aria-pressed={sound}>
-        {sound ? "Mute" : "Hear from Nick"}
+        {sound ? "Mute" : "Hear from me"}
       </button>
     </div>
   );

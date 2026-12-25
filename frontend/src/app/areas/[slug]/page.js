@@ -25,10 +25,13 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const path = areaPath(slug);
   if (towns[slug]) {
-    const { name } = towns[slug];
+    const { name, angle, local } = towns[slug];
+    // Each town gets its own description, built from its own local copy, so no two pages read the same in search results.
+    const full = `Home personal trainer in ${name}. ${angle} ${local}`.replace(/\s+/g, " ");
+    const cut = full.length <= 158 ? full : `${full.slice(0, 157).replace(/\s+\S*$/, "")}…`;
     return pageMeta({
       title: `Home Personal Trainer in ${name}`,
-      description: `Home personal training in ${name} for over-40s, at your home with all equipment supplied. 23 years' experience. Free consultation.`,
+      description: cut,
       path,
     });
   }
@@ -59,8 +62,8 @@ function VillagePage({ place }) {
   const path = areaPath(slug);
   const region = regions[place.region];
   const faqs = [
-    { q: `Is there a home personal trainer who comes to ${name}?`, a: `Yes. Nick Kelly is a mobile personal trainer with 23 years' coaching experience, including 10 in Dubai. He covers ${name} from ${hub.name} and brings all the equipment to your home.` },
-    { q: `Do I need a gym or equipment at home in ${name}?`, a: "No. Everything needed for the session comes with Nick. You just need a little clear space, indoors or in the garden." },
+    { q: `Is there a home personal trainer who comes to ${name}?`, a: `Yes. I am a mobile personal trainer with 23 years' coaching experience, including 10 in Dubai. I cover ${name} from ${hub.name} and bring all the equipment to your home.` },
+    { q: `Do I need a gym or equipment at home in ${name}?`, a: "No. Everything needed for the session comes with me. You just need a little clear space, indoors or in the garden." },
     { q: "How long is a session and what does it cost?", a: "Sessions are focused 45-minute one-to-one visits, with partner and small-group options. Prices are on the packages page, and the first conversation is free." },
     { q: "What if the travel or times don't work?", a: "The same coaching is available online, or as a mix of the two where practical. Just ask." },
   ];
@@ -85,7 +88,7 @@ function Town({ slug }) {
   const neighbours = neighbourTowns(slug);
   const path = areaPath(slug);
   const faqs = [
-    { q: `Who is a home personal trainer near ${name}?`, a: `Nick Kelly is a mobile personal trainer based in Axminster with 23 years' coaching experience, including 10 in Dubai. He brings all equipment to homes in ${name} and nearby, for one-to-one, partner and small group sessions. A free 15-minute call is the first step.` },
+    { q: `Who is a home personal trainer near ${name}?`, a: `I am a mobile personal trainer based in Axminster with 23 years' coaching experience, including 10 in Dubai. I bring all equipment to homes in ${name} and nearby, for one-to-one, partner and small group sessions. A free 15-minute call is the first step.` },
     { q: `Do you offer home personal training in ${name}?`, a: `Yes. I travel from Axminster and bring the equipment. ${town.local}` },
     { q: `Do I need a gym or equipment in ${name}?`, a: "No. Everything needed for the session comes with me. You just need a little clear space." },
     { q: "What if the times or travel don't work?", a: "The same coaching is available online, or as a mix of the two where practical." },
@@ -107,9 +110,9 @@ function Region({ slug }) {
   const region = regions[slug];
   const path = areaPath(slug);
   const faqs = [
-    { q: `Is there a home personal trainer who comes to me in ${region.name}?`, a: `Yes. Nick Kelly is a mobile personal trainer based in Axminster with 23 years' coaching experience, including 10 in Dubai. He brings all equipment to homes across ${region.name}, so there is no gym to travel to.` },
+    { q: `Is there a home personal trainer who comes to me in ${region.name}?`, a: `Yes. I am a mobile personal trainer based in Axminster with 23 years' coaching experience, including 10 in Dubai. I bring all equipment to homes across ${region.name}, so there is no gym to travel to.` },
     { q: `Which towns and villages in ${region.name} do you cover?`, a: "Every town and village listed on this page has its own page, and the list is a guide rather than a limit. If you are nearby, just ask." },
-    { q: "Do I need a gym or equipment at home?", a: "No. Everything needed for the session comes with Nick. You just need a little clear space, indoors or in the garden." },
+    { q: "Do I need a gym or equipment at home?", a: "No. Everything needed for the session comes with me. You just need a little clear space, indoors or in the garden." },
     { q: "What if the times or travel don't work?", a: "The same coaching is available online, or as a mix of the two where practical." },
   ];
   const crumbs = [["Areas", "/areas"], [region.name, path]];

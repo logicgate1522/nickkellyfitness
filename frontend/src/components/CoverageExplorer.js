@@ -42,7 +42,7 @@ const clampView = (v, size) => {
 const Glyph = ({ d, size = 18 }) => <svg className="icon" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>;
 const glyph = { minus: "M5 12h14", plus: "M12 5v14M5 12h14", expand: "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5", shrink: "M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5", moon: "M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z", sun: "M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4M12 8a4 4 0 100 8 4 4 0 000-8z", reset: "M4 12a8 8 0 108-8H7M7 4L4 7l3 3" };
 
-// An interactive map of every place Nick covers: drag and zoom it, jump to a region, search a town or postcode,
+// An interactive map of every place I cover: drag and zoom it, jump to a region, search a town or postcode,
 // and see how far each place is from Axminster. `layout` is "band" (full width, home page) or "card" (inside a page).
 export default function CoverageExplorer({ layout = "card", theme: startTheme = "day", title = true, guidesHref = "/areas", guidesLabel = "Area guides" }) {
   const box = useRef(null);
@@ -159,7 +159,7 @@ export default function CoverageExplorer({ layout = "card", theme: startTheme = 
     <div className={`ex${full ? " ex-full" : ""}`} data-layout={layout} data-theme={theme} data-on={on}>
       <div className="ex-a">
         {layout === "band" && <p className="ex-kicker">Areas covered</p>}
-        {title && <h2>Nick comes to <em>{places.length}</em> towns and villages.</h2>}
+        {title && <h2>I come to <em>{places.length}</em> towns and villages.</h2>}
         <div className="ex-search">
           <label className="ex-field"><Icon name="pin" size={20} />
             <input value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && matches[0]) { e.preventDefault(); choose(matches[0]); } if (e.key === "Escape") setQ(""); }} placeholder="Search your town, village or postcode" aria-label="Search your town, village or postcode" autoComplete="off" role="combobox" aria-expanded={matches.length > 0} aria-controls="ex-suggest" />
@@ -170,9 +170,9 @@ export default function CoverageExplorer({ layout = "card", theme: startTheme = 
         {cover && (
           <div className="ex-cover" data-s={cover.status} aria-live="polite">
             <p>
-              {cover.status === "likely" && <><strong>{cover.label} looks within reach.</strong> Nick will confirm the journey with you.</>}
+              {cover.status === "likely" && <><strong>{cover.label} looks within reach.</strong> I will confirm the journey with you.</>}
               {cover.status === "outside" && <><strong>{cover.label} is outside the regular home-training area.</strong> Online coaching reaches you anywhere.</>}
-              {cover.status === "unsure" && <><strong>Not sure about {cover.label}.</strong> Ask Nick, or train online.</>}
+              {cover.status === "unsure" && <><strong>Not sure about {cover.label}.</strong> Ask me, or train online.</>}
             </p>
             <EnquireButton className="x-btn x-btn-ghost" train={cover.status === "outside" ? "online" : "home"} town={cover.label}>Book a free consultation <Icon name="arrow" size={16} /></EnquireButton>
           </div>
@@ -190,7 +190,7 @@ export default function CoverageExplorer({ layout = "card", theme: startTheme = 
         <div className="ex-card" aria-live="polite">
           <Icon name="pin" size={26} />
           {sel ? (
-            <div><strong>{sel.name}</strong><span>{regionLabels[sel.region]}{sel.slug === "axminster" ? " · Nick's home base" : ` · about ${Math.max(1, Math.round(miles(HUB, sel)))} miles from Axminster`}</span></div>
+            <div><strong>{sel.name}</strong><span>{regionLabels[sel.region]}{sel.slug === "axminster" ? " · my home base" : ` · about ${Math.max(1, Math.round(miles(HUB, sel)))} miles from Axminster`}</span></div>
           ) : <div><strong>Pick a place</strong><span>Tap the map, a town above, or search.</span></div>}
         </div>
         <div className="ex-cta">
@@ -244,7 +244,7 @@ export default function CoverageExplorer({ layout = "card", theme: startTheme = 
         {cur && (() => { const [px, py] = at(cur); return (
           <div className="ex-pop" style={{ left: popLeft, top: Math.max(78, py) }} data-sel={sel?.slug === cur.slug} key={cur.slug}>
             <strong>{cur.name}</strong>
-            <span>{regionLabels[cur.region]}{cur.slug === "axminster" ? " · Nick's home base" : ` · about ${Math.max(1, Math.round(miles(HUB, cur)))} miles from Axminster`}</span>
+            <span>{regionLabels[cur.region]}{cur.slug === "axminster" ? " · my home base" : ` · about ${Math.max(1, Math.round(miles(HUB, cur)))} miles from Axminster`}</span>
             {sel?.slug === cur.slug && <EnquireButton className="ex-pop-go" train="home" town={cur.name}>Book a free consultation <Icon name="arrow" size={14} /></EnquireButton>}
             <i style={{ left: `calc(50% + ${px - popLeft}px)` }} />
           </div>

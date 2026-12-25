@@ -14,7 +14,7 @@ const hullOf = (pts) => {
   return [...lo.slice(0, -1), ...up.slice(0, -1)];
 };
 
-// The region drawn from the real positions of its places: the coast, a glowing outline round everywhere Nick covers, the towns as
+// The region drawn from the real positions of its places: the coast, a glowing outline round everywhere I cover, the towns as
 // big links and the villages as small dots. A route from the Axminster base lights up to each town in turn.
 function build(towns, villages, base) {
   const all = [...towns, ...villages, base];

@@ -40,7 +40,7 @@ export function SlideBand({ words = ["Fitness", "Mindset", "Wellbeing"], dark })
   );
 }
 
-// A mock of a live coaching call: Nick's footage in the main window, a self-view and live notes.
+// A mock of a live coaching call: my footage in the main window, a self-view and live notes.
 export function CallMock() {
   return (
     <div className="call-mock">

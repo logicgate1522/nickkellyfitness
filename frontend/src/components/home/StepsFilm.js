@@ -12,7 +12,7 @@ const steps = [
 const book = [
   ["Free 15-min call", "Phone or video"],
   ["Your plan", "Built around your goals"],
-  ["Nick comes to you", "All equipment included"],
+  ["I come to you", "All equipment included"],
 ];
 const kit = ["Dumbbells", "Kettlebells", "TRX", "Bands", "Slam balls", "Boxing"];
 const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
@@ -24,7 +24,7 @@ export default function StepsFilm({
   eyebrowL = "Getting started",
   title = <>Book in <br className="sf-br" />a minute. <span className="sf-blue">Train at <br className="sf-br" />your door.</span></>,
   pills = ["Free", "15 minutes", "No pressure"],
-  kitLabel = "Nick brings",
+  kitLabel = "I bring",
   items = kit,
   eyebrowR = "How it works",
   list = steps,
@@ -86,7 +86,7 @@ export default function StepsFilm({
       </div>
 
       <div className="sf-vc">
-        <div className="sf-watch"><strong>Watch: how it works</strong><span>See how Nick brings home personal training to your home</span></div>
+        <div className="sf-watch"><strong>Watch: how it works</strong><span>See how I bring home personal training to your home</span></div>
         <div className="sf-v">
           <video ref={v} src="/media/ad.mp4" poster="/media/ad-poster.jpg" muted loop playsInline preload="metadata" aria-label="Nick Kelly Fitness: how it works"
             onTimeUpdate={tick} onLoadedMetadata={tick} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />

@@ -12,7 +12,7 @@ import { JsonLd } from "@/components/sections";
 import { breadcrumbSchema, faqSchema, pageMeta, serviceSchema } from "@/lib/seo";
 
 
-const description = "Online personal training for over-40s with Nick Kelly: a free consultation, a personalised plan and regular check-ins, wherever you are.";
+const description = "Online personal training for over-40s with me: a free consultation, a personalised plan and regular check-ins, wherever you are.";
 
 export const metadata = pageMeta({ title: "Online Personal Trainer for Over 40s", description, path: "/online-personal-training" });
 
@@ -39,7 +39,7 @@ export default function Online() {
             <nav className="on-crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link> / <span aria-current="page">Online coaching</span></nav>
             <p className="on-kicker">Online personal coaching</p>
             <h1>{words.map((w, i) => <span key={w} className="on-word" style={{ "--i": i }}>{w} </span>)}<em className="on-word" style={{ "--i": 3 }}>wherever you are.</em></h1>
-            <p className="on-lead">Personalised fitness, strength and wellbeing support with Nick Kelly, from the comfort of your own home. No geographical restrictions on enquiries.</p>
+            <p className="on-lead">Personalised fitness, strength and wellbeing support with me, from the comfort of your own home. No geographical restrictions on enquiries.</p>
             <div className="on-actions">
               <EnquireButton train="online">Book a free consultation <Icon name="arrow" /></EnquireButton>
             </div>

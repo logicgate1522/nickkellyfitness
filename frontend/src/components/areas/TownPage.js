@@ -9,7 +9,7 @@ import { neighbourTowns, regions, towns, villagesNear } from "@/lib/areas";
 const photoFor = { "east-devon": "/photos/coast-lift.jpg", "west-dorset": "/photos/coast-press.jpg", "south-somerset": "/photos/kit-garden.jpg", exeter: "/photos/coast-lift.jpg" };
 const bearing = (a, b) => ((Math.atan2((b.lng - a.lng) * 0.633, b.lat - a.lat) * 180) / Math.PI + 360) % 360;
 
-// A town page: a radar of every village Nick covers from here, the local picture, how it works, booking and questions.
+// A town page: a radar of every village I cover from here, the local picture, how it works, booking and questions.
 export default function TownPage({ place, faqs, crumbs }) {
   const { name, slug } = place;
   const town = towns[slug];

@@ -17,7 +17,7 @@ const marks = {
 };
 const highlight = (quote, phrases = []) => quote.split(new RegExp(`(${phrases.join("|")})`)).map((part, k) => (k % 2 ? <mark key={k} style={{ "--i": (k - 1) / 2 }}>{part}</mark> : part));
 const MS = 4000;
-// A clip of Nick's own coaching beside each story (not footage of the client).
+// A clip of my own coaching beside each story (not footage of the client).
 const clips = { Angela: "bandpull", Simon: "jetty", Laura: "bands", Brittany: "kettlebell" };
 
 export default function Stories() {
@@ -45,7 +45,7 @@ export default function Stories() {
         </figure>
         <div className="journal-page journal-proof" aria-hidden="true">
           <VideoLoop name={clips[t.name]} className="journal-film" />
-          <small className="journal-illus">Nick coaching</small>
+          <small className="journal-illus">I coaching</small>
         </div>
       </div>
 

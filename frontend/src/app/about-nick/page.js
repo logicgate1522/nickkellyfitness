@@ -23,8 +23,8 @@ export default function About() {
 
       <Film>
         <nav className="ab-crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link> / <span aria-current="page">About Nick</span></nav>
-        <p className="ab-kicker">About Nick · 23 years coaching</p>
-        <h1><span>Nick Kelly: 23 years</span> <em>of home personal training.</em></h1>
+        <p className="ab-kicker">About me · 23 years coaching</p>
+        <h1><span>I&apos;m Nick Kelly. 23 years</span> <em>of home personal training.</em></h1>
       </Film>
 
       <Intro />

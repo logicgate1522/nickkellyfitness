@@ -530,37 +530,55 @@ html body .home .sv-photo { background: #0a1626; }
 .nh-sub .icon { color: #008cff; fill: #008cff; }
 
 /* =========================================================
-   Programmes: what's included, side by side
+   Programmes as plan cards: real photo, tier meter, inclusions, one clear action. No prices.
    ========================================================= */
 .inc { display: grid; gap: 1.4rem; }
-.inc-grid { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
-.inc-card { position: relative; display: flex; flex-direction: column; gap: .7rem; padding: 1.6rem 1.5rem 1.5rem; border: 1px solid #d9e6f5; border-radius: 22px; background: #fff; box-shadow: 0 30px 50px -40px rgba(8, 40, 90, .45); }
-.inc-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 5px; border-radius: 22px 22px 0 0; background: #008cff; }
-.inc-card[data-n="1"] { background: #07101b; border-color: #07101b; color: #fff; }
-.inc-days { display: flex; align-items: baseline; gap: .5rem; margin: 0; }
-.inc-days b { font-size: 4.2rem; font-weight: 700; line-height: .9; letter-spacing: -.04em; color: #008cff; }
-.inc-days span { font-size: 1rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #6b7f99; }
-.inc-card h3 { margin: 0; font-size: 1.5rem; text-transform: uppercase; letter-spacing: .04em; }
+.inc-grid { display: grid; gap: 1.2rem; margin: 0; padding: 0; list-style: none; align-items: stretch; }
+.inc-card { position: relative; display: flex; flex-direction: column; overflow: hidden; border: 1px solid #d3e3f6; border-radius: 26px; background: #fff; box-shadow: 0 34px 60px -44px rgba(8, 40, 90, .55); transition: translate .4s var(--ease), box-shadow .4s; }
+.inc-card:hover { translate: 0 -6px; box-shadow: 0 44px 70px -40px rgba(0, 120, 255, .5); }
+.inc-card[data-n="1"] { background: linear-gradient(170deg, #0d2a4f 0%, #07101b 62%); border-color: #008cff; color: #fff; box-shadow: 0 0 0 1px #008cff, 0 44px 80px -40px rgba(0, 140, 255, .65); }
+.inc-photo { position: relative; margin: 0; aspect-ratio: 16 / 9; background: #0a1626; }
+.inc-photo img { object-fit: cover; }
+.inc-photo figcaption { position: absolute; left: .9rem; bottom: .9rem; padding: .3rem .85rem; border-radius: 99px; background: #008cff; color: #fff; font-size: .9rem; font-weight: 600; }
+.inc-photo figcaption b { font-size: 1.1rem; }
+.inc-body { display: flex; flex: 1; flex-direction: column; gap: .65rem; padding: 1.4rem 1.5rem 1.6rem; }
+.inc-meter { display: flex; align-items: center; gap: .3rem; margin: 0; }
+.inc-meter i { width: 26px; height: 6px; border-radius: 6px; background: #d3e3f6; }
+.inc-meter i[data-on="true"] { background: #008cff; }
+.inc-meter span { margin-left: .5rem; font-size: .82rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #6b7f99; }
+.inc-card h3 { margin: .1rem 0 0; font-size: 1.9rem; line-height: 1.05; text-transform: uppercase; letter-spacing: .02em; }
 .inc-card h3 em { font-style: normal; color: #008cff; }
-.inc-label { margin: 0; font-size: .95rem; font-weight: 600; color: #52627a; }
+.inc-label { margin: 0; font-size: .98rem; font-weight: 600; color: #52627a; }
 .inc-line { margin: 0; line-height: 1.5; }
-.inc-points { display: grid; gap: .5rem; margin: .2rem 0 0; padding: .9rem 0 0; border-top: 1px solid #e3ecf8; list-style: none; }
-.inc-points li { display: flex; gap: .55rem; align-items: flex-start; font-size: .98rem; line-height: 1.4; }
-.inc-points .icon { flex: none; margin-top: .15rem; color: #008cff; }
-.inc-for { margin: .3rem 0 0; font-size: .95rem; line-height: 1.5; color: #52627a; }
+.inc-points { display: grid; gap: .55rem; margin: .3rem 0 0; padding: 1rem 0 0; border-top: 1px solid #e3ecf8; list-style: none; }
+.inc-points li { display: flex; gap: .6rem; align-items: flex-start; font-size: 1rem; line-height: 1.4; }
+.inc-points .icon { flex: none; margin-top: .12rem; padding: 3px; width: 22px; height: 22px; border-radius: 50%; background: #008cff; color: #fff; }
+.inc-for { margin: .4rem 0 0; padding: .8rem 1rem; border-radius: 14px; background: #eef5fd; font-size: .95rem; line-height: 1.5; color: #3d4f69; }
 .inc-for b { color: #0b1b34; }
-.inc-card[data-n="1"] .inc-label, .inc-card[data-n="1"] .inc-for, .inc-card[data-n="1"] .inc-days span { color: #b6c6dc; }
-.inc-card[data-n="1"] .inc-for b { color: #fff; }
+.inc-card[data-n="1"] .inc-label, .inc-card[data-n="1"] .inc-meter span { color: #b6c6dc; }
+.inc-card[data-n="1"] .inc-meter i { background: rgba(255, 255, 255, .2); }
+.inc-card[data-n="1"] .inc-meter i[data-on="true"] { background: #008cff; }
 .inc-card[data-n="1"] .inc-points { border-top-color: rgba(255, 255, 255, .16); }
-.inc-btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 52px; margin-top: auto; padding: .6rem 1.2rem; border-radius: 99px; background: #008cff; color: #fff; font-weight: 700; text-align: center; transition: background .2s; }
+.inc-card[data-n="1"] .inc-for { background: rgba(255, 255, 255, .08); color: #d6e2f2; }
+.inc-card[data-n="1"] .inc-for b { color: #fff; }
+.inc-btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 54px; margin-top: auto; padding: .6rem 1.2rem; border-radius: 99px; background: #008cff; color: #fff; font-weight: 700; text-align: center; transition: background .2s; }
+.inc-body .inc-for + .inc-btn { margin-top: 1rem; }
 .inc-btn:hover { background: #0072d6; }
 .inc-all { display: grid; gap: .6rem; padding: 1.1rem 1.4rem; border-radius: 18px; background: #eef5fd; }
 .inc-all p { margin: 0; }
 .inc-all ul { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; margin: 0; padding: 0; list-style: none; }
 .inc-all li { display: flex; align-items: center; gap: .5rem; font-weight: 600; }
 .inc-all .icon { color: #008cff; }
-.inc-note { font-size: .92rem; color: #52627a; }
-@media (min-width: 900px) { .inc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; } .inc-card { padding: 1.9rem 1.7rem 1.7rem; } .inc-card[data-n="1"] { translate: 0 -10px; } }
+.inc-note { font-size: .95rem; color: #52627a; }
+@media (min-width: 900px) { .inc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; } .inc-card[data-n="1"] { translate: 0 -12px; } .inc-card[data-n="1"]:hover { translate: 0 -18px; } }
+@media (max-width: 899px) {
+  .inc-grid { display: flex; gap: .9rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: .3rem .2rem 1rem; margin-inline: -.2rem; scrollbar-width: none; }
+  .inc-card { flex: 0 0 min(84%, 24rem); scroll-snap-align: center; }
+}
+/* On the home page the plan cards sit on the dark ground. */
+.inc[data-variant="home"] .inc-all { background: rgba(255, 255, 255, .08); color: #fff; }
+.inc[data-variant="home"] .inc-note { color: #b6c6dc; }
+.inc[data-variant="home"] .inc-all .icon { color: #66b8ff; }
 
 /* Hero headline: four lines that sit comfortably in the column. */
 @media (min-width: 1280px) { .nh h1 { font-size: clamp(2.6rem, .8rem + 3vw + .8vh, 4.1rem); } }
@@ -582,3 +600,41 @@ html body .home .sv-photo { background: #0a1626; }
 
 /* Headlines wrap in balanced lines instead of leaving a stray word. */
 h1, h2, h3 { text-wrap: balance; }
+
+/* Home page version: compact plan cards that fit the screen. */
+.inc[data-variant="home"] .inc-line, .inc[data-variant="home"] .inc-for, .inc[data-variant="home"] .inc-label, .inc[data-variant="home"] .inc-all { display: none; }
+.inc[data-variant="home"] .inc-photo { aspect-ratio: 21 / 9; }
+.inc[data-variant="home"] .inc-body { padding: 1.1rem 1.3rem 1.3rem; gap: .5rem; }
+.inc[data-variant="home"] .inc-card h3 { font-size: 1.6rem; }
+.inc[data-variant="home"] .inc-points { padding-top: .7rem; gap: .4rem; }
+.inc[data-variant="home"] .inc-btn { margin-top: .8rem; min-height: 50px; }
+.inc[data-variant="home"] .inc-card:not([data-n="1"]) { background: rgba(255, 255, 255, .06); border-color: rgba(124, 198, 255, .25); color: #fff; box-shadow: none; }
+.inc[data-variant="home"] .inc-card:not([data-n="1"]) .inc-meter span { color: #b6c6dc; }
+.inc[data-variant="home"] .inc-card:not([data-n="1"]) .inc-meter i { background: rgba(255, 255, 255, .2); }
+.inc[data-variant="home"] .inc-card:not([data-n="1"]) .inc-meter i[data-on="true"] { background: #008cff; }
+.inc[data-variant="home"] .inc-card:not([data-n="1"]) .inc-points { border-top-color: rgba(255, 255, 255, .16); }
+.inc[data-variant="home"] .inc-card:not([data-n="1"]) .inc-btn { background: #008cff; }
+.inc[data-variant="home"] .inc-card:hover { box-shadow: 0 44px 70px -40px rgba(0, 140, 255, .6); }
+
+/* Photo band: three real stills, each shown whole in a 16:9 frame. */
+.pband { margin-top: clamp(1.8rem, 4vw, 3rem); }
+.pband-title { margin: 0 0 .8rem; font-size: .85rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #6b7f99; }
+.pband ul { display: grid; gap: .9rem; margin: 0; padding: 0; list-style: none; }
+.pband figure { position: relative; margin: 0; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 18px; background: #0a1626; box-shadow: 0 26px 44px -34px rgba(8, 40, 90, .55); }
+.pband img { object-fit: cover; }
+.pband figcaption { position: absolute; left: .8rem; bottom: .8rem; padding: .25rem .75rem; border-radius: 99px; background: rgba(7, 16, 27, .78); color: #fff; font-size: .85rem; font-weight: 600; }
+@media (min-width: 700px) { .pband ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.nw { white-space: nowrap; }
+/* Home plan cards: same 16:9 frame as the real stills (so nothing is cropped), narrower so the section fits the screen. */
+.inc[data-variant="home"] .inc-photo { aspect-ratio: 16 / 9; }
+@media (min-width: 900px) { .inc[data-variant="home"] .inc-grid { max-width: 1060px; margin-inline: auto; } }
+@media (max-width: 899px) { .nw { white-space: normal; } }
+.inc[data-variant="home"] .inc-meter { display: none; }
+.inc[data-variant="home"] .inc-points li { font-size: .95rem; }
+@media (min-width: 900px) { .jn-plan .jn-head { margin-bottom: 1.2rem; } }
+
+/* Hero greeting in my own voice. */
+.nh-hi { margin: 0 0 .5rem; font-size: clamp(1rem, .9rem + .4vw, 1.25rem); font-weight: 600; letter-spacing: .04em; color: #66b8ff; }
+@media (max-width: 639px) { .nh-hi { margin-bottom: .2rem; font-size: .98rem; text-align: center; } }
+@media (max-width: 1279px) { .home .nh .nh-hi { position: relative; z-index: 2; margin-top: .6rem; } }

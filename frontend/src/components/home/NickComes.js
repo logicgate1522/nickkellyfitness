@@ -9,8 +9,8 @@ import HeroFx from "../motion/HeroFx";
 // Each thing people put up with, and what replaces it. Hover, focus or tap one to see the answer.
 const reasons = [
   ["Gym membership", "Your living room is the gym."],
-  ["The commute", "Nick travels to you."],
-  ["Crowded floors", "Just you and Nick."],
+  ["The commute", "I travel to you."],
+  ["Crowded floors", "Just you and me."],
   ["Being watched", "Private, in your own space."],
 ];
 
@@ -36,7 +36,7 @@ export default function NickComes() {
             ))}
           </ul>
           <p className="nc-hint" aria-hidden="true">Hover or tap a reason</p>
-          <h2>Nick comes <em>to you.</em></h2>
+          <h2>I come <em>to you.</em></h2>
           <p className="nc-loc"><Icon name="pin" size={20} /> Within about 45 minutes of Axminster</p>
           <div className="sc-actions">
             <EnquireButton className="x-btn x-btn-primary" train="home" data-magnetic>Book a free consultation <Icon name="arrow" size={18} /></EnquireButton>

@@ -14,7 +14,7 @@ export async function POST(request) {
     const who = clean(body.name, 80) || "A new enquirer";
     const found = clean(body.found, 40);
     if (!found) return Response.json({ error: "Missing details" }, { status: 422 });
-    const note = `Heard about Nick via: ${found}\nFrom the enquiry by: ${who}`;
+    const note = `Heard about I via: ${found}\nFrom the enquiry by: ${who}`;
     const { LEAD_WEBHOOK_URL, RESEND_API_KEY, LEAD_TO_EMAIL, LEAD_FROM_EMAIL } = process.env;
     const send = (url, payload, headers = {}) => fetch(url, { method: "POST", headers: { "Content-Type": "application/json", ...headers }, body: JSON.stringify(payload), signal: AbortSignal.timeout(8000) });
     const jobs = [];

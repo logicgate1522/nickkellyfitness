@@ -33,8 +33,8 @@ export default function BookVisual({ head, photo, position, name, wizard }) {
   const plan = PLANS[peek] || PLANS[picked] || IDLE;
   const done = step === 3;
   const title = done ? "You're booked in" : plan.title;
-  const tag = done ? "Nick will be in touch to arrange your first session" : plan.tag;
-  const lines = done ? [["Next", "A call from Nick", 100], ["Then", "Your first session", 100], ["After", "Your week takes shape", 100]] : plan.lines;
+  const tag = done ? "I will be in touch to arrange your first session" : plan.tag;
+  const lines = done ? [["Next", "A call from me", 100], ["Then", "Your first session", 100], ["After", "Your week takes shape", 100]] : plan.lines;
 
   return (
     <div className="bs-wrap wrap" ref={root}>
@@ -63,7 +63,7 @@ export default function BookVisual({ head, photo, position, name, wizard }) {
 
         <div className="bs-form ar-wizard bs-goals" data-a="up">
           <h3>What&apos;s your main goal?</h3>
-          <p>Choose one and Nick&apos;s booking page opens with it ready.</p>
+          <p>Choose one and my booking page opens with it ready.</p>
           <ul>
             {feelings.map((f) => (
               <li key={f.id}>

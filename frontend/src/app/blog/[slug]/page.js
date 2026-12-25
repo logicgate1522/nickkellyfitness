@@ -108,7 +108,7 @@ export default async function Article({ params }) {
                   <aside className="kba-cta">
                     <div>
                       <h3>Want this built around you?</h3>
-                      <p>Book a free, no-obligation 15-minute conversation with Nick about your goals.</p>
+                      <p>Book a free, no-obligation 15-minute conversation with I about your goals.</p>
                     </div>
                     <EnquireButton className="kb-btn" service={a.title}>Book a free consultation <Icon name="arrow" size={18} /></EnquireButton>
                   </aside>
@@ -119,7 +119,7 @@ export default async function Article({ params }) {
               <section className="kbl-cmp" aria-labelledby="kbl-cmp-h">
                 <h2 id="kbl-cmp-h">Gym membership or <em>coaching at home?</em></h2>
                 <div className="kbl-table" role="table">
-                  <div role="row" className="kbl-tr kbl-th"><span role="columnheader" /><span role="columnheader">Gym membership</span><span role="columnheader">At home with Nick</span></div>
+                  <div role="row" className="kbl-tr kbl-th"><span role="columnheader" /><span role="columnheader">Gym membership</span><span role="columnheader">At home with me</span></div>
                   {long.compare.map(([k, a1, b1]) => <div role="row" className="kbl-tr" key={k}><b role="rowheader">{k}</b><span role="cell">{a1}</span><span role="cell">{b1}</span></div>)}
                 </div>
               </section>
@@ -140,7 +140,7 @@ export default async function Article({ params }) {
             <p className="kba-note">General information, not medical advice. Check with your GP before starting if you have a health condition.</p>
             <div className="kba-author">
               <Image src="/images/nick-real.jpg" alt="Nick Kelly" width={88} height={88} />
-              <p><strong>Nick Kelly</strong>YMCA Level 3 Personal Trainer, coaching over-40s. 23 years&apos; coaching, 10 of them in Dubai. <Link href="/about-nick">About Nick</Link></p>
+              <p><strong>Nick Kelly</strong>I&apos;m a YMCA Level 3 personal trainer, coaching over-40s at home. 23 years&apos; coaching, 10 of them in Dubai. <Link href="/about-nick">More about me</Link></p>
             </div>
           </div>
           <CtaAside service={a.title} />

@@ -14,17 +14,17 @@ const times = ["Morning", "Afternoon", "Evening"];
 // What happens, in order. The side panel shows it on wide layouts.
 const stages = [
   ["Choose your training", "Home, online or a chat"],
-  ["Your goal", "So Nick can prepare"],
+  ["Your goal", "So I can prepare"],
   ["Your details", "Name and a number"],
   ["Free 15-minute call", "Goals and questions, no pressure"],
 ];
 // Three plain choices up front; the finer ones are optional, further down.
 const choices = [
-  { id: "1to1", title: "At my home", sub: "Nick brings everything to your home or garden", icon: "home" },
+  { id: "1to1", title: "At my home", sub: "I bring everything to your home or garden", icon: "home" },
   { id: "online", title: "Online", sub: "A personal plan with regular check-ins", icon: "screen" },
   { id: "consult", title: "Not sure yet", sub: "A free 15-minute chat to work out what suits you", icon: "chat" },
 ];
-// Plain goal titles for the one-tap goal step; ids match feelings so Nick's reply (mirror) still fits.
+// Plain goal titles for the one-tap goal step; ids match feelings so my reply (mirror) still fits.
 const goals = {
   returning: ["Get back into it", "It's been a while"],
   stuck: ["Beat a plateau", "Progress has stalled"],
@@ -132,7 +132,7 @@ export default function Wizard({ train = "", goal = "", town = "", service = "",
         <aside className="bk-side">
           <div className="bk-nick">
             <Image src="/images/nick-hero-cutout.png" alt="Nick Kelly" width={112} height={112} />
-            <p><b>Free 15-minute call</b>with Nick Kelly, home personal trainer</p>
+            <p><b>Free 15-minute call</b>with me, home personal trainer</p>
           </div>
           <ol>
             {stages.map(([s, sub], i) => <li key={s} data-on={i === stage} data-done={i < stage || done}><span>{i < stage || done ? <Icon name="check" size={15} /> : i + 1}</span><b>{s}<small>{sub}</small></b></li>)}
@@ -149,14 +149,14 @@ export default function Wizard({ train = "", goal = "", town = "", service = "",
             <div className="bk-step bk-done">
               <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36" pathLength="100" /><path d="M24 41l11 11 21-23" pathLength="100" /></svg>
               <Heading ref={top} tabIndex={-1} className="bk-q">{result.delivered ? `Thank you, ${a.name}.` : `Nearly there, ${a.name}.`}</Heading>
-              <p>Nick reads every request personally and will contact you by {method.toLowerCase()} to arrange your free call.</p>
-              {!result.delivered && <p className="bk-preview"><strong>Preview mode:</strong> the form isn&apos;t connected to Nick&apos;s inbox yet, so nothing was sent. Please email Nick on {site.email} to reach him now.</p>}
+              <p>I read every request personally and will contact you by {method.toLowerCase()} to arrange your free call.</p>
+              {!result.delivered && <p className="bk-preview"><strong>Preview mode:</strong> the form isn&apos;t connected to me&apos;s inbox yet, so nothing was sent. Please email me on {site.email} to reach me now.</p>}
             </div>
           ) : step === 0 ? (
             <div className="bk-step" key="what">
               <p className="bk-count">Step 1 of 3</p>
               <Heading ref={top} tabIndex={-1} className="bk-q">How would you like to train?</Heading>
-              <p className="bk-lede">Nick is a home personal trainer who <b>comes to your home or garden</b> across Axminster and East Devon, or coaches you online. Book a free 15-minute call to start.</p>
+              <p className="bk-lede">I am a home personal trainer who <b>comes to your home or garden</b> across Axminster and East Devon, or coaches you online. Book a free 15-minute call to start.</p>
               <div className="bk-choices" role="group" aria-label="Choose what to book">
                 {choices.map((o, i) => (
                   <button key={o.id} type="button" style={{ "--i": i }} onClick={() => { set({ service: o.id }); go(1); }}>
@@ -166,7 +166,7 @@ export default function Wizard({ train = "", goal = "", town = "", service = "",
                   </button>
                 ))}
               </div>
-              <p className="bk-hint"><Icon name="check" size={15} /> Free, no obligation and no hard sell. Nick replies personally.</p>
+              <p className="bk-hint"><Icon name="check" size={15} /> Free, no obligation and no hard sell. I reply personally.</p>
               {voice && <figure className="bk-voice"><Icon name="star" size={18} /><blockquote>&ldquo;{voice.quote}&rdquo;</blockquote><figcaption>{voice.name}, client</figcaption></figure>}
             </div>
           ) : step === 1 ? (
@@ -195,7 +195,7 @@ export default function Wizard({ train = "", goal = "", town = "", service = "",
           ) : (
             <form className="bk-step" key="you" onSubmit={submit} noValidate>
               <p className="bk-count"><button type="button" className="bk-back" onClick={() => go(1)} aria-label="Back to step 2"><Icon name="back" size={14} /></button> Step 3 of 3</p>
-              <Heading ref={top} tabIndex={-1} className="bk-q">Where can Nick reach you?</Heading>
+              <Heading ref={top} tabIndex={-1} className="bk-q">Where can you reach you?</Heading>
               <div className="bk-recap">
                 <button type="button" onClick={() => go(0)} aria-label={`Change training: ${svc?.title || "A free chat"}`}><Icon name={svc?.icon || "chat"} size={15} /> {svc?.title || "A free chat"}{plan && ` · ${plan}`}</button>
                 <button type="button" onClick={() => go(1)} aria-label={feel ? `Change goal: ${goals[feel.id][0]}` : "Add a goal"}><Icon name={feel?.icon || "plus"} size={15} /> {feel ? goals[feel.id][0] : "Add a goal"}</button>
@@ -224,10 +224,10 @@ export default function Wizard({ train = "", goal = "", town = "", service = "",
                   )}
                   {local && coverage.status !== "empty" && (
                     <p className="bk-note" data-s={coverage.status} aria-live="polite">
-                      {coverage.status === "covered" && `${coverage.label}: Nick can come to you.`}
-                      {coverage.status === "likely" && `${coverage.label} looks within reach. Nick will confirm the journey.`}
+                      {coverage.status === "covered" && `${coverage.label}: I can come to you.`}
+                      {coverage.status === "likely" && `${coverage.label} looks within reach. I will confirm the journey.`}
                       {coverage.status === "outside" && "That's outside the home-training area, but online coaching works brilliantly."}
-                      {coverage.status === "unsure" && "Nick will check that one, or you can train online."}
+                      {coverage.status === "unsure" && "I will check that one, or you can train online."}
                     </p>
                   )}
                   <div className="bk-row" role="group" aria-label="Best time to call">
@@ -235,7 +235,7 @@ export default function Wizard({ train = "", goal = "", town = "", service = "",
                     <div className="bk-pills">{times.map((t) => <button key={t} type="button" aria-pressed={a.time === t} onClick={() => set({ time: a.time === t ? "" : t })}>{t}</button>)}</div>
                   </div>
                   <div className="bk-row">
-                    <label htmlFor={`${uid}-found`}>Found Nick via</label>
+                    <label htmlFor={`${uid}-found`}>Found I via</label>
                     <select id={`${uid}-found`} value={a.found} onChange={(e) => set({ found: e.target.value })}>
                       <option value="">Choose one</option>
                       {["Google search", "Google Maps", "AI assistant", "Instagram", "Facebook", "Recommendation"].map((o) => <option key={o}>{o}</option>)}
@@ -244,10 +244,10 @@ export default function Wizard({ train = "", goal = "", town = "", service = "",
                 </div>
               </details>
               <input type="text" name="company" tabIndex={-1} autoComplete="off" className="hp" aria-hidden="true" />
-              {status === "error" && <p className="bk-err" role="alert">Something went wrong. Please try again, or <a href={`mailto:${site.email}`}>email Nick</a>.</p>}
+              {status === "error" && <p className="bk-err" role="alert">Something went wrong. Please try again, or <a href={`mailto:${site.email}`}>email me</a>.</p>}
               <button className="bk-btn" disabled={status === "sending"}>{status === "sending" ? <><span className="spinner" /> Sending</> : <>Request my free call <Icon name="arrow" size={18} /></>}</button>
               {feel && <p className="bk-mirror"><b>Nick:</b> {mirror[feel.id]}</p>}
-              <p className="bk-fine"><Icon name="lock" size={13} /> Private. Only Nick sees this. <Link href="/privacy" onClick={onNavigate}>Privacy</Link></p>
+              <p className="bk-fine"><Icon name="lock" size={13} /> Private. Only I see this. <Link href="/privacy" onClick={onNavigate}>Privacy</Link></p>
             </form>
           )}
         </div>

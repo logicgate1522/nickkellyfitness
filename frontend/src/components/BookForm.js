@@ -12,13 +12,13 @@ const ids = ["1to1", "partner", "group", "online", "consult"];
 const choices = serviceOptions.filter((o) => ids.includes(o.id));
 const times = ["Mornings", "Afternoons", "Evenings", "Weekends", "Any time"];
 const does = [
-  ["Comes to you", "Nick brings every piece of kit to your home or garden in East Devon."],
+  ["Comes to you", "I bring every piece of kit to your home or garden in East Devon."],
   ["23 years of coaching", "Since 2003, including ten years in Dubai."],
   ["Built for over-40s", "Calm, private, home personal training that fits your life."],
 ];
 const isEmail = (v) => v.includes("@");
 
-// One clean booking section: Nick and what he does on one side, a short visual form on the other.
+// One clean booking section: Nick and what I do on one side, a short visual form on the other.
 export default function BookForm({ train = "", service = "" }) {
   const uid = useId();
   const router = useRouter();
@@ -66,7 +66,7 @@ export default function BookForm({ train = "", service = "" }) {
 
       <form className="bf-form" onSubmit={submit} noValidate>
         <h2>Book your free call</h2>
-        <p className="bf-sub">Choose how you would like to train, then tell Nick where to reach you.</p>
+        <p className="bf-sub">Choose how you would like to train, then tell I where to reach you.</p>
 
         <fieldset className="bf-tiles">
           <legend>1. How would you like to train?</legend>
@@ -81,7 +81,7 @@ export default function BookForm({ train = "", service = "" }) {
         </fieldset>
 
         <div className="bf-fields">
-          <p className="bf-step">2. Where should Nick reach you?</p>
+          <p className="bf-step">2. Where should I reach you?</p>
           <div className="bf-row">
             <div><label htmlFor={`${uid}-n`}>First name</label><input id={`${uid}-n`} autoComplete="given-name" value={a.name} onChange={(e) => set({ name: e.target.value })} aria-invalid={!!err.name} />{err.name && <p className="bf-err" role="alert">{err.name}</p>}</div>
             <div><label htmlFor={`${uid}-c`}>Mobile or email</label><input id={`${uid}-c`} inputMode="email" autoComplete="on" value={a.contact} onChange={(e) => set({ contact: e.target.value })} aria-invalid={!!err.contact} />{err.contact && <p className="bf-err" role="alert">{err.contact}</p>}</div>
@@ -96,7 +96,7 @@ export default function BookForm({ train = "", service = "" }) {
         </div>
 
         <input type="text" name="company" tabIndex={-1} autoComplete="off" className="hp" aria-hidden="true" />
-        {failed && <p className="bf-err" role="alert">Something went wrong. Please try again, or <a href={`mailto:${site.email}`}>email Nick</a>.</p>}
+        {failed && <p className="bf-err" role="alert">Something went wrong. Please try again, or <a href={`mailto:${site.email}`}>email me</a>.</p>}
         <button className="x-btn x-btn-primary bf-go" disabled={sending}>{sending ? "Sending…" : <>Book my free call <Icon name="arrow" size={18} /></>}</button>
         <p className="bf-fine">Free, no obligation. Used only to reply to you.</p>
       </form>

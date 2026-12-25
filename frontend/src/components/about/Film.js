@@ -5,7 +5,7 @@ import Icon from "../Icon";
 import useAutoStep from "../private/useAutoStep";
 import Legacy from "./Legacy";
 
-// Nick's story in three chapters. Each chapter has its own footage behind it, and the footage changes with a wipe.
+// my story in three chapters. Each chapter has its own footage behind it, and the footage changes with a wipe.
 // Every time a chapter begins, a dumbbell is dropped onto the line above it, hard: the screen shakes, a shockwave runs along the floor
 // and the dust jumps. The weight stays where it landed.
 const chapters = [

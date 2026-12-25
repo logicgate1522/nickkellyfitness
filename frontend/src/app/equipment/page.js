@@ -4,7 +4,7 @@ import Reveal from "@/components/Reveal";
 import { equipment } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
 
-const description = "The equipment Nick brings to every at-home session: dumbbells, kettlebells, TRX, resistance bands, slam balls, boxing kit and more. No gym needed.";
+const description = "The equipment I bring to every at-home session: dumbbells, kettlebells, TRX, resistance bands, slam balls, boxing kit and more. No gym needed.";
 import SectionStack from "@/components/motion/SectionStack";
 
 export const metadata = pageMeta({ title: "Home Personal Training Equipment Brought to You", description, path: "/equipment" });
@@ -14,7 +14,7 @@ const photos = ["detail-kettlebell", "client-mobility", "coast-bands", "kit-gard
 export default function Equipment() {
   return (
     <div className="stk">
-      <PageHero crumbs={[["Equipment", "/equipment"]]} eyebrow="No gym needed" title="The kit comes with me." lead="Every session arrives fully equipped. You need no equipment of your own, only a little clear space." video="kettlebell" train="home" />
+      <PageHero crumbs={[["Equipment", "/equipment"]]} eyebrow="No gym needed" title="The kit comes with me." lead="I arrive for every session fully equipped. You need no equipment of your own, only a little clear space." video="kettlebell" train="home" />
       <section className="section section-soft" aria-labelledby="eq-h">
         <div className="wrap">
           <h2 id="eq-h">What I bring, and what it&apos;s for.</h2>

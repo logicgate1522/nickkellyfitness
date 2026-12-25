@@ -2,7 +2,7 @@
 import { useEffect, useRef } from "react";
 import VideoLoop from "../motion/VideoLoop";
 
-// Nick's band work on the jetty. The coral ring fills once for each run of the clip.
+// my band work on the jetty. The coral ring fills once for each run of the clip.
 export default function HeroStage() {
   const root = useRef(null);
   useEffect(() => {

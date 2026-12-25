@@ -9,7 +9,7 @@ export default function CtaAside({ service }) {
       <div className="kbc-card">
         <div className="kbc-stage kbc-photo"><Image src="/images/kettlebell-beach.jpg" alt="Nick Kelly lifting a kettlebell on the beach" fill sizes="320px" quality={80} /></div>
         <p className="kbc-kicker">Free 15-minute call</p>
-        <h2>Train at home, with <em>Nick.</em></h2>
+        <h2>Train at home, with <em>me.</em></h2>
         <ul>
           <li><Icon name="check" size={16} />One-to-one, at your door</li>
           <li><Icon name="check" size={16} />All equipment supplied</li>

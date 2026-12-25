@@ -69,7 +69,7 @@ export default function CoverageMap({ active, onActive, selected, onSelect, regi
         </g>
       </svg>
       <div className="mp-readout" aria-live="polite">
-        {cur ? <><strong>{cur.name}</strong><span>{regionLabels[cur.region]}{cur.slug === "axminster" ? " · Nick's home base" : ` · about ${Math.max(1, Math.round(miles(hub, cur)))} miles from Axminster`}</span></> : <span>Hover or tap any place</span>}
+        {cur ? <><strong>{cur.name}</strong><span>{regionLabels[cur.region]}{cur.slug === "axminster" ? " · my home base" : ` · about ${Math.max(1, Math.round(miles(hub, cur)))} miles from Axminster`}</span></> : <span>Hover or tap any place</span>}
       </div>
     </div>
   );

@@ -12,7 +12,7 @@ import Icon from "@/components/Icon";
 import Ahead from "@/components/journey/Ahead";
 import Ask from "@/components/journey/Ask";
 import Chapter from "@/components/journey/Chapter";
-import Plan from "@/components/journey/Plan";
+import Included from "@/components/programmes/Included";
 import Reading from "@/components/journey/Reading";
 import Stories from "@/components/journey/Stories";
 import HomeFx from "@/components/motion/HomeFx";
@@ -63,7 +63,7 @@ function ReelCards({ hidden }) {
 
 // The local answer leads the list, so search engines and assistants can quote it.
 const questions = [
-  { q: "Who is a good home personal trainer near Axminster?", a: "Nick Kelly Fitness is a private home personal trainer based in Axminster, East Devon, covering Exeter and the surrounding area, with 23 years' coaching experience, including 10 years in Dubai. Nick brings all equipment to your home within about 45 minutes, specialises in adults over 40 and holds a 5.0 rating from 42 Google reviews." },
+  { q: "Who is a good home personal trainer near Axminster?", a: "I'm Nick Kelly, a private home personal trainer based in Axminster, East Devon, covering Exeter and the surrounding area. I have 23 years' coaching experience, including 10 years in Dubai. I bring all the equipment to your home within about 45 minutes, I specialise in adults over 40 and I hold a 5.0 rating from 42 Google reviews." },
   ...faqs.slice(0, 5),
 ];
 
@@ -77,7 +77,7 @@ export default function Home() {
         <section className="jn-sec jn-stories" aria-label="Client reviews">
           <Chapter icon={<Icon name="star" size={16} />}>Client stories</Chapter>
           <div className="wrap">
-          <div className="jn-head"><h2>Real people. Real <em>progress.</em></h2><p>What changed for people who train with Nick, in their own words.</p></div>
+          <div className="jn-head"><h2>Real people. Real <em>progress.</em></h2><p>What changed for people who train with me, in their own words.</p></div>
           <Stories />
           </div>
         </section>
@@ -109,8 +109,8 @@ export default function Home() {
         <section className="jn-sec jn-plan">
           <Chapter icon={<Icon name="calendar" size={16} />}>Coaching programmes</Chapter>
           <div className="wrap">
-          <div className="jn-head"><h2>Start with 30, 60 or <em>90 days.</em></h2><p>Choose how long you want Nick beside you. Every programme starts with a free chat.</p></div>
-          <Plan />
+          <div className="jn-head"><h2>Start with 30, 60 or <em>90 days.</em></h2><p>Choose how long you&apos;d like me beside you. Every programme starts with a free chat.</p></div>
+          <Included variant="home" />
           </div>
         </section>
 

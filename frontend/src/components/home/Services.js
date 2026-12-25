@@ -6,11 +6,11 @@ import Icon from "../Icon";
 import { serviceOptions } from "@/lib/studio";
 
 const detail = {
-  "1to1": ["Nick's complete attention, a personalised programme and ongoing support.", ["All equipment supplied", "45-minute sessions planned for you", "Home, garden or agreed space"]],
+  "1to1": ["My complete attention, a personalised programme and ongoing support.", ["All equipment supplied", "45-minute sessions planned for you", "Home, garden or agreed space"]],
   partner: ["Two people train together, such as couples, friends or family, each with individual guidance.", ["Shared motivation", "Your own level and technique", "A healthier shared routine"]],
   group: ["Typically three to four people, with personal attention and none of the crowded gym atmosphere.", ["You choose the people", "Still personal", "At a venue that suits you"]],
-  circuit: ["Structured training across different stations, scaled to everyone taking part. Subject to Nick's availability.", ["Full-body sessions", "Every station scalable", "Private to your group"]],
-  online: ["A free consultation, then a personal plan from Nick, and regular check-ins to see how you are getting on.", ["A free consultation", "A plan built for you", "Regular check-ins"]],
+  circuit: ["Structured training across different stations, scaled to everyone taking part. Subject to my availability.", ["Full-body sessions", "Every station scalable", "Private to your group"]],
+  online: ["A free consultation, then a personal plan from me, and regular check-ins to see how you are getting on.", ["A free consultation", "A plan built for you", "Regular check-ins"]],
   classes: ["Small live online classes are planned. Register your interest and hear first, with no commitment.", ["Strength and mobility", "Gentle fitness to start", "Dates to be confirmed"]],
   consult: ["A relaxed 15-minute conversation about your goals, your routine and what would help.", ["Free", "No obligation", "Phone or video"]],
 };

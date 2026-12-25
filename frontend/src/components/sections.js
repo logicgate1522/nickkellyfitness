@@ -29,7 +29,7 @@ function Words({ text }) {
 }
 
 // Shared hero for inner pages. Pass `video` (a clip name from /public/media) for moving footage of Nick.
-export function PageHero({ crumbs, eyebrow, title, lead, image = "/images/nick-coastal-training.jpg", alt = "Nick Kelly training with a resistance cable beside the sea", position, video, chip, train, goal, town, service, cta = "Book a free consultation", status }) {
+export function PageHero({ crumbs, eyebrow, title, lead, image = "/images/nick-coastal-training.jpg", alt = "I training with a resistance cable beside the sea", position, video, chip, train, goal, town, service, cta = "Book a free consultation", status }) {
   return (
     <section className="page-hero">
       <JsonLd data={breadcrumbSchema(crumbs)} />

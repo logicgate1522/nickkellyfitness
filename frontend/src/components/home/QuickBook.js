@@ -7,7 +7,7 @@ import { submitLead, track } from "@/lib/leads";
 import { site } from "@/lib/site";
 
 const kinds = [
-  { id: "home", title: "At my home", sub: "Nick comes to you", icon: "home", train: "home", service: "Private 1-to-1" },
+  { id: "home", title: "At my home", sub: "I come to you", icon: "home", train: "home", service: "Private 1-to-1" },
   { id: "online", title: "Online", sub: "Consultation, plan and check-ins", icon: "screen", train: "online", service: "Online consultation" },
   { id: "chat", title: "Just a chat", sub: "15 minutes, free", icon: "chat", train: "unsure", service: "Free chat" },
 ];
@@ -89,7 +89,7 @@ export default function QuickBook() {
           </>)}
           {cur === "you" && (
             <form onSubmit={submit} noValidate>
-              <p className="qb-q" ref={top} tabIndex={-1}>Where should Nick reach you?</p>
+              <p className="qb-q" ref={top} tabIndex={-1}>Where should I reach you?</p>
               <input id={`${uid}-name`} className="qb-input" placeholder="First name" aria-label="First name" autoComplete="given-name" value={a.name} onChange={(e) => set({ name: e.target.value })} aria-invalid={!!errors.name} />
               {errors.name && <p className="qb-err" role="alert">{errors.name}</p>}
               <input id={`${uid}-contact`} className="qb-input" inputMode="email" placeholder="Mobile number or email" aria-label="Mobile number or email" autoComplete="on" value={a.contact} onChange={(e) => set({ contact: e.target.value })} aria-invalid={!!errors.contact} />
@@ -100,7 +100,7 @@ export default function QuickBook() {
                 <div className="qb-chips" role="group" aria-label="Best time to call">{whens.map((w) => <button key={w} type="button" aria-pressed={a.when === w} onClick={() => set({ when: a.when === w ? "" : w })}>{w}</button>)}</div>
               </details>
               <input type="text" name="company" tabIndex={-1} autoComplete="off" className="hp" aria-hidden="true" />
-              {status === "error" && <p className="qb-err" role="alert">Something went wrong. Please try again or <a href={`mailto:${site.email}`}>email Nick</a>.</p>}
+              {status === "error" && <p className="qb-err" role="alert">Something went wrong. Please try again or <a href={`mailto:${site.email}`}>email me</a>.</p>}
               <button className="x-btn x-btn-primary qb-go" disabled={status === "sending"}>{status === "sending" ? <><span className="spinner" /> Sending</> : <>Book my free call <Icon name="arrow" size={18} /></>}</button>
               <p className="qb-fine"><Icon name="lock" size={13} /> Private. Used only to reply to you.</p>
             </form>
@@ -114,7 +114,7 @@ export default function QuickBook() {
         <div className="qb-done">
           <span className="done-badge"><Icon name="check" size={30} /></span>
           <p className="qb-q" ref={top} tabIndex={-1}>{delivered ? `Thank you, ${a.name}.` : `Nearly there, ${a.name}.`}</p>
-          <p>{delivered ? "Nick will be in touch to arrange your free call." : "The form isn't connected to Nick's inbox yet, so nothing was sent. Please call Nick to reach him now."}</p>
+          <p>{delivered ? "I will be in touch to arrange your free call." : "The form isn't connected to my inbox yet, so nothing was sent. Please call me to reach me now."}</p>
         </div>
       )}
     </div>

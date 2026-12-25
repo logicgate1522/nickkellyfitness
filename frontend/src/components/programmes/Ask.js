@@ -9,7 +9,7 @@ import { site } from "@/lib/site";
 const MS = 6500;
 const face = <Image src="/media/nick-cutout.webp" alt="" width={40} height={42} />;
 
-// The questions asked before choosing, answered as a conversation with Nick.
+// The questions asked before choosing, answered as a conversation with me.
 export default function Ask({ items }) {
   const { ref, step, play, still, go } = useAutoStep(items.length, MS, 0.3);
   const at = still ? 0 : step;

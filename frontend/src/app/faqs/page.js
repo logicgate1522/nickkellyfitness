@@ -18,7 +18,7 @@ const id = (g) => g.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 export default function Faqs() {
   return (
     <div className="stk">
-      <PageHero video="talk" crumbs={[["FAQs", "/faqs"]]} eyebrow="Questions" title="Good questions, straight answers." lead="If yours isn't here, just ask. A message is enough." cta="Ask a question" />
+      <PageHero video="talk" crumbs={[["FAQs", "/faqs"]]} eyebrow="Questions" title="Good questions, straight answers." lead="If yours isn't here, just ask me. A message is enough." cta="Ask a question" />
       <JsonLd data={faqSchema(faqs)} />
       <nav className="fq-nav wrap" aria-label="Question topics">{groups.map((g) => <a key={g} href={`#${id(g)}`}>{g}</a>)}</nav>
       {groups.map((g) => (

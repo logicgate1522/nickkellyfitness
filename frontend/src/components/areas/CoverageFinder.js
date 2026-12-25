@@ -63,7 +63,7 @@ export default function CoverageFinder() {
       setDelivered(res.delivered); setState("done");
       router.push(`/book/thank-you?${new URLSearchParams({ name: form.name, method: "phone", delivered: res.delivered ? "1" : "0" })}`);
       track("generate_lead", { train: online ? "online" : "home" });
-    } catch { setState("idle"); setError("That didn't send. Please try again, or email Nick on "+site.email+"."); }
+    } catch { setState("idle"); setError("That didn't send. Please try again, or email me on "+site.email+"."); }
   }
 
   return (
@@ -95,8 +95,8 @@ export default function CoverageFinder() {
             <div className="cf-answer" data-s={pick.status} ref={answer} tabIndex={-1} aria-live="polite">
               <span className="cf-mark"><Icon name={pick.status === "covered" || pick.status === "likely" ? "check" : "globe"} size={28} /></span>
               <div>
-                <h3>{pick.status === "covered" ? `Yes, Nick comes to ${pick.label}.` : pick.status === "likely" ? `${pick.label} looks within reach.` : online ? `${pick.label}? Train online.` : "Let Nick check that one."}</h3>
-                <p>{pick.place ? (pick.place.slug === "axminster" ? "This is home base." : `About ${distance(pick.place)} miles from Axminster.`) : online ? "It's outside the home-training area, but online coaching reaches you." : "Leave your number and he'll confirm the journey."}</p>
+                <h3>{pick.status === "covered" ? `Yes, I come to ${pick.label}.` : pick.status === "likely" ? `${pick.label} looks within reach.` : online ? `${pick.label}? Train online.` : "Let I check that one."}</h3>
+                <p>{pick.place ? (pick.place.slug === "axminster" ? "This is home base." : `About ${distance(pick.place)} miles from Axminster.`) : online ? "It's outside the home-training area, but online coaching reaches you." : "Leave your number and I'll confirm the journey."}</p>
               </div>
             </div>
             <form className="cf-form" onSubmit={send} noValidate>
@@ -118,7 +118,7 @@ export default function CoverageFinder() {
           <div className="cf-pane cf-done" key="done" aria-live="polite">
             <span className="cf-mark"><Icon name="check" size={34} /></span>
             <h3>{delivered ? `Thank you, ${form.name}.` : `Nearly there, ${form.name}.`}</h3>
-            <p>{delivered ? "Nick will ring you to arrange your free 15-minute call." : "This form isn't connected to Nick's inbox yet, so nothing was sent. Please email Nick on "+site.email+" instead."}</p>
+            <p>{delivered ? "I will ring you to arrange your free 15-minute call." : "This form isn't connected to my inbox yet, so nothing was sent. Please email me on "+site.email+" instead."}</p>
           </div>
         )}
       </div>

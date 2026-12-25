@@ -17,7 +17,7 @@ export const metadata = pageMeta({
   path: "/client-stories",
 });
 
-// Per client: the chapter title, the words to highlight (both taken from their quote), and a clip of Nick's real coaching footage.
+// Per client: the chapter title, the words to highlight (both taken from their quote), and a clip of my real coaching footage.
 const chapters = {
   Angela: { title: "From rock bottom.", mark: ["rock bottom", "lost 12kg", "healthier, stronger and more positive"], film: "bandpull" },
   Simon: { title: "The gym came to me.", mark: ["gym come to me", "focused, discreet"], film: "jetty" },

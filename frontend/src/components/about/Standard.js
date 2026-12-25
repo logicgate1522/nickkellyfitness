@@ -5,7 +5,7 @@ import Icon from "../Icon";
 import { site } from "@/lib/site";
 import useAutoStep from "../private/useAutoStep";
 
-// Four promises, each with its own photograph of Nick's coaching.
+// Four promises, each with its own photograph of my coaching.
 const promises = [
   { name: "Discretion", text: "Your goals and history stay between us.", img: "/photos/coast-look.jpg", pos: "50% 25%" },
   { name: "Preparation", text: "Every session is planned before I arrive.", img: "/photos/kit-coast.jpg", pos: "50% 45%" },

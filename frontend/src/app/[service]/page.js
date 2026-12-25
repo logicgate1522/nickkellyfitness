@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Icon from "@/components/Icon";
 import { Answer, Credentials } from "@/components/Trust";
+import PhotoBand from "@/components/PhotoBand";
 import Reveal from "@/components/Reveal";
 import { FinalCta, JsonLd, PageHero, SectionHead, Steps } from "@/components/sections";
 import { services } from "@/lib/content";
@@ -56,6 +57,7 @@ export default async function ServicePage({ params }) {
               <Reveal key={title} delay={i * 100}><div className="card"><h3>{title}</h3><p>{text}</p></div></Reveal>
             ))}
           </div>
+          <PhotoBand />
         </div>
       </section>
 

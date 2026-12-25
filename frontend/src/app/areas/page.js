@@ -32,7 +32,7 @@ export default function Areas() {
           <h1 className="hb-h1">
             <span><span>Home personal trainer</span></span> <span><span>across East Devon</span></span> <span><span><em>and beyond.</em></span></span>
           </h1>
-          <p className="ar-lead">Around 45 minutes&apos; drive across East Devon, West Dorset and South Somerset. Further away? We train online.</p>
+          <p className="ar-lead">I travel around 45 minutes&apos; drive across East Devon, West Dorset and South Somerset. Further away? I can coach you online.</p>
           <div className="ar-actions">
             <EnquireButton className="x-btn x-btn-primary" train="home">Book a free consultation <Icon name="arrow" size={18} /></EnquireButton>
             <a className="x-btn x-btn-outline" href="#map"><Icon name="pin" size={18} /> Find my town</a>

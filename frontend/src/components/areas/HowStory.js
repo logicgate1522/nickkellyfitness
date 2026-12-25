@@ -29,7 +29,7 @@ export default function HowStory({ name, hub }) {
   const run = seen;
   const cards = [
     {
-      title: "A free 15-minute chat", text: "Tell Nick your goals and what a good week looks like. No obligation.", label: "Chat",
+      title: "A free 15-minute chat", text: "Tell me your goals and what a good week looks like. No obligation.", label: "Chat",
       media: <VideoLoop name="talk" className="vh-media" />,
       ui: (
         <div className="vh-ui vh-call">
@@ -64,7 +64,7 @@ export default function HowStory({ name, hub }) {
       ),
     },
     {
-      title: "Nick arrives with the kit", text: `Sessions come to you in ${name}. You just need a little clear floor.`, label: "Arrive",
+      title: "I arrive with the kit", text: `Sessions come to you in ${name}. You just need a little clear floor.`, label: "Arrive",
       media: <Image src="/photos/kit-garden.jpg" alt="" fill sizes="(max-width: 960px) 100vw, 60vw" className="vh-media" />,
       ui: (
         <div className="vh-ui vh-arrive">

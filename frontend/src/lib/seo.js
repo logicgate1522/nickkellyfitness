@@ -9,6 +9,7 @@ export function pageMeta({ title, description, path, absolute }) {
     description,
     alternates: { canonical: path },
     openGraph: { title, description, url: path, siteName: site.name, locale: "en_GB", type: "website", images: ["/opengraph-image"] },
+    twitter: { card: "summary_large_image", title, description, images: ["/opengraph-image"] },
   };
 }
 
