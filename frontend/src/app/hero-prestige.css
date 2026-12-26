@@ -1010,3 +1010,45 @@ html body .nh .nh-ethos, html body .nh .nh-form, html body .nh .nh-plans, html b
   html body .nh .nh-media .nh-photo { width: clamp(58%, 28svh, 72%) !important; }
   html body .nh .nh-copy h1 { font-size: clamp(1.6rem, 3.6svh, 2.4rem) !important; }
 }
+
+/* Phones, final: one calm screen. Fewer elements, even spacing, the next section only on scroll. */
+@media (max-width: 899px) {
+  html body .home.is-fitted .nh .nh-goals, html body .nh .nh-goals,
+  html body .home.is-fitted .nh .nh-assure, html body .nh .nh-grid > .nh-assure { display: none !important; }
+  html body .home.is-fitted .nh, html body .nh { min-height: calc(100svh - 65px + 40px) !important; padding-bottom: calc(40px + 1.4rem) !important; }
+  html body .nh .nh-grid { flex: 1 1 auto !important; justify-content: space-between !important; gap: .9rem !important; padding-top: 1.1rem !important; }
+  html body .nh .nh-ethos { margin: 0 !important; padding: clamp(1rem, 2.6svh, 1.6rem) 1rem !important; }
+  html body .nh .nh-ethos li span { font-size: clamp(.82rem, 1.8svh, 1rem) !important; }
+  html body .nh .nh-ethos li b { font-size: clamp(1.05rem, 2.3svh, 1.35rem) !important; }
+  html body .nh .nh-plans { margin: 0 !important; }
+  html body .nh .nh-plans li a { padding: clamp(.85rem, 2.2svh, 1.4rem) .85rem !important; }
+  html body .nh .nh-copy .nh-cta { margin-top: clamp(1rem, 2.6svh, 1.6rem) !important; }
+  html body .nh .nh-media { height: clamp(330px, 42svh, 450px) !important; }
+}
+@media (max-width: 899px) {
+  html body .nh .nh-media { height: clamp(340px, 50svh, 540px) !important; }
+  html body .nh .nh-media .nh-photo { width: clamp(60%, 34svh, 80%) !important; right: -9% !important; }
+  html body .nh .nh-copy h1 { font-size: clamp(1.65rem, 4.5svh, 2.8rem) !important; line-height: 1.08; }
+  html body .nh .nh-copy .nh-lead { font-size: clamp(.9rem, 2.2svh, 1.15rem) !important; max-width: 58% !important; line-height: 1.5; }
+  html body .nh .nh-copy .nh-hi { font-size: clamp(1rem, 2.1svh, 1.2rem) !important; margin-bottom: .7rem !important; }
+  html body .nh .nh-stats strong { font-size: clamp(1.6rem, 3.3svh, 2.1rem) !important; }
+  html body .nh .nh-stats span { font-size: clamp(.82rem, 1.8svh, 1rem) !important; }
+  html body .nh .nh-copy .nh-cta .x-btn-call { min-height: clamp(62px, 8.8svh, 88px) !important; font-size: clamp(1.1rem, 2.4svh, 1.4rem) !important; }
+  html body .nh .nh-ethos { padding: clamp(1.1rem, 3.6svh, 2.2rem) 1.1rem !important; gap: clamp(.8rem, 2.4svh, 1.6rem) !important; }
+  html body .nh .nh-ethos li em { font-size: clamp(1.6rem, 3.6svh, 2.3rem) !important; }
+  html body .nh .nh-ethos li b { font-size: clamp(1.1rem, 2.6svh, 1.5rem) !important; }
+  html body .nh .nh-ethos li span { font-size: clamp(.85rem, 2svh, 1.05rem) !important; }
+  html body .nh .nh-ethos-h { font-size: clamp(.78rem, 1.7svh, .95rem) !important; }
+  html body .nh .nh-plans-h { font-size: clamp(.85rem, 1.9svh, 1.05rem); margin-bottom: clamp(.8rem, 2svh, 1.2rem) !important; }
+  html body .nh .nh-plans li a { padding: clamp(1rem, 3svh, 1.8rem) .9rem !important; }
+  html body .nh .nh-plans li b { font-size: clamp(1rem, 2.3svh, 1.3rem) !important; }
+  html body .nh .nh-plans li span { font-size: clamp(.85rem, 1.9svh, 1.05rem) !important; }
+  html body .nh .nh-plans li strong { font-size: clamp(1.8rem, 4.3svh, 2.6rem) !important; }
+}
+/* Phones: a larger portrait whose shoulders fill the space behind the button, so there is no empty band. */
+@media (max-width: 899px) {
+  html body .nh .nh-media { height: clamp(380px, 58svh, 600px) !important; }
+  html body .nh .nh-media .nh-photo { width: clamp(76%, 44svh, 96%) !important; right: -18% !important; }
+  html body .nh .nh-copy h1, html body .nh .nh-copy .nh-lead { max-width: 60% !important; }
+}
+@media (max-width: 899px) { html body .nh .nh-copy .nh-lead { max-width: 54% !important; } html body .nh .nh-stats { max-width: 100%; } }
