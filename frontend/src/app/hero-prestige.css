@@ -933,3 +933,31 @@ html body .nh-ethos li span { font-weight: 400; }
 }
 @media (max-width: 899px) { html body .nh .nh-copy { align-items: flex-start !important; justify-items: start !important; } html body .nh .nh-copy .nh-stats, html body .nh .nh-copy .nh-cta { width: 100%; align-self: stretch; } }
 @media (max-width: 899px) { html body .nh .nh-ethos { gap: .8rem; } html body .nh .nh-ethos li span { max-width: 14ch; } html body .nh .nh-copy .nh-lead { max-width: 62% !important; } }
+/* The philosophy, plans and stats appear with the rest of the hero, with no delayed fade. */
+html body .nh .nh-ethos, html body .nh .nh-form, html body .nh .nh-plans, html body .nh .nh-assure, html body .nh .nh-stats { animation: none !important; opacity: 1 !important; transform: none; }
+@media (max-width: 899px) { html body .nh .nh-cta, html body .nh .nh-lead, html body .nh .nh-sub, html body .nh .nh-hi, html body .nh .nh-copy { animation: none !important; opacity: 1 !important; } }
+/* Phones: the hero fills the first screen, so the next section only appears on scroll. */
+@media (max-width: 899px) {
+  html body .home.is-fitted .nh, html body .nh { min-height: calc(100svh - 65px + 40px) !important; padding-bottom: 3.2rem !important; }
+  html body .nh .nh-grid { flex: 1 1 auto !important; justify-content: space-between; gap: .8rem !important; }
+}
+@media (max-width: 899px) {
+  html body .nh .nh-media { height: min(62svh, 520px) !important; }
+  html body .nh .nh-media .nh-photo { width: clamp(58%, 38svh, 82%) !important; right: -8% !important; }
+  html body .nh .nh-copy .nh-lead { max-width: 56% !important; }
+  html body .nh .nh-grid { gap: .6rem !important; }
+}
+@media (max-width: 899px) {
+  html body .nh .nh-media { height: 360px !important; }
+  html body .nh .nh-media .nh-photo { width: 58% !important; right: -6% !important; }
+  html body .nh .nh-copy .nh-lead { max-width: 60% !important; }
+  html body .nh .nh-grid { justify-content: flex-start !important; gap: clamp(.7rem, 2.6svh, 1.7rem) !important; }
+  html body .nh .nh-copy .nh-stats, html body .nh .nh-copy .nh-cta { margin-top: clamp(.8rem, 2.2svh, 1.4rem) !important; }
+  html body .nh .nh-ethos { padding-block: clamp(.9rem, 2.2svh, 1.4rem); }
+  html body .nh .nh-plans li a { padding-block: clamp(.7rem, 1.8svh, 1.1rem); }
+}
+@media (max-width: 899px) {
+  html body .nh .nh-grid { justify-content: space-between !important; gap: .5rem !important; padding-bottom: .4rem !important; }
+  html body .nh .nh-media .nh-photo { width: clamp(58%, 30svh, 68%) !important; right: -8% !important; }
+  html body .nh .nh-copy .nh-lead { max-width: 56% !important; }
+}
