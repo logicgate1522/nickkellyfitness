@@ -16,7 +16,7 @@ export default function Room() {
         <div>
           <p className="on-kicker">Consultation, plan, check-ins</p>
           <h2 id="on-room-h">Personal, <em>from the first call.</em></h2>
-          <p className="on-lead">We start with a conversation about your goals. I then give you a personal plan built around your week, your space and the equipment you have, and check in with you regularly to see how it is going.</p>
+          <p className="on-lead">We start with a conversation about your goals. I then give you a personal plan built around your week, your space and the equipment you have, and check in with you once a week to see how it is going. I am not on a call for every session.</p>
           <ul className="room-cards">
             {benefits.map(([icon, title, text], i) => (
               <li key={title} style={{ "--i": i }}><span><Icon name={icon} size={22} /></span><b>{title}</b><small>{text}</small></li>
@@ -29,7 +29,7 @@ export default function Room() {
 
         <div className="room-stage room-plain">
           <VideoLoop name="talk" className="room-video" label="Nick Kelly talking about online coaching" />
-          <p className="room-cap"><b>Nick Kelly</b><small>Your plan, then regular check-ins</small></p>
+          <p className="room-cap"><b>Nick Kelly</b><small>Your plan, then a weekly check-in</small></p>
         </div>
       </div>
     </section>

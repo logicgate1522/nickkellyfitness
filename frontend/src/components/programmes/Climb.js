@@ -15,8 +15,8 @@ export default function Climb() {
         <li key={p.name} data-on={i === at} data-lit={i <= at} style={{ "--i": i }} onMouseEnter={() => go(i)}>
           <a href={`#${p.name.toLowerCase()}`}>
             <Image src={photos[i]} alt="" fill loading="eager" sizes="(max-width: 900px) 33vw, 18vw" />
-            <b>{p.days}<small>days</small></b>
-            <span>{p.name}</span>
+            <b>{p.num}</b>
+            <span>{p.name} {p.num}</span>
           </a>
         </li>
       ))}

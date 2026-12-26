@@ -1,5 +1,5 @@
 // Town pages keep the previous website's /personal-trainer-<town> addresses.
-import { towns } from "./src/lib/areas.js";
+import { hubFor, places, towns } from "./src/lib/areas.js";
 
 const slugs = Object.keys(towns);
 const oldArticle = "how-to-choose-a-personal-fitness-coach-near-me-key-questions-to-ask-before-you-book";
@@ -16,6 +16,8 @@ const nextConfig = {
   async redirects() {
     return [
       ...slugs.map((t) => ({ source: `/areas/${t}`, destination: `/personal-trainer-${t}`, permanent: true })),
+      // Villages have no page of their own: they are covered through the nearest town.
+      ...places.filter((p) => !towns[p.slug]).map((p) => ({ source: `/areas/${p.slug}`, destination: `/personal-trainer-${hubFor(p).slug}`, permanent: true })),
       { source: "/personal-trainer-weymouth", destination: "/personal-trainer-dorchester", permanent: true },
       { source: "/coaching-programmes", destination: "/packages", permanent: true },
       { source: "/blog/Fitness-and-aging", destination: "/blog/fitness-after-50", permanent: true },

@@ -10,11 +10,13 @@ import SectionStack from "@/components/motion/SectionStack";
 import { JsonLd } from "@/components/sections";
 import { faqs } from "@/lib/content";
 import { breadcrumbSchema, pageMeta, serviceSchema } from "@/lib/seo";
+import { money, pricing, programmes } from "@/lib/content";
+import { site } from "@/lib/site";
 
 
-const description = "Awaken 30, Build 60 and Transform 90: structured home personal training programmes for over-40s, where I come to you, or online. Talk to I about which fits you.";
+const description = "Awaken 30, Build 60 and Transform 90: home personal training plans for over-40s with prices, where I come to you. Private 1-to-1 from £440 a month.";
 
-export const metadata = pageMeta({ title: "Home Personal Training Programmes", description, path: "/packages" });
+export const metadata = pageMeta({ title: "Home Personal Training Prices and Plans", description, path: "/packages" });
 
 const questions = [faqs[0], faqs[7], faqs[4], faqs[8]];
 
@@ -23,12 +25,28 @@ export default function ProgrammesPage() {
     <div className="pg">
       <JsonLd data={breadcrumbSchema([["Programmes", "/packages"]])} />
       <JsonLd data={serviceSchema("Coaching programmes", description, "/packages")} />
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "OfferCatalog",
+        name: "Home personal training plans",
+        url: `${site.url}/packages`,
+        itemListElement: Object.values(pricing).flatMap((m) => m.plans.map((pl, i) => ({
+          "@type": "Offer",
+          name: `${m.label}: ${programmes[i].name} ${programmes[i].num} (${programmes[i].term})`,
+          url: `${site.url}/packages`,
+          priceCurrency: "GBP",
+          price: String(pl.monthly),
+          priceSpecification: { "@type": "UnitPriceSpecification", price: String(pl.monthly), priceCurrency: "GBP", unitText: "MONTH", ...(programmes[i].months > 1 && { billingDuration: programmes[i].months, billingIncrement: 1 }) },
+          description: pl.save ? `${money(pl.total)} in total, saving ${money(pl.save)}.` : "A single month.",
+          seller: { "@id": `${site.url}/#business` },
+        }))),
+      }} />
 
       <section className="pg-hero">
         <div className="wrap pg-two">
           <div>
             <nav className="pg-crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link> / <span aria-current="page">Programmes</span></nav>
-            <p className="pg-kicker">Coaching programmes · 30 · 60 · 90 days</p>
+            <p className="pg-kicker">Coaching programmes · 1 · 3 · 6 months</p>
             <h1>Home personal training <em>programmes.</em></h1>
             <p className="pg-lead">Three programmes, one principle: a clear plan, honest accountability and progress that lasts.</p>
             <div className="pg-actions">
@@ -41,7 +59,7 @@ export default function ProgrammesPage() {
 
       <section className="pg-sec pg-first pg-inc" id="included" aria-labelledby="pg-inc-h">
         <div className="wrap">
-          <div className="pg-head"><p className="pg-kicker">What&apos;s included</p><h2 id="pg-inc-h"><span className="nw">Awaken 30,</span> <span className="nw">Build 60,</span> <em className="nw">Transform 90.</em></h2><p>Three ways to work with me at home. Choose the length that fits where you are.</p></div>
+          <div className="pg-head"><p className="pg-kicker">What&apos;s included</p><h2 id="pg-inc-h"><span className="nw">Awaken 30,</span> <span className="nw">Build 60</span> and <em className="nw">Transform 90.</em></h2><p>Three plans, with the price shown on each. The longer you commit, the more you save.</p></div>
           <Included />
         </div>
       </section>

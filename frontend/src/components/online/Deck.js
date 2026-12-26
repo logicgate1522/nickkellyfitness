@@ -12,7 +12,7 @@ const icons = ["screen", "chat", "calendar", "check"];
 const media = [
   { img: "/photos/kit-garden.jpg", alt: "Kettlebells and resistance bands on a lawn" },
   { img: "/images/card-online.jpg", alt: "A coaching session over video on a laptop" },
-  { video: "bandpull", alt: "Nick training with resistance bands by the sea" },
+  { video: "bandpull", alt: "Nick coaching by the sea" },
   { img: "/photos/group-mats.jpg", alt: "An outdoor fitness class on mats" },
 ];
 

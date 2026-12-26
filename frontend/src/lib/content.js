@@ -16,16 +16,23 @@ export const equipment = [
 ];
 
 export const programmes = [
-  { name: "Awaken", days: 30, label: "30-day reset", line: "Kickstart your progress, build momentum and feel the difference.", points: ["A clear starting assessment", "A simple routine that fits your week", "Confidence with the fundamentals"], for: "You're returning after time away, or want to try coaching before committing to longer." },
-  { name: "Build", days: 60, label: "60-day progress", line: "Build strength, improve fitness and create lasting habits.", points: ["Progressive strength programming", "Regular check-ins and adjustments", "Habits for energy, sleep and movement"], for: "You've made a start and want visible, measurable progress." },
-  { name: "Transform", days: 90, label: "90-day transformation", line: "A complete, fully supported reset of your fitness, health and wellbeing.", points: ["Fitness, mindset and wellbeing together", "The closest accountability", "A plan for life after the 90 days"], for: "You want lasting change and someone alongside you for all of it." },
+  { name: "Awaken", num: 30, months: 1, term: "1 month", label: "1-month reset", line: "The starting point. Establish routines, build momentum and create change.", points: ["A clear starting assessment", "A simple routine that fits your week", "Confidence with the fundamentals"], for: "You're returning after time away, or want to try coaching before committing to longer." },
+  { name: "Build", num: 60, months: 3, term: "3 months", label: "3-month progress", line: "Develop strength, fitness, consistency and confidence.", points: ["Progressive strength programming", "Regular check-ins and adjustments", "Habits for energy, sleep and movement"], for: "You've made a start and want visible, measurable progress." },
+  { name: "Transform", num: 90, months: 6, term: "6 months", label: "6-month transformation", line: "Make meaningful progress and establish lasting lifestyle changes.", points: ["Fitness, mindset and wellbeing together", "The closest accountability", "A plan for life after the 6 months"], for: "You want lasting change and someone alongside you for all of it." },
 ];
+
+// Prices as set by Nick (Dec 2026). Nick's package names are AWAKEN 30, BUILD 60, TRANSFORM 90 (use them exactly). His price sheets are by term (1, 3, 6 months); the mapping of terms to names is assumed, in order.
+export const pricing = {
+  one: { label: "Private 1-to-1", sub: "Just you and me", plans: [{ monthly: 480, total: 480 }, { monthly: 460, total: 1380, save: 60 }, { monthly: 440, total: 2640, save: 240 }] },
+  partner: { label: "Partner training", sub: "Train with a partner", plans: [{ monthly: 640, total: 640 }, { monthly: 620, total: 1860, save: 60 }, { monthly: 600, total: 3600, save: 240 }] },
+};
+export const money = (n) => `£${n.toLocaleString("en-GB")}`;
 
 export const steps = [
   ["We talk about your goals", "A free 15-minute phone or video call. No obligation, no hard sell. We decide together whether working together makes sense."],
   ["I create your personalised plan", "Built around your goals, your history, your schedule and your starting point, however far from the finish that feels."],
-  ["We train, at home or online", "I arrive with every piece of equipment for a focused 45-minute session. If you are online, you follow your personal plan and we check in regularly."],
-  ["You build lasting results", "Regular check-ins and honest adjustments, so strength and confidence keep growing."],
+  ["We train, at home or online", "I arrive with every piece of equipment for a focused 45-minute session. If you are online, you follow your personal plan in your own time and I check in with you once a week."],
+  ["You build lasting results", "A weekly check-in and honest adjustments, so strength and confidence keep growing."],
 ];
 
 export const faqs = [
@@ -33,13 +40,13 @@ export const faqs = [
   { group: "Getting started", q: "Do I need any equipment or a home gym?", a: "No. For in-person training I bring everything needed. You need a little clear floor space, in a room or the garden." },
   { group: "Getting started", q: "How much space do you need?", a: "Roughly the area of a large rug is enough for most sessions. We'll talk it through on the first call." },
   { group: "Areas", q: "Where do you travel?", a: "I'm based in Axminster and cover around 45 minutes' drive: East Devon (including Exeter), West Dorset and South Somerset, with Taunton by arrangement." },
-  { group: "Online", q: "I live outside your area. Can we still work together?", a: "Absolutely. The same coaching is available online, with tailored programmes, accountability and regular check-ins." },
+  { group: "Online", q: "I live outside your area. Can we still work together?", a: "Absolutely. Online, I build you a personal plan to follow in your own time, and I check in with you once a week. It isn't live coaching on every call." },
   { group: "Sessions", q: "How long is a session?", a: "A focused 45 minutes, planned in advance so none of it is wasted." },
   { group: "Sessions", q: "Can my partner or friends join?", a: "Yes. Partner sessions and private small groups are available, each person working at their own level." },
-  { group: "Cost and payment", q: "What does it cost?", a: "The cost depends on the programme and whether you train alone, with a partner or in a small group. I will talk you through the options on your free 15-minute call, with no obligation." },
+  { group: "Cost and payment", q: "What does it cost?", a: "Private 1-to-1 training is £480 for one month, £460 a month on the 3-month plan (£1,380 in total) and £440 a month on the 6-month plan (£2,640 in total). Training with a partner is £640 for one month, £620 a month over 3 months and £600 a month over 6 months. The longer plans save you money. I will talk you through the right one on your free 15-minute call, with no obligation." },
   { group: "Getting started", q: "I have a medical condition or injury. Can I train?", a: "Please speak to your GP or physiotherapist about exercise first where appropriate. We'll go through your history privately before training. There's no need to put medical details in the enquiry form." },
-  { group: "Cost and payment", q: "Can I pay monthly?", a: "Yes, for several packages. The programmes page shows which can be split into two, three or four monthly payments." },
-  { group: "Cost and payment", q: "What does partner or small group training cost?", a: "Training with a partner or a small group lowers the cost per person. I will explain how it works on your free call." },
+  { group: "Cost and payment", q: "Can I pay monthly?", a: "Each plan shows its monthly price, its total and what you save. I will explain exactly how payment works on your free call." },
+  { group: "Cost and payment", q: "What does partner or small group training cost?", a: "Partner training is £640 for one month, £620 a month over 3 months (£1,860 in total) and £600 a month over 6 months (£3,600 in total). I will explain how it works on your free call." },
   { group: "Cost and payment", q: "Is the first call free?", a: "Yes. It's a free 15-minute phone or video call with no obligation, where we talk about your goals and whether coaching suits you." },
   { group: "Sessions", q: "What happens in a session?", a: "A warm-up, focused strength and conditioning work and a calm finish. Exercises are adjusted as we go, according to how you move and how you feel." },
   { group: "Sessions", q: "When can we train?", a: "Sessions run Monday to Friday from 6am to 8pm, and Saturday from 6am to midday, subject to availability." },
@@ -51,8 +58,8 @@ export const faqs = [
   { group: "Over 40s and 50s", q: "Is it too late to start at 60?", a: "No. Strength and balance can be improved later in life. Start gently, build gradually and speak to your GP first if you have a health condition or haven't exercised for some time." },
   { group: "Over 40s and 50s", q: "How often should over-50s exercise?", a: "NHS guidance for adults is at least 150 minutes of moderate activity a week, plus strengthening activities on at least two days. For over-65s it also includes balance and flexibility." },
   { group: "Over 40s and 50s", q: "Is strength training safe with aching joints?", a: "Often it can be, with suitable exercises and good technique. Get advice from your GP or physiotherapist first, and tell I so sessions can be adapted." },
-  { group: "Online", q: "How does online coaching work?", a: "Online coaching starts with a free consultation. I then give you a personalised plan to follow in your own time, and check in with you regularly to see how it is going and adjust it." },
-  { group: "Online", q: "What do I need for online coaching?", a: "A phone, tablet or laptop with a camera, a stable internet connection and a little clear space." },
+  { group: "Online", q: "How does online coaching work?", a: "Online coaching starts with a free consultation. I then give you a personalised plan to follow in your own time, and I check in with you once a week to see how it is going and adjust it. I'm not on a call with you for every session." },
+  { group: "Online", q: "What do I need for online coaching?", a: "A phone or laptop for your weekly check-in, and a little clear space. I plan around whatever equipment you have." },
   { group: "Policies", q: "What is the cancellation policy?", a: "Please give at least 24 hours' notice to cancel a session. Packages are non-refundable; this does not affect your statutory rights." },
   { group: "Policies", q: "What happens to my details?", a: "They are used to reply to your enquiry and arrange coaching, and are not sold. See the privacy notice." },
 ];
@@ -90,7 +97,7 @@ export const services = {
   "strength-and-mobility": {
     name: "Strength & mobility", eyebrow: "Move well", goal: "mobility",
     title: "Strength & Mobility Coaching Over 40",
-    description: "Coaching to build strength, improve mobility and move with more ease. At your home around Axminster, or online with a personal plan and regular check-ins.",
+    description: "Coaching to build strength, improve mobility and move with more ease. At your home around Axminster, or online with a personal plan and a weekly check-in.",
     h1: "Move freely. Lift confidently.",
     lead: "I coach strength and mobility together, so everyday movement feels easier.",
     benefits: [["Better range", "Hips, shoulders and spine that move the way you need them to."], ["Usable strength", "Train the patterns you use: sit, stand, push, pull, carry."], ["Careful progress", "Technique before load, every time."]],
@@ -254,7 +261,7 @@ export const articles = [
       ["Less equipment than you think", "A handful of well-chosen tools covers strength, mobility and conditioning: kettlebells, dumbbells, resistance bands, a TRX suspension trainer, slam balls and a mat."],
       ["Why variety helps", "Different tools let a session change from week to week. That keeps training interesting and lets us match the exercise to the person, rather than the person to the machine."],
       ["Space is not a barrier", "Roughly the area of a large rug is enough for most sessions. We can use a living room, a spare room, a garage or the garden."],
-      ["What you don't need", "A membership, a car journey, or a garage full of kit. In-person sessions arrive with everything needed, and online sessions are planned around whatever you have."],
+      ["What you don't need", "A membership, a car journey, or a garage full of kit. In-person sessions arrive with everything needed, and your online plan is built around whatever you have."],
     ],
   },
   {

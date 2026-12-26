@@ -93,11 +93,11 @@ export function Programmes({ detailed }) {
       {programmes.map((p, i) => (
         <Reveal as="article" key={p.name} delay={i * 110} className={`programme${i === 1 ? " programme-featured" : ""}`} id={p.name.toLowerCase()}>
           <p className="programme-label">{p.label}</p>
-          <h3>{p.name} <span>{p.days}</span></h3>
+          <h3>{p.name} <span>{p.num}</span></h3>
           <p>{p.line}</p>
           <ul>{p.points.map((x) => <li key={x}><Icon name="check" size={18} /> {x}</li>)}</ul>
           {detailed && <p className="programme-for"><strong>Right for you if:</strong> {p.for}</p>}
-          <EnquireButton className={`btn ${i === 1 ? "btn-light" : "btn-ghost"} btn-block`} service={`${p.name} ${p.days}`}>Book a free consultation</EnquireButton>
+          <EnquireButton className={`btn ${i === 1 ? "btn-light" : "btn-ghost"} btn-block`} service={`${p.name} ${p.num}`}>Book a free consultation</EnquireButton>
         </Reveal>
       ))}
     </div>

@@ -39,7 +39,7 @@ export default function CoverageMap({ active, onActive, selected, onSelect, regi
 
   return (
     <div ref={ref} className={`mp${compact ? " mp-compact" : ""} ${className}`} data-on={on}>
-      <svg viewBox={`0 0 1000 ${H}`} role="group" aria-label="Map of the 74 towns and villages Nick covers, all connected to Axminster" preserveAspectRatio="xMidYMid meet">
+      <svg viewBox={`0 0 1000 ${H}`} role="group" aria-label="Map of the towns and villages Nick covers, all connected to Axminster" preserveAspectRatio="xMidYMid meet">
         <defs><radialGradient id="mp-glow"><stop offset="0" stopColor="#008cff" stopOpacity=".55" /><stop offset="1" stopColor="#008cff" stopOpacity="0" /></radialGradient></defs>
         <circle className="mp-glow" cx={hx} cy={hy} r="360" fill="url(#mp-glow)" />
         <circle className="mp-ring" cx={hx} cy={hy} r="430" />

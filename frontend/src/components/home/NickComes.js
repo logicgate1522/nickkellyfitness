@@ -21,7 +21,7 @@ export default function NickComes() {
   return (
     <HeroFx className="sc sc-dark nc">
       <div className="nc-bg">
-        <div className="nc-ph"><Image src="/images/nick-bands.jpg" alt="Nick Kelly coaching a resistance band pull beside the sea" fill sizes="100vw" quality={80} /></div>
+        <div className="nc-ph"><Image src="/images/nick-bands.jpg" alt="Nick Kelly coaching beside the sea" fill sizes="100vw" quality={80} /></div>
       </div>
       <div className="wrap nc-grid">
         <div className="nc-copy">

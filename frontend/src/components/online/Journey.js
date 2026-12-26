@@ -49,7 +49,7 @@ export default function Journey() {
       <div className="hiw-head">
         <div>
           <p className="on-kicker">How it works</p>
-          <h2 id="on-how-h">The same standard, <em>on screen.</em></h2>
+          <h2 id="on-how-h">A plan built for you, <em>wherever you are.</em></h2>
         </div>
         <div className="hiw-cta">
           <EnquireButton train="online">Book a free consultation <Icon name="arrow" size={18} /></EnquireButton>

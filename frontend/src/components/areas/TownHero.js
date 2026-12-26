@@ -26,11 +26,22 @@ function place(items) {
   return { nodes, step, rings: [1, 2, 3].map((k) => ({ r: R0 + (R - 70 - R0) * (k / 3), label: `${step * k} mi` })) };
 }
 
+// Villages are covered through their nearest town page, so they are listed but not linked.
+function NoLink({ href, children, ...rest }) {
+  return <span tabIndex={0} {...rest}>{children}</span>;
+}
+// The same, for markers drawn inside the SVG radar.
+function NoLinkSvg({ href, children, ...rest }) {
+  return <g tabIndex={0} {...rest}>{children}</g>;
+}
+
 export default function TownHero({ town, items, kind }) {
   const [on, setOn] = useState(false);
   const [active, setActive] = useState("");
   useEffect(() => { const f = requestAnimationFrame(() => setOn(true)); return () => cancelAnimationFrame(f); }, []);
   const { nodes, rings } = useMemo(() => place(items), [items]);
+  const El = kind === "villages" ? NoLink : Link;
+  const SvgEl = kind === "villages" ? NoLinkSvg : Link;
   const word = kind === "villages" ? "villages" : "nearby towns";
 
   return (
@@ -75,7 +86,7 @@ export default function TownHero({ town, items, kind }) {
           {nodes.map((n, k) => {
             const right = n.x >= CX;
             return (
-              <Link key={n.slug} href={areaPath(n.slug)} className="th-node" data-active={active === n.slug} aria-label={`${n.name}, ${n.miles.toFixed(1)} miles from ${town.name}`}
+              <SvgEl key={n.slug} href={areaPath(n.slug)} className="th-node" data-active={active === n.slug} aria-label={`${n.name}, ${n.miles.toFixed(1)} miles from ${town.name}`}
                 onMouseEnter={() => setActive(n.slug)} onMouseLeave={() => setActive("")} onFocus={() => setActive(n.slug)} onBlur={() => setActive("")}>
                 <g transform={`translate(${n.x} ${n.y})`} style={{ "--k": k, "--t": `${n.t}s` }}>
                   <circle r="26" className="th-hit" />
@@ -84,7 +95,7 @@ export default function TownHero({ town, items, kind }) {
                   <text x={right ? 18 : -18} y="-1" textAnchor={right ? "start" : "end"} className="th-lab">{n.name}</text>
                   <text x={right ? 18 : -18} y="15" textAnchor={right ? "start" : "end"} className="th-sub">{n.miles < 1 ? "under 1 mi" : `${n.miles.toFixed(1)} mi`}</text>
                 </g>
-              </Link>
+              </SvgEl>
             );
           })}
           <circle cx={CX} cy={CY} r="70" fill="url(#thc-glow)" />
@@ -99,7 +110,7 @@ export default function TownHero({ town, items, kind }) {
         <ul className="th-chips" aria-label={`${kind === "villages" ? "Villages" : "Nearby towns"} around ${town.name}`}>
           {nodes.map((n) => (
             <li key={n.slug}>
-              <Link href={areaPath(n.slug)} data-active={active === n.slug} onMouseEnter={() => setActive(n.slug)} onMouseLeave={() => setActive("")} onFocus={() => setActive(n.slug)} onBlur={() => setActive("")}>{n.name}</Link>
+              <El href={areaPath(n.slug)} data-active={active === n.slug} onMouseEnter={() => setActive(n.slug)} onMouseLeave={() => setActive("")} onFocus={() => setActive(n.slug)} onBlur={() => setActive("")}>{n.name}</El>
             </li>
           ))}
         </ul>

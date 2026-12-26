@@ -53,7 +53,16 @@ export const towns = {
 };
 
 // Town pages keep the previous website's addresses; region hubs sit under /areas.
-export const areaPath = (slug) => (towns[slug] ? `/personal-trainer-${slug}` : `/areas/${slug}`);
+// The towns people actually search for. The menu and map lead with these; smaller towns keep their pages.
+export const major = ["axminster", "honiton", "exeter", "sidmouth", "seaton", "exmouth", "lyme-regis", "bridport", "dorchester", "chard", "crewkerne", "yeovil"];
+
+// Towns and counties have their own pages. A village is covered through its nearest town, so its address is that town's page.
+export const areaPath = (slug) => {
+  if (towns[slug]) return `/personal-trainer-${slug}`;
+  if (regions[slug]) return `/areas/${slug}`;
+  const place = places.find((p) => p.slug === slug);
+  return place ? `/personal-trainer-${hubFor(place).slug}` : `/areas/${slug}`;
+};
 
 export const slugify = (s) => s.toLowerCase().replace(/'/g, "").replace(/\s+/g, "-");
 

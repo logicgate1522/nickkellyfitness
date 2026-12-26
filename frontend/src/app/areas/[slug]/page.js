@@ -98,7 +98,7 @@ function Town({ slug }) {
   return (
     <ArFx>
       <JsonLd data={breadcrumbSchema(crumbs)} />
-      <JsonLd data={serviceSchema(`Home personal training in ${name}`, town.angle, path, name)} />
+      <JsonLd data={serviceSchema(`Home personal training in ${name}`, town.angle, path, [name, ...villagesNear(slug).map((v) => v.name)])} />
       <JsonLd data={faqSchema(faqs)} />
       <TownPage place={place} faqs={faqs} crumbs={crumbs} />
       <SectionStack key={slug} root=".ar" settle />

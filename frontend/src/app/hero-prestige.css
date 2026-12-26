@@ -1,12 +1,12 @@
 /* Hero: Nick's cutout sits on the brand navy, on the right as before. */
-.nh-media { background: radial-gradient(circle at 78% 40%, #008cff 0%, #080808 42%, #080808 100%); }
-.nh-photo { object-fit: contain; object-position: 100% 100%; }
+.nh-media { background: radial-gradient(ellipse 52% 70% at 72% 38%, #008cff 0%, rgba(0, 140, 255, .35) 38%, #080808 78%), #080808; }
+.nh-photo { object-fit: cover; object-position: 50% 0%; }
 @media (min-width: 1280px) {
   /* Smaller than the frame, top right, fading into the booking card, like the old photo's placement. */
-  .nh-media .nh-photo { inset: auto !important; top: 4% !important; right: 2% !important; width: auto !important; height: 62% !important; aspect-ratio: 1; mask-image: linear-gradient(180deg, #000 70%, transparent 100%); }
+  .nh-media .nh-photo { inset: auto !important; top: auto !important; bottom: 12% !important; right: 1% !important; width: auto !important; height: 88% !important; aspect-ratio: 1283 / 1137; object-position: 100% 100%; -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent 100%); mask-image: linear-gradient(180deg, #000 80%, transparent 100%); }
 }
 @media (min-width: 1280px) and (max-height: 820px) {
-  .nh-media .nh-photo { top: 2% !important; height: 50% !important; }
+  .nh-media .nh-photo { height: 90% !important; bottom: 10% !important; }
 }
 
 /* Real footage or photographs where a drawing used to be. */
@@ -664,3 +664,272 @@ h1, h2, h3 { text-wrap: balance; }
 .sc.sc-svc, .sc.sc-map, .sc.sc-sf { background: linear-gradient(165deg, #171717 0%, #0f0f0f 45%, #080808 100%); }
 .sc-svc [class*="frame"], .sc-svc [class*="stage"], .sc-svc [class*="shot"] { background-color: #171717; }
 .sc-svc .sv-photo { background: #171717; }
+
+/* Plan cards with prices (brand palette: black, charcoal, white, light grey, #008cff) */
+.inc-mode { display: inline-flex; gap: .4rem; margin: 0 auto 1.4rem; padding: .35rem; border-radius: 99px; background: #171717; border: 1px solid rgba(217, 221, 226, .25); }
+.inc { text-align: center; }
+.inc > .inc-grid, .inc > .inc-all { text-align: left; }
+.inc-mode button { display: grid; gap: .1rem; padding: .55rem 1.3rem; border: 0; border-radius: 99px; background: transparent; color: #d9dde2; font: inherit; cursor: pointer; text-align: center; transition: background .2s, color .2s; }
+.inc-mode button b { font-size: 1rem; font-weight: 600; }
+.inc-mode button span { font-size: .8rem; opacity: .8; }
+.inc-mode button[aria-pressed="true"] { background: #008cff; color: #fff; }
+.inc-badge { align-self: flex-start; margin: 0; padding: .2rem .75rem; border-radius: 99px; background: #008cff; color: #fff; font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.inc-price { display: grid; gap: .15rem; padding: .7rem 0 .2rem; }
+.inc-amount { display: flex; align-items: baseline; gap: .5rem; margin: 0; }
+.inc-amount strong { font-size: clamp(2.3rem, 4vw, 3rem); line-height: 1; font-weight: 700; color: #008cff; letter-spacing: -.02em; }
+.inc-amount span { font-size: 1rem; font-weight: 500; opacity: .8; }
+.inc-total { margin: 0; font-size: .95rem; opacity: .9; }
+.inc-total b { color: #008cff; }
+.inc-card:not([data-n="1"]):not([data-n="2"]):not([data-n="0"]) .inc-amount strong { color: #008cff; }
+.inc[data-variant="home"] .inc-line, .inc[data-variant="home"] .inc-label { display: none; }
+@media (max-width: 899px) { .inc-mode { width: 100%; } .inc-mode button { flex: 1; padding-inline: .6rem; } }
+
+/* Hero: the plans and prices sit on the first screen, beside who I am and what I do. */
+.nh-plans { margin-top: 1.1rem; max-width: 640px; }
+.nh-plans-h { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem 1rem; margin: 0 0 .55rem; font-size: .9rem; color: #d9dde2; }
+.nh-plans-h b { font-weight: 600; letter-spacing: .1em; text-transform: uppercase; font-size: .8rem; color: #fff; }
+.nh-plans-h a { color: #008cff; font-weight: 600; text-decoration: none; }
+.nh-plans ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin: 0; padding: 0; list-style: none; }
+.nh-plans li a { position: relative; display: grid; gap: .05rem; padding: .7rem .9rem .75rem; border-radius: 14px; background: #171717; border: 1px solid rgba(217, 221, 226, .22); color: #fff; text-decoration: none; transition: border-color .2s, translate .2s; }
+.nh-plans li a:hover { border-color: #008cff; translate: 0 -2px; }
+.nh-plans li[data-n="1"] a { border-color: #008cff; }
+.nh-plans li em { position: absolute; top: -.6rem; left: .7rem; padding: .08rem .55rem; border-radius: 99px; background: #008cff; color: #fff; font-size: .68rem; font-style: normal; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.nh-plans li b { font-size: 1rem; font-weight: 600; }
+.nh-plans li span { font-size: .82rem; color: #d9dde2; }
+.nh-plans li strong { margin-top: .2rem; font-size: 1.55rem; line-height: 1.1; font-weight: 700; color: #008cff; }
+.nh-plans li small { margin-left: .15rem; font-size: .8rem; font-weight: 500; color: #d9dde2; }
+.nh-plans-line { display: none; margin: .5rem 0 0; }
+.nh-plans-line a { display: inline-flex; align-items: center; gap: .4rem; color: #008cff; font-weight: 600; text-decoration: none; }
+@media (min-width: 900px) { .nh-assure { display: none; } }
+@media (max-width: 899px) { .nh-plans { display: none; } .nh-plans-line { display: block; text-align: center; } }
+
+/* Laptop heights: the whole hero, plans included, stays on one screen. */
+@media (min-width: 900px) and (max-height: 820px) { .nh-grid { zoom: .88; } .nh-media { zoom: 1; } }
+@media (min-width: 900px) and (max-height: 740px) { .nh-grid { zoom: .78; } }
+@media (min-width: 900px) and (max-height: 640px) { .nh-grid { zoom: .68; } }
+
+/* Soft edges on the portrait so it blends into the dark hero instead of looking dropped in. */
+
+/* Home plans: prices stay, and the section fits one screen. */
+.inc[data-variant="home"] .inc-photo { aspect-ratio: 3 / 1; }
+.inc[data-variant="home"] .inc-meter, .inc[data-variant="home"] .inc-points li:nth-child(n+3) { display: none; }
+.inc[data-variant="home"] .inc-body { gap: .35rem; padding: .9rem 1.2rem 1.1rem; }
+.inc[data-variant="home"] .inc-card h3 { font-size: 1.35rem; }
+.inc[data-variant="home"] .inc-badge { position: absolute; top: .8rem; right: .8rem; align-self: auto; }
+.inc[data-variant="home"] .inc-amount strong { font-size: 2.3rem; }
+.inc[data-variant="home"] .inc-price { padding-top: .2rem; }
+.inc[data-variant="home"] .inc-mode { margin-bottom: 1rem; }
+.inc[data-variant="home"] .inc-all { display: none; }
+.inc[data-variant="home"] .inc-points { display: none; }
+.inc[data-variant="home"] .inc-for { display: none; }
+.inc[data-variant="home"] .inc-photo { aspect-ratio: 2.1 / 1; }
+.inc[data-variant="home"] .inc-btn { margin-top: .6rem; }
+.jn-plan .jn-head h2 { font-size: clamp(2rem, 3.4vw, 2.8rem); }
+.jn-plan .jn-head { margin-bottom: .8rem; }
+.ex[data-layout="band"] .ex-a h2 { font-size: clamp(1.9rem, 2.6vw, 2.6rem); line-height: 1.08; }
+/* Villages are listed on their town page as plain names (they are covered through that town). */
+.th-chips li > span { display: inline-block; padding: .35rem .9rem; border-radius: 99px; border: 1px solid rgba(217, 221, 226, .25); background: #171717; color: #fff; font-size: .95rem; font-weight: 500; }
+.th-chips li > span[data-active="true"] { border-color: #008cff; }
+
+/* Hero spacing: five calm groups instead of eight stacked layers. */
+@media (min-width: 900px) {
+  .nh-hi { margin-bottom: .5rem; }
+  .nh-lead { max-width: 30rem; margin-top: 1.3rem; line-height: 1.55; }
+  .nh-cta { display: flex; align-items: center; flex-wrap: wrap; gap: 1.2rem 1.8rem; margin-top: 1.7rem; }
+  .nh-cta .nh-sub { margin: 0; animation: none; }
+  .nh-plans { margin-top: 2.2rem; }
+  .nh-plans ul { gap: .8rem; }
+  .nh-plans li a { padding: .85rem 1.05rem .9rem; }
+}
+@media (max-width: 899px) { .nh-cta { display: grid; justify-items: center; gap: .6rem; } .nh-cta .nh-sub { margin: 0; justify-content: center; } }
+
+/* The hero's big call to action. */
+.nh-cta .x-btn-call { min-height: 72px; padding: 0 2.6rem; gap: .9rem; border-radius: 99px; font-size: 1.3rem; font-weight: 600; box-shadow: 0 22px 44px -16px rgba(0, 140, 255, .75); }
+@media (max-width: 899px) { .nh-cta .x-btn-call { width: 100%; min-height: 62px; font-size: 1.15rem; } }
+
+/* How I coach: Nick's three pillars and the goals he works on, where the form used to be. */
+.nh-ethos { display: grid; gap: 1rem; padding: 1.4rem 1.5rem 1.3rem; border-radius: 26px; background: rgba(8, 8, 8, .74); border: 1px solid rgba(217, 221, 226, .2); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 40px 70px -40px #000; }
+.nh-ethos-h { margin: 0; font-size: .8rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #008cff; }
+.nh-ethos ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin: 0; padding: 0; list-style: none; }
+.nh-ethos li { display: grid; align-content: start; gap: .35rem; padding: .95rem 1rem 1.05rem; border-radius: 16px; background: #171717; border: 1px solid rgba(217, 221, 226, .14); }
+.nh-ethos li em { font-style: normal; font-size: .8rem; font-weight: 600; letter-spacing: .14em; color: #008cff; }
+.nh-ethos li b { font-size: 1.25rem; font-weight: 600; color: #fff; }
+.nh-ethos li span { font-size: .92rem; line-height: 1.45; color: #d9dde2; }
+.nh-goals { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 0; }
+.nh-goals b { margin-right: .3rem; font-size: .8rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #fff; }
+.nh-goals i { padding: .3rem .8rem; border-radius: 99px; border: 1px solid rgba(0, 140, 255, .6); font-style: normal; font-size: .88rem; color: #fff; }
+@media (min-width: 900px) and (max-width: 1279px) { .nh-ethos { max-width: 720px; margin-inline: auto; } }
+@media (max-width: 899px) {
+  .nh-ethos { padding: .9rem 1rem; gap: .6rem; border-radius: 18px; }
+  .nh-ethos li span, .nh-goals, .nh-ethos-h { display: none; }
+  .nh-ethos ul { gap: .5rem; }
+  .nh-ethos li { padding: .6rem .5rem; text-align: center; }
+  .nh-ethos li em { display: none; }
+  .nh-ethos li b { font-size: 1rem; }
+}
+
+html body .nh .nh-cta { display: grid !important; grid-template-columns: 1fr !important; justify-items: center; }
+@media (min-width: 900px) { html body .nh .nh-cta { display: flex !important; justify-items: initial; } }
+@media (max-width: 899px) { html body .nh .nh-cta .x-btn-call { width: 100% !important; min-height: 64px !important; font-size: 1.2rem !important; justify-content: center; } }
+
+/* Keep Nick's face in frame when the portrait sits in a tall, narrow panel (tablets and phones). */
+html body .home.is-fitted .nh .nh-photo { object-position: 38% 0% !important; }
+.nh-cta .nh-plans-line { margin: 0; }
+
+/* ---- Attractive and visual: noticeable plans, a proper goals grid ---- */
+.nh-plans { max-width: 700px; }
+.nh-plans ul { gap: .9rem; }
+.nh-plans li a { padding: 1rem 1.15rem 1.1rem; border-radius: 18px; background: linear-gradient(160deg, #222 0%, #121212 100%); border: 1px solid rgba(217, 221, 226, .28); box-shadow: 0 24px 40px -28px #000; }
+.nh-plans li b { font-size: 1.1rem; }
+.nh-plans li strong { margin-top: .35rem; font-size: 2.05rem; letter-spacing: -.02em; color: #fff; }
+.nh-plans li strong small { font-size: .9rem; color: #d9dde2; }
+.nh-plans li[data-n="1"] a { background: linear-gradient(160deg, #008cff 0%, #0a5fb0 100%); border-color: #008cff; box-shadow: 0 26px 50px -22px rgba(0, 140, 255, .9); translate: 0 -6px; }
+.nh-plans li[data-n="1"] span, .nh-plans li[data-n="1"] strong small { color: #fff; }
+.nh-plans li em { background: #fff; color: #008cff; }
+.nh-plans-h b { font-size: .85rem; }
+
+.nh-goals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.nh-goals b { grid-column: 1 / -1; margin: 0 0 .1rem; }
+.nh-goals i { display: flex; align-items: center; gap: .6rem; padding: .6rem .9rem; border: 0; border-left: 3px solid #008cff; border-radius: 10px; background: #171717; font-size: .95rem; font-weight: 500; }
+.nh-ethos li { background: linear-gradient(160deg, #222 0%, #141414 100%); }
+.nh-ethos li em { font-size: .95rem; }
+
+/* Plan cards: depth, bigger prices, a lit featured card. */
+.inc-card { background: linear-gradient(160deg, #202020 0%, #111 100%); border-color: rgba(217, 221, 226, .22); }
+.inc-card[data-n="1"] { background: linear-gradient(160deg, rgba(0, 140, 255, .32) 0%, #121212 58%); }
+.inc-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(17, 17, 17, .85)); pointer-events: none; }
+.inc-photo figcaption { z-index: 1; }
+.inc-amount strong { font-size: clamp(3rem, 4.6vw, 3.9rem); color: #fff; }
+.inc-amount span { font-size: 1.05rem; color: #d9dde2; opacity: 1; }
+.inc-total { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .7rem; }
+.inc-total b { padding: .18rem .7rem; border-radius: 99px; background: #008cff; color: #fff; font-size: .88rem; font-weight: 600; }
+.inc[data-variant="home"] .inc-amount strong { font-size: 2.9rem; }
+.inc-btn { min-height: 58px; font-size: 1.05rem; box-shadow: 0 18px 34px -16px rgba(0, 140, 255, .8); }
+.pg-inc .inc-card:not([data-n="1"]) { background: linear-gradient(160deg, #202020 0%, #111 100%); color: #fff; }
+.pg-inc .inc-card:not([data-n="1"]) .inc-for { background: rgba(255, 255, 255, .08); color: #d9dde2; }
+.pg-inc .inc-card:not([data-n="1"]) .inc-for b { color: #fff; }
+.pg-inc .inc-card:not([data-n="1"]) .inc-label, .pg-inc .inc-card:not([data-n="1"]) .inc-meter span { color: #d9dde2; }
+.pg-inc .inc-card:not([data-n="1"]) .inc-points { border-top-color: rgba(255, 255, 255, .16); }
+.pg-inc .inc-card:not([data-n="1"]) .inc-meter i { background: rgba(255, 255, 255, .2); }
+.pg-inc .inc-card:not([data-n="1"]) .inc-meter i[data-on="true"] { background: #008cff; }
+.nh-goals i { font-size: .9rem; padding: .6rem .8rem; }
+.inc-card[data-n="1"] { background: linear-gradient(160deg, rgba(0, 140, 255, .34) 0%, rgba(0, 140, 255, 0) 58%), #121212; }
+/* Packages page: the prices are the important part, so they sit on black. */
+.pg-inc { background: #080808; color: #fff; }
+.pg-inc .pg-head h2 { color: #fff; }
+.pg-inc .pg-head p { color: #d9dde2; }
+.pg-inc .inc-all { background: #171717; color: #fff; border: 1px solid rgba(217, 221, 226, .18); }
+.pg-inc .inc-note { color: #d9dde2; }
+.pg-inc .inc-all .icon { color: #008cff; }
+html body .pg-inc .pg-head > p { color: #d9dde2 !important; }
+
+/* How I coach, integrated: no box. Three pillars sit on the portrait's lower edge, divided by hairlines. */
+html body .nh-ethos { padding: 0; gap: .9rem; border: 0; border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+html body .nh-ethos ul { gap: 0; }
+html body .nh-ethos li { padding: .2rem 1.3rem; border: 0; border-left: 1px solid rgba(217, 221, 226, .35); border-radius: 0; background: none; gap: .3rem; }
+html body .nh-ethos li:first-child { border-left: 0; padding-left: 0; }
+html body .nh-ethos li em { font-size: 2.4rem; line-height: 1; font-weight: 300; letter-spacing: -.02em; color: #008cff; }
+html body .nh-ethos li b { font-size: 1.35rem; }
+html body .nh-ethos li span { font-size: .95rem; color: #d9dde2; text-shadow: 0 2px 14px #000; }
+html body .nh-goals { display: block; margin: 0; padding-top: .9rem; border-top: 1px solid rgba(217, 221, 226, .35); font-size: .92rem; font-weight: 500; letter-spacing: .02em; color: #fff; text-shadow: 0 2px 14px #000; }
+@media (max-width: 899px) { html body .nh-ethos li { padding: .5rem .2rem; border: 0; } html body .nh-goals { display: none; } }
+
+/* A soft dark fade behind the pillars keeps the text readable over the shirt. */
+html body .nh-ethos { position: relative; isolation: isolate; }
+html body .nh-ethos::before { content: ""; position: absolute; z-index: -1; inset: -5rem -3rem -2rem -.5rem; background: linear-gradient(180deg, rgba(8, 8, 8, 0) 0%, rgba(8, 8, 8, .9) 42%, #080808 100%); pointer-events: none; }
+html body .nh-goals { font-size: .85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* My philosophy: a frosted panel with a blue edge light, clearly the second thing you read. */
+html body .nh-ethos { padding: 1.15rem 1.4rem 1.05rem; gap: .8rem; border-radius: 24px; background: linear-gradient(180deg, rgba(23, 23, 23, .72), rgba(8, 8, 8, .86)); border: 1px solid rgba(217, 221, 226, .2); border-top: 2px solid #008cff; -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2); box-shadow: 0 -18px 50px -20px rgba(0, 140, 255, .55), 0 30px 60px -30px #000; }
+html body .nh-ethos::before { display: none; }
+html body .nh-ethos-h { display: block; margin: 0; font-size: .85rem; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; color: #fff; }
+html body .nh-ethos-h::after { content: ""; display: inline-block; width: 2.4rem; height: 2px; margin-left: .8rem; vertical-align: middle; background: #008cff; }
+html body .nh-ethos li { padding: .1rem 1.1rem; }
+html body .nh-ethos li em { font-size: 2.1rem; font-weight: 700; color: #008cff; text-shadow: 0 0 24px rgba(0, 140, 255, .6); }
+html body .nh-ethos li b { font-size: 1.6rem; letter-spacing: -.01em; }
+html body .nh-ethos li span { font-size: .95rem; color: #fff; opacity: .88; }
+html body .nh-goals { padding-top: .75rem; font-size: .9rem; white-space: normal; text-shadow: none; }
+
+/* The tag: a solid blue label on every screen size. */
+html body .nh-ethos-h { display: inline-flex; align-items: center; justify-self: start; width: fit-content; padding: .4rem 1rem; border-radius: 99px; background: #008cff; color: #fff; font-size: .8rem; letter-spacing: .22em; box-shadow: 0 10px 24px -10px rgba(0, 140, 255, .9); }
+html body .nh-ethos-h::after { display: none; }
+
+/* Phones: the philosophy gets its tag and a line per pillar; the small reassurance row makes way for it. */
+@media (max-width: 899px) {
+  html body .home.is-fitted .nh .nh-assure, html body .nh .nh-assure { display: none !important; }
+  html body .nh-ethos { padding: .8rem .8rem .75rem; gap: .55rem; border-radius: 18px; }
+  html body .nh-ethos ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  html body .nh-ethos li { display: grid !important; padding: .1rem .55rem; gap: .15rem; text-align: left; }
+  html body .nh-ethos li:first-child { padding-left: 0; }
+  html body .nh-ethos li em { display: block !important; font-size: 1.35rem; }
+  html body .nh-ethos li b { font-size: .98rem; }
+  html body .nh-ethos li span { display: block !important; font-size: .74rem; line-height: 1.3; }
+  html body .nh-goals { display: none; }
+}
+@media (min-width: 1280px) { .nh-media .nh-photo { right: -7% !important; } }
+@media (min-width: 1280px) and (max-width: 1599px) { .nh-media .nh-photo { right: -9% !important; } }
+
+/* ---- Readability: the white text has to pop ---- */
+html body .nh-lead, html body .nh-ethos li span, html body .nh-goals, html body .nh-plans li span { color: #fff; opacity: 1; }
+html body .nh-lead { font-weight: 400; }
+html body .nh-ethos li span { font-weight: 400; }
+.nh-goals span + span::before { content: "·"; margin: 0 .55rem; color: #008cff; }
+.nh-stats { display: none; }
+
+/* ---- Phones: headline beside Nick, stats row, big button, philosophy, plans ---- */
+@media (max-width: 899px) {
+  html body .home.is-fitted .nh, html body .nh { display: flex !important; flex-direction: column; height: auto !important; min-height: calc(100svh - 65px); padding-bottom: 1.4rem !important; overflow: clip; background: #080808; }
+  html body .nh .nh-media { position: absolute !important; inset: 0 0 auto 0 !important; flex: none !important; width: 100% !important; height: 360px !important; min-height: 0 !important; z-index: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: radial-gradient(ellipse 55% 60% at 74% 38%, rgba(0, 140, 255, .85), rgba(0, 140, 255, .25) 45%, transparent 75%) !important; }
+  html body .nh .nh-media .nh-photo { inset: auto !important; top: 6px !important; right: -9% !important; bottom: auto !important; width: 66% !important; height: auto !important; aspect-ratio: 1283 / 1137; object-fit: contain !important; object-position: 100% 0 !important; -webkit-mask-image: linear-gradient(180deg, #000 76%, transparent 100%); mask-image: linear-gradient(180deg, #000 76%, transparent 100%); }
+  html body .nh .nh-chip, html body .nh .nh-media::before, html body .nh .nh-media::after { display: none !important; }
+  html body .nh .nh-grid { position: relative; z-index: 2; display: flex !important; flex-direction: column; gap: 1rem !important; margin: 0 !important; padding: 1.1rem 18px 0 !important; }
+  html body .nh .nh-copy { margin: 0 !important; text-align: left !important; animation: none; }
+  html body .nh .nh-hi { margin: 0 0 .5rem; font-size: 1rem; text-align: left; }
+  html body .nh h1 { max-width: 64%; font-size: clamp(1.75rem, 7.6vw, 2.2rem) !important; line-height: 1.08; text-align: left; }
+  html body .nh h1 span { display: inline !important; width: auto !important; animation: none !important; }
+  html body .nh h1 span:not(:last-child)::after { content: " "; }
+  html body .nh h1 span:last-child { display: block !important; margin-top: .1rem; }
+  html body .nh .nh-lead { display: block !important; max-width: 66%; margin: .9rem 0 0; font-size: .92rem; line-height: 1.5; text-align: left; }
+  html body .nh .nh-stats { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0; margin-top: 1.1rem; }
+  html body .nh .nh-stats > * { display: flex; align-items: center; gap: .55rem; margin: 0; padding: .3rem .9rem; color: #fff; text-decoration: none; }
+  html body .nh .nh-stats > *:first-child { padding-left: 0; border-right: 1px solid rgba(217, 221, 226, .35); }
+  html body .nh .nh-stats strong { font-size: 1.55rem; font-weight: 700; line-height: 1; color: #fff; }
+  html body .nh .nh-stats span { font-size: .8rem; line-height: 1.2; color: #fff; }
+  html body .nh .nh-stats .icon { color: #008cff; flex: none; }
+  html body .nh .nh-cta { display: block !important; margin-top: 1.1rem; }
+  html body .nh .nh-cta .nh-sub, html body .nh .nh-cta .nh-plans-line { display: none !important; }
+  html body .nh .nh-assure { display: none !important; }
+  html body .nh .nh-ethos { order: 2; }
+  html body .nh .nh-plans { display: block !important; order: 3; max-width: none; margin: 0; }
+  html body .nh .nh-plans ul { gap: .55rem; }
+  html body .nh .nh-plans li a { padding: .7rem .7rem .75rem; border-radius: 14px; }
+  html body .nh .nh-plans li b { font-size: .95rem; }
+  html body .nh .nh-plans li strong { font-size: 1.6rem; }
+  html body .nh .nh-plans li[data-n="1"] a { translate: 0; }
+  html body .nh .nh-more { display: none; }
+  html body .nh .nh-plans-h { margin-bottom: .8rem; }
+  html body .nh .nh-ethos { padding: .9rem .9rem .85rem; }
+  html body .nh .nh-ethos-h { font-size: .75rem; padding: .35rem .85rem; }
+  html body .nh .nh-ethos li span { font-size: .78rem; }
+  html body .nh .nh-goals { display: grid !important; grid-template-columns: 1fr 1fr; gap: .5rem .6rem; padding-top: .8rem; font-size: .8rem; }
+  html body .nh .nh-goals span { display: flex; align-items: center; gap: .5rem; }
+  html body .nh .nh-goals span::before { content: "✓"; flex: none; display: grid; place-items: center; width: 18px; height: 18px; margin: 0; border-radius: 50%; background: #008cff; color: #fff; font-size: .7rem; font-weight: 700; }
+}
+@media (max-width: 899px) {
+  html body .nh .nh-copy, html body .nh .nh-copy * { text-align: left !important; }
+  html body .nh .nh-copy .nh-cta { text-align: center !important; }
+  html body .nh .nh-copy h1 { max-width: 54% !important; font-size: clamp(1.6rem, 7vw, 2rem) !important; }
+  html body .nh .nh-copy .nh-lead { max-width: 58% !important; font-size: .88rem !important; }
+  html body .nh .nh-copy .nh-hi { text-align: left !important; }
+  html body .nh .nh-media .nh-photo { width: 58% !important; right: -6% !important; }
+  html body .home.is-fitted .nh, html body .nh { min-height: 0 !important; }
+}
+@media (max-width: 899px) {
+  html body .nh .nh-copy { width: 100% !important; max-width: none !important; align-self: stretch !important; justify-self: stretch !important; padding: 0 !important; }
+  html body .nh .nh-copy h1 { margin: 0 !important; }
+  html body .nh .nh-copy .nh-lead { margin: .9rem 0 0 !important; }
+  html body .nh .nh-copy .nh-hi { margin: 0 0 .5rem !important; justify-content: flex-start !important; }
+  html body .nh .nh-copy .nh-stats { margin: 1.1rem 0 0 !important; }
+}
+@media (max-width: 899px) { html body .nh .nh-copy { align-items: flex-start !important; justify-items: start !important; } html body .nh .nh-copy .nh-stats, html body .nh .nh-copy .nh-cta { width: 100%; align-self: stretch; } }
+@media (max-width: 899px) { html body .nh .nh-ethos { gap: .8rem; } html body .nh .nh-ethos li span { max-width: 14ch; } html body .nh .nh-copy .nh-lead { max-width: 62% !important; } }

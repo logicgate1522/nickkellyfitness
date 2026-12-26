@@ -42,6 +42,7 @@ export const businessSchema = {
       logo: `${site.url}/brand/logo-icon-light.png`,
       image: [`${site.url}/brand/og.png`, `${site.url}/images/nick-kelly.jpg`],
       email: site.email,
+      priceRange: "£440-£640 per month",
       description: site.description,
       areaServed: Object.values(towns).map((t) => ({ "@type": "City", name: t.name })),
       openingHoursSpecification: [
@@ -63,7 +64,7 @@ export function serviceSchema(name, description, path, area = "East Devon, West 
     name,
     description,
     url: `${site.url}${path}`,
-    areaServed: area,
+    areaServed: Array.isArray(area) ? area.map((n) => ({ "@type": "Place", name: n })) : area,
     provider: { "@id": `${site.url}/#business` },
   };
 }

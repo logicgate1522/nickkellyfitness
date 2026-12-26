@@ -4,7 +4,7 @@ export const serviceOptions = [
   { id: "partner", title: "Partner training", sub: "You and a partner or friend", img: "/photos/partner-medball.jpg", train: "home", icon: "people" },
   { id: "group", title: "Small private group", sub: "Three or four of you", img: "/photos/group-lunges.jpg", train: "home", icon: "people" },
   { id: "circuit", title: "Private circuit class", sub: "Stations built for your group", img: "/photos/group-mats.jpg", train: "home", icon: "bolt" },
-  { id: "online", title: "Online consultation", sub: "A personal plan, then regular check-ins", img: "/media/talk.jpg", train: "online", icon: "screen" },
+  { id: "online", title: "Online consultation", sub: "A personal plan, then a weekly check-in", img: "/media/talk.jpg", train: "online", icon: "screen" },
   { id: "classes", title: "Online classes", sub: "Register your interest", img: "/media/bands.jpg", train: "classes", icon: "calendar" },
   { id: "consult", title: "Just a free chat", sub: "15 minutes, no obligation", img: "/images/nick-real.jpg", train: "unsure", icon: "chat" },
 ];
@@ -33,7 +33,7 @@ export const mirror = {
 export const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 export const slots = [["AM", "Morning", "6 – 12"], ["PM", "Afternoon", "12 – 5"], ["EVE", "Evening", "5 – 8"]];
 export const starts = [["week", "This week"], ["month", "Within a month"], ["explore", "Just exploring"]];
-export const programmeOptions = [["awaken", "Awaken", "30 days"], ["build", "Build", "60 days"], ["transform", "Transform", "90 days"], ["unsure", "Not sure yet", "We'll choose together"]];
+export const programmeOptions = [["awaken", "Awaken 30", "1 month"], ["build", "Build 60", "3 months"], ["transform", "Transform 90", "6 months"], ["unsure", "Not sure yet", "We'll choose together"]];
 export const callVia = ["Phone call", "Video call"];
 
 // Maps the older train / service hints used by buttons across the site to a studio service.

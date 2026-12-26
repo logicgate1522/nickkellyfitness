@@ -5,16 +5,19 @@ import { EnquireButton } from "./Enquiry";
 import Icon from "./Icon";
 import RegionRoad from "./RegionRoad";
 import { regionCounts, regionLabels } from "./CoverageMap";
-import { checkCoverage, hubFor, places, towns, areaPath } from "@/lib/areas";
+import { checkCoverage, hubFor, major, places, towns, areaPath } from "@/lib/areas";
 import { H, HUB, HUB_XY, W, boundsOf, coastLine, miles, proj, regionIds, seaPath, zones } from "@/lib/geo";
 
-const tabs = [["all", "All", places.length], ...regionIds.map((id) => [id, regionLabels[id], regionCounts[id]])];
+// The map and list lead with the major towns. Villages are covered through their nearest town.
+const mainPlaces = places.filter((p) => major.includes(p.slug));
+const mainCount = (id) => mainPlaces.filter((p) => (p.region === "exeter" ? "east-devon" : p.region) === id).length;
+const tabs = [["all", "All", mainPlaces.length], ...regionIds.map((id) => [id, regionLabels[id], mainCount(id)]).filter(([id, , n]) => id !== "exeter" && n > 0)];
 const popular = ["axminster", "honiton", "seaton", "sidmouth", "colyton", "lyme-regis", "bridport", "chard"].map((s) => places.find((p) => p.slug === s));
-const alpha = [...places].sort((a, b) => a.name.localeCompare(b.name));
+const alpha = [...mainPlaces].sort((a, b) => a.name.localeCompare(b.name));
 const MAX_K = 7;
 const labelAt = { "east-devon": [-125, 55], "west-dorset": [60, -78], "south-somerset": [10, -100] };
 
-const nodes = places.map((p) => ({ p, xy: proj(p), town: !!towns[p.slug], main: towns[p.slug]?.tier === 1 || p.slug === "axminster" }));
+const nodes = mainPlaces.map((p) => ({ p, xy: proj(p), town: !!towns[p.slug], main: towns[p.slug]?.tier === 1 || p.slug === "axminster" }));
 const draw = [...nodes.filter((n) => !n.town), ...nodes.filter((n) => n.town)];
 const bySlug = Object.fromEntries(nodes.map((n) => [n.p.slug, n]));
 // Each place connects to its town (towns to Axminster). Delays ripple outward from the centre: towns by distance,
@@ -111,7 +114,8 @@ export default function CoverageExplorer({ layout = "card", theme: startTheme = 
     return () => el.removeEventListener("wheel", wheel);
   }, [zoomAt]);
 
-  const choose = (p) => {
+  const choose = (place) => {
+    const p = towns[place.slug] ? place : hubFor(place);
     setSel(p); setQ(""); setHover(null);
     if (region !== "all" && p.region !== region) setRegion("all");
     const [x, y] = proj(p), k = Math.max(view0.current.k, 2.6);
@@ -159,7 +163,7 @@ export default function CoverageExplorer({ layout = "card", theme: startTheme = 
     <div className={`ex${full ? " ex-full" : ""}`} data-layout={layout} data-theme={theme} data-on={on}>
       <div className="ex-a">
         {layout === "band" && <p className="ex-kicker">Areas covered</p>}
-        {title && <h2>I come to <em>{places.length}</em> towns and villages.</h2>}
+        {title && <h2>I come to you, within <em>45 minutes</em> of Axminster.</h2>}
         <div className="ex-search">
           <label className="ex-field"><Icon name="pin" size={20} />
             <input value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && matches[0]) { e.preventDefault(); choose(matches[0]); } if (e.key === "Escape") setQ(""); }} placeholder="Search your town, village or postcode" aria-label="Search your town, village or postcode" autoComplete="off" role="combobox" aria-expanded={matches.length > 0} aria-controls="ex-suggest" />
@@ -185,7 +189,7 @@ export default function CoverageExplorer({ layout = "card", theme: startTheme = 
       </div>
 
       <div className="ex-b">
-        <button type="button" className="ex-all" aria-expanded={list} onClick={() => setList((v) => !v)}>{list ? "Hide the list" : `View all ${region === "all" ? places.length : regionCounts[region]} towns`}<Icon name="arrow" size={16} /></button>
+        <button type="button" className="ex-all" aria-expanded={list} onClick={() => setList((v) => !v)}>{list ? "Hide the list" : "View the main towns"}<Icon name="arrow" size={16} /></button>
         {list && <ul className="ex-list" aria-label="All places covered">{shown.map((p) => <li key={p.slug}><button type="button" data-town={!!towns[p.slug]} aria-pressed={sel?.slug === p.slug} onMouseEnter={() => setHover(p.slug)} onMouseLeave={() => setHover(null)} onClick={() => choose(p)}>{p.name}</button></li>)}</ul>}
         <div className="ex-card" aria-live="polite">
           <Icon name="pin" size={26} />
@@ -200,7 +204,7 @@ export default function CoverageExplorer({ layout = "card", theme: startTheme = 
       </div>
 
       <div className="ex-map" ref={box} data-zoomed={view.k > 1.05}>
-        <svg viewBox={`${x0} ${y0} ${vw} ${vh}`} preserveAspectRatio="none" role="group" aria-label={`Map of the ${places.length} towns and villages Nick covers, all connected to Axminster`}
+        <svg viewBox={`${x0} ${y0} ${vw} ${vh}`} preserveAspectRatio="none" role="group" aria-label="Map of the main towns Nick covers, all within about 45 minutes of Axminster"
           onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onDoubleClick={(e) => { const r = box.current.getBoundingClientRect(); zoomAt(e.clientX - r.left, e.clientY - r.top, 1.8); }}>
           <defs>
             <linearGradient id="ex-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style={{ stopColor: "var(--ex-sea1)" }} /><stop offset="1" style={{ stopColor: "var(--ex-sea2)" }} /></linearGradient>

@@ -12,13 +12,13 @@ import { JsonLd } from "@/components/sections";
 import { breadcrumbSchema, faqSchema, pageMeta, serviceSchema } from "@/lib/seo";
 
 
-const description = "Online personal training for over-40s with me: a free consultation, a personalised plan and regular check-ins, wherever you are.";
+const description = "Online personal training for over-40s with me: a free consultation, a personalised plan and a weekly check-in, wherever you are.";
 
 export const metadata = pageMeta({ title: "Online Personal Trainer for Over 40s", description, path: "/online-personal-training" });
 
 const faqs = [
-  { q: "What do I need to train online?", a: "A phone, tablet or laptop with a camera, a little space and whatever equipment you have. We'll plan around it, including none." },
-  { q: "I'm not confident with technology.", a: "That's common. We'll set it up together before your first session." },
+  { q: "What do I need to train online?", a: "A phone or laptop for your weekly check-in, a little space and whatever equipment you have. I'll plan around it, including none." },
+  { q: "I'm not confident with technology.", a: "That's common. I'll talk you through it on the free call." },
   { q: "I live abroad or in a different time zone.", a: "Get in touch with your location and preferred times, and we'll see what works." },
   { q: "Are online classes running now?", a: "Not yet announced. Register your interest and you'll be told when dates are confirmed." },
 ];

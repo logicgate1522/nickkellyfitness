@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
-import { areaPath, places, regions, towns, villagesNear } from "@/lib/areas";
+import { areaPath, major, places, regions, towns, villagesNear } from "@/lib/areas";
 import { site } from "@/lib/site";
 import { EnquireButton } from "./Enquiry";
 import Icon from "./Icon";
@@ -36,7 +36,7 @@ const counties = Object.keys(regions).map((id) => ({
   id,
   name: regions[id].name,
   towns: places
-    .filter((p) => towns[p.slug] && countyOf(p.region) === id)
+    .filter((p) => towns[p.slug] && major.includes(p.slug) && countyOf(p.region) === id)
     .sort((a, b) => (lead.indexOf(a.slug) + 1 || 99) - (lead.indexOf(b.slug) + 1 || 99) || a.name.localeCompare(b.name))
     .map((t) => ({ ...t, villages: villagesNear(t.slug) })),
 }));
@@ -85,9 +85,6 @@ function AreaMenu({ onNavigate, mobile = false }) {
                   {list.map((x) => (
                     <li key={x.slug}>
                       <Link className="am-town" href={areaPath(x.slug)} onClick={onNavigate}>{x.name}<Icon name="arrow" size={14} /></Link>
-                      {x.villages.length > 0 && (
-                        <span className="am-sub">{x.villages.map((v) => <Link key={v.slug} href={areaPath(v.slug)} onClick={onNavigate}>{v.name}</Link>)}</span>
-                      )}
                     </li>
                   ))}
                 </ul>
@@ -96,7 +93,7 @@ function AreaMenu({ onNavigate, mobile = false }) {
           })}
         </div>
       </div>
-      <p className="am-foot"><span>{allTowns.length} towns and {places.length - allTowns.length} villages covered.</span><Link href="/areas" onClick={onNavigate}>See the full map <Icon name="arrow" size={14} /></Link></p>
+      <p className="am-foot"><span>The main towns are shown. I also cover the villages around each one.</span><Link href="/areas" onClick={onNavigate}>See the full map <Icon name="arrow" size={14} /></Link></p>
     </div>
   );
 }
