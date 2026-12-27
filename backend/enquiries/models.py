@@ -23,6 +23,8 @@ class Enquiry(models.Model):
     programme = models.CharField(max_length=40, blank=True)
     call_via = models.CharField("free call by", max_length=40, blank=True)
     found = models.CharField("found via", max_length=40, blank=True)
+    # The database default lets an older backend keep saving enquiries after a rollback.
+    site = models.CharField("website", max_length=60, blank=True, default="", db_default="")
     page = models.CharField("from page", max_length=120, blank=True)
     referrer = models.CharField(max_length=200, blank=True)
     campaign = models.JSONField(default=dict, blank=True)

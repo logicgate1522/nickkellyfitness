@@ -38,3 +38,13 @@ services:
     ports:
       - "127.0.0.1:3040:3000"
     logging: *logging
+
+  # The .co.uk website: same image, its own build. Images from before it existed fall back to the .com build.
+  frontend-uk:
+    image: ${FRONTEND_IMAGE:?}
+    command: ["sh", "-c", "cd /app/uk 2>/dev/null || cd /app; exec node server.js"]
+    restart: unless-stopped
+    env_file: ../env/frontend.env
+    ports:
+      - "127.0.0.1:3041:3000"
+    logging: *logging

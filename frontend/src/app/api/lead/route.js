@@ -1,3 +1,5 @@
+import { site } from "@/lib/site";
+
 // Receives enquiries from the website. The record is kept by the backend (Django admin is the dashboard).
 //   LEAD_API_URL + LEAD_API_TOKEN   the backend that saves every enquiry
 //   LEAD_WEBHOOK_URL                optional extra notification to any JSON webhook
@@ -26,6 +28,7 @@ export async function POST(request) {
   }
 
   const lead = {
+    site: new URL(site.url).host,
     name: clean(body.name, 80),
     contact: clean(body.contact, 120),
     method: clean(body.method, 20),
@@ -62,6 +65,7 @@ export async function POST(request) {
     lead.programme && `Programme interest: ${lead.programme}`,
     lead.callVia && `Free call by: ${lead.callVia}`,
     lead.found && `Found via: ${lead.found}`,
+    `Website: ${lead.site}`,
     lead.page && `From page: ${lead.page}`,
   ].filter(Boolean).join("\n");
 

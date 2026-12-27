@@ -1,7 +1,7 @@
 # Deployment
 
-One server runs three containers (Compose project `nickkellyfitness`): the Next.js frontend
-(loopback 3040), the Django backend (loopback 8040) and PostgreSQL (no published port).
+One server runs four containers (Compose project `nickkellyfitness`): the Next.js frontend for
+`.com` (loopback 3040) and for `.co.uk` (loopback 3041), the Django backend (loopback 8040) and PostgreSQL (no published port).
 Nginx serves `nickkellyfitness.com` from the frontend and `api.nickkellyfitness.com` from the
 backend. Enquiries: `https://api.nickkellyfitness.com/admin/`.
 
@@ -38,6 +38,14 @@ The old site sends HSTS, so the certificate must exist **before** the apex and `
 5. Once DNS has moved, switch renewal to the automatic HTTP method:
    `sudo certbot certonly --webroot -w /opt/nickkellyfitness/acme --cert-name nickkellyfitness.com -d nickkellyfitness.com -d www.nickkellyfitness.com -d api.nickkellyfitness.com --force-renewal`
    then `sudo certbot renew --cert-name nickkellyfitness.com --dry-run`.
+
+## The .co.uk domain
+`nickkellyfitness.co.uk` is the same project as `.com`: the frontend image holds one build per domain,
+so each site has its own canonical links, sitemap and structured data. Every release updates both.
+Enquiries from both go to the same dashboard, where "website" shows which domain each came from.
+Its DNS is at 123-reg: an `A` record for `@` pointing at the server, and `www` as a `CNAME` to it.
+It has its own certificate, which must exist before `tls.conf` is installed on a new server:
+`sudo certbot certonly --webroot -w /opt/nickkellyfitness/acme --cert-name nickkellyfitness.co.uk -d nickkellyfitness.co.uk -d www.nickkellyfitness.co.uk --deploy-hook "systemctl reload nginx"`
 
 ## Admin login
 `docker exec -it nickkellyfitness-backend-1 python manage.py createsuperuser`

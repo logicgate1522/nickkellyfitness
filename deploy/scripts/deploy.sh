@@ -24,16 +24,17 @@ done < "$NEW"
 
 healthy() {
   curl -fsS -m 10 -o /dev/null http://127.0.0.1:8040/health/ready/ &&
-  curl -fsS -m 10 -o /dev/null http://127.0.0.1:3040/
+  curl -fsS -m 10 -o /dev/null http://127.0.0.1:3040/ &&
+  curl -fsS -m 10 -o /dev/null http://127.0.0.1:3041/
 }
 rollback() {
   trap - ERR
   echo "deployment failed" >&2
-  dc logs --tail 40 backend frontend >&2 || true
+  dc logs --tail 40 backend frontend frontend-uk >&2 || true
   if [[ -s $TAGS ]]; then
     ENVFILE=$TAGS
     # Application only. The database is never restored automatically.
-    if dc up -d --wait --wait-timeout 120 backend frontend && healthy; then
+    if dc up -d --wait --wait-timeout 120 backend frontend frontend-uk && healthy; then
       echo "rolled back to the previous images" >&2
     else
       echo "ROLLBACK FAILED, manual recovery needed" >&2
@@ -47,7 +48,7 @@ dc up -d --wait --wait-timeout 120 db
 # Back up before migrations once there is a release to protect.
 [[ ! -s $TAGS ]] || "$ROOT/scripts/backup.sh"
 dc run --rm --no-deps -T backend python manage.py migrate --noinput </dev/null
-dc up -d --wait --wait-timeout 180 backend frontend
+dc up -d --wait --wait-timeout 180 backend frontend frontend-uk
 healthy
 
 [[ ! -s $TAGS ]] || cmp -s "$TAGS" "$NEW" || cp "$TAGS" "$ROOT/compose/image-tags.prev.env"

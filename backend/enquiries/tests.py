@@ -12,11 +12,12 @@ class EnquiryTests(TestCase):
                                 headers={"Authorization": f"Bearer {token}"})
 
     def test_saves_an_enquiry(self):
-        res = self.send({"name": "Sam", "contact": "07000 000000", "callVia": "Zoom",
+        res = self.send({"name": "Sam", "contact": "07000 000000", "callVia": "Zoom", "site": "nickkellyfitness.co.uk",
                          "town": "x" * 500, "campaign": {"utm_source": "a"}, "status": "closed"})
         self.assertEqual(res.status_code, 201)
         enquiry = Enquiry.objects.get()
         self.assertEqual(enquiry.call_via, "Zoom")
+        self.assertEqual(enquiry.site, "nickkellyfitness.co.uk")
         self.assertEqual(len(enquiry.town), 80)
         self.assertEqual(enquiry.status, Enquiry.Status.NEW)
 

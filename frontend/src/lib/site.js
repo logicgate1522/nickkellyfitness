@@ -1,6 +1,7 @@
 export const site = {
   name: "Nick Kelly Fitness",
-  url: "https://nickkellyfitness.com",
+  // One codebase, two websites: the Dockerfile builds it once per domain with this variable set.
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://nickkellyfitness.com",
   tagline: "Fitness · Mindset · Wellbeing",
   // Nick chose Poppins: the font comparison bar is off.
   fontCompare: false,
