@@ -1,8 +1,9 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { cacheLife } from "next/cache";
 import { major, regions, towns, areaPath } from "@/lib/areas";
 import { primaryNav, site } from "@/lib/site";
-import { EnquireButton } from "./Enquiry";
+import FooterLead from "./FooterLead";
 import Icon from "./Icon";
 import { FullLogo } from "./Logo";
 
@@ -18,9 +19,7 @@ export default function Footer() {
       <div className="wrap">
         <div className="ft-cta">
           <p className="ft-title">Your next rep <em>starts here.</em></p>
-          <div className="ft-actions">
-            <EnquireButton className="ft-act ft-book"><span>Book a free consultation</span></EnquireButton>
-          </div>
+          <Suspense fallback={null}><FooterLead /></Suspense>
         </div>
         <div className="footer-top">
           <div className="footer-brand">

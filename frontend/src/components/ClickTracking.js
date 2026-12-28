@@ -1,10 +1,11 @@
 "use client";
 import { useEffect } from "react";
-import { track } from "@/lib/leads";
+import { campaignParams, track } from "@/lib/leads";
 
 // Counts the actions that matter: consultation clicks, phone calls and emails. Sends to Google Tag Manager / GA4 when one is installed.
 export default function ClickTracking() {
   useEffect(() => {
+    campaignParams(); // remember the ad this visitor came from, on whichever page they land
     const onClick = (e) => {
       const a = e.target instanceof Element ? e.target.closest("a[href]") : null;
       if (!a) return;

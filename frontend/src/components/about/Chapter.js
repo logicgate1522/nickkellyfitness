@@ -1,4 +1,5 @@
 "use client";
+import SectionCta from "../SectionCta";
 import useAutoStep from "../private/useAutoStep";
 
 const MS = 3000;
@@ -31,6 +32,7 @@ export default function Chapter({ id, num, kicker, title, items }) {
             </li>
           ))}
         </ol>
+        <SectionCta text="Want to train with me? Start with a free call." />
       </div>
     </section>
   );

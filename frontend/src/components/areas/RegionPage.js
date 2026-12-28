@@ -1,3 +1,4 @@
+import SectionCta from "@/components/SectionCta";
 import { Around, Book, Crumbs, Head, HeroActions } from "./Shared";
 import RegionHero from "./RegionHero";
 import HowStory from "./HowStory";
@@ -45,6 +46,7 @@ export default function RegionPage({ slug, region, faqs, crumbs }) {
             <p className="vl-chip vl-chip-r" data-a="up"><Icon name="home" size={18} /><span><b>At your home</b>45-minute sessions</span></p>
           </div>
           <HowStory name={region.name} hub="Axminster" />
+          <SectionCta text="Three simple steps, and the first is free." train="home" />
         </div>
       </section>
 

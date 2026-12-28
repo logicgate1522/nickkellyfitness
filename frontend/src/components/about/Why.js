@@ -1,4 +1,5 @@
 "use client";
+import SectionCta from "../SectionCta";
 import Image from "next/image";
 import useAutoStep from "../private/useAutoStep";
 
@@ -24,6 +25,7 @@ export default function Why() {
         </div>
         <p>We all get the odd ache and pain, and none of us want to lose our strength, mobility or independence as the years go by.</p>
         <p>Home personal training isn&apos;t just for younger people or those who are already in great shape. It&apos;s about looking after yourself, keeping your body moving and making sure you&apos;re able to enjoy life to the fullest.</p>
+        <SectionCta text="Let's talk about what you want to get back." />
       </div>
       <ul className="ab-panels">
         {panels.map((p, i) => (

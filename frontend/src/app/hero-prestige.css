@@ -1171,4 +1171,73 @@ html body .home.is-fitted .nh .nh-goals { font-size: .72rem !important; gap: .35
   html body .nh .nh-media .nh-photo { right: calc(-44px * var(--fit, 1)) !important; }
   html body .nh .nh-pillars { font-size: .58rem !important; letter-spacing: .14em !important; }
 }
-.nh-goals span { white-space: nowrap; }
+
+/* Section call to action: the same line and button at the end of every section. */
+.scta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .8rem 1.6rem; margin: clamp(1.4rem, 3vh, 2.2rem) auto 0; text-align: center; }
+.scta p { margin: 0; font-size: 1.05rem; font-weight: 500; color: inherit; max-width: 34rem; }
+@media (max-width: 899px) { .scta { flex-direction: column; gap: .7rem; } .scta .x-btn { width: 100%; justify-content: center; } }
+
+/* The form at the bottom of every page: the booking form in a compact white card on the black footer. */
+.ft-cta { grid-template-columns: 1fr !important; justify-items: center; text-align: center; }
+.ft-form { width: min(760px, 100%); margin-inline: auto; display: grid; gap: .8rem; }
+.ft-form .bk { border-radius: 24px; background: #fff; box-shadow: 0 30px 60px -30px rgba(0, 140, 255, .55); overflow: hidden; text-align: left; }
+.ft-form .bk-grid { display: block; min-height: 0; }
+.ft-form .bk-side { display: none !important; }
+.ft-form .bk-main { padding: clamp(1.2rem, 3vw, 2rem); }
+.ft-form .bk-voice, .ft-form .bk-lede { display: none; }
+.ft-form .bk-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 639px) { .ft-form .bk-choices { grid-template-columns: 1fr; } }
+.ft-form-note { display: flex; align-items: center; justify-content: center; gap: .5rem; margin: 0; font-size: .95rem; color: #fff; }
+.ft-form .bk-q { text-transform: none; letter-spacing: -.01em; font-size: clamp(1.5rem, 3vw, 2rem); }
+
+/* ===== Phones: one alignment rule. A centred heading is followed by centred text and a centred button. ===== */
+@media (max-width: 899px) {
+  html body main :is(.page-hero-copy, .pg-hero, .ar-hero, .hb-hero, .on-hero, .ab-col, .pt-hero) { text-align: center; }
+  html body main :is(h1, h2) ~ p:not(.bk-hint):not(.bk-fine):not(.bk-count):not(.kbl-first),
+  html body main :is(.lead, .pg-lead, .ar-lead, .on-lead, .pt-area-text, .kb-lead, .kbl-lead, .bk-lede) { text-align: center; margin-inline: auto; }
+  html body main .crumbs, html body main .crumbs ol, html body main .pg-crumbs, html body main .ar-crumbs { justify-content: center; text-align: center; }
+  html body main .crumbs ol { display: flex; flex-wrap: wrap; justify-content: center; padding: 0; }
+  html body main :is(.actions, .ar-actions, .sc-actions, .on-actions, .ab-actions, .pg-actions, .pt-actions, .pt-area-cta, .kb-actions, .kba-cta, .room-cta, .pw-cta, .pw-actions, .hiw-cta, .ahead-btns) { justify-content: center; text-align: center; display: flex; flex-wrap: wrap; }
+  html body main .x-tag, html body main .ar-kicker, html body main .pg-kicker, html body main .kb-kicker, html body main .pt-kicker, html body main .ab-kicker, html body main .on-kicker { justify-content: center; text-align: center; margin-inline: auto; }
+  html body main .status-pill { margin-inline: auto; }
+  html body main .page-hero-media .media-badge { left: 50%; right: auto; translate: -50% 0; }
+  html body main .link-rows, html body main .link-rows * { text-align: left; }
+  html body main .eyebrow { justify-content: center; }
+}
+
+/* ===== Phone hero, decluttered (from the design idea): pillars as one line, goals as one row of checks, plans in one framed card. ===== */
+@media (max-width: 899px) {
+  html body .nh .nh-ethos-h, html body .nh .nh-ethos ul { display: none !important; }
+  html body .nh .nh-ethos { padding: 0 !important; gap: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+  html body .nh .nh-ethos::before { display: none !important; }
+  html body .home.is-fitted .nh .nh-goals, html body .nh .nh-goals { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem .8rem !important; margin: 0; padding: 0 .2rem !important; border: 0 !important; }
+  html body .nh .nh-goals span { display: flex; align-items: center; gap: .3rem; white-space: nowrap !important; padding: 0; font-size: .74rem !important; line-height: 1.2; color: #fff; }
+  html body .nh .nh-goals span::before { width: 17px !important; height: 17px !important; flex: none; font-size: .6rem !important; }
+  html body .nh .nh-pillars { font-size: .72rem !important; letter-spacing: .12em !important; margin: .6rem 0 0 !important; }
+  html body .nh .nh-plans { padding: .7rem .7rem .75rem !important; border: 1px solid rgba(0, 140, 255, .5); border-radius: 18px; background: rgba(255, 255, 255, .03); box-shadow: 0 0 30px -12px rgba(0, 140, 255, .55); }
+}
+
+@media (max-width: 899px) {
+  html body .nh .nh-plans { padding: .65rem .5rem .7rem !important; }
+  html body .nh .nh-plans li a { padding: .6rem .5rem !important; }
+  html body .nh .nh-plans li b { font-size: .76rem !important; }
+  html body .nh .nh-plans li strong { font-size: 1.2rem !important; }
+  html body .nh .nh-plans-h { padding-inline: .25rem; }
+}
+
+@media (max-width: 899px) {
+  html body .home.is-fitted .nh .nh-goals, html body .nh .nh-goals { display: flex !important; flex-wrap: wrap; justify-content: space-between; gap: .45rem 1rem !important; }
+  html body .nh .nh-goals span { flex: 0 0 auto; }
+  html body .nh .nh-plans { padding: .6rem .45rem .65rem !important; }
+  html body .nh .nh-plans li a { padding: .55rem .4rem .6rem .5rem !important; min-width: 0; }
+  html body .nh .nh-plans li b { font-size: .7rem !important; }
+  html body .nh .nh-plans li span { font-size: .64rem !important; }
+  html body .nh .nh-plans li strong { font-size: 1.1rem !important; }
+  html body .nh .nh-plans li em { font-size: .52rem !important; left: .35rem !important; }
+}
+@media (max-width: 899px) {
+  html body .home.is-fitted .nh .nh-goals, html body .nh .nh-goals { display: grid !important; grid-template-columns: 1fr 1fr; gap: .5rem .8rem !important; }
+  html body .nh .nh-goals span { white-space: normal !important; align-items: flex-start; }
+  html body .nh .nh-goals span::before { margin-top: .05rem; }
+  html body .nh .nh-pillars { flex-wrap: wrap; max-width: 62%; gap: .3rem .6rem; }
+}

@@ -1,3 +1,4 @@
+import SectionCta from "@/components/SectionCta";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Icon from "@/components/Icon";
@@ -58,7 +59,9 @@ export default async function ServicePage({ params }) {
             ))}
           </div>
           <PhotoBand />
+          <SectionCta text={`Interested in ${s.name.toLowerCase()}? Start with a free call.`} service={s.name} />
         </div>
+        <div className="wrap"><SectionCta text="Have questions? I reply personally." service={s.name} /></div>
       </section>
 
       <section className="section section-soft">
@@ -76,6 +79,7 @@ export default async function ServicePage({ params }) {
             </ul>
           </div>
         </div>
+        <div className="wrap"><SectionCta text="Have questions? I reply personally." service={s.name} /></div>
       </section>
 
       <Steps />

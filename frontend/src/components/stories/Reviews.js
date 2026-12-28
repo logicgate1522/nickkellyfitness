@@ -1,4 +1,5 @@
 "use client";
+import SectionCta from "../SectionCta";
 import { useEffect, useRef, useState } from "react";
 import { reviews } from "@/lib/reviews";
 import { site } from "@/lib/site";
@@ -94,6 +95,8 @@ export default function Reviews() {
           <p className="rv-count">{i + 1} of {list.length} written reviews</p>
         </div>
       </div>
+
+      <SectionCta text="Want results like these? Book a free consultation." />
 
       <dialog ref={dialog} className="rv-full" aria-label="Full review" onClose={() => setFull(null)} onClick={(e) => e.target === dialog.current && dialog.current.close()}>
         {full && (

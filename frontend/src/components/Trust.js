@@ -1,3 +1,4 @@
+import SectionCta from "./SectionCta";
 import Link from "next/link";
 import Icon from "./Icon";
 
@@ -9,6 +10,7 @@ export function Answer({ q, children }) {
         <div>
           <h2>{q}</h2>
           <p>{children}</p>
+          <SectionCta text="Want a straight answer for your situation? Ask me, it's free." />
         </div>
       </div>
     </section>

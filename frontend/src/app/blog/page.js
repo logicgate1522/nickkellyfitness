@@ -1,3 +1,4 @@
+import SectionCta from "@/components/SectionCta";
 import Link from "next/link";
 import "../blog-hero.css";
 import Library from "@/components/blog/Library";
@@ -39,6 +40,7 @@ export default function Blog() {
           <div className="kb-head"><p className="kb-kicker">All articles</p><h2 id="kb-h">Pick what you <em>need today.</em></h2></div>
           <Library items={byDate} />
         </div>
+        <div className="wrap"><SectionCta text="Want advice for your own situation? Book a free consultation." /></div>
       </section>
 
       <FinalCta />

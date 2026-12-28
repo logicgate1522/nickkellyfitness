@@ -171,7 +171,7 @@ export default function Header() {
   return (
     <header className="header" data-scrolled={scrolled} data-open={open}>
       <div className="wrap header-inner">
-        <Link href="/" aria-label={`${site.name} home`} onClick={(e) => { toTop(e, "/"); close(); }}><Logo /></Link>
+        <Link href="/" aria-label={site.name} onClick={(e) => { toTop(e, "/"); close(); }}><Logo /></Link>
         <nav className="nav-desktop" aria-label="Main">
           <Suspense fallback={<DesktopLinks />}><ActiveDesktop /></Suspense>
         </nav>

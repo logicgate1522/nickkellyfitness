@@ -1,3 +1,4 @@
+import SectionCta from "@/components/SectionCta";
 import SectionStack from "@/components/motion/SectionStack";
 import Link from "next/link";
 import CoverageChecker from "@/components/CoverageChecker";
@@ -76,12 +77,14 @@ export default function PrivateTraining() {
       <section className="pt-sec" aria-labelledby="pt-formats-h">
         <div className="wrap">
           <Formats cards={formats} />
+          <SectionCta text="Not sure which format suits you? Ask me on a free call." train="home" />
         </div>
       </section>
 
       <section className="pt-sec pt-kit" aria-labelledby="pt-kit-h">
         <div className="wrap">
           <Kit items={equipment} />
+          <SectionCta text="Everything comes with me. All you need is a little clear space." train="home" />
         </div>
       </section>
 

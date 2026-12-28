@@ -1,3 +1,4 @@
+import SectionCta from "@/components/SectionCta";
 import Image from "next/image";
 import { EnquireButton } from "@/components/Enquiry";
 import Icon from "@/components/Icon";
@@ -64,6 +65,7 @@ export default function Stories() {
               );
             })}
           </ol>
+          <SectionCta text="Want results like these? Start with a free call." />
         </div>
       </section>
 

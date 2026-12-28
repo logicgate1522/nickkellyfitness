@@ -20,13 +20,21 @@ export default function HeroFit() {
       document.body.appendChild(probe);
       const screen = probe.offsetHeight; probe.remove();
       const target = screen - MARGIN; // where the last row should end, measured from the top of the page
-      let lo = 0.5, hi = 1.7;
+      grid.style.rowGap = "";
+      const baseGap = parseFloat(getComputedStyle(grid).rowGap) || 0;
+      let lo = 0.5, hi = 1.3; // bigger than this and the text no longer fits its boxes; leftover height becomes gaps instead
       for (let i = 0; i < 14; i++) {
         const mid = (lo + hi) / 2; set(mid);
         const bottom = last.getBoundingClientRect().bottom + window.scrollY;
         if (bottom > target) hi = mid; else lo = mid;
       }
       set(lo);
+      // Whatever height is left over is shared out as even, modest gaps between the blocks.
+      const bottom = last.getBoundingClientRect().bottom + window.scrollY;
+      const slack = Math.max(0, target - bottom);
+      const blocks = [...grid.children].filter((c) => c.offsetParent !== null);
+      const gaps = Math.max(1, blocks.length - 1);
+      grid.style.rowGap = `${baseGap + Math.min(slack / gaps, 44 * lo) / lo}px`;
       nh.dataset.fit = "on";
     };
     let raf = 0;

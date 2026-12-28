@@ -1,3 +1,4 @@
+import SectionCta from "@/components/SectionCta";
 import Link from "next/link";
 import Counties from "@/components/areas/Counties";
 import CoverageFinder from "@/components/areas/CoverageFinder";
@@ -52,12 +53,14 @@ export default function Areas() {
 
       <section className="hb-regions" aria-labelledby="hb-reg-h">
         <Counties />
+        <div className="wrap"><SectionCta text="See your town on the list? Book a free consultation." train="home" /></div>
       </section>
 
       <section className="ar-sec hb-ruler" aria-labelledby="hb-ru-h">
         <div className="wrap">
           <Head mid id="hb-ru-h" kicker="How far is it?" title={<>Measure it <em>from base.</em></>} />
           <Ruler />
+          <SectionCta text="Within 45 minutes of Axminster? I come to you." train="home" />
         </div>
       </section>
 

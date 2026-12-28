@@ -1,3 +1,4 @@
+import SectionCta from "@/components/SectionCta";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -113,6 +114,7 @@ export default async function Article({ params }) {
                     <EnquireButton className="kb-btn" service={a.title}>Book a free consultation <Icon name="arrow" size={18} /></EnquireButton>
                   </aside>
                 )}
+                <SectionCta text={i === parts.length - 1 ? "Ready to put this into practice? Book a free consultation." : "Want help applying this? Book a free consultation with me."} />
               </section>
             ))}
             {long?.compare && (
@@ -122,18 +124,21 @@ export default async function Article({ params }) {
                   <div role="row" className="kbl-tr kbl-th"><span role="columnheader" /><span role="columnheader">Gym membership</span><span role="columnheader">At home with me</span></div>
                   {long.compare.map(([k, a1, b1]) => <div role="row" className="kbl-tr" key={k}><b role="rowheader">{k}</b><span role="cell">{a1}</span><span role="cell">{b1}</span></div>)}
                 </div>
+                <SectionCta text="Want to see which suits you? Book a free consultation." />
               </section>
             )}
             {long && (
               <section className="kbl-sum" aria-labelledby="kbl-sum-h">
                 <h2 id="kbl-sum-h">The short <em>version.</em></h2>
                 <ol>{parts.map((c) => <li key={c.id}><a href={`#${c.id}`}>{c.h}</a><span>{c.take}</span></li>)}</ol>
+                <SectionCta text="Want this tailored to you? Book a free consultation." />
               </section>
             )}
             {long?.faq && (
               <section className="kbl-faq" aria-labelledby="kbl-faq-h">
                 <h2 id="kbl-faq-h">Questions people <em>ask.</em></h2>
                 {long.faq.map(([q, an]) => <details key={q}><summary>{q}</summary><p>{an}</p></details>)}
+                <SectionCta text="Still have a question? Ask me on a free call." />
               </section>
             )}
             {a.sources && <p className="kba-sources">Sources: {a.sources.map(([name, href]) => <a key={href} href={href} target="_blank" rel="noopener noreferrer">{name}</a>)}</p>}
@@ -165,6 +170,7 @@ export default async function Article({ params }) {
               </li>
             ))}
           </ul>
+          <SectionCta text="Ready to get started? Book a free consultation." />
         </div>
       </section>
       <FinalCta />

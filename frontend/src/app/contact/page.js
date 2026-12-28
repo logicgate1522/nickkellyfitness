@@ -1,3 +1,4 @@
+import SectionCta from "@/components/SectionCta";
 import Icon from "@/components/Icon";
 import VideoLoop from "@/components/motion/VideoLoop";
 import Wizard from "@/components/Wizard";
@@ -49,6 +50,7 @@ export default function Contact() {
     <section className="section section-soft">
       <div className="wrap">
         <SectionHead eyebrow="Based in" title="Axminster, Devon">Private training within about 45 minutes&apos; drive. Online coaching everywhere else.</SectionHead>
+        <SectionCta text="Prefer to book straight away? It takes a minute." />
       </div>
     </section>
     <SectionStack root=".stk" settle round flow />

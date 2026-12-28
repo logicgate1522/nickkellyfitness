@@ -88,7 +88,7 @@ export default function StepsFilm({
       <div className="sf-vc">
         <div className="sf-watch"><strong>Watch: how it works</strong><span>See how I bring home personal training to your home</span></div>
         <div className="sf-v">
-          <video ref={v} src="/media/ad.mp4" poster="/media/ad-poster.jpg" muted loop playsInline preload="metadata" aria-label="Nick Kelly Fitness: how it works"
+          <video ref={v} src="/media/ad.mp4" poster="/media/ad-poster.jpg" muted loop playsInline preload="none" aria-label="Nick Kelly Fitness: how it works"
             onTimeUpdate={tick} onLoadedMetadata={tick} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
           <div className="sf-ctl">
             <button type="button" className="sf-pp" onClick={toggle} aria-label={playing ? "Pause the film" : "Play the film"}><Icon name={playing ? "pause" : "play"} size={20} /></button>

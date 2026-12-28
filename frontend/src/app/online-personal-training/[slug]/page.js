@@ -1,3 +1,4 @@
+import SectionCta from "@/components/SectionCta";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EnquireButton } from "@/components/Enquiry";
@@ -55,6 +56,7 @@ export default async function OnlineService({ params }) {
           <ul className="on-points">
             {s.points.map((p, i) => <li key={p} style={{ "--i": i }}><span><Icon name="check" size={24} /></span>{p}</li>)}
           </ul>
+          <SectionCta text="Interested? Start with a free 15-minute call." train={s.train} service={s.name} />
         </div>
       </section>
 
@@ -62,6 +64,7 @@ export default async function OnlineService({ params }) {
         <div className="wrap">
           <div className="on-head"><p className="on-kicker">How it works</p><h2 id="on-how-h">Simple <em>from the start.</em></h2></div>
           <Path steps={s.how} />
+          <SectionCta text="Simple from the start. Book your free call." train={s.train} service={s.name} />
         </div>
       </section>
 
@@ -73,6 +76,7 @@ export default async function OnlineService({ params }) {
               <li key={href}><Link href={href}>{name} <Icon name="arrow" size={18} /></Link></li>
             ))}
           </ul>
+          <SectionCta text="Not sure which suits you? Ask me, it's free." train={s.train} service={s.name} />
         </div>
       </section>
       <FinalCta title={s.upcoming ? "Be the first to hear." : "Ready when you are."} train={s.train} service={s.name} />

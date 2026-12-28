@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { checkCoverage } from "@/lib/areas";
-import { submitLead, track } from "@/lib/leads";
+import { campaignParams, submitLead, track } from "@/lib/leads";
 import { site } from "@/lib/site";
 import { feelings, mirror, programmeOptions, serviceFromHints, serviceOptions } from "@/lib/studio";
 import { testimonials } from "@/lib/content";
@@ -99,12 +99,11 @@ export default function Wizard({ train = "", goal = "", town = "", service = "",
     if (Object.keys(err).length) { document.getElementById(`${uid}-${err.name ? "name" : "contact"}`)?.focus(); return; }
     if (new FormData(e.currentTarget).get("company")) return;
     setStatus("sending");
-    const q = new URLSearchParams(window.location.search);
     try {
       const res = await submitLead({
         name: a.name, contact, method, train: trainVal, town: local ? a.town : "", coverage: coverage.status,
         goal: feel?.goal || goal, sentiment: feel ? goals[feel.id][0] : "", service: choices.find((c) => c.id === a.service)?.title || svc?.title || service, message: a.message, times: a.time, programme: plan, found: a.found,
-        sourcePage: window.location.pathname, referrer: document.referrer, campaign: Object.fromEntries([...q].filter(([k]) => k.startsWith("utm_"))),
+        sourcePage: window.location.pathname, referrer: document.referrer, campaign: campaignParams(),
       });
       moved.current = true; setResult(res); setStatus("done");
       router.push(`/book/thank-you?${new URLSearchParams({ name: a.name, method, delivered: res.delivered ? "1" : "0" })}`);

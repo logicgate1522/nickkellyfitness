@@ -1,3 +1,4 @@
+import SectionCta from "@/components/SectionCta";
 import { Around, Book, Crumbs, Head, HeroActions, shots } from "./Shared";
 import HowStory from "./HowStory";
 import TownHero from "./TownHero";
@@ -41,6 +42,7 @@ export default function TownPage({ place, faqs, crumbs }) {
 
       <section className="ar-sec tl-sec" aria-labelledby="tl-h">
         <TownLocal name={name} town={town} photo={photo} />
+        <div className="wrap"><SectionCta text={`Train at home in ${name}. Book a free consultation.`} train="home" /></div>
       </section>
 
       <section className="ar-sec vl-hs" aria-labelledby="vl-how-h">
@@ -51,6 +53,7 @@ export default function TownPage({ place, faqs, crumbs }) {
             <p className="vl-chip vl-chip-r" data-a="up"><Icon name="home" size={18} /><span><b>At your home</b>45-minute sessions</span></p>
           </div>
           <HowStory name={name} hub="Axminster" />
+          <SectionCta text="Three simple steps, and the first is free." train="home" />
         </div>
       </section>
 

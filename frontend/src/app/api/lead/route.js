@@ -82,6 +82,9 @@ export async function POST(request) {
     lead.page && `From page: ${lead.page}`,
   ].filter(Boolean).join("\n");
 
+  // A copy in the server log, so an enquiry is never lost if an email service is down.
+  console.log("[lead:received]", JSON.stringify({ name: lead.name, contact: lead.contact, service: lead.service, town: lead.town, message: lead.message, page: lead.page, campaign: lead.campaign, at: lead.receivedAt }));
+
   const jobs = [];
   const post = (url, body, headers = {}) => fetch(url, { method: "POST", headers: { "Content-Type": "application/json", ...headers }, body: JSON.stringify(body), signal: AbortSignal.timeout(8000) });
   const { LEAD_API_URL, LEAD_API_TOKEN, LEAD_WEBHOOK_URL, RESEND_API_KEY, LEAD_TO_EMAIL, LEAD_FROM_EMAIL } = process.env;
@@ -116,8 +119,9 @@ export async function POST(request) {
         Programme: lead.programme,
         "Found via": lead.found,
         "From page": lead.page,
+        "Ad source": Object.entries(lead.campaign || {}).map(([k, v]) => `${k}=${String(v).slice(0, 60)}`).join(", ") || undefined,
       }),
-      signal: AbortSignal.timeout(10000),
+      signal: AbortSignal.timeout(8000),
     }).then(async (r) => {
       const data = await r.clone().json().catch(() => ({}));
       if (data.success === "false" || data.success === false) console.error("[lead] FormSubmit:", data.message);

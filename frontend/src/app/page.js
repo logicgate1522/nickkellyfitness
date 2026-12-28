@@ -9,6 +9,7 @@ import Play from "@/components/home/Play";
 import QuizTap from "@/components/home/QuizTap";
 import StepsFilm from "@/components/home/StepsFilm";
 import Icon from "@/components/Icon";
+import SectionCta from "@/components/SectionCta";
 import Ahead from "@/components/journey/Ahead";
 import Ask from "@/components/journey/Ask";
 import Chapter from "@/components/journey/Chapter";
@@ -111,7 +112,7 @@ export default function Home() {
         <section className="jn-sec jn-band">
         <Chapter icon={<Icon name="calendar" size={16} />}>Helpful reading</Chapter>
           <div className="wrap sc-band-head"><h2>Advice for fitness after 40.</h2><Link className="jn-link" href="/blog">All articles <Icon name="arrow" size={16} /></Link></div>
-        <div className="wrap"><Reading items={reading} /></div>
+        <div className="wrap"><Reading items={reading} /><SectionCta text="Want advice for your own situation? Book a free consultation." /></div>
         </section>
       </div>
       <SectionStack settle />

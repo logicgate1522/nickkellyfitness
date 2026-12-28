@@ -1,4 +1,5 @@
 "use client";
+import SectionCta from "../SectionCta";
 import useAutoStep from "./useAutoStep";
 import { sessionSteps } from "../Blocks";
 import StepFilm from "./StepFilm";
@@ -26,6 +27,7 @@ export default function SessionClock() {
             </li>
           ))}
         </ol>
+        <SectionCta text="That's a session. Book your free consultation." train="home" />
       </div>
     </section>
   );

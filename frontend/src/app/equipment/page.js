@@ -1,3 +1,4 @@
+import SectionCta from "@/components/SectionCta";
 import Image from "next/image";
 import { FinalCta, PageHero } from "@/components/sections";
 import Reveal from "@/components/Reveal";
@@ -26,6 +27,7 @@ export default function Equipment() {
               </Reveal>
             ))}
           </ul>
+          <SectionCta text="All of it comes to your door. Book a free consultation." train="home" />
         </div>
       </section>
       <FinalCta train="home" />
