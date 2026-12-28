@@ -1120,3 +1120,55 @@ html body .rv-mark { color: rgba(8, 8, 8, .06); }
 html body .pw-face p, html body .pw-face p b { color: #080808; }
 html body .kit-list button small, html body .kit-list li:not([data-on="true"]) small { color: rgba(8, 8, 8, .5); }
 html body .journal-illus { color: rgba(8, 8, 8, .5); }
+
+/* ===== Phone hero, final: the reference layout at compact fixed proportions, scaled to the screen by HeroFit (--fit). ===== */
+@media (max-width: 899px) {
+  html body .home.is-fitted .nh, html body .nh { min-height: calc(100svh - 65px + 40px) !important; padding: 0 0 40px !important; display: flex !important; flex-direction: column; }
+  html body .nh .nh-grid { flex: none !important; justify-content: flex-start !important; gap: .65rem !important; padding: .9rem 16px 0 !important; margin: 0 !important; animation: nhShow .2s ease .05s both; }
+  html body .nh .nh-media { height: calc(330px * var(--fit, 1)) !important; }
+  html body .nh .nh-media .nh-photo { width: calc(225px * var(--fit, 1)) !important; right: calc(-28px * var(--fit, 1)) !important; top: 4px !important; }
+  html body .nh .nh-copy h1 { font-size: 1.75rem !important; line-height: 1.08 !important; max-width: 62% !important; }
+  html body .nh .nh-copy .nh-hi { font-size: .9rem !important; margin: 0 0 .35rem !important; }
+  html body .nh .nh-pillars { font-size: .62rem !important; margin: .4rem 0 0 !important; }
+  html body .nh .nh-copy .nh-lead { font-size: .82rem !important; line-height: 1.45 !important; max-width: 56% !important; margin: .55rem 0 0 !important; }
+  html body .nh .nh-stats { margin: .65rem 0 0 !important; }
+  html body .nh .nh-stats strong { font-size: 1.35rem !important; }
+  html body .nh .nh-stats span { font-size: .72rem !important; }
+  html body .nh .nh-copy .nh-cta { margin-top: .65rem !important; }
+  html body .nh .nh-copy .nh-cta .x-btn-call { min-height: 52px !important; font-size: 1rem !important; }
+  html body .nh .nh-ethos { margin: 0 !important; padding: .75rem .85rem !important; gap: .5rem !important; }
+  html body .nh .nh-ethos-h { font-size: .64rem !important; padding: .3rem .75rem !important; }
+  html body .nh .nh-ethos li em { font-size: 1.25rem !important; }
+  html body .nh .nh-ethos li b { font-size: .95rem !important; }
+  html body .nh .nh-ethos li span { font-size: .72rem !important; }
+  html body .nh .nh-goals { font-size: .72rem !important; gap: .35rem .5rem !important; padding-top: .55rem !important; }
+  html body .nh .nh-plans { margin: 0 !important; }
+  html body .nh .nh-plans-h { font-size: .72rem !important; margin-bottom: .45rem !important; }
+  html body .nh .nh-plans li a { padding: .6rem .65rem !important; }
+  html body .nh .nh-plans li b { font-size: .88rem !important; }
+  html body .nh .nh-plans li span { font-size: .72rem !important; }
+  html body .nh .nh-plans li strong { font-size: 1.35rem !important; }
+}
+html body .home.is-fitted .nh .nh-goals { font-size: .72rem !important; gap: .35rem .5rem !important; padding-top: .55rem !important; }
+@media (max-width: 899px) { html body .home.is-fitted .nh .nh-goals { display: grid !important; } }
+@keyframes nhShow { from { opacity: 0 } to { opacity: 1 } }
+/* Phone hero: tiles and chips never wrap, so the layout is identical at every scale. */
+@media (max-width: 899px) {
+  html body .nh .nh-copy h1 { font-size: 1.62rem !important; max-width: 66% !important; }
+  html body .nh .nh-plans li a { padding: .6rem .5rem .65rem .6rem !important; }
+  html body .nh .nh-plans li b { font-size: .8rem !important; white-space: nowrap; }
+  html body .nh .nh-plans li span { font-size: .68rem !important; white-space: nowrap; }
+  html body .nh .nh-plans li strong { font-size: 1.3rem !important; white-space: nowrap; }
+  html body .nh .nh-plans li strong small { font-size: .65rem !important; }
+  html body .nh .nh-plans li em { font-size: .58rem !important; letter-spacing: .03em !important; white-space: nowrap; left: .45rem !important; padding: .1rem .45rem !important; }
+  html body .nh .nh-plans-h b { font-size: .7rem !important; }
+  html body .home.is-fitted .nh .nh-goals, html body .nh .nh-goals { display: flex !important; flex-wrap: wrap; gap: .4rem 1rem !important; }
+  html body .nh .nh-goals span { white-space: nowrap; font-size: .7rem !important; }
+  html body .nh .nh-goals span::before { width: 16px !important; height: 16px !important; font-size: .6rem !important; }
+}
+@media (max-width: 899px) {
+  html body .nh .nh-copy h1 { font-size: 1.55rem !important; }
+  html body .nh .nh-media .nh-photo { right: calc(-44px * var(--fit, 1)) !important; }
+  html body .nh .nh-pillars { font-size: .58rem !important; letter-spacing: .14em !important; }
+}
+.nh-goals span { white-space: nowrap; }

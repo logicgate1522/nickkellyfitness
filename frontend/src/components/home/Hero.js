@@ -3,6 +3,7 @@ import Link from "next/link";
 import Icon from "../Icon";
 import { money, pricing, programmes } from "@/lib/content";
 import { site } from "@/lib/site";
+import HeroFit from "./HeroFit";
 import HeroFx from "../motion/HeroFx";
 
 
@@ -20,6 +21,7 @@ const assure = ["I come to you", "I bring all the equipment", "Free 15-minute co
 export default function Hero() {
   return (
     <HeroFx className="nh">
+      <HeroFit />
       <div className="nh-media">
         <Image className="nh-photo" src="/images/nick-hero-beanie.png" alt="Nick Kelly, home personal trainer in Axminster, East Devon" fill priority quality={80} sizes="100vw" />
         <div className="nh-chip"><strong>23</strong> years coaching</div>

@@ -89,11 +89,13 @@ export default function SectionStack({ root = ".home", smallOnly = false, settle
     const marks = small ? units.map(() => home.appendChild(Object.assign(document.createElement("i"), { className: "snap-mark", style: "top:0px" }))) : [];
     // shrink whatever still will not fit, as a last resort for short screens
     const fit = (el, screen) => {
-      const kids = [...el.children].filter((k) => !["absolute", "fixed"].includes(getComputedStyle(k).position));
+      // The home hero scales itself (components/home/HeroFit.js), so it is left alone here.
+      const own = el.classList.contains("nh");
+      const kids = own ? [] : [...el.children].filter((k) => !["absolute", "fixed"].includes(getComputedStyle(k).position));
       kids.forEach((k) => { k.style.zoom = ""; });
       el.style.height = "";
       el.style.minHeight = "0";
-      for (let n = 0, z = 1; n < 4 && el.scrollHeight > screen + 1; n++) {
+      for (let n = 0, z = 1; !own && n < 4 && el.scrollHeight > screen + 1; n++) {
         z *= Math.max(0.6, screen / el.scrollHeight);
         kids.forEach((k) => { k.style.zoom = z.toFixed(3); });
       }
@@ -235,7 +237,7 @@ export default function SectionStack({ root = ".home", smallOnly = false, settle
       home.classList.remove("is-stacked", "is-fitted");
       painted.forEach(([el, bg]) => { el.style.background = bg; });
       marks.forEach((m) => m.remove());
-      units.forEach((el) => [...el.children].forEach((k) => { k.style.zoom = ""; }));
+      units.forEach((el) => !el.classList.contains("nh") && [...el.children].forEach((k) => { k.style.zoom = ""; }));
       units.forEach((el) => Object.assign(el.style, { position: "", top: "", zIndex: "", minHeight: "", marginBottom: "", transformOrigin: "", transform: "", opacity: "", pointerEvents: "", height: "", marginTop: "", borderRadius: "", transition: "" }));
       units.forEach((el) => el.removeAttribute("data-r"));
     };
