@@ -75,7 +75,7 @@ export const longD = {
     standfirst: "Twenty-three years of coaching, from Scotland to a decade with private clients in Dubai and now to homes across East Devon. This is the story of how those years shape the way I coach today.",
     faq: [
       ["How long has I been coaching?", "I began coaching in 2003, which makes 23 years of experience, including ten years with private clients in Dubai."],
-      ["Where do you work now?", "I am based in Axminster and bring home personal training to clients' homes and gardens across East Devon, West Dorset and South Somerset, as well as online."],
+      ["Where do you work now?", "I am based in Axminster and bring home personal training to clients' homes and gardens across East Devon, West Dorset and Somerset, as well as online."],
       ["What qualifications do you hold?", "I am a YMCA Level 3 qualified home personal trainer, coaching mainly over-40s."],
     ],
     chapters: [
@@ -112,17 +112,17 @@ export const longD = {
       {
         h: "Why East Devon",
         stand: "Now based in Axminster, I bring that experience to clients' doors, with all the equipment.",
-        points: [["Axminster", "Home base in East Devon."], ["Wider area", "East Devon, West Dorset and South Somerset."], ["At your door", "Homes, gardens and agreed spaces."], ["Online too", "For clients further afield."]],
+        points: [["Axminster", "Home base in East Devon."], ["Wider area", "East Devon, West Dorset and Somerset."], ["At your door", "Homes, gardens and agreed spaces."], ["Online too", "For clients further afield."]],
         paras: [
           "After a decade abroad, the move to East Devon was a return to a very different pace of life. Based in Axminster, I found myself in an area of rolling countryside, historic market towns, coastal paths and close communities. It was a place where many people value privacy, independence and doing things properly, qualities that sit comfortably with the kind of coaching I had spent my career developing.",
-          "What he noticed was a gap. In many of the towns and villages of East Devon, West Dorset and South Somerset, the nearest gym can be a real journey, and the options for experienced, personal coaching are limited. For people who were curious about exercise but did not want to drive for half an hour, or who felt uncomfortable in a busy gym, there was often nowhere suitable to turn.",
+          "What he noticed was a gap. In many of the towns and villages of East Devon, West Dorset and Somerset, the nearest gym can be a real journey, and the options for experienced, personal coaching are limited. For people who were curious about exercise but did not want to drive for half an hour, or who felt uncomfortable in a busy gym, there was often nowhere suitable to turn.",
           "The answer was to bring the coaching to them. I now travels to clients' homes and gardens across the area, with every piece of equipment needed for the session packed in the car. There is no gym to join and no kit to buy. All that is required is a little clear space and a willingness to begin.",
           "It also suits the people I most enjoy working with. Many of my clients are over forty, some returning to exercise after a long break, others wanting to stay strong, steady and independent as the years go by. For them, a calm, private session at home, with a coach who has seen it all before, is often exactly what they were looking for.",
           "For people outside the local area, or those who prefer to train from a distance, I also offer an online consultation. I talk through your goals, give you a personalised plan to follow, and check in with you regularly. The approach is the same: personal, patient and tailored to the individual.",
           "Looking back, the journey from Scotland to Dubai to Devon seems almost like a long preparation for this work. Each stage contributed something, and together they have produced a coach who is comfortable in any setting and focused on one thing: helping each person to feel stronger and more capable.",
         ],
         quote: "I wanted to bring that level of personal service to people who had never had it on their doorstep.",
-        take: "Based in Axminster, I travel across East Devon, West Dorset and South Somerset, and coach online too.",
+        take: "Based in Axminster, I travel across East Devon, West Dorset and Somerset, and coach online too.",
       },
       {
         h: "Experience is judgement",

@@ -17,7 +17,7 @@ import { equipment, faqs, services } from "@/lib/content";
 import { breadcrumbSchema, faqSchema, pageMeta, serviceSchema } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-const description = "Home personal training at your home across East Devon, West Dorset and South Somerset. All equipment supplied by a coach with 23 years' experience.";
+const description = "Home personal training at your home across East Devon, West Dorset and Somerset. All equipment supplied by a coach with 23 years' experience.";
 
 export const metadata = pageMeta({ title: "Home Personal Training in East Devon", description, path: "/private-personal-training" });
 

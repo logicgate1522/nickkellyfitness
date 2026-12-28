@@ -22,7 +22,7 @@
 
   /* one card at a time, always fully open */
   .on.is-fitted .pw > ul { display: block; }
-  .on.is-fitted .pw > ul > li { display: none; translate: none; border-color: #d9dde2; box-shadow: 0 24px 40px -30px rgba(8, 8, 8, .6); }
+  .on.is-fitted .pw > ul > li { display: none; translate: none; border-color: rgba(8, 8, 8, .16); box-shadow: 0 24px 40px -30px rgba(8, 8, 8, .6); }
   .on.is-fitted .pw > ul > li[data-shown="true"] { display: flex; flex-direction: column; animation: pw-swap .5s var(--ease) both; }
   .on.is-fitted .pw > ul > li > i { display: none; }
   .on.is-fitted .pw > ul > li[data-shown="true"] .pw-body { display: flex; }

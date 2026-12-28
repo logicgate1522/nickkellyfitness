@@ -7,7 +7,7 @@
 
 /* ---------- Coverage map ---------- */
 .mp { --mp-bg: #ffffff; --mp-edge: #008cff; --mp-town: #008cff; --mp-vil: #008cff; --mp-lab: #080808; --mp-ring: #008cff; position: relative; border-radius: 22px; background: var(--mp-bg); overflow: hidden; }
-.mp-dark { --mp-bg: radial-gradient(ellipse 70% 80% at 55% 50%, #171717, #080808 75%); --mp-edge: #008cff; --mp-town: #008cff; --mp-vil: #008cff; --mp-lab: #fff; --mp-ring: #008cff; }
+.mp-dark { --mp-bg: radial-gradient(ellipse 70% 80% at 55% 50%, #080808, #080808 75%); --mp-edge: #008cff; --mp-town: #008cff; --mp-vil: #008cff; --mp-lab: #fff; --mp-ring: #008cff; }
 .mp svg { display: block; width: 100%; height: auto; }
 .mp { background: var(--mp-bg); }
 .mp-ring { fill: none; stroke: var(--mp-ring); stroke-width: 1.5; stroke-dasharray: 5 9; }
@@ -31,7 +31,7 @@
 .mp-node[data-main="true"] .mp-dot { fill: var(--blue); }
 .mp-label { fill: var(--mp-lab); font-size: 17px; font-weight: 700; text-anchor: middle; paint-order: stroke; stroke: var(--mp-stroke, rgba(255, 255, 255,.9)); stroke-width: 4px; pointer-events: none; }
 .mp-dark .mp-label { --mp-stroke: rgba(8, 8, 8,.85); }
-.mp-readout { position: absolute; left: .8rem; bottom: .7rem; display: grid; padding: .45rem .8rem; border-radius: 12px; background: rgba(255,255,255,.92); color: var(--black); font-size: .85rem; line-height: 1.25; box-shadow: 0 10px 20px -12px rgba(0,0,0,.5); }
+.mp-readout { position: absolute; left: .8rem; bottom: .7rem; display: grid; padding: .45rem .8rem; border-radius: 12px; background: rgba(255,255,255,.92); color: var(--black); font-size: .85rem; line-height: 1.25; box-shadow: 0 10px 20px -12px rgba(8, 8, 8, .5); }
 .mp-readout span { color: var(--muted); }
 .mp-compact .mp-readout { display: none; }
 @keyframes mp-draw { to { stroke-dashoffset: 0; } }

@@ -72,7 +72,7 @@
   .home.is-fitted .nh-copy { grid-area: copy; align-self: end; margin: 0; }
   .home.is-fitted .nh-assure { grid-area: assure; align-self: start; flex-direction: column; gap: .3rem; font-size: .92rem; }
   .home.is-fitted .nh .nh-form { grid-area: form; align-self: start; }
-  .home.is-fitted .nh-media { grid-area: media; position: relative; inset: auto; z-index: 1; height: auto; min-height: 0; overflow: hidden; border-radius: 22px; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .8), 0 0 0 1px rgba(255, 255, 255, .1); }
+  .home.is-fitted .nh-media { grid-area: media; position: relative; inset: auto; z-index: 1; height: auto; min-height: 0; overflow: hidden; border-radius: 22px; box-shadow: 0 30px 60px -30px rgba(8, 8, 8, .8), 0 0 0 1px rgba(255, 255, 255, .1); }
   .home.is-fitted .nh-photo { object-position: 78% 10%; }
   .home.is-fitted .nh-kb { left: 4cqw; top: auto; bottom: 4cqh; width: min(46cqw, 40cqh); }
   .home.is-fitted .nh-tag { white-space: nowrap; padding: .4rem .6rem; font-size: .85rem; }

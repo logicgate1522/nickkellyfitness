@@ -3,6 +3,7 @@ import Link from "next/link";
 import { EnquireButton } from "@/components/Enquiry";
 import CoverageExplorer from "@/components/CoverageExplorer";
 import Hero from "@/components/home/Hero";
+import ServicesGrid from "@/components/home/ServicesGrid";
 import NickComes from "@/components/home/NickComes";
 import Play from "@/components/home/Play";
 import QuizTap from "@/components/home/QuizTap";
@@ -46,15 +47,14 @@ export default function Home() {
       <JsonLd data={faqSchema(questions)} />
       <Hero />
 
-      <div className="jn jn-early">
-        <section className="jn-sec jn-stories" aria-label="Client reviews">
-          <Chapter icon={<Icon name="star" size={16} />}>Client stories</Chapter>
-          <div className="wrap">
-          <div className="jn-head"><h2>Real people. Real <em>progress.</em></h2><p>What changed for people who train with me, in their own words.</p></div>
-          <Stories />
-          </div>
-        </section>
-      </div>
+      <section className="sc sc-five" aria-labelledby="five-h">
+        <div className="wrap">
+          <p className="sc-kicker">What I offer</p>
+          <h2 id="five-h">Five ways to train <em>with me.</em></h2>
+          <ServicesGrid />
+          <div className="sc-actions"><EnquireButton className="x-btn x-btn-primary">Book a free consultation <Icon name="arrow" size={18} /></EnquireButton></div>
+        </div>
+      </section>
 
       <section className="sc sc-sf" aria-label="How it works"><StepsFilm /></section>
 
@@ -70,6 +70,14 @@ export default function Home() {
           <div className="wrap">
           <div className="jn-head"><h2>Choose your <em>coaching plan.</em></h2><p>Train one to one or with a partner. Every plan starts with a free consultation.</p></div>
           <Included variant="home" />
+          </div>
+        </section>
+
+        <section className="jn-sec jn-stories" aria-label="Client reviews">
+          <Chapter icon={<Icon name="star" size={16} />}>Client stories</Chapter>
+          <div className="wrap">
+          <div className="jn-head"><h2>Real people. Real <em>progress.</em></h2><p>What changed for people who train with me, in their own words.</p></div>
+          <Stories />
           </div>
         </section>
 

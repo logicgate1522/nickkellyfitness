@@ -39,7 +39,7 @@ export const faqs = [
   { group: "Getting started", q: "I'm not fit at the moment. Is this for me?", a: "Yes. You don't need to be fit to get started. Sessions begin where you are and progress at a pace your body can accept." },
   { group: "Getting started", q: "Do I need any equipment or a home gym?", a: "No. For in-person training I bring everything needed. You need a little clear floor space, in a room or the garden." },
   { group: "Getting started", q: "How much space do you need?", a: "Roughly the area of a large rug is enough for most sessions. We'll talk it through on the first call." },
-  { group: "Areas", q: "Where do you travel?", a: "I'm based in Axminster and cover around 45 minutes' drive: East Devon (including Exeter), West Dorset and South Somerset, with Taunton by arrangement." },
+  { group: "Areas", q: "Where do you travel?", a: "I'm based in Axminster and cover around 45 minutes' drive: East Devon (including Exeter), West Dorset and Somerset, from Exeter and Taunton to Dorchester. Online coaching reaches you wherever you are." },
   { group: "Online", q: "I live outside your area. Can we still work together?", a: "Absolutely. Online, I build you a personal plan to follow in your own time, and I check in with you once a week. It isn't live coaching on every call." },
   { group: "Sessions", q: "How long is a session?", a: "A focused 45 minutes, planned in advance so none of it is wasted." },
   { group: "Sessions", q: "Can my partner or friends join?", a: "Yes. Partner sessions and private small groups are available, each person working at their own level." },
@@ -66,7 +66,7 @@ export const faqs = [
 
 export const services = {
   "home-personal-training": {
-    answer: ["Is there a home personal trainer who will come to my house in East Devon?", "Yes. I travel to clients' homes and gardens across East Devon, West Dorset and South Somerset, bringing kettlebells, dumbbells, TRX, bands and boxing kit. Sessions last 45 minutes. You need no equipment, only room to move."],
+    answer: ["Is there a home personal trainer who will come to my house in East Devon?", "Yes. I travel to clients' homes and gardens across East Devon, West Dorset and Somerset, bringing kettlebells, dumbbells, TRX, bands and boxing kit. Sessions last 45 minutes. You need no equipment, only room to move."],
     name: "At-home personal training", eyebrow: "Private · At your home", goal: "strength",
     title: "Home Personal Trainer in East Devon",
     description: "A home personal trainer who comes to your home with all equipment supplied. Private 45-minute sessions from an Axminster-based coach with 23 years' experience.",
@@ -115,7 +115,7 @@ export const services = {
   "partner-training": {
     name: "Partner training", eyebrow: "Train together", goal: "strength",
     title: "Partner Home Personal Training at Home",
-    description: "Home personal training for couples or two friends, at home with all equipment supplied, across East Devon, West Dorset and South Somerset.",
+    description: "Home personal training for couples or two friends, at home with all equipment supplied, across East Devon, West Dorset and Somerset.",
     h1: "Two people. One habit that sticks.",
     lead: "Train with your partner or a friend: shared motivation, with me coaching each of you individually.",
     benefits: [["Accountability", "It's harder to skip when someone's waiting."], ["Individual levels", "Same session, different weights and progressions."], ["Time together", "A healthier date in the diary."]],
@@ -146,7 +146,7 @@ Object.assign(services, {
   "outdoor-personal-training": {
     extra: true, name: "Outdoor training", eyebrow: "In the fresh air", goal: "wellbeing",
     title: "Outdoor Home Personal Training in East Devon",
-    description: "Private outdoor home personal training in your garden or a quiet local space, with all equipment brought to you across East Devon, West Dorset and South Somerset.",
+    description: "Private outdoor home personal training in your garden or a quiet local space, with all equipment brought to you across East Devon, West Dorset and Somerset.",
     h1: "Train outside, coached privately.",
     lead: "Your garden or a quiet local spot, with every piece of kit brought by me.",
     benefits: [["Fresh air", "A change of scene that makes many people keener to turn up."], ["Your space", "Start in the garden, with no travel and no audience."], ["Weather aware", "If it turns, we move indoors and carry on."]],
@@ -293,7 +293,7 @@ export const articles = [
     sections: [
       ["It began in 2003", "I started coaching in Scotland, learning how different people train and what each of them needs."],
       ["Ten years in Dubai", "A decade with private clients, where discretion, high standards and personal attention were expected, shaped how I coach today."],
-      ["Why East Devon", "Now based in Axminster, I bring that experience to clients' homes and gardens across East Devon, West Dorset and South Somerset, with every piece of equipment brought along."],
+      ["Why East Devon", "Now based in Axminster, I bring that experience to clients' homes and gardens across East Devon, West Dorset and Somerset, with every piece of equipment brought along."],
       ["Experience is judgement", "The value of 23 years isn't the number. It's knowing when to push, when to adapt, and when someone is capable of more than they believe."],
     ],
   },

@@ -10,9 +10,11 @@ export const site = {
   // Google reviews: figures from the Business Profile on 20 December 2026. Update them as new reviews arrive.
   linkedin: "https://www.linkedin.com/in/nickkellyfitness/",
   email: "info@nickkellyfitness.com",
+  // Nick's telephone number, in international form (e.g. "+447700900123"). Shown as a click-to-call link in the footer, contact page and business data once set.
+  phone: "",
   google: { url: "https://www.google.com/maps?cid=2620445676163143119", rating: "5.0", count: 42 },
   description:
-    "Private home personal training in Axminster, East Devon and Exeter, plus West Dorset and South Somerset. Nick comes to you with all equipment. 23 years' experience, including 10 in Dubai.",
+    "Private home personal training in Axminster, East Devon and Exeter, plus West Dorset and Somerset. Nick comes to you with all equipment. 23 years' experience, including 10 in Dubai.",
 };
 
 export const primaryNav = [

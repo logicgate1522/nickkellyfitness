@@ -13,25 +13,18 @@ import Icon from "./Icon";
 const times = ["Morning", "Afternoon", "Evening"];
 // What happens, in order. The side panel shows it on wide layouts.
 const stages = [
-  ["Choose your training", "Home, online or a chat"],
-  ["Your goal", "So I can prepare"],
+  ["Choose your training", "One tap"],
   ["Your details", "Name and a number"],
   ["Free 15-minute call", "Goals and questions, no pressure"],
 ];
-// Three plain choices up front; the finer ones are optional, further down.
+// Four plain choices, one tap. Then straight to contact details.
 const choices = [
-  { id: "1to1", title: "At my home", sub: "I bring everything to your home or garden", icon: "home" },
-  { id: "online", title: "Online", sub: "A personal plan with regular check-ins", icon: "screen" },
-  { id: "consult", title: "Not sure yet", sub: "A free 15-minute chat to work out what suits you", icon: "chat" },
+  { id: "1to1", title: "1-2-1", sub: "Just you and me, at your home or garden", icon: "home" },
+  { id: "partner", title: "Partner", sub: "You and a partner or friend, at your home", icon: "people" },
+  { id: "group", title: "Small group", sub: "Three or four of you, at your home", icon: "people" },
+  { id: "online", title: "Online", sub: "A personal plan with a weekly check-in", icon: "screen" },
 ];
-// Plain goal titles for the one-tap goal step; ids match feelings so my reply (mirror) still fits.
-const goals = {
-  returning: ["Get back into it", "It's been a while"],
-  stuck: ["Beat a plateau", "Progress has stalled"],
-  later: ["Stay strong", "Strength, balance, mobility"],
-  partner: ["Train together", "With a partner or friend"],
-  accountable: ["Stay consistent", "Someone to keep me going"],
-};
+
 // UK by default: "07700 900123" or "7700 900123" become +44; anyone abroad types their own +code.
 const digits = (v) => v.replace(/[\s()-]/g, "");
 function phoneFrom(v) {
@@ -63,8 +56,8 @@ export default function Wizard({ train = "", goal = "", town = "", service = "",
   const moved = useRef(false);
   const preset = serviceFromHints({ train, service });
   const programme = /awaken/i.test(service) ? "awaken" : /build/i.test(service) ? "build" : /transform/i.test(service) ? "transform" : "";
-  const [a, setA] = useState({ service: preset, feeling: feelings.some((f) => f.id === feeling) ? feeling : "", town, time: "", name: "", reply: "Phone", contact: "", byEmail: false, found: "" });
-  const [step, setStep] = useState(preset ? (a.feeling ? 2 : 1) : 0);
+  const [a, setA] = useState({ service: preset, feeling: feelings.some((f) => f.id === feeling) ? feeling : "", town, time: "", name: "", reply: "Phone", contact: "", byEmail: false, found: "", message: "" });
+  const [step, setStep] = useState(preset ? 1 : 0);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle");
   const [result, setResult] = useState(null);
@@ -77,12 +70,12 @@ export default function Wizard({ train = "", goal = "", town = "", service = "",
   const feel = feelings.find((f) => f.id === a.feeling);
   const plan = programmeOptions.find((p) => p[0] === programme)?.[1] ?? "";
   const done = status === "done";
-  const stage = done ? 3 : step;
+  const stage = done ? 2 : step;
   const method = a.byEmail ? "Email" : a.reply;
   const contact = a.byEmail ? a.contact.trim() : phoneFrom(a.contact);
 
   useEffect(() => { onProgress?.({ step: stage, feeling: a.feeling }); }, [stage, a.feeling, onProgress]);
-  const go = (n) => { moved.current = true; setStep(n); track("studio_step", { step: ["service", "goal", "you"][n] }); };
+  const go = (n) => { moved.current = true; setStep(n); track("studio_step", { step: ["service", "you"][n] }); };
   useEffect(() => { if (moved.current || autoFocus) top.current?.focus({ preventScroll: !moved.current }); }, [step, status, autoFocus]);
   useEffect(() => { track("studio_open", { preset: preset || "none" }); }, [preset]);
 
@@ -91,6 +84,7 @@ export default function Wizard({ train = "", goal = "", town = "", service = "",
     svc && `I'd like: ${svc.title}`,
     feel && `Goal: ${goals[feel.id][0]}`,
     local && a.town && `Location: ${a.town}`,
+    a.message.trim() && `Message: ${a.message.trim()}`,
     a.time && `Best time: ${a.time}`,
     plan && `Programme interest: ${plan}`,
     contact && `Reach me by ${method}: ${contact}`,
@@ -109,7 +103,7 @@ export default function Wizard({ train = "", goal = "", town = "", service = "",
     try {
       const res = await submitLead({
         name: a.name, contact, method, train: trainVal, town: local ? a.town : "", coverage: coverage.status,
-        goal: feel?.goal || goal, sentiment: feel ? goals[feel.id][0] : "", service: svc?.title || service, times: a.time, programme: plan, found: a.found,
+        goal: feel?.goal || goal, sentiment: feel ? goals[feel.id][0] : "", service: choices.find((c) => c.id === a.service)?.title || svc?.title || service, message: a.message, times: a.time, programme: plan, found: a.found,
         sourcePage: window.location.pathname, referrer: document.referrer, campaign: Object.fromEntries([...q].filter(([k]) => k.startsWith("utm_"))),
       });
       moved.current = true; setResult(res); setStatus("done");
@@ -154,7 +148,7 @@ export default function Wizard({ train = "", goal = "", town = "", service = "",
             </div>
           ) : step === 0 ? (
             <div className="bk-step" key="what">
-              <p className="bk-count">Step 1 of 3</p>
+              <p className="bk-count">Step 1 of 2</p>
               <Heading ref={top} tabIndex={-1} className="bk-q">How would you like to train?</Heading>
               <p className="bk-lede">I am a home personal trainer who <b>comes to your home or garden</b> across Axminster and East Devon, or coaches you online. Book a free 15-minute call to start.</p>
               <div className="bk-choices" role="group" aria-label="Choose what to book">
@@ -169,36 +163,12 @@ export default function Wizard({ train = "", goal = "", town = "", service = "",
               <p className="bk-hint"><Icon name="check" size={15} /> Free, no obligation and no hard sell. I reply personally.</p>
               {voice && <figure className="bk-voice"><Icon name="star" size={18} /><blockquote>&ldquo;{voice.quote}&rdquo;</blockquote><figcaption>{voice.name}, client</figcaption></figure>}
             </div>
-          ) : step === 1 ? (
-            <div className="bk-step" key="goal">
-              <p className="bk-count"><button type="button" className="bk-back" onClick={() => go(0)} aria-label="Back to step 1"><Icon name="back" size={14} /></button> Step 2 of 3</p>
-              <Heading ref={top} tabIndex={-1} className="bk-q">What&apos;s your main goal?</Heading>
-              <div className="bk-goals" role="group" aria-label="Choose your main goal">
-                {feelings.map((f, i) => (
-                  <button key={f.id} type="button" data-tone={i} style={{ "--i": i }} aria-pressed={a.feeling === f.id} onMouseEnter={() => onPreview?.(f.id)} onFocus={() => onPreview?.(f.id)} onMouseLeave={() => onPreview?.("")} onClick={() => { set({ feeling: f.id }); go(2); }}>
-                    <span><Icon name={f.icon} size={22} /></span><b>{goals[f.id][0]}</b><small>{goals[f.id][1]}</small>
-                  </button>
-                ))}
-                <button type="button" data-tone="5" style={{ "--i": 5 }} onClick={() => { set({ feeling: "" }); go(2); }}>
-                  <span><Icon name="chat" size={22} /></span><b>Not sure yet</b><small>We&apos;ll work it out on the call</small>
-                </button>
-              </div>
-              <div className="bk-call">
-                <p>On your free call, you&apos;ll talk through</p>
-                <ul>
-                  <li><span><Icon name="trophy" size={18} /></span>Your goal and history</li>
-                  <li><span><Icon name="heart" size={18} /></span>Any aches or worries</li>
-                  <li><span><Icon name="calendar" size={18} /></span>How sessions fit your week</li>
-                </ul>
-              </div>
-            </div>
           ) : (
             <form className="bk-step" key="you" onSubmit={submit} noValidate>
-              <p className="bk-count"><button type="button" className="bk-back" onClick={() => go(1)} aria-label="Back to step 2"><Icon name="back" size={14} /></button> Step 3 of 3</p>
-              <Heading ref={top} tabIndex={-1} className="bk-q">Where can you reach you?</Heading>
+              <p className="bk-count"><button type="button" className="bk-back" onClick={() => go(0)} aria-label="Back to step 1"><Icon name="back" size={14} /></button> Step 2 of 2</p>
+              <Heading ref={top} tabIndex={-1} className="bk-q">Where can I reach you?</Heading>
               <div className="bk-recap">
-                <button type="button" onClick={() => go(0)} aria-label={`Change training: ${svc?.title || "A free chat"}`}><Icon name={svc?.icon || "chat"} size={15} /> {svc?.title || "A free chat"}{plan && ` · ${plan}`}</button>
-                <button type="button" onClick={() => go(1)} aria-label={feel ? `Change goal: ${goals[feel.id][0]}` : "Add a goal"}><Icon name={feel?.icon || "plus"} size={15} /> {feel ? goals[feel.id][0] : "Add a goal"}</button>
+                <button type="button" onClick={() => go(0)} aria-label={`Change training: ${svc?.title || "A free chat"}`}><Icon name={svc?.icon || "chat"} size={15} /> {choices.find((c) => c.id === a.service)?.title || svc?.title || "A free chat"}{plan && ` · ${plan}`}</button>
               </div>
               {field("name", "First name", { autoComplete: "given-name" })}
               {a.byEmail ? field("contact", "Email address", { type: "email", inputMode: "email", autoComplete: "email" }) : (
@@ -213,6 +183,10 @@ export default function Wizard({ train = "", goal = "", town = "", service = "",
                 </div>
               )}
               <button type="button" className="bk-swap" onClick={() => set({ byEmail: !a.byEmail, contact: "" })}>{a.byEmail ? "Use my mobile instead" : "Use email instead"}</button>
+              <div className="bk-field">
+                <label htmlFor={`${uid}-message`}>Message <em className="bk-opt">optional</em></label>
+                <textarea id={`${uid}-message`} rows={3} maxLength={1000} placeholder="Anything you'd like me to know" value={a.message} onChange={(e) => set({ message: e.target.value })} />
+              </div>
               <details className="bk-more">
                 <summary>Add more detail <em>optional</em></summary>
                 <div className="bk-extra">

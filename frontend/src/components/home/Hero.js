@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 import HeroFx from "../motion/HeroFx";
 
 
-const lines = ["Private home", "personal training", "in Axminster", "& East Devon."];
+const lines = ["Personal training", "at your location"];
 const ethos = [
   ["Fitness", "Strength, mobility and stamina, built around you."],
   ["Mindset", "Confidence and habits that last."],
@@ -33,7 +33,9 @@ export default function Hero() {
               <span key={t} style={{ "--i": i }}>{t}</span>
             ))}
           </h1>
-          <p className="nh-lead">I bring the whole session to your home, with every piece of equipment. I coach adults over 40 one to one, with 23 years&apos; experience.</p>
+          <p className="nh-pillars">Fitness <i /> Mindset <i /> Wellbeing</p>
+          <p className="nh-lead">Private personal training, partner training and small group coaching, built around your lifestyle. I bring the training to you.</p>
+          <p className="nh-geo">Based in Axminster, covering East Devon and Exeter</p>
           <div className="nh-stats" aria-hidden="false">
             <p><strong>23</strong><span>Years coaching</span></p>
             <a href={site.google.url} target="_blank" rel="noopener noreferrer"><Icon name="star" size={20} /><strong>{site.google.rating}</strong><span>from {site.google.count} Google reviews</span></a>

@@ -55,6 +55,7 @@ import "./blog-article-longform.css";
 import "./hero-prestige.css";
 import "./home-phone-v2.css";
 import { CloseOnNavigate, EnquiryProvider } from "@/components/Enquiry";
+import ClickTracking from "@/components/ClickTracking";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import MobileBar from "@/components/MobileBar";
@@ -93,6 +94,7 @@ export default function RootLayout({ children }) {
           <Header />
           <main id="main">{children}</main>
           <Footer />
+          <ClickTracking />
           <Suspense><MobileBar /></Suspense>
           <Suspense><CloseOnNavigate /></Suspense>
         </EnquiryProvider>

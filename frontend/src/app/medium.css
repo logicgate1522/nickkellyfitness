@@ -89,7 +89,7 @@
   .home.is-fitted .jn-stories .journal { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); margin-top: clamp(.9rem, 2.4svh, 1.4rem); }
   .home.is-fitted .jn-stories .journal-page { padding: clamp(1.1rem, 3svh, 2rem) clamp(1rem, 2.4vw, 1.8rem); }
   .home.is-fitted .jn-stories .journal-words blockquote { font-size: clamp(1.05rem, 2.1vw, 1.3rem); }
-  .home.is-fitted .jn-stories .journal-proof { min-height: min(34svh, 320px); border-top: 0; border-left: 2px dashed #d9dde2; }
+  .home.is-fitted .jn-stories .journal-proof { min-height: min(34svh, 320px); border-top: 0; border-left: 2px dashed rgba(8, 8, 8, .16); }
   .home.is-fitted .jn-stories .pf { display: grid; zoom: .8; }
   .home.is-fitted .jn-stories .stories-foot { margin-top: clamp(.8rem, 2.4svh, 1.4rem); }
 
@@ -153,8 +153,8 @@
   /* ---------- Nick comes to you: the sea-front photo on the right, the copy down the dark left ---------- */
   .home.is-fitted > .play > .nc { align-content: center; padding: clamp(1rem, 4svh, 2.4rem) 0; }
   .home.is-fitted .nc-bg { inset: 0; height: auto; }
-  .home.is-fitted .nc-bg { background: linear-gradient(180deg, #171717 0%, #080808 45%, #080808 100%); }
-  .home.is-fitted .nc-ph { inset: auto 2% 13% auto; width: 125%; height: auto; aspect-ratio: 1672 / 941; scale: 1; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 28%, #000 78%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 28%, #000 78%, transparent 100%); }
+  .home.is-fitted .nc-bg { background: linear-gradient(180deg, #080808 0%, #080808 45%, #080808 100%); }
+  .home.is-fitted .nc-ph { inset: auto 2% 13% auto; width: 125%; height: auto; aspect-ratio: 1672 / 941; scale: 1; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #080808 28%, #080808 78%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #080808 28%, #080808 78%, transparent 100%); }
   .home.is-fitted .nc-ph img { object-fit: cover; object-position: 50% 50%; }
   .home.is-fitted .nc-bg::after { background: linear-gradient(90deg, #080808 0%, rgba(8, 8, 8, .88) 26%, rgba(8, 8, 8, 0) 62%), linear-gradient(0deg, rgba(8, 8, 8, .6), transparent 24%); }
   .home.is-fitted .nc .wrap { padding-inline: clamp(24px, 4vw, 48px); }
@@ -167,7 +167,7 @@
   .home.is-fitted .nc .sc-actions .x-btn { min-height: 50px; padding-inline: 1.3rem; font-size: 1rem; }
   .home.is-fitted .nc-alt { display: inline-flex; background: #008cff; color: #fff; box-shadow: 0 14px 28px -14px rgba(0, 140, 255, .8); }
   .home.is-fitted .nc-alt:hover { background: #008cff; }
-  .home.is-fitted .nc-note { display: block; margin-top: .2rem; color: #b1b1b1; font-size: .9rem; }
+  .home.is-fitted .nc-note { display: block; margin-top: .2rem; color: #ffffff; font-size: .9rem; }
   .home.is-fitted .nc-note::before { content: "•"; margin-right: .5rem; }
 }
 

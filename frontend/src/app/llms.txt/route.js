@@ -13,7 +13,7 @@ export function GET() {
   const lines = [
     `# ${site.name}`,
     "",
-    `> Nick Kelly is a private home personal trainer based in Axminster, East Devon. He comes to clients' homes across Axminster, East Devon (including Exeter), West Dorset and South Somerset with all equipment supplied, specialises in adults over 40, and has 23 years of coaching experience including 10 years in Dubai. He also offers an online consultation with a personal plan and regular check-ins. Google rating: ${site.google.rating} from ${site.google.count} reviews.`,
+    `> Nick Kelly is a private home personal trainer based in Axminster, East Devon. He comes to clients' homes across Axminster, East Devon (including Exeter), West Dorset and Somerset with all equipment supplied, specialises in adults over 40, and has 23 years of coaching experience including 10 years in Dubai. He also offers an online consultation with a personal plan and regular check-ins. Google rating: ${site.google.rating} from ${site.google.count} reviews.`,
     "",
     "## Quick facts",
     "- Service: private home personal training (one-to-one, partner and small private group), plus online consultation and coaching",

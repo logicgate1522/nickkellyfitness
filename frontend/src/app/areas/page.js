@@ -11,12 +11,12 @@ import { Crumbs, Head } from "@/components/areas/Shared";
 import VideoLoop from "@/components/motion/VideoLoop";
 import SectionStack from "@/components/motion/SectionStack";
 import { JsonLd } from "@/components/sections";
-import { places } from "@/lib/areas";
+import { major, places } from "@/lib/areas";
 import { breadcrumbSchema, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
   title: "Home Personal Trainer Areas: Devon, Dorset & Somerset",
-  description: "Home personal training across East Devon from Axminster to Exeter, plus West Dorset and South Somerset. Nick Kelly comes to you; online coaching elsewhere.",
+  description: "Home personal training across East Devon from Axminster to Exeter, plus West Dorset and Somerset. Nick Kelly comes to you; online coaching elsewhere.",
   path: "/areas",
 });
 
@@ -32,20 +32,20 @@ export default function Areas() {
           <h1 className="hb-h1">
             <span><span>Home personal trainer</span></span> <span><span>across East Devon</span></span> <span><span><em>and beyond.</em></span></span>
           </h1>
-          <p className="ar-lead">I travel around 45 minutes&apos; drive across East Devon, West Dorset and South Somerset. Further away? I can coach you online.</p>
+          <p className="ar-lead">I travel around 45 minutes&apos; drive across East Devon, West Dorset and Somerset. Further away? I can coach you online.</p>
           <div className="ar-actions">
             <EnquireButton className="x-btn x-btn-primary" train="home">Book a free consultation <Icon name="arrow" size={18} /></EnquireButton>
             <a className="x-btn x-btn-outline" href="#map"><Icon name="pin" size={18} /> Find my town</a>
           </div>
         </HeroStage>
         <div className="hb-ticker" aria-hidden="true">
-          <div>{[0, 1].map((k) => <p key={k}>{places.slice(0, 22).map((p) => <span key={p.slug}>{p.name}</span>)}</p>)}</div>
+          <div>{[0, 1].map((k) => <p key={k}>{places.filter((p) => major.includes(p.slug)).map((p) => <span key={p.slug}>{p.name}</span>)}</p>)}</div>
         </div>
       </section>
 
       <section className="ar-sec hb-map" id="map" aria-labelledby="hb-map-h">
         <div className="wrap">
-          <Head mid id="hb-map-h" kicker="The map" title={<>{places.length} places, <em>one front door.</em></>}>Tell us where you live. You&apos;ll have your answer in seconds.</Head>
+          <Head mid id="hb-map-h" kicker="The map" title={<>The main towns within <em>45 minutes</em> of Axminster.</>}>Tell us where you live. You&apos;ll have your answer in seconds.</Head>
           <CoverageFinder />
         </div>
       </section>

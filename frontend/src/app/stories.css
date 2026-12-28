@@ -53,7 +53,7 @@
 @keyframes cs-breathe { from { scale: .8; opacity: .9; } to { scale: 1.4; opacity: 0; } }
 .cs-person { transform-origin: 240px 200px; animation: cs-sit 3s ease-in-out infinite alternate; }
 @keyframes cs-sit { to { scale: 1.05; translate: 0 -4px; } }
-.cs-scene .cs-day { fill: #fff; stroke: #d9dde2; stroke-width: 3; }
+.cs-scene .cs-day { fill: #fff; stroke: #ffffff; stroke-width: 3; }
 .cs-scene .cs-tick { stroke: var(--blue); stroke-width: 6; stroke-dasharray: 100; animation: cs-tick 4s ease calc(var(--i) * .5s) infinite both; }
 @keyframes cs-tick { 0% { stroke-dashoffset: 100; } 15%, 90% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 100; } }
 .cs-block { animation: cs-block 6s cubic-bezier(.3, 1.4, .5, 1) calc(var(--i) * .45s) infinite both; }
@@ -63,7 +63,7 @@
 .cs-thread { background: #fff; }
 .th { display: grid; gap: 1.5rem; }
 .th-words { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
-.th-words button { display: flex; align-items: center; gap: .7rem; min-height: 52px; padding: .5rem 1.5rem; border: 1px solid #d9dde2; border-radius: 99px; background: #fff; color: #080808; font-size: 1.05rem; font-weight: 800; cursor: pointer; transition: background .3s, color .3s; }
+.th-words button { display: flex; align-items: center; gap: .7rem; min-height: 52px; padding: .5rem 1.5rem; border: 1px solid rgba(8, 8, 8, .16); border-radius: 99px; background: #fff; color: #080808; font-size: 1.05rem; font-weight: 800; cursor: pointer; transition: background .3s, color .3s; }
 .th-words small { font-size: .85rem; font-weight: 700; opacity: .6; }
 .th-words button[aria-pressed="true"] { background: #080808; border-color: #080808; color: #fff; }
 .th-map { position: relative; height: clamp(320px, 46vh, 440px); max-width: 60rem; width: 100%; margin-inline: auto; }
@@ -75,7 +75,7 @@
 @keyframes cs-core { from { scale: .8; } }
 .th-map span { position: absolute; translate: -50% -50%; display: grid; justify-items: center; gap: .4rem; font-weight: 800; opacity: .4; transition: opacity .4s, scale .4s var(--ease); }
 .th-map span[data-on] { opacity: 1; scale: 1.12; }
-.th-map span i { display: grid; place-items: center; width: clamp(56px, 7vw, 84px); aspect-ratio: 1; border-radius: 50%; border: 4px solid #fff; background: #d9dde2; font-style: normal; font-size: 1.5rem; box-shadow: 0 16px 28px -16px rgba(8, 8, 8, .7); }
+.th-map span i { display: grid; place-items: center; width: clamp(56px, 7vw, 84px); aspect-ratio: 1; border-radius: 50%; border: 4px solid #fff; background: #ffffff; font-style: normal; font-size: 1.5rem; box-shadow: 0 16px 28px -16px rgba(8, 8, 8, .7); }
 .th-map span[data-on] i { background: var(--blue-deep); color: #fff; }
 
 .cs-reel { overflow: hidden; padding-block: clamp(3rem, 8vh, 5rem); background: var(--navy); color: #fff; }
@@ -117,8 +117,8 @@
 .sh-body { display: flex; flex-direction: column; gap: 1.4rem; padding-block: 1.6rem 1rem; }
 .sh-main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; align-content: center; align-items: center; }
 .sh .cs-h1 { margin: .6rem 0 1rem; font-size: clamp(2.9rem, 5vw, 5.4rem); }
-.sh .ar-lead { color: #d9dde2; margin-bottom: 1.4rem; }
-.sh-say { margin: 0; padding: clamp(1.3rem, 2.4vw, 2.2rem); border-radius: 28px; background: rgba(255, 255, 255, .95); color: #080808; box-shadow: 0 40px 70px -40px rgba(0, 0, 0, .8); }
+.sh .ar-lead { color: #ffffff; margin-bottom: 1.4rem; }
+.sh-say { margin: 0; padding: clamp(1.3rem, 2.4vw, 2.2rem); border-radius: 28px; background: rgba(255, 255, 255, .95); color: #080808; box-shadow: 0 40px 70px -40px rgba(8, 8, 8, .8); }
 .sh-say > div { display: grid; gap: 1.1rem; }
 .sh-say blockquote { margin: 0; min-height: 6.6em; font-size: clamp(1.05rem, 1.35vw, 1.3rem); font-weight: 500; line-height: 1.65; }
 .sh-say blockquote p { margin: 0; }
@@ -127,7 +127,7 @@
 @keyframes sh-word { from { opacity: 0; } }
 .sh-say figcaption { display: flex; align-items: center; gap: .8rem; padding-top: 1rem; border-top: 1px solid #ffffff; }
 .sh-say figcaption i { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--blue-deep); color: #fff; font-style: normal; font-weight: 800; }
-.sh-say figcaption b { display: block; } .sh-say figcaption small { color: #6e6e6e; }
+.sh-say figcaption b { display: block; } .sh-say figcaption small { color: #080808; }
 .sh-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2rem; }
 .sh-list button { display: grid; align-content: start; gap: .15rem; min-height: 60px; padding: 0; border: 0; background: none; color: #fff; text-align: left; cursor: pointer; opacity: .65; transition: opacity .3s; }
 .sh-list button:hover, .sh-list button[aria-pressed="true"] { opacity: 1; }
@@ -136,9 +136,9 @@
 .sh-list button[aria-pressed="true"] s { width: 100%; }
 .sh[data-play] .sh-list button[aria-pressed="true"] s { animation: sh-bar 7s linear both; }
 @keyframes sh-bar { from { width: 0; } to { width: 100%; } }
-.sh-list b { font-size: 1rem; } .sh-list small { font-size: .85rem; color: #d9dde2; }
+.sh-list b { font-size: 1rem; } .sh-list small { font-size: .85rem; color: #ffffff; }
 .sh-note { margin: 0; font-size: .85rem; color: #008cff; text-align: right; }
-.sh .crumbs, .sh .ar-crumbs { color: #d9dde2; }
+.sh .crumbs, .sh .ar-crumbs { color: #ffffff; }
 .sh .x-btn-outline { color: #fff; border-color: rgba(255, 255, 255, .45); }
 @media (min-width: 960px) { .sh-main { grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); gap: 5rem; } }
 @media (min-width: 960px) and (max-height: 820px) { .sh .cs-h1 { font-size: 3.6rem; } .sh-body { gap: 1rem; padding-block: 1.1rem .7rem; } .sh-say blockquote { font-size: 1.08rem; } }
@@ -146,8 +146,8 @@
 @media (prefers-reduced-motion: reduce) { .sh-films video { transition: none; scale: 1; } }
 
 /* frosted glass quote card, so the footage stays visible behind it */
-.sh-say { background: rgba(8, 8, 8, .28); border: 1px solid rgba(255, 255, 255, .24); color: #fff; -webkit-backdrop-filter: blur(9px) saturate(1.4); backdrop-filter: blur(9px) saturate(1.4); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 30px 60px -40px rgba(0, 0, 0, .7); text-shadow: 0 1px 10px rgba(0, 0, 0, .55); }
-.sh-say blockquote span[data-hi] { color: #d9dde2; }
+.sh-say { background: rgba(8, 8, 8, .28); border: 1px solid rgba(255, 255, 255, .24); color: #fff; -webkit-backdrop-filter: blur(9px) saturate(1.4); backdrop-filter: blur(9px) saturate(1.4); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 30px 60px -40px rgba(8, 8, 8, .7); text-shadow: 0 1px 10px rgba(8, 8, 8, .55); }
+.sh-say blockquote span[data-hi] { color: #ffffff; }
 .sh-say figcaption { border-top-color: rgba(255, 255, 255, .22); }
-.sh-say figcaption small { color: #d9dde2; }
+.sh-say figcaption small { color: #ffffff; }
 .sh-say figcaption i { background: #fff; color: #080808; text-shadow: none; }

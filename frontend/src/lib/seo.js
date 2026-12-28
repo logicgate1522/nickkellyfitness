@@ -42,6 +42,7 @@ export const businessSchema = {
       logo: `${site.url}/brand/logo-icon-light.png`,
       image: [`${site.url}/brand/og.png`, `${site.url}/images/nick-kelly.jpg`],
       email: site.email,
+      ...(site.phone && { telephone: site.phone }),
       priceRange: "£440-£640 per month",
       description: site.description,
       areaServed: Object.values(towns).map((t) => ({ "@type": "City", name: t.name })),
@@ -57,7 +58,7 @@ export const businessSchema = {
   ],
 };
 
-export function serviceSchema(name, description, path, area = "East Devon, West Dorset and South Somerset") {
+export function serviceSchema(name, description, path, area = "East Devon, West Dorset and Somerset") {
   return {
     "@context": "https://schema.org",
     "@type": "Service",

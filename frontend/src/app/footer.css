@@ -23,23 +23,23 @@
 
 .ft .logo-full { display: block; width: min(230px, 100%); height: auto; margin-bottom: .6rem; }
 .ft .logo-text strong, .ft .logo-text em { color: #fff; }
-.ft .footer-brand p { color: #bcbcbc; }
+.ft .footer-brand p { color: #ffffff; }
 .ft .footer-tag { color: #008cff; }
 .ft .footer-top h2 { display: flex; align-items: center; gap: .6rem; color: #fff; }
 .ft .footer-top h2::before { content: ""; width: 18px; height: 3px; border-radius: 3px; background: var(--cta-solid); }
-.ft .footer-top nav a, .ft .footer-top > div:last-child a { color: #bcbcbc; transition: color .25s, translate .3s var(--ease); }
+.ft .footer-top nav a, .ft .footer-top > div:last-child a { color: #ffffff; transition: color .25s, translate .3s var(--ease); }
 .ft .footer-top nav a::before, .ft .footer-top > div:last-child a::before { content: "→"; width: 0; overflow: hidden; color: var(--cta-solid); transition: width .3s var(--ease); }
 .ft .footer-top a:not(.btn):hover { color: #fff; }
 .ft .footer-top nav a:hover::before, .ft .footer-top > div:last-child a:hover::before { width: 1.4em; }
 
 .ft-mega { margin-top: 2.5rem; text-align: center; }
 .ft-bar { display: block; width: 100%; height: auto; margin-bottom: .8vw; animation: ft-lift 3s cubic-bezier(.5, 0, .3, 1) infinite; }
-.ft-bar path { stroke: #d9dde2; stroke-width: 5; stroke-linecap: round; }
+.ft-bar path { stroke: #ffffff; stroke-width: 5; stroke-linecap: round; }
 .ft-bar rect { fill: var(--cta-solid); }
 @keyframes ft-lift { 0%, 15% { translate: 0 12%; } 45%, 70% { translate: 0 -45%; } 100% { translate: 0 12%; } }
 .ft-mega p { font-size: min(14.5vw, 11rem); line-height: .95; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; color: transparent; background: linear-gradient(100deg, #080808 35%, #008cff 50%, #080808 65%) 100% 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; animation: ft-shine 6s linear infinite; }
 @keyframes ft-shine { to { background-position: 0 0; } }
-.ft .footer-bottom { border-color: rgba(0, 140, 255, .18); color: #999999; }
+.ft .footer-bottom { border-color: rgba(0, 140, 255, .18); color: #ffffff; }
 
 @media (min-width: 900px) { .ft-actions { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 899px) { .ft .footer-top { gap: 2rem 1rem; } }

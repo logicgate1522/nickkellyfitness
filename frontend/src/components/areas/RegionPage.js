@@ -13,7 +13,7 @@ const photoFor = { "east-devon": "/photos/coast-lift.jpg", "west-dorset": "/phot
 export default function RegionPage({ slug, region, faqs, crumbs }) {
   const inRegion = places.filter((p) => p.region === slug);
   const townList = inRegion.filter((p) => towns[p.slug]);
-  const villages = inRegion.filter((p) => !towns[p.slug]);
+  const villages = [];
   const baseIsTown = townList.some((t) => t.slug === HUB.slug);
   const photo = photoFor[slug] ?? "/photos/coast-lift.jpg";
   const book = { name: region.name, angle: region.intro };
@@ -29,7 +29,7 @@ export default function RegionPage({ slug, region, faqs, crumbs }) {
             <HeroActions town={region.name} />
             <ul className="vl-facts">
               <li><b>{townList.length}<small> towns</small></b><span>each with its own page</span></li>
-              <li><b>{villages.length}<small> villages</small></b><span>covered around them</span></li>
+              <li><b>45<small> min</small></b><span>drive from Axminster</span></li>
               <li><b>23<small> yrs</small></b><span>coaching experience</span></li>
             </ul>
           </div>

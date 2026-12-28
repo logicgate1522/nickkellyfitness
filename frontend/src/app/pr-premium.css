@@ -1,14 +1,14 @@
 /* "Clear prices, no surprises": warm ivory ground, white cards with fine borders, one deep-navy featured card, navy ink throughout.
    The lime stays only on the featured booking button. */
-.pg-cost { background: #f6f2ea; }
+.pg-cost { background: #ffffff; }
 .pg-cost .pg-head h2 { color: #080808; }
 .pg-cost .pg-head h2 em { color: #008cff; }
 .pg-cost .pg-kicker { color: #8a7a55; }
-.pg-cost .pg-head > p:last-child { color: #696969; }
+.pg-cost .pg-head > p:last-child { color: #080808; }
 
 .pr-tabs { display: inline-flex; flex-wrap: nowrap; gap: .2rem; padding: .3rem; margin: 0 auto 1.6rem; border-radius: 99px; background: #e8e1d2; box-shadow: inset 0 1px 2px rgba(8, 8, 8, .12); }
 .pr { text-align: center; }
-.pr-tabs button { min-height: 44px; padding-inline: 1.3rem; border: 0; border-radius: 99px; background: transparent; color: #585858; font-weight: 700; white-space: nowrap; }
+.pr-tabs button { min-height: 44px; padding-inline: 1.3rem; border: 0; border-radius: 99px; background: transparent; color: #080808; font-weight: 700; white-space: nowrap; }
 .pr-tabs button:hover { color: #080808; }
 .pr-tabs button[aria-pressed="true"] { background: #fff; color: #080808; box-shadow: 0 6px 14px -6px rgba(40, 30, 5, .35); }
 
@@ -20,21 +20,21 @@
 .pr-mid { padding-block: 1rem; border-block: 1px solid #ffffff; }
 .pr-price { margin: 0; line-height: 1; }
 .pr-price b { font-size: clamp(2.5rem, 2rem + 1.6vw, 3.3rem); font-weight: 800; letter-spacing: -.02em; color: #080808; }
-.pr-note { margin-top: .5rem; font-size: .9rem; color: #696969; }
+.pr-note { margin-top: .5rem; font-size: .9rem; color: #080808; }
 .pr-each { margin-top: .2rem; font-size: .85rem; font-weight: 700; color: #008cff; }
 .pr-btn { margin-top: auto; border: 1.5px solid #080808; background: transparent; color: #080808; }
 .pg-cost .pr-cards li .pr-btn:hover { background: #080808; border-color: #080808; color: #fff; }
 .pg-cost .pr-cards li .pr-btn { background: transparent; border-color: #080808; color: #080808; }
 
-.pr-cards li[data-on="true"] { border-color: #080808; background: linear-gradient(165deg, #171717, #080808); color: #fff; box-shadow: 0 34px 50px -30px rgba(8, 8, 8, .8); }
+.pr-cards li[data-on="true"] { border-color: #080808; background: linear-gradient(165deg, #080808, #080808); color: #fff; box-shadow: 0 34px 50px -30px rgba(8, 8, 8, .8); }
 .pr-cards li[data-on="true"] h3, .pr-cards li[data-on="true"] .pr-price b { color: #fff; }
-.pr-cards li[data-on="true"] .pr-meta span { background: rgba(255, 255, 255, .12); color: #d9dde2; }
+.pr-cards li[data-on="true"] .pr-meta span { background: rgba(255, 255, 255, .12); color: #ffffff; }
 .pr-cards li[data-on="true"] .pr-mid { border-color: rgba(255, 255, 255, .16); }
-.pr-cards li[data-on="true"] .pr-note { color: #d9dde2; }
-.pr-cards li[data-on="true"] .pr-each { color: #d9dde2; }
+.pr-cards li[data-on="true"] .pr-note { color: #ffffff; }
+.pr-cards li[data-on="true"] .pr-each { color: #ffffff; }
 .pg-cost .pr-cards li[data-on="true"] .pr-btn { border-color: #008cff; background: #008cff; color: #fff; }
 .pg-cost .pr-cards li[data-on="true"] .pr-btn:hover { background: #008cff; border-color: #008cff; }
-.pr-fine { color: #727272; }
+.pr-fine { color: #080808; }
 
 @media (min-width: 800px) { .pr-cards li[data-on="true"] { translate: 0 -8px; } }
 
@@ -84,9 +84,9 @@
 @media (max-width: 639px) {
   .pg.is-fitted .pr-top, .pg.is-fitted .pr-note { min-width: 0; }
   .pg.is-fitted .pr-meta { gap: 0; }
-  .pg.is-fitted .pr-meta span { padding: 0; background: none; color: #696969; font-size: .85rem; font-weight: 600; }
+  .pg.is-fitted .pr-meta span { padding: 0; background: none; color: #080808; font-size: .85rem; font-weight: 600; }
   .pg.is-fitted .pr-meta span + span::before { content: "·"; margin-inline: .35rem; }
-  .pg.is-fitted .pr-cards li[data-on="true"] .pr-meta span { background: none; color: #d9dde2; }
+  .pg.is-fitted .pr-cards li[data-on="true"] .pr-meta span { background: none; color: #ffffff; }
   .pg.is-fitted .pr-cards .pr-btn { white-space: nowrap; padding-inline: .5rem; font-size: .85rem; }
 }
 @media (max-width: 639px) {

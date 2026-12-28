@@ -4,7 +4,7 @@ import TownHero from "./TownHero";
 import TownLocal from "./TownLocal";
 import Icon from "../Icon";
 import { HUB, miles } from "@/lib/geo";
-import { neighbourTowns, regions, towns, villagesNear } from "@/lib/areas";
+import { neighbourTowns, regions, towns } from "@/lib/areas";
 
 const photoFor = { "east-devon": "/photos/coast-lift.jpg", "west-dorset": "/photos/coast-press.jpg", "south-somerset": "/photos/kit-garden.jpg", exeter: "/photos/coast-lift.jpg" };
 const bearing = (a, b) => ((Math.atan2((b.lng - a.lng) * 0.633, b.lat - a.lat) * 180) / Math.PI + 360) % 360;
@@ -14,9 +14,8 @@ export default function TownPage({ place, faqs, crumbs }) {
   const { name, slug } = place;
   const town = towns[slug];
   const region = regions[place.region];
-  const villages = villagesNear(slug);
-  const kind = villages.length ? "villages" : "towns";
-  const list = villages.length ? villages : neighbourTowns(slug, 4);
+  const kind = "towns";
+  const list = neighbourTowns(slug, 4);
   const items = list.map((p) => ({ slug: p.slug, name: p.name, miles: miles(place, p), bearing: bearing(place, p) }));
   const fromBase = miles(HUB, place);
   const photo = shots[slug] ?? photoFor[place.region] ?? "/photos/coast-lift.jpg";

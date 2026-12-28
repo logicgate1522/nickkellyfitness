@@ -18,6 +18,9 @@ const nextConfig = {
       ...slugs.map((t) => ({ source: `/areas/${t}`, destination: `/personal-trainer-${t}`, permanent: true })),
       // Villages have no page of their own: they are covered through the nearest town.
       ...places.filter((p) => !towns[p.slug]).map((p) => ({ source: `/areas/${p.slug}`, destination: `/personal-trainer-${hubFor(p).slug}`, permanent: true })),
+      { source: "/personal-trainer-west-bay", destination: "/personal-trainer-bridport", permanent: true },
+      { source: "/personal-trainer-wellington", destination: "/personal-trainer-taunton", permanent: true },
+      { source: "/personal-trainer-south-petherton", destination: "/personal-trainer-crewkerne", permanent: true },
       { source: "/personal-trainer-weymouth", destination: "/personal-trainer-dorchester", permanent: true },
       { source: "/coaching-programmes", destination: "/packages", permanent: true },
       { source: "/blog/Fitness-and-aging", destination: "/blog/fitness-after-50", permanent: true },

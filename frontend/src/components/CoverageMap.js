@@ -15,7 +15,7 @@ const miles = (a, b) => {
   return 2 * R * Math.asin(Math.sqrt(h));
 };
 
-export const regionLabels = { "east-devon": "East Devon", "west-dorset": "West Dorset", "south-somerset": "South Somerset", exeter: "Exeter" };
+export const regionLabels = { "east-devon": "East Devon", "west-dorset": "West Dorset", "south-somerset": "Somerset", exeter: "Exeter" };
 export const regionCounts = places.reduce((m, p) => ({ ...m, [p.region]: (m[p.region] || 0) + 1 }), {});
 
 export default function CoverageMap({ active, onActive, selected, onSelect, region = "all", compact = false, className = "" }) {

@@ -6,7 +6,7 @@
   .on.is-fitted .room-cards li { padding: .7rem .8rem; border-radius: 18px; }
   .on.is-fitted .room-cards span { width: 40px; height: 40px; border-radius: 12px; }
   .on.is-fitted .room-orbit i { width: 32px; height: 32px; }
-  .on.is-fitted .room-float { box-shadow: 0 14px 26px -12px rgba(0, 0, 0, .6); }
+  .on.is-fitted .room-float { box-shadow: 0 14px 26px -12px rgba(8, 8, 8, .6); }
 }
 
 /* phones and upright tablets: one column, centred, in the order kicker, title, words, globe, promises, button */

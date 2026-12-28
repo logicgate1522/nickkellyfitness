@@ -4,7 +4,10 @@ import { site } from "@/lib/site";
 //   LEAD_API_URL + LEAD_API_TOKEN   the backend that saves every enquiry
 //   LEAD_WEBHOOK_URL                optional extra notification to any JSON webhook
 //   RESEND_API_KEY + LEAD_TO_EMAIL (+ LEAD_FROM_EMAIL)   optional email for every lead
-// With nothing set the form says it is in preview mode.
+//   FORMSUBMIT_EMAIL                where FormSubmit.co delivers every enquiry (default info@nickkellyfitness.com; "off" disables)
+// FormSubmit is on by default, so enquiries reach Nick's inbox with no other set-up.
+const FORMSUBMIT_EMAIL = process.env.FORMSUBMIT_EMAIL || "info@nickkellyfitness.com";
+const SITE_ORIGIN = process.env.NEXT_PUBLIC_SITE_URL || "https://nickkellyfitness.com";
 const clean = (v, n = 200) => (typeof v === "string" ? v.trim().slice(0, n) : "");
 
 export async function POST(request) {
@@ -22,6 +25,14 @@ export async function POST(request) {
     const jobs = [];
     if (LEAD_WEBHOOK_URL) jobs.push(send(LEAD_WEBHOOK_URL, { text: note, content: note, name: who, found }));
     if (RESEND_API_KEY && LEAD_TO_EMAIL) jobs.push(send("https://api.resend.com/emails", { from: LEAD_FROM_EMAIL || "Nick Kelly Fitness <onboarding@resend.dev>", to: [LEAD_TO_EMAIL], subject: `How ${who} found you: ${found}`, text: note }, { Authorization: `Bearer ${RESEND_API_KEY}` }));
+    if (FORMSUBMIT_EMAIL !== "off") {
+      jobs.push(fetch(`https://formsubmit.co/ajax/${FORMSUBMIT_EMAIL}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json", Origin: SITE_ORIGIN, Referer: `${SITE_ORIGIN}/` },
+        body: JSON.stringify({ _subject: `How ${who} found you`, _template: "table", _captcha: "false", Name: who, "Found via": found }),
+        signal: AbortSignal.timeout(10000),
+      }));
+    }
     if (!jobs.length) return Response.json({ delivered: false });
     const results = await Promise.allSettled(jobs);
     return Response.json({ delivered: results.some((r) => r.status === "fulfilled" && r.value.ok) });
@@ -42,6 +53,7 @@ export async function POST(request) {
     start: clean(body.start, 40),
     programme: clean(body.programme, 40),
     callVia: clean(body.callVia, 40),
+    message: clean(body.message, 1000),
     coverage: clean(body.coverage, 20),
     found: clean(body.found, 40),
     page: clean(body.sourcePage, 120),
@@ -66,6 +78,7 @@ export async function POST(request) {
     lead.callVia && `Free call by: ${lead.callVia}`,
     lead.found && `Found via: ${lead.found}`,
     `Website: ${lead.site}`,
+    lead.message && `Message: ${lead.message}`,
     lead.page && `From page: ${lead.page}`,
   ].filter(Boolean).join("\n");
 
@@ -83,6 +96,33 @@ export async function POST(request) {
     jobs.push(post("https://api.resend.com/emails",
       { from: LEAD_FROM_EMAIL || "Nick Kelly Fitness <onboarding@resend.dev>", to: [LEAD_TO_EMAIL], subject: `New enquiry: ${lead.name}`, text },
       { Authorization: `Bearer ${RESEND_API_KEY}` }));
+  }
+  if (FORMSUBMIT_EMAIL !== "off") {
+    const isEmail = /^\S+@\S+\.\S+$/.test(lead.contact);
+    jobs.push(fetch(`https://formsubmit.co/ajax/${FORMSUBMIT_EMAIL}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json", Origin: SITE_ORIGIN, Referer: `${SITE_ORIGIN}/` },
+      body: JSON.stringify({
+        _subject: `New enquiry: ${lead.name}${lead.service ? ` (${lead.service})` : ""}`,
+        _template: "table",
+        _captcha: "false",
+        ...(isEmail && { _replyto: lead.contact, email: lead.contact }),
+        Name: lead.name,
+        [lead.method || "Contact"]: lead.contact,
+        Service: lead.service || lead.train,
+        Town: lead.town && `${lead.town} (${lead.coverage || "unchecked"})`,
+        Message: lead.message,
+        "Best time": lead.times,
+        Programme: lead.programme,
+        "Found via": lead.found,
+        "From page": lead.page,
+      }),
+      signal: AbortSignal.timeout(10000),
+    }).then(async (r) => {
+      const data = await r.clone().json().catch(() => ({}));
+      if (data.success === "false" || data.success === false) console.error("[lead] FormSubmit:", data.message);
+      return { ok: r.ok && data.success !== "false" && data.success !== false, status: r.status };
+    }));
   }
   if (!jobs.length) {
     console.warn("[lead] no destination configured; enquiry not delivered");

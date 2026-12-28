@@ -1,7 +1,7 @@
 /* Region pages (East Devon, West Dorset, South Somerset): a live map of the towns and villages, then the towns as photo cards. */
 .rg-hero .vl-grid { align-items: center; }
 .rgh { position: relative; margin: 0; display: grid; gap: .8rem; }
-.rgh-stage { position: relative; width: 100%; aspect-ratio: 760 / 620; max-height: min(64svh, 640px); margin-inline: auto; border-radius: 30px; box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .7), inset 0 0 0 1px rgba(0, 140, 255, .22); }
+.rgh-stage { position: relative; width: 100%; aspect-ratio: 760 / 620; max-height: min(64svh, 640px); margin-inline: auto; border-radius: 30px; box-shadow: 0 30px 80px -30px rgba(8, 8, 8, .7), inset 0 0 0 1px rgba(0, 140, 255, .22); }
 .rgh-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .rgh-sea { fill: #080808; }
 .rgh-grid line { stroke: rgba(0, 140, 255, .07); stroke-width: 1; }
@@ -13,7 +13,7 @@
 .rgh[data-in="true"] .rgh-hull { animation: rgh-fade 1.2s .8s forwards, rgh-march 14s linear infinite; }
 @keyframes rgh-fade { to { opacity: 1; } }
 @keyframes rgh-march { to { stroke-dashoffset: -150; } }
-.rgh-vil { fill: #d9dde2; opacity: 0; }
+.rgh-vil { fill: #ffffff; opacity: 0; }
 .rgh[data-in="true"] .rgh-vil { animation: rgh-twinkle 4.5s calc(var(--k) * .11s + 1.6s) ease-in-out infinite; }
 @keyframes rgh-twinkle { 0%, 100% { opacity: .35; } 50% { opacity: .95; } }
 .rgh-route-bed { fill: none; stroke: rgba(0, 140, 255, .16); stroke-width: 1.4; stroke-dasharray: 3 6; }
@@ -32,12 +32,12 @@
 .rgh-node[data-lit="true"] .rgh-halo { animation: rgh-halo 1.6s ease-out infinite; }
 @keyframes rgh-halo { 0% { opacity: .9; scale: 1; } 100% { opacity: 0; scale: 3.2; } }
 .rgh-lead { stroke: rgba(0, 140, 255, .45); stroke-width: 1; }
-.rgh-lab { fill: #d9dde2; font-size: 17px; font-weight: 800; paint-order: stroke; stroke: #080808; stroke-width: 5px; stroke-linejoin: round; transition: fill .2s; }
+.rgh-lab { fill: #ffffff; font-size: 17px; font-weight: 800; paint-order: stroke; stroke: #080808; stroke-width: 5px; stroke-linejoin: round; transition: fill .2s; }
 .rgh-node[data-lit="true"] .rgh-dot, .rgh-node:hover .rgh-dot { fill: #008cff; stroke: #008cff; }
 .rgh-node[data-lit="true"] .rgh-lab, .rgh-node:hover .rgh-lab { fill: #008cff; }
 .rgh-key { position: absolute; left: 1rem; bottom: .8rem; display: flex; align-items: center; gap: .5rem; margin: 0; font-size: .85rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #008cff; }
 .rgh-key i { width: 10px; height: 10px; border-radius: 50%; border: 2.5px solid #008cff; background: #080808; }
-.rgh-key i.is-v { width: 6px; height: 6px; border: 0; margin-left: .6rem; background: #d9dde2; }
+.rgh-key i.is-v { width: 6px; height: 6px; border: 0; margin-left: .6rem; background: #ffffff; }
 @media (prefers-reduced-motion: reduce) { .rgh *, .rgh-node g { animation: none !important; } .rgh-node g, .rgh-vil, .rgh-hull { opacity: 1 !important; scale: 1 !important; } .rgh-coast { stroke-dashoffset: 0; } }
 
 /* the towns, as photo cards */
@@ -54,13 +54,13 @@
 @media (min-width: 900px) { .rg-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; } }
 .rg-towns .ar-head { margin-bottom: 1.6rem; }
 .rg-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: .55rem; margin: 1.6rem auto 0; padding: 0; max-width: 62rem; list-style: none; }
-.rg-chips a { display: block; padding: .55rem 1.05rem; border-radius: 999px; font-size: .9rem; font-weight: 700; color: var(--navy); background: #ffffff; border: 1px solid #d9dde2; transition: background .2s, color .2s, translate .2s; }
+.rg-chips a { display: block; padding: .55rem 1.05rem; border-radius: 999px; font-size: .9rem; font-weight: 700; color: var(--navy); background: #ffffff; border: 1px solid rgba(8, 8, 8, .16); transition: background .2s, color .2s, translate .2s; }
 .rg-chips a:hover, .rg-chips a:focus-visible { background: var(--navy); color: #fff; translate: 0 -2px; }
 @media (max-width: 639px) { .rg-hero .vl-grid > div:first-child { text-align: center; } }
 @media (min-width: 960px) { .rg-hero .vl-h1 { font-size: clamp(2.6rem, 4.3vw, 4.4rem); } }
 .rg-vill { background: var(--navy); color: #fff; }
 .rg-vill .ar-head h2 { color: #fff; }
-.rg-vill .ar-sub { color: #d9dde2; }
+.rg-vill .ar-sub { color: #ffffff; }
 .rg-vill .rg-chips a { color: #ffffff; background: rgba(255, 255, 255, .07); border-color: rgba(0, 140, 255, .28); }
 .rg-vill .rg-chips a:hover, .rg-vill .rg-chips a:focus-visible { background: #008cff; color: #080808; border-color: #008cff; }
 .rg-cards small { white-space: nowrap; }

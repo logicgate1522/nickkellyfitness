@@ -14,13 +14,13 @@
 .nc-list { display: grid; gap: .1rem; }
 .nc-list li { line-height: 1.12; }
 .nc-list button { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .2rem .9rem; padding-block: .12rem; text-align: left; color: inherit; font-size: clamp(1.5rem, .9rem + 2.6vw + .8vh, 2.9rem); font-weight: var(--w-hero); letter-spacing: var(--track); cursor: pointer; }
-.nc-was { position: relative; display: inline-block; color: #959595; transition: color .3s; }
+.nc-was { position: relative; display: inline-block; color: #ffffff; transition: color .3s; }
 .nc-was::after { content: ""; position: absolute; left: -2%; right: -2%; top: 54%; height: .09em; border-radius: 9px; background: var(--blue); transform-origin: left; transition: transform .45s var(--ease); }
 .nc-now { display: inline-flex; align-items: center; gap: .4rem; padding: .22em .7em; border-radius: 99px; background: rgba(0, 140, 255, .2); border: 1px solid rgba(0, 140, 255, .5); backdrop-filter: blur(6px); color: #fff; font-size: .4em; font-weight: 600; letter-spacing: 0; opacity: 0; translate: -10px 0; pointer-events: none; transition: opacity .3s, translate .45s var(--ease); }
 .nc-list button:hover .nc-was, .nc-list button:focus-visible .nc-was, .nc-list button[aria-expanded="true"] .nc-was { color: #fff; }
 .nc-list button:hover .nc-was::after, .nc-list button:focus-visible .nc-was::after, .nc-list button[aria-expanded="true"] .nc-was::after { transform: scaleX(0); transform-origin: right; }
 .nc-list button:hover .nc-now, .nc-list button:focus-visible .nc-now, .nc-list button[aria-expanded="true"] .nc-now { opacity: 1; translate: 0 0; }
-.nc-hint { margin-top: .5rem; color: #8f8f8f; font-size: .85rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+.nc-hint { margin-top: .5rem; color: #ffffff; font-size: .85rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
 .nc h2 { margin-top: 1.2rem; font-size: clamp(2.6rem, 1.1rem + 5vw + 1vh, 6rem); line-height: 1; max-width: 8ch; }
 .nc h2 em { font-style: normal; color: var(--blue); }
 .nc-loc { display: flex; align-items: center; gap: .6rem; margin-top: 1.2rem; font-size: clamp(1.05rem, 1rem + .4vw, 1.3rem); font-weight: 500; }

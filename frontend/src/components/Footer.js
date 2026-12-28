@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { cacheLife } from "next/cache";
-import { regions, towns, areaPath } from "@/lib/areas";
+import { major, regions, towns, areaPath } from "@/lib/areas";
 import { primaryNav, site } from "@/lib/site";
 import { EnquireButton } from "./Enquiry";
 import Icon from "./Icon";
@@ -37,13 +37,15 @@ export default function Footer() {
           </nav>
           <nav aria-label="Popular areas">
             <h2>Areas</h2>
-            {Object.entries(towns).filter(([, t]) => t.tier === 1).map(([slug, t]) => (
+            {Object.entries(towns).filter(([slug]) => major.includes(slug)).map(([slug, t]) => (
               <Link key={slug} href={areaPath(slug)}>{t.name}</Link>
             ))}
             {Object.entries(regions).map(([slug, r]) => <Link key={slug} href={areaPath(slug)}>{r.name}</Link>)}
           </nav>
           <div>
             <h2>Contact</h2>
+            {site.phone && <a href={`tel:${site.phone}`} data-track="phone_click">{site.phone.replace(/^\+44/, "0")}</a>}
+            <a href={`mailto:${site.email}`} data-track="email_click">{site.email}</a>
             <a href={site.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
             <a href={site.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
             <Link href="/contact">Contact page</Link>

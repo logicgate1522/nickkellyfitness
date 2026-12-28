@@ -8,12 +8,13 @@ import SectionStack from "@/components/motion/SectionStack";
 
 export const metadata = pageMeta({
   title: "Contact Nick Kelly",
-  description: "Contact Nick Kelly, home personal trainer in Axminster. He comes to your home across East Devon, West Dorset and South Somerset, and coaches online.",
+  description: "Contact Nick Kelly, home personal trainer in Axminster. He comes to your home across East Devon, West Dorset and Somerset, and coaches online.",
   path: "/contact",
 });
 
 export default function Contact() {
   const methods = [
+    ...(site.phone ? [[`tel:${site.phone}`, "phone", "Call me", site.phone.replace(/^\+44/, "0")]] : []),
     [`mailto:${site.email}`, "chat", "Email me", site.email],
     [site.instagram, "people", "Instagram", "@nickkellyfitness"],
     [site.facebook, "people", "Facebook", "nickkellyfitness"],

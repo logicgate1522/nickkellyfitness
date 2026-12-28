@@ -1,6 +1,6 @@
 /* "Areas Covered": searchable town lists with a live preview card. */
 .am { display: grid; gap: 1rem; }
-.am-search { display: flex; align-items: center; gap: .6rem; padding: 0 1rem; height: 50px; border: 1.5px solid #d9dde2; border-radius: 99px; background: #ffffff; color: var(--blue); transition: border-color .2s, background .2s, box-shadow .2s; }
+.am-search { display: flex; align-items: center; gap: .6rem; padding: 0 1rem; height: 50px; border: 1.5px solid rgba(8, 8, 8, .16); border-radius: 99px; background: #ffffff; color: var(--blue); transition: border-color .2s, background .2s, box-shadow .2s; }
 .am-search:focus-within { border-color: var(--blue); background: #fff; box-shadow: 0 0 0 4px rgba(0, 140, 255, .12); }
 .am-search input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; font: inherit; font-size: .95rem; color: var(--black); }
 .am-none { margin: .8rem 0 0; font-size: .9rem; color: var(--muted); }
@@ -41,7 +41,7 @@
 .am-photo span { position: absolute; z-index: 1; left: 1rem; top: .9rem; padding: .25rem .7rem; border-radius: 99px; background: rgba(255, 255, 255, .16); backdrop-filter: blur(6px); font-size: .85rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
 .am-body { display: grid; gap: .7rem; padding: 0 1.2rem 1.3rem; margin-top: -1.6rem; position: relative; z-index: 1; }
 .am-body h4 { margin: 0; font-size: 1.5rem; font-weight: 800; letter-spacing: -.01em; }
-.am-body p { margin: 0; font-size: .86rem; line-height: 1.55; color: #d9dde2; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.am-body p { margin: 0; font-size: .86rem; line-height: 1.55; color: #ffffff; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 .am-vil { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; }
 .am-vil b { width: 100%; font-size: .85rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #008cff; }
 .am-vil a { padding: .22rem .7rem; border: 1px solid rgba(255, 255, 255, .14); border-radius: 99px; background: rgba(255, 255, 255, .08); color: #fff; font-size: .85rem; font-weight: 600; cursor: pointer; transition: background .15s, color .15s; }
@@ -52,13 +52,13 @@
 .am-list li { position: relative; }
 .am-more { display: none; }
 .am-sub { display: flex; flex-wrap: wrap; gap: .35rem; padding: .2rem .4rem .8rem; }
-.am-sub a { padding: .3rem .8rem; border-radius: 99px; background: #ffffff; font-size: .86rem; font-weight: 600; color: #525252; }
+.am-sub a { padding: .3rem .8rem; border-radius: 99px; background: #ffffff; font-size: .86rem; font-weight: 600; color: #080808; }
 .am-sub a:hover { background: var(--blue); color: #fff; }
 .am-go { display: inline-flex; align-items: center; justify-content: space-between; gap: .6rem; margin-top: .3rem; padding: .8rem 1.1rem; border-radius: 99px; background: #008cff; color: #fff; font-size: .88rem; font-weight: 800; }
 .am-go:hover { background: #008cff; }
 
 /* phone and tablet menu */
-.mm-areas { border-bottom: 1px solid #f0f0f0; opacity: 0; transform: translateY(14px); transition: opacity .35s, transform .45s var(--ease); transition-delay: calc(var(--i) * 45ms); }
+.mm-areas { border-bottom: 1px solid rgba(8, 8, 8, .16); opacity: 0; transform: translateY(14px); transition: opacity .35s, transform .45s var(--ease); transition-delay: calc(var(--i) * 45ms); }
 .header[data-open="true"] .mm-areas { opacity: 1; transform: none; }
 .mm-areas summary { display: flex; align-items: center; justify-content: space-between; padding: .8rem 0; font-size: 1.35rem; font-weight: 600; cursor: pointer; list-style: none; }
 .mm-areas summary::-webkit-details-marker { display: none; }
@@ -86,7 +86,7 @@
 }
 @keyframes am-in { from { opacity: 0; translate: 0 -6px; } }
 .am-inline h4 { margin: 0; font-size: 1.15rem; font-weight: 800; }
-.am-inline p { margin: 0; font-size: .85rem; line-height: 1.55; color: #d9dde2; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.am-inline p { margin: 0; font-size: .85rem; line-height: 1.55; color: #ffffff; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 .am-inline .am-go { margin-top: .1rem; padding: .65rem 1rem; font-size: .85rem; }
 
 @media (min-width: 1140px) {

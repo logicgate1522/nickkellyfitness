@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Icon from "../Icon";
 import useAutoStep from "../private/useAutoStep";
-import { places, regions, towns, areaPath } from "@/lib/areas";
+import { major, places, regions, towns, areaPath } from "@/lib/areas";
 import { boundsOf, proj, zones } from "@/lib/geo";
 
 // [region, the part of the heading it stands for, photo, towns named on its map]
@@ -12,7 +12,7 @@ const views = [
   ["west-dorset", "Vale", "/images/kettlebell-beach.jpg", ["lyme-regis", "bridport", "beaminster", "dorchester"]],
   ["south-somerset", "Market town", "/photos/partner-medball.jpg", ["chard", "crewkerne", "ilminster", "yeovil", "taunton"]],
 ].map(([id, word, photo, named]) => {
-  const all = places.filter((p) => p.region === id);
+  const all = places.filter((p) => p.region === id && major.includes(p.slug));
   const b = boundsOf(all);
   const size = Math.max(b.x1 - b.x0, b.y1 - b.y0) + 140;
   return {

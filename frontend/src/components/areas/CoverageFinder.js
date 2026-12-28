@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Icon from "../Icon";
 import useAutoStep from "../private/useAutoStep";
-import { checkCoverage, places, towns, areaPath } from "@/lib/areas";
+import { checkCoverage, major, places, towns, areaPath } from "@/lib/areas";
 import { HUB, HUB_XY, boundsOf, coastLine, miles, proj, seaPath } from "@/lib/geo";
 import { submitLead, track } from "@/lib/leads";
 import { site } from "@/lib/site";
@@ -129,7 +129,7 @@ export default function CoverageFinder() {
           <path d={seaPath} className="cf-sea" />
           <path d={coastLine} className="cf-shore" />
           {[0, 1, 2].map((i) => <circle key={i} className="cf-wave" cx={HUB_XY[0]} cy={HUB_XY[1]} r="360" style={{ "--i": i }} />)}
-          {places.map((p) => { const [x, y] = proj(p); return <circle key={p.slug} className="cf-dot" data-town={!!towns[p.slug] || undefined} cx={x} cy={y} r={towns[p.slug] ? 9 : 5} onClick={() => choose(p)} />; })}
+          {places.filter((p) => major.includes(p.slug)).map((p) => { const [x, y] = proj(p); return <circle key={p.slug} className="cf-dot" data-town={!!towns[p.slug] || undefined} cx={x} cy={y} r={towns[p.slug] ? 9 : 5} onClick={() => choose(p)} />; })}
           {at && shown.slug !== "axminster" && <path key={shown.slug} className="cf-route" d={route(at)} pathLength="100" />}
           {labelled.map((slug) => { const p = find(slug); const [x, y] = proj(p); return (
             <g key={slug} className="cf-town" data-on={shown?.slug === slug || undefined} onClick={() => choose(p)} role="button" tabIndex={0} aria-label={`Check ${p.name}`} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), choose(p))}>

@@ -20,8 +20,8 @@ export const regions = {
     detail: "West Dorset's hills and coast are wonderful for staying active, and strength work is what keeps them comfortable to enjoy. Sessions are built around your home, your diary and the life you want to keep living.",
   },
   "south-somerset": {
-    name: "South Somerset",
-    intro: "Home personal training for Chard, Crewkerne, Ilminster, Yeovil, the surrounding villages and on towards Taunton and Wellington.",
+    name: "Somerset",
+    intro: "Home personal training for Chard, Crewkerne, Ilminster, Yeovil, and Taunton, plus the villages around them.",
     detail: "Whether you're in a market town or a hamstone village, you get the same experienced one-to-one coaching, with no commute and no crowded gym floor.",
   },
 };
@@ -33,7 +33,7 @@ export const towns = {
   sidmouth: { name: "Sidmouth", tier: 1, angle: "Sidmouth has a wonderfully active retired community, and strength and balance work is one of the best investments in keeping it that way. I build every plan around it.", local: "I come to your home or garden, from the seafront side of town up to Sidford and the Sid valley, so there's no trek to a studio.", goal: "If the coast path climbs up Salcombe Hill or Peak Hill have started to feel harder, that's a very practical goal for us to train for." },
   seaton: { name: "Seaton", tier: 1, angle: "Seaton is one of my closest towns, which makes regular weekly coaching easy to keep consistent.", local: "We can train at home, or I can make use of the level seafront and the Axe estuary for mobility and fitness work when the weather is kind.", goal: "Great if you're easing back into exercise gently: we build your confidence before we build the intensity." },
   "lyme-regis": { name: "Lyme Regis", tier: 1, angle: "Lyme's hills are famous. Stronger legs, better balance and more stamina make everyday life here noticeably easier, and that's exactly what I help with.", local: "I come to you in Lyme Regis and Uplyme, so there's no parking to hunt for and no kit to carry down Broad Street.", goal: "We can train specifically for stairs, slopes and carrying shopping back up the hill: unglamorous, and genuinely life changing." },
-  bridport: { name: "Bridport", tier: 1, angle: "People in Bridport tend to value independence and doing things properly, which suits patient, one-to-one coaching.", local: "I train you at home in Bridport, West Bay, Symondsbury or the villages between, with all the equipment supplied.", goal: "Ideal for business owners and makers whose days are full and whose backs and shoulders feel it." },
+  bridport: { name: "Bridport", tier: 1, angle: "People in Bridport tend to value independence and doing things properly, which suits patient, one-to-one coaching.", local: "I train you at home in Bridport, Symondsbury or the villages between, with all the equipment supplied.", goal: "Ideal for business owners and makers whose days are full and whose backs and shoulders feel it." },
   chard: { name: "Chard", tier: 1, angle: "Chard is just up the road from my Axminster base, so it's an easy, reliable slot for weekly or twice-weekly coaching.", local: "I cover the town and villages such as Tatworth, Combe St Nicholas and Wambrook, bringing a complete training setup with me.", goal: "A good fit if you've tried gyms before and stopped because the journey or the atmosphere got in the way." },
   crewkerne: { name: "Crewkerne", tier: 1, angle: "For Crewkerne and its surrounding villages, at-home coaching with me means expert support without heading to Yeovil or Taunton for it.", local: "My sessions cover Misterton, Merriott, Haselbury Plucknett and North Perrott as well as the town itself.", goal: "Couples often like to train together: one visit, two personalised programmes and a shared habit." },
   exeter: { name: "Exeter", tier: 1, angle: "In a city full of gyms, the difference I offer is privacy and experience: 23 years of coaching, in your own space.", local: "Exeter is part of the East Devon area I cover, so I come to you at home. Availability depends on the day and your postcode.", goal: "Well suited to professionals who want to train before or after work without the peak-hour crowd." },
@@ -47,14 +47,12 @@ export const towns = {
   yeovil: { name: "Yeovil", tier: 2, angle: "I work with Yeovil professionals who want privacy and expertise rather than another membership card.", local: "Yeovil is towards the eastern edge of my area, so we'll agree times that work around the journey.", goal: "Ideal for desk-bound weeks: posture, strength and energy come first." },
   taunton: { name: "Taunton", tier: 2, angle: "I offer private coaching for Taunton residents who want an experienced trainer who comes to them.", local: "Taunton is near the edge of my travel area, so please ask about current availability. An online consultation and personal plan is a strong alternative.", goal: "We'll choose the format, in person, online or a blend, that you can genuinely sustain." },
   dorchester: { name: "Dorchester", tier: 2, angle: "In Dorchester you can ask me about in-person sessions, or combine occasional visits with an online plan and check-ins.", local: "Dorchester is at the far eastern edge of my catchment, so I agree travel case by case.", goal: "A blended plan keeps the accountability high while keeping travel realistic." },
-  wellington: { name: "Wellington", tier: 3, angle: "Wellington sits at the northern edge of my area, so I confirm in-person availability individually.", local: "Where travel doesn't work, I can give you a personal plan online and check in with you regularly.", goal: "Start with a conversation and we'll find the arrangement that fits." },
-  "south-petherton": { name: "South Petherton", tier: 3, angle: "Village life and private, at-home training go together well.", local: "I cover South Petherton and nearby communities with a fully equipped visit.", goal: "Small private groups of friends can train together in one home." },
-  "west-bay": { name: "West Bay", tier: 3, angle: "I offer private training by the harbour, without you needing to drive anywhere to get it.", local: "I train you at home in West Bay and neighbouring Bridport, and outdoors along the front when conditions allow.", goal: "A simple, repeatable routine beats a burst of enthusiasm every time." },
 };
 
 // Town pages keep the previous website's addresses; region hubs sit under /areas.
 // The towns people actually search for. The menu and map lead with these; smaller towns keep their pages.
-export const major = ["axminster", "honiton", "exeter", "sidmouth", "seaton", "exmouth", "lyme-regis", "bridport", "dorchester", "chard", "crewkerne", "yeovil"];
+// Nick's own list: the main towns within about 45 minutes of Axminster. No West Bay, no Sherborne, no villages.
+export const major = ["axminster", "honiton", "seaton", "colyton", "sidmouth", "ottery-st-mary", "exmouth", "budleigh-salterton", "exeter", "chard", "ilminster", "crewkerne", "yeovil", "taunton", "lyme-regis", "charmouth", "bridport", "beaminster", "dorchester"];
 
 // Towns and counties have their own pages. A village is covered through its nearest town, so its address is that town's page.
 export const areaPath = (slug) => {
