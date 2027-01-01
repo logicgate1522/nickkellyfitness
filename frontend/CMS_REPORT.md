@@ -1,18 +1,18 @@
 # CMS integration report
-Pass 2 fingerprint: 41f8b1819f73
+Pass 2 fingerprint: 92c90d5d1e96
 
 Nick Kelly Fitness (Next.js 16.5.1 App Router, React 19, Tailwind v4, plain JS) integrated with dynamic-cms (framework at
-`main` 29c80f2 and later: R1–R37). Backend: the CMS (`api`) is mounted inside the project's own Django at `/cms/api/` (F9),
+`main` d56e1bd and later: R1–R37). Backend: the CMS (`api`) is mounted inside the project's own Django at `/cms/api/` (F9),
 on the project's own `auth.User` (CMS-060); AI access (`mcp_access`, `mcp_server`, `site_eyes`) is installed and off until the
 owner switches it on. Verified with `frontend-kit/acceptance/run-gates.mjs` on the production build:
 
 ```
-✔ PASS 1 GREEN — fingerprint 48654da4a1e3
-✔ PASS 2 GREEN — fingerprint 41f8b1819f73
+✔ PASS 1 GREEN — fingerprint 12f269c9a63b
+✔ PASS 2 GREEN — fingerprint 92c90d5d1e96
 ```
 
 Pass 2 gates: kit-verbatim green (98 kit files, 2 gate scripts) · dependencies green · check-inline green · check-sections green ·
-production-build green (build 5n3DlckewyP_O6vH2stZ6 served) · visual green (63/63) · acceptance green (116/116) · inline-coverage
+production-build green (build r-Dj9puvY0lKeuk3Ocqe3 served) · visual green (63/63) · acceptance green (119/119) · inline-coverage
 green (63/63 pages, 96% of visible text) · tracking-edge green (88/88) · verify-tracking green (23/23 conversions) · mcp-access green
 (42/42) · seo-baseline green · site-audit green (63 pages, 0 failures).
 
@@ -53,7 +53,7 @@ green (63/63 pages, 96% of visible text) · tracking-edge green (88/88) · verif
 - [x] **R34** Audited before and after; properly linked — evidence: seo-baseline green; site-audit “links: every page is linked in context, within 3 clicks, with descriptive anchors”; see “SEO audit” below
 - [x] **R35** AI access — evidence: mcp-access green (42/42: sign-in, consent, draft → publish, approval, replay, disconnect, coverage); `manage.py mcp coverage`: 57 routes covered (5 partly), 370 left out with a reason, 0 undecided; `mcp apps`: ChatGPT ok, Claude ok, Claude Code ok; `mcp status`: worker running; project tools `list_enquiries`, `get_enquiry`, `update_enquiry` tested (`enquiries/tests_mcp.py`)
 - [x] **R36** Journeys — evidence: tracking-edge “journeys: a visit's pages, reading time and clicks reach the journey store in order” (/ → /book, first page read 5s), “journeys: without analytics consent the visit is counted and nothing is stored on the device”, “journeys: a signed-in admin's browsing is not recorded”, “journeys: every lead form has a funnel that ends in its lead” (5 funnels), “journeys: every Journeys tab opens”; mcp-access green
-- [x] **R37** The admin is part of the site — evidence: acceptance “admin look: the sign-in page uses the site's font, accent and brand” (Poppins, #0069C9 button, Nick Kelly logo on the dark hero background), “admin look: the dashboard uses the site's font”, “admin look: Journeys fits a laptop window (1440×900) without scrolling the page”, “admin look: the dashboard fits a phone (no sideways scrolling)”; theme block sets `--cms-font`, `--cms-canvas`, `--cms-login-bg`, `--cms-login-ink`; `lib/brand.js` sets `SITE_LOGO` / `SITE_LOGO_ON_DARK`
+- [x] **R37** The admin is part of the site — evidence: acceptance “admin look: the sign-in page uses the site's font, accent and brand” (Poppins, #0069C9 button, Nick Kelly logo on the dark hero background), “admin look: the dashboard uses the site's font”, “admin look: Journeys fits a laptop window (1440×900) without scrolling the page”, “admin look: every admin page fits a laptop window (1440×900); lists scroll inside their panels” (12 pages), “admin look: admin pages use the window's width (no empty side columns)”, “admin look: the funnel keeps a funnel shape (every band narrower than the one above)”, “admin look: the dashboard fits a phone (no sideways scrolling)”; theme block sets `--cms-font`, `--cms-canvas`, `--cms-login-bg`, `--cms-login-ink`; `lib/brand.js` sets `SITE_LOGO` / `SITE_LOGO_ON_DARK`
 
 §0.3 field notes:
 - F1 — shared blocks (header, footer, enquiry form, final CTA, steps, credentials, reviews) pass `shared: true`; acceptance “AI assist: shared blocks …” green.
