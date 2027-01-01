@@ -16,3 +16,7 @@ backend/staticfiles/
 .DS_Store
 *.pem
 Nick_Kelly_Fitness_Marketing_Photo_Library.zip
+
+# CMS integration: gate outputs, local credentials, uploaded media
+.gates/
+backend/media/

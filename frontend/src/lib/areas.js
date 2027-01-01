@@ -12,7 +12,7 @@ export const regions = {
   "east-devon": {
     name: "East Devon",
     intro: "East Devon is home ground. From Axminster along the Axe, Otter and Sid valleys to the coast, I bring private, fully equipped coaching to your door.",
-    detail: "Much of this area is villages and rural lanes, where the nearest gym can be a real round trip. Training at home removes that journey entirely, and lets us use your garden or a quiet local space when the weather suits.",
+    detail: "Much of this area is villages and rural lanes, where getting anywhere to train can be a real round trip. Training at home removes that journey entirely, and lets us use your garden or a quiet local space when the weather suits.",
   },
   "west-dorset": {
     name: "West Dorset",
@@ -22,7 +22,7 @@ export const regions = {
   "south-somerset": {
     name: "Somerset",
     intro: "Home personal training for Chard, Crewkerne, Ilminster, Yeovil, and Taunton, plus the villages around them.",
-    detail: "Whether you're in a market town or a hamstone village, you get the same experienced one-to-one coaching, with no commute and no crowded gym floor.",
+    detail: "Whether you're in a market town or a hamstone village, you get the same experienced one-to-one coaching, with no commute and no crowds.",
   },
 };
 
@@ -36,7 +36,7 @@ export const towns = {
   bridport: { name: "Bridport", tier: 1, angle: "People in Bridport tend to value independence and doing things properly, which suits patient, one-to-one coaching.", local: "I train you at home in Bridport, Symondsbury or the villages between, with all the equipment supplied.", goal: "Ideal for business owners and makers whose days are full and whose backs and shoulders feel it." },
   chard: { name: "Chard", tier: 1, angle: "Chard is just up the road from my Axminster base, so it's an easy, reliable slot for weekly or twice-weekly coaching.", local: "I cover the town and villages such as Tatworth, Combe St Nicholas and Wambrook, bringing a complete training setup with me.", goal: "A good fit if you've tried gyms before and stopped because the journey or the atmosphere got in the way." },
   crewkerne: { name: "Crewkerne", tier: 1, angle: "For Crewkerne and its surrounding villages, at-home coaching with me means expert support without heading to Yeovil or Taunton for it.", local: "My sessions cover Misterton, Merriott, Haselbury Plucknett and North Perrott as well as the town itself.", goal: "Couples often like to train together: one visit, two personalised programmes and a shared habit." },
-  exeter: { name: "Exeter", tier: 1, angle: "In a city full of gyms, the difference I offer is privacy and experience: 23 years of coaching, in your own space.", local: "Exeter is part of the East Devon area I cover, so I come to you at home. Availability depends on the day and your postcode.", goal: "Well suited to professionals who want to train before or after work without the peak-hour crowd." },
+  exeter: { name: "Exeter", tier: 1, angle: "In a busy city, the difference I offer is privacy and experience: 23 years of coaching, in your own space.", local: "Exeter is part of the East Devon area I cover, so I come to you at home. Availability depends on the day and your postcode.", goal: "Well suited to professionals who want to train before or after work without the peak-hour crowd." },
   exmouth: { name: "Exmouth", tier: 2, angle: "Exmouth offers plenty of outdoor inspiration. I'll turn occasional activity into dependable strength and fitness with a structured programme.", local: "I train you at home, with travel to Exmouth confirmed against my diary as it's one of the longer journeys from Axminster.", goal: "Useful if you swim, walk or sail and want the strength to carry on doing it comfortably." },
   "budleigh-salterton": { name: "Budleigh Salterton", tier: 2, angle: "Budleigh suits a quiet, discreet style of training: no fuss, no audience, just consistent expert attention from me.", local: "We train in your home or garden, with balance, mobility and strength adapted to your starting point.", goal: "A frequent priority is staying steady and confident on the pebble beach and the climb towards the cliffs." },
   "ottery-st-mary": { name: "Ottery St Mary", tier: 2, angle: "Ottery families and homeworkers can get a properly coached session at home, without the drive into Exeter.", local: "I cover the town plus nearby villages, with everything brought to you.", goal: "Sessions fit neatly around school runs and home-working days." },

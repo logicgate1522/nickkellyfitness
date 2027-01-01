@@ -4,3 +4,14 @@ gunicorn==27.0.1
 psycopg[binary]==3.3.11
 sqlparse==0.6.1
 whitenoise==6.12.0
+# dynamic-cms (the `api` app mounted at /cms/api/) — same pins as dynamic-cms/requirements.txt
+djangorestframework==3.18.3
+django-cors-headers==4.9.0
+django-filter==26.2
+cryptography==50.0.2
+cffi==2.1.1
+pycparser==3.1
+pillow==13.0.0
+# AI access (mcp_access) — same pins as dynamic-cms
+django-oauth-toolkit==3.4.2
+pydantic==2.14.4

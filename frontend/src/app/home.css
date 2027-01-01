@@ -229,7 +229,7 @@
 
 .x-btn-call { background: var(--cta-bg); color: var(--on-cta); min-height: 58px; font-size: 1.05rem; box-shadow: 0 14px 28px -14px rgba(var(--cta-rgb), .8); }
 .x-btn-call:hover { background: var(--cta-hover); }
-.x-btn-call span { font-weight: 500; opacity: .9; }
+.x-btn-call span:where(:not(.cms-editable, [hidden])) { font-weight: 500; opacity: .9; }
 
 @media (max-width: 639px) { :root { --bar-h: 0px; --bar-top: 0px; --header-h: 64px; } .font-bar { display: none; } .font-float { bottom: 82px; } }
 

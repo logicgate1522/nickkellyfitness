@@ -23,7 +23,7 @@
   .home.is-fitted .sc-map .ex-b { grid-area: b; display: flex; flex-wrap: wrap; align-items: center; align-content: start; margin: .7rem clamp(20px, 5vw, 36px) clamp(12px, 2.2svh, 22px); padding: .8rem 1rem .75rem; border-radius: 18px; background: #080808; }
   .home.is-fitted .sc-map .ex-card { order: 1; flex: 1 0 100%; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: #fff; }
   .home.is-fitted .sc-map .ex-card strong { font-size: 1.25rem; }
-  .home.is-fitted .sc-map .ex-card span { font-size: .95rem; }
+  .home.is-fitted .sc-map .ex-card span:where(:not(.cms-editable, [hidden])) { font-size: .95rem; }
   .home.is-fitted .sc-map .ex-card .icon { width: 20px; height: 20px; color: #008cff; }
   .home.is-fitted .sc-map .ex-cta { display: contents; }
   .home.is-fitted .sc-map .ex-cta .x-btn { order: 2; flex: 1 0 100%; width: 100%; min-height: 52px; margin: .7rem 0 .15rem; justify-content: center; font-size: 1.05rem; }
@@ -35,7 +35,7 @@
 }
 @media (min-width: 600px) and (max-width: 1279px) and (max-aspect-ratio: 1/1) {
   .home.is-fitted .sc-map .ex-card strong { font-size: 1.15rem; }
-  .home.is-fitted .sc-map .ex-card span { font-size: .9rem; }
+  .home.is-fitted .sc-map .ex-card span:where(:not(.cms-editable, [hidden])) { font-size: .9rem; }
   .home.is-fitted .sc-map .ex-cta .x-btn { min-height: 52px; font-size: 1rem; }
   .home.is-fitted .sc-map .ex-cta .x-link, .home.is-fitted .sc-map .ex-all { font-size: .88rem; }
   .home.is-fitted .sc-map .ex-field { min-height: 52px; }
@@ -56,7 +56,7 @@
   .home.is-fitted .sc-map .ex-card { gap: .75rem; }
   .home.is-fitted .sc-map .ex-card .icon { width: 24px; height: 24px; }
   .home.is-fitted .sc-map .ex-card strong { font-size: 1.45rem; }
-  .home.is-fitted .sc-map .ex-card span { font-size: 1.05rem; }
+  .home.is-fitted .sc-map .ex-card span:where(:not(.cms-editable, [hidden])) { font-size: 1.05rem; }
   .home.is-fitted .sc-map .ex-cta .x-btn { min-height: 66px; margin: 1.3rem 0 .45rem; font-size: 1.2rem; }
   .home.is-fitted .sc-map .ex-cta .x-link, .home.is-fitted .sc-map .ex-all { min-height: 40px; font-size: 1.08rem; }
 }

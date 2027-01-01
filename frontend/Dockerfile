@@ -5,6 +5,10 @@ RUN npm ci --no-audit --no-fund
 
 FROM deps AS source
 ENV NEXT_TELEMETRY_DISABLED=1
+# The CMS (dynamic-cms at /cms/api/ on the backend). Both builds read the same one. A build works with the CMS down (F8):
+# pages carry the design's own text until the CMS's cache-refresh webhook or their revalidation window.
+ARG NEXT_PUBLIC_API_URL=https://api.nickkellyfitness.com/cms
+ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
 COPY . .
 
 # The same code is built once per domain, so each site's pages, sitemap and search data use its own address.

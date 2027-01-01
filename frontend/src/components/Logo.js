@@ -8,19 +8,21 @@ export function Mark({ size = 48, dark = false }) {
   );
 }
 
-export function FullLogo({ dark = false, width = 220 }) {
+// `src` / `alt`: the footer block's own (replaceable) logo; the brand files are the defaults.
+export function FullLogo({ dark = false, width = 220, src, alt = "Nick Kelly Fitness: Fitness, Mindset, Wellbeing" }) {
   return (
-    <Image src={dark ? "/brand/logo-full-dark.png" : "/brand/logo-full-light.png"} alt="Nick Kelly Fitness: Fitness, Mindset, Wellbeing" width={width} height={Math.round(width * (dark ? 0.602 : 0.581))} className="logo-full" />
+    <Image src={src || (dark ? "/brand/logo-full-dark.png" : "/brand/logo-full-light.png")} alt={alt} width={width} height={Math.round(width * (dark ? 0.602 : 0.581))} className="logo-full" />
   );
 }
 
-export default function Logo() {
+// The wordmark's two lines come from the header block (editable in place).
+export default function Logo({ name, tag }) {
   return (
     <span className="logo">
       <Mark size={48} />
       <span className="logo-text">
-        <strong>NICK KELLY</strong>
-        <em>FITNESS</em>
+        <strong>{name}</strong>
+        <em>{tag}</em>
       </span>
     </span>
   );

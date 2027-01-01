@@ -6,11 +6,16 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "check:inline": "node scripts/check-inline.mjs src",
+    "check:sections": "node scripts/check-sections.mjs",
+    "cms:tracking-seed": "node scripts/tracking-seed.mjs",
+    "cms:seed": "node scripts/seed-cms.mjs"
   },
   "dependencies": {
     "gsap": "^3.15.1",
     "next": "16.5.1",
+    "qrcode-generator": "^2.0.4",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },

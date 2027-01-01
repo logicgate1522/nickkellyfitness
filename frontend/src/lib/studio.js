@@ -33,7 +33,7 @@ export const mirror = {
 export const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 export const slots = [["AM", "Morning", "6 – 12"], ["PM", "Afternoon", "12 – 5"], ["EVE", "Evening", "5 – 8"]];
 export const starts = [["week", "This week"], ["month", "Within a month"], ["explore", "Just exploring"]];
-export const programmeOptions = [["awaken", "Awaken 30", "1 month"], ["build", "Build 60", "3 months"], ["transform", "Transform 90", "6 months"], ["unsure", "Not sure yet", "We'll choose together"]];
+export const programmeOptions = [["awaken", "Awaken 30", "1 month"], ["build", "Build 60", "2 months"], ["transform", "Transform 90", "3 months"], ["unsure", "Not sure yet", "We'll choose together"]];
 export const callVia = ["Phone call", "Video call"];
 
 // Maps the older train / service hints used by buttons across the site to a studio service.

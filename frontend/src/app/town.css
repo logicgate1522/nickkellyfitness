@@ -158,7 +158,7 @@
 @media (max-width: 1279px), (pointer: coarse) and (max-width: 1366px) {
   .ar.is-fitted .tl-stat { min-height: 17svh; }
   .ar.is-fitted .tx { padding: .5rem .5rem .1rem; gap: .15rem; }
-  .ar.is-fitted .tx-cap span, .ar.is-fitted .tx-bar, .ar.is-fitted .tx-tag { display: none; }
+  .ar.is-fitted .tx-cap > span, .ar.is-fitted .tx-bar, .ar.is-fitted .tx-tag { display: none; }
   .ar.is-fitted .tx-cap { font-size: 0; }
   .ar.is-fitted .tx-cap strong { font-size: .85rem; }
   .ar.is-fitted .tx-dial { max-height: 100px; }
@@ -235,6 +235,8 @@
 .ar.is-fitted .tx-num { font-size: clamp(2.4rem, 9vw, 3.6rem); }
 .ar.is-fitted .tx-cap { font-size: 0; }
 .ar.is-fitted .tx-cap strong { font-size: .85rem; letter-spacing: .14em; }
+/* the caption's second line was only shrunk to 0px here; it is hidden outright instead (no 0px text) */
+.ar.is-fitted .tx-cap > .tx-cap-sub { display: none; }
 .ar.is-fitted .tx-bar { display: none; }
 .ar.is-fitted .tx-tread { display: block; width: 100%; margin: 0; }
 @media (min-width: 700px) {

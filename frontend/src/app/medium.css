@@ -137,6 +137,9 @@
 @media (min-width: 900px) and (max-width: 1279px), (pointer: coarse) and (min-width: 900px) and (max-width: 1366px) {
   .home.is-fitted .rd { align-items: stretch; }
   .home.is-fitted .rd-feature { height: auto; min-height: min(60svh, 560px); }
+  /* How it works: the same slide-in from the sides over a shorter distance, so the panels wait inside the screen (R20). */
+  .home.is-fitted .sf[data-in="false"] .sf-l { translate: -3% 0; }
+  .home.is-fitted .sf[data-in="false"] .sf-r { translate: 3% 0; }
 }
 
 /* narrower tablets: the map sits between the heading and the booking card instead of beside them */

@@ -44,8 +44,8 @@ html[data-font="poppins"] .x-split { font-size: clamp(2.4rem, 1.1rem + 5.2vw, 4.
 .card { padding: 1.6rem; border: 0; border-radius: 26px; background: #fff; box-shadow: 0 22px 44px -32px rgba(8, 8, 8,.55); transition: translate .4s var(--ease), box-shadow .4s; }
 .section-soft .card { background: #fff; }
 .card:hover { translate: 0 -6px; box-shadow: 0 34px 50px -32px rgba(8, 8, 8,.65); }
-.card h3 { position: relative; padding-top: 2.6rem; }
-.card h3::before { content: ""; position: absolute; top: 0; left: 0; width: 38px; height: 38px; border-radius: 12px; background: #ffffff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230069c9' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l4 4L19 7'/%3E%3C/svg%3E") center / 20px no-repeat; }
+.card h3, .card .card-t { position: relative; padding-top: 2.6rem; }
+.card h3::before, .card .card-t::before { content: ""; position: absolute; top: 0; left: 0; width: 38px; height: 38px; border-radius: 12px; background: #ffffff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230069c9' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l4 4L19 7'/%3E%3C/svg%3E") center / 20px no-repeat; }
 .link-rows a { padding-inline: .4rem; border-radius: 14px; }
 .link-rows a:hover { padding-left: 1.1rem; background: #ffffff; }
 .programme { border: 0; border-radius: 30px; box-shadow: 0 26px 50px -36px rgba(8, 8, 8,.6); transition: translate .45s var(--ease), box-shadow .45s; }
@@ -192,3 +192,6 @@ html[data-font="poppins"] .x-split { font-size: clamp(2.4rem, 1.1rem + 5.2vw, 4.
 .cta-inline .x-btn-white { color: var(--ink); }
 .prose > section { margin-top: 2rem; }
 .prose > section > h2 { margin-top: 0; }
+
+/* Service cards sit right under the H1, so their titles are h2 (R21: no skipped levels), drawn exactly like the h3 they were. */
+.card h2.card-t { font-size: 1.2rem; font-weight: var(--w-sub); letter-spacing: -.01em; }

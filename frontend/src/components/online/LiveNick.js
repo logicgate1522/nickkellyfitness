@@ -2,7 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 
 // I talking to camera, blended straight into the hero. Signal rings leave me and arrive wherever you are.
-export default function LiveNick() {
+// `hear` / `mute` are the calling block's words for the sound button (<E.Text path="…" />).
+export default function LiveNick({ hear, mute }) {
   const ref = useRef(null);
   const [sound, setSound] = useState(false);
   useEffect(() => {
@@ -24,7 +25,7 @@ export default function LiveNick() {
         <source src="/media/meet-nick.mp4" type="video/mp4" />
       </video>
       <button type="button" className="ln-sound" onClick={toggle} aria-pressed={sound}>
-        {sound ? "Mute" : "Hear from me"}
+        {sound ? mute : hear}
       </button>
     </div>
   );

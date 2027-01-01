@@ -22,7 +22,7 @@ export default function HeroFit() {
       const target = screen - MARGIN; // where the last row should end, measured from the top of the page
       grid.style.rowGap = "";
       const baseGap = parseFloat(getComputedStyle(grid).rowGap) || 0;
-      let lo = 0.5, hi = 1.3; // bigger than this and the text no longer fits its boxes; leftover height becomes gaps instead
+      let lo = 0.5, hi = Math.min(1.3, Math.max(0.6, window.innerWidth / 335)); // bigger than this and the text no longer fits its boxes (narrower phones fit less); leftover height becomes gaps instead
       for (let i = 0; i < 14; i++) {
         const mid = (lo + hi) / 2; set(mid);
         const bottom = last.getBoundingClientRect().bottom + window.scrollY;

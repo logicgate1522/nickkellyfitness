@@ -113,7 +113,7 @@
 .on-hero .studio-device { width: 100%; border: 1px solid rgba(0, 140, 255, .28); box-shadow: 0 40px 80px -35px #080808, 0 0 70px -20px rgba(0, 140, 255, .45); }
 .on-points { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); margin: 0; padding: 0; list-style: none; }
 .on-points li { display: grid; gap: 1.2rem; justify-items: start; padding: 1.8rem; border: 1px solid rgba(8, 8, 8, .16); border-radius: 24px; font-size: 1.1rem; font-weight: 700; }
-.on-points span { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--blue); color: #fff; animation: on-beat 2.4s ease-in-out calc(var(--i) * .8s) infinite; }
+.on-points span:where(:not(.cms-editable)) { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--blue); color: #fff; animation: on-beat 2.4s ease-in-out calc(var(--i) * .8s) infinite; }
 @keyframes on-beat { 0%, 30%, 100% { box-shadow: 0 0 0 0 rgba(0, 140, 255, .45); } 12% { scale: 1.14; box-shadow: 0 0 0 12px rgba(0, 140, 255, 0); } }
 .on-path { position: relative; display: grid; gap: 1.6rem; max-width: 62rem; margin: 0 auto; padding: 0; list-style: none; }
 .on-path::before, .on-path::after { content: ""; position: absolute; left: 25px; top: 26px; bottom: 26px; width: 4px; border-radius: 4px; background: #ffffff; }
@@ -162,7 +162,7 @@
 @keyframes ln-tick { 0% { stroke-dashoffset: 20; } 35%, 100% { stroke-dashoffset: 0; } }
 .ln-sound { position: absolute; z-index: 2; right: max(1.2rem, 4vw); bottom: 9%; display: inline-flex; align-items: center; gap: .8rem; min-height: 52px; padding: .6rem 1.3rem; border-radius: 99px; background: #fff; color: #080808; font-weight: 800; cursor: pointer; box-shadow: 0 20px 36px -18px #080808; transition: translate .3s var(--ease); }
 .ln-sound:hover { translate: 0 -3px; }
-.ln-sound span { display: flex; align-items: center; gap: 3px; height: 22px; }
+.ln-sound span:where(:not(.cms-editable)) { display: flex; align-items: center; gap: 3px; height: 22px; }
 .ln-sound i { width: 3px; height: 100%; border-radius: 3px; background: var(--cta-solid); animation: on-eq .7s ease-in-out calc(var(--i) * -.11s) infinite alternate; }
 @media (min-width: 900px) {
   .ln { position: absolute; top: 0; bottom: 0; right: 0; width: 64%; }
@@ -262,7 +262,7 @@ li[data-on="true"] .pw-body ul li { animation: pw-in .5s var(--ease) calc(.25s +
 .room-cards { display: grid; gap: .7rem; margin: 1.8rem 0 0; padding: 0; list-style: none; }
 .room-cards li { display: grid; grid-template-columns: auto 1fr; column-gap: .9rem; align-content: start; padding: .9rem 1rem; border: 1px solid rgba(255, 255, 255, .22); border-radius: 20px; background: rgba(255, 255, 255, .06); transition: translate .35s var(--ease), background .3s; animation: room-glow 4.5s ease-in-out calc(var(--i) * 1.5s) infinite; }
 .room-cards li:hover { translate: 0 -5px; background: rgba(255, 255, 255, .12); }
-.room-cards span { grid-row: span 2; align-self: center; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--cta-solid); }
+.room-cards span:where(:not(.cms-editable)) { grid-row: span 2; align-self: center; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--cta-solid); }
 .room-cards b { font-size: .95rem; }
 .room-cards small { font-size: .85rem; line-height: 1.4; color: #008cff; }
 @keyframes room-glow { 0%, 35%, 100% { border-color: rgba(255, 255, 255, .22); box-shadow: none; } 12% { border-color: #008cff; box-shadow: 0 0 34px -10px #008cff; } }
@@ -281,7 +281,7 @@ li[data-on="true"] .pw-body ul li { animation: pw-in .5s var(--ease) calc(.25s +
 .room-done { bottom: 8%; left: 6%; animation-delay: -2.6s; }
 .room-done > span { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--cta-solid); color: var(--on-cta); }
 @keyframes room-float { to { translate: 0 -12px; } }
-@media (min-width: 700px) { .room-cards { grid-template-columns: repeat(3, 1fr); } .room-cards li { grid-template-columns: 1fr; row-gap: .25rem; justify-items: start; } .room-cards span { grid-row: auto; margin-bottom: .35rem; } }
+@media (min-width: 700px) { .room-cards { grid-template-columns: repeat(3, 1fr); } .room-cards li { grid-template-columns: 1fr; row-gap: .25rem; justify-items: start; } .room-cards span:where(:not(.cms-editable)) { grid-row: auto; margin-bottom: .35rem; } }
 @media (min-width: 900px) { .room-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); } }
 @media (max-width: 639px) { .room-float { padding: .4rem .65rem .4rem .45rem; } .room-float b { font-size: .85rem; } .room-float small { font-size: .85rem; } .room-nick img { width: 34px; height: 34px; } .room-done > span { width: 28px; height: 28px; } .room-cta > * { flex: 1 1 100%; justify-content: center; } }
 .room-orbit { position: absolute; inset: 2%; rotate: calc(-22deg + var(--i) * 48deg); pointer-events: none; }
@@ -383,7 +383,7 @@ li[data-on="true"] .hiw-body dl { max-height: 16rem; opacity: 1; transition: opa
    a deeper lime, for small text, icons and lines on light backgrounds where the bright one would vanish.
    ===================================================================================== */
 .on { --cta-solid: #008cff; --pulse: #008cff; --cta-rgb: 0, 140, 255; --cta-bg: #008cff; --on-cta: #fff; --cta-hover: #008cff; --lime-ink: #008cff; }
-.cc-live, .scn-plan i, .on-path li[data-on="true"] b, .pw-tag, .pw-top .pw-cta, .pw > ul > li[data-on="true"] .pw-cta, .room-cards span, .room-done > span { color: #fff; }
+.cc-live, .scn-plan i, .on-path li[data-on="true"] b, .pw-tag, .pw-top .pw-cta, .pw > ul > li[data-on="true"] .pw-cta, .room-cards span:where(:not(.cms-editable)), .room-done > span { color: #fff; }
 .cc-live::before { background: #080808; }
 .room { background: radial-gradient(ellipse 55% 60% at 75% 45%, #008cff, transparent), radial-gradient(ellipse 45% 50% at 0% 100%, rgba(0, 140, 255, .14), transparent), #080808; }
 .on-kicker::before, .on-path::after, .dk-side button::after, .pw > ul > li > i { box-shadow: 0 0 0 1px rgba(8, 8, 8, .22); }

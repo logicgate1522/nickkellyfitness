@@ -1,0 +1,63 @@
+{
+  "framework": "1.0.0",
+  "covered_by": {
+    "cms/api/images/": [
+      "list_images",
+      "create_image_upload_link"
+    ],
+    "cms/api/seo/": [
+      "list_pages"
+    ],
+    "cms/api/content/pages/": [
+      "list_pages"
+    ],
+    "cms/api/blog/": [
+      "list_pages"
+    ],
+    "cms/api/home/<slug:name>/publish/": [
+      "publish_content"
+    ],
+    "cms/api/forms/<slug:name>/submissions/": [
+      "list_form_messages"
+    ]
+  },
+  "not_exposed": {
+    "cms/api/content/built-in/": "The editor records the design's own text by itself; get_content and list_content read it.",
+    "admin/*": "Django's own admin: raw tables without business rules.",
+    "cms/api/": "List of addresses, no function.",
+    "cms/api/auth/*": "Sign-in happens in the browser. An AI must never handle it.",
+    "cms/api/ai/*": "Writes prompts for copying into a chat. A connected AI uses the tools instead.",
+    "cms/api/content/paste-to-build/": "For pasting a chat reply. A connected AI uses create_entry and add_section.",
+    "cms/api/*/paste-to-edit/": "For pasting a chat reply. A connected AI uses update_section_draft.",
+    "cms/api/*/build-prompt/": "Writes a prompt for copying into a chat.",
+    "cms/api/collections/*prompt/": "Writes a prompt for copying into a chat.",
+    "cms/api/collections/*/apply/": "For pasting a chat reply. A connected AI uses update_section_draft.",
+    "cms/api/collections/for-path/": "Helper of the website editor.",
+    "cms/api/content/pages/<path:path>/": "Deleting or re-addressing a page stays with staff in Dashboard, Pages.",
+    "cms/api/blog/(?P<slug>[^/.]+)/": "Deleting an article or changing its address stays with staff in Dashboard, Blog.",
+    "cms/api/settings/setup/": "For pasting a chat reply. A connected AI uses update_business_details.",
+    "cms/api/settings/site/schema/organization/": "Part of get_page_seo.",
+    "cms/api/seo/validate-schema/": "Helper of the SEO panel.",
+    "cms/api/seo/links/analyze/": "Used by the acceptance gates.",
+    "cms/api/forms/<slug:name>/submit/": "Public: visitors send forms here.",
+    "cms/api/forms/<slug:name>/followup/": "Public: visitors send forms here.",
+    "cms/api/forms/<slug:name>/submissions/export/": "Bulk export of personal details stays with staff.",
+    "cms/api/redirects/resolve/": "Used by the website for every visit.",
+    "cms/api/redirects/io/": "Bulk import and export stays with staff.",
+    "cms/api/tracking/*": "Setting up tracking needs a real browser on the site and the owner's tool accounts: Site tools, Tracking.",
+    "cms/api/events/*": "Public: visitors' consented events.",
+    "cms/api/contacts/*": "Personal details, consent and erasure stay with staff in Site tools, Contacts (R33).",
+    "cms/api/journeys/collect/": "Public: the beacon visitors' browsers send their visit steps to.",
+    "cms/api/journeys/settings/": "Whether visits are counted without cookies and how long they are kept are privacy decisions: staff decide in Site tools, Journeys, Settings.",
+    "": "Sends the browser to Django's admin; no function.",
+    "health/*": "Health checks for the deployment (liveness, database).",
+    "api/enquiries/": "The earlier website server's write-only intake (Bearer token); the site now uses the CMS form inbox. Staff read the records with list_enquiries."
+  },
+  "partly": {
+    "cms/api/seo/analyze/<path:path>/": "Saving the audit score is the dashboard's own bookkeeping.",
+    "cms/api/content/pages/": "Creating a one-off page stays with staff: it needs a design. create_entry adds collection entries.",
+    "cms/api/tracking/plan/": "Changing the tracking plan needs a real browser check: Site tools, Tracking.",
+    "cms/api/blog/": "New articles are made with create_entry.",
+    "cms/api/journeys/funnels/<int:pk>/": "Deleting a funnel stays with staff in Site tools, Journeys."
+  }
+}

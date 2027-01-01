@@ -1,0 +1,11 @@
+{
+  "colours": {
+    "blue": { "label": "Brand blue", "css": ["--blue"], "default": "#008cff", "used_for": "Large headings' highlighted words, icons, lines and decoration", "readable_on": [["white", 3]] },
+    "button": { "label": "Button colour", "css": ["--cta-solid", "--blue-deep", "--pulse"], "default": "#008cff", "used_for": "Main buttons (white text on it) and small accent text", "readable_on": [["white", 3]] },
+    "ink": { "label": "Ink", "css": ["--black", "--charcoal", "--muted"], "default": "#080808", "used_for": "Body text, headings and the dark bands", "readable_on": [["white", 4.5]] },
+    "white": { "label": "Page", "css": [], "default": "#ffffff", "used_for": "The page itself" }
+  },
+  "fonts": {
+    "text": { "label": "Typeface", "css": ["--f"], "default": "poppins", "choices": { "poppins": "var(--font-poppins), system-ui, sans-serif", "system": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif" }, "used_for": "Every heading and paragraph" }
+  }
+}

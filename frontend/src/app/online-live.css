@@ -73,8 +73,8 @@
 /* phones: the hero words are 35% smaller, which frees room for a taller video behind them and lets the session card sit lower */
 @media (max-width: 599px) {
   .on .on-hero h1 { font-size: calc(min(9.6vw, 5.4svh, 3.6rem) * .65); }
-  .on .on-hero .on-kicker { margin-bottom: .25rem; font-size: calc(.66rem * .65); letter-spacing: .2em; }
-  .on .on-hero .on-lead { margin-top: .4rem; font-size: calc(clamp(.84rem, 1.75svh, 1rem) * .65); line-height: 1.45; }
+  .on .on-hero .on-kicker { margin-bottom: .25rem; font-size: max(11px, calc(.66rem * .65)); letter-spacing: .2em; } /* never below 11px (R20) */
+  .on .on-hero .on-lead { margin-top: .4rem; font-size: max(11px, calc(clamp(.84rem, 1.75svh, 1rem) * .65)); line-height: 1.45; }
   .on .on-hero-live .ln { height: 52svh; }
 }
 

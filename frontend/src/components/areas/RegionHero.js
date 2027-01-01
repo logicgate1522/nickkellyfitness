@@ -64,7 +64,8 @@ function build(towns, villages, base) {
   };
 }
 
-export default function RegionHero({ region, towns, villages, base, baseIsTown }) {
+// `labels` are the page block's words: { towns, villages } (nodes, edited in place) and `base` (a string: it is drawn inside the SVG).
+export default function RegionHero({ region, towns, villages, base, baseIsTown, labels }) {
   const [on, setOn] = useState(false);
   const [tour, setTour] = useState(0);
   const [hover, setHover] = useState("");
@@ -116,7 +117,7 @@ export default function RegionHero({ region, towns, villages, base, baseIsTown }
             {!baseIsTown && (
               <g transform={`translate(${geo.base.x} ${geo.base.y})`} className="rgh-base" aria-hidden="true">
                 <circle r="34" fill="url(#rgh-glow)" /><circle r="9" className="rgh-base-ring" /><circle r="3.5" className="rgh-base-dot" />
-                <text y="26" textAnchor="middle" className="rgh-base-lab">Axminster base</text>
+                <text y="26" textAnchor="middle" className="rgh-base-lab">{labels.base}</text>
               </g>
             )}
             {nodes.map((n, k) => (
@@ -133,7 +134,7 @@ export default function RegionHero({ region, towns, villages, base, baseIsTown }
             ))}
           </g>
         </svg>
-        <p className="rgh-key" aria-hidden="true"><i /> Towns <i className="is-v" /> Villages</p>
+        <p className="rgh-key" aria-hidden="true"><i /> {labels.towns} <i className="is-v" /> {labels.villages}</p>
       </div>
       <figcaption>
         <ul className="th-chips" aria-label={`Towns in ${region.name}`}>

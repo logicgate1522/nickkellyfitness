@@ -1,21 +1,21 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import Icon from "@/components/Icon";
-import Reveal from "@/components/Reveal";
+import CmsSection from "@/components/cms/CmsSection";
 import ArFx from "@/components/areas/ArFx";
 import RegionPage from "@/components/areas/RegionPage";
 import TownPage from "@/components/areas/TownPage";
 import Village from "@/components/areas/Village";
-import ServiceMap from "@/components/ServiceMap";
 import SectionStack from "@/components/motion/SectionStack";
-import Wizard from "@/components/Wizard";
-import { FaqList, FinalCta, JsonLd, PageHero, SectionHead } from "@/components/sections";
-import { hubFor, neighbourTowns, places, regions, towns, villagesNear, areaPath } from "@/lib/areas";
-import { services } from "@/lib/content";
-import { breadcrumbSchema, faqSchema, pageMeta, serviceSchema } from "@/lib/seo";
+import { JsonLd } from "@/components/sections";
+import { mergeDefaults } from "@/lib/api";
+import { hubFor, places, regions, towns, villagesNear, areaPath } from "@/lib/areas";
+import { crumbPairs, regionBlock, regionCopy, townBlock, townCopy, villageBlock, villageCopy } from "@/lib/blocks/areas";
+import { getContent } from "@/lib/cms";
+import { breadcrumbSchema, faqSchema, pageMeta, serviceSchema } from "@/lib/schema";
+import { stripHidden } from "@/lib/visibility";
+import PageSeo from "@/components/seo/PageSeo";
+import { pageMetadata } from "@/lib/seo";
 
 // Every area page is pre-built, so it is allowed to block on its params like the other dynamic pages.
-export const instant = false;
 
 export function generateStaticParams() {
   return [...Object.keys(towns), ...Object.keys(regions), ...places.filter((p) => !towns[p.slug]).map((p) => p.slug)].map((slug) => ({ slug }));
@@ -23,6 +23,13 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
+  const fallback = areaMetadata(slug);
+  return Object.keys(fallback).length ? pageMetadata(areaPath(slug), fallback) : {};
+}
+
+const cut158 = (text) => (text.length <= 158 ? text : `${text.slice(0, 157).replace(/\s+\S*$/, "")}…`);
+
+function areaMetadata(slug) {
   const path = areaPath(slug);
   if (towns[slug]) {
     const { name, angle, local } = towns[slug];
@@ -44,7 +51,8 @@ export async function generateMetadata({ params }) {
     });
   }
   const r = regions[slug];
-  return r ? pageMeta({ title: `Home Personal Trainer in ${r.name}`, description: r.intro.slice(0, 158), path }) : {};
+  // Region pages: their own title (the East Devon service page already uses "Home Personal Trainer in East Devon") and a full-length description.
+  return r ? pageMeta({ title: `Home Personal Trainer in ${r.name}: Towns & Villages`, description: cut158(`${r.intro} ${r.detail}`.replace(/\s+/g, " ")), path }) : {};
 }
 
 export default async function AreaPage({ params }) {
@@ -56,73 +64,66 @@ export default async function AreaPage({ params }) {
   notFound();
 }
 
-function VillagePage({ place }) {
+// The blocks every area page renders besides its own (shared: the same words on each page).
+const SHARED = ["areas-how", "areas-book", "areas-faq"];
+
+// The page's own block as visitors see it (published words over the lib/areas.js seed), so the structured data
+// says exactly what the page says.
+async function published(name, defaults) {
+  return stripHidden(mergeDefaults(defaults, await getContent(name)));
+}
+
+async function VillagePage({ place }) {
   const { name, slug } = place;
   const hub = hubFor(place);
   const path = areaPath(slug);
-  const region = regions[place.region];
-  const faqs = [
-    { q: `Is there a home personal trainer who comes to ${name}?`, a: `Yes. I am a mobile personal trainer with 23 years' coaching experience, including 10 in Dubai. I cover ${name} from ${hub.name} and bring all the equipment to your home.` },
-    { q: `Do I need a gym or equipment at home in ${name}?`, a: "No. Everything needed for the session comes with me. You just need a little clear space, indoors or in the garden." },
-    { q: "How long is a session and what does it cost?", a: "Sessions are focused 45-minute one-to-one visits, with partner and small-group options. Prices are on the packages page, and the first conversation is free." },
-    { q: "What if the travel or times don't work?", a: "The same coaching is available online, or as a mix of the two where practical. Just ask." },
-  ];
-  const crumbs = [["Areas", "/areas"], ...(region ? [[region.name, areaPath(place.region)]] : []), [hub.name, areaPath(hub.slug)], [name, path]];
+  const content = await published(villageBlock(slug), villageCopy(slug));
   return (
-    <ArFx>
-      <JsonLd data={breadcrumbSchema(crumbs)} />
-      <JsonLd data={serviceSchema(`Home personal training in ${name}`, `Personal training at your home in ${name}, covered from ${hub.name}.`, path, name)} />
-      <JsonLd data={faqSchema(faqs)} />
-      <Village place={place} faqs={faqs} crumbs={crumbs} />
-      <SectionStack key={slug} root=".ar" settle />
-    </ArFx>
+    <CmsSection names={[villageBlock(slug), ...SHARED]}>
+      <ArFx>
+        <PageSeo path={path} />
+        <JsonLd data={breadcrumbSchema(crumbPairs(content))} />
+        <JsonLd data={serviceSchema(`Home personal training in ${name}`, `Personal training at your home in ${name}, covered from ${hub.name}.`, path, name)} />
+        <JsonLd data={faqSchema(content.faqs || [])} />
+        <Village slug={slug} />
+        <SectionStack key={slug} root=".ar" settle />
+      </ArFx>
+    </CmsSection>
   );
 }
 
-function Town({ slug }) {
-  const town = towns[slug];
-  const { name } = town;
-  const place = places.find((p) => p.slug === slug);
-  const region = regions[place.region];
-  const villages = villagesNear(slug);
-  const neighbours = neighbourTowns(slug);
+async function Town({ slug }) {
+  const { name } = towns[slug];
   const path = areaPath(slug);
-  const faqs = [
-    { q: `Who is a home personal trainer near ${name}?`, a: `I am a mobile personal trainer based in Axminster with 23 years' coaching experience, including 10 in Dubai. I bring all equipment to homes in ${name} and nearby, for one-to-one, partner and small group sessions. A free 15-minute call is the first step.` },
-    { q: `Do you offer home personal training in ${name}?`, a: `Yes. I travel from Axminster and bring the equipment. ${town.local}` },
-    { q: `Do I need a gym or equipment in ${name}?`, a: "No. Everything needed for the session comes with me. You just need a little clear space." },
-    { q: "What if the times or travel don't work?", a: "The same coaching is available online, or as a mix of the two where practical." },
-  ];
-  const crumbs = [["Areas", "/areas"], ...(region ? [[region.name, areaPath(place.region)]] : []), [name, path]];
-
+  const content = await published(townBlock(slug), townCopy(slug));
   return (
-    <ArFx>
-      <JsonLd data={breadcrumbSchema(crumbs)} />
-      <JsonLd data={serviceSchema(`Home personal training in ${name}`, town.angle, path, [name, ...villagesNear(slug).map((v) => v.name)])} />
-      <JsonLd data={faqSchema(faqs)} />
-      <TownPage place={place} faqs={faqs} crumbs={crumbs} />
-      <SectionStack key={slug} root=".ar" settle />
-    </ArFx>
+    <CmsSection names={[townBlock(slug), "areas-experience", ...SHARED]}>
+      <ArFx>
+        <PageSeo path={path} />
+        <JsonLd data={breadcrumbSchema(crumbPairs(content))} />
+        <JsonLd data={serviceSchema(`Home personal training in ${name}`, content.lead, path, [name, ...villagesNear(slug).map((v) => v.name)])} />
+        <JsonLd data={faqSchema(content.faqs || [])} />
+        <TownPage slug={slug} />
+        <SectionStack key={slug} root=".ar" settle />
+      </ArFx>
+    </CmsSection>
   );
 }
 
-function Region({ slug }) {
+async function Region({ slug }) {
   const region = regions[slug];
   const path = areaPath(slug);
-  const faqs = [
-    { q: `Is there a home personal trainer who comes to me in ${region.name}?`, a: `Yes. I am a mobile personal trainer based in Axminster with 23 years' coaching experience, including 10 in Dubai. I bring all equipment to homes across ${region.name}, so there is no gym to travel to.` },
-    { q: `Which towns and villages in ${region.name} do you cover?`, a: "Every town and village listed on this page has its own page, and the list is a guide rather than a limit. If you are nearby, just ask." },
-    { q: "Do I need a gym or equipment at home?", a: "No. Everything needed for the session comes with me. You just need a little clear space, indoors or in the garden." },
-    { q: "What if the times or travel don't work?", a: "The same coaching is available online, or as a mix of the two where practical." },
-  ];
-  const crumbs = [["Areas", "/areas"], [region.name, path]];
+  const content = await published(regionBlock(slug), regionCopy(slug));
   return (
-    <ArFx>
-      <JsonLd data={breadcrumbSchema(crumbs)} />
-      <JsonLd data={serviceSchema(`Home personal training in ${region.name}`, region.intro, path, region.name)} />
-      <JsonLd data={faqSchema(faqs)} />
-      <RegionPage slug={slug} region={region} faqs={faqs} crumbs={crumbs} />
-      <SectionStack key={slug} root=".ar" settle />
-    </ArFx>
+    <CmsSection names={[regionBlock(slug), ...SHARED]}>
+      <ArFx>
+        <PageSeo path={path} />
+        <JsonLd data={breadcrumbSchema(crumbPairs(content))} />
+        <JsonLd data={serviceSchema(`Home personal training in ${region.name}`, content.lead, path, region.name)} />
+        <JsonLd data={faqSchema(content.faqs || [])} />
+        <RegionPage slug={slug} />
+        <SectionStack key={slug} root=".ar" settle />
+      </ArFx>
+    </CmsSection>
   );
 }

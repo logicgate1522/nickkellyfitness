@@ -1,6 +1,6 @@
 import { Poppins } from "next/font/google";
-import Script from "next/script";
 import { Suspense } from "react";
+import SiteFrame from "@/components/SiteFrame";
 import "./globals.css";
 import "./kit.css";
 import "./home.css";
@@ -54,55 +54,96 @@ import "./region-page.css";
 import "./blog-article-longform.css";
 import "./hero-prestige.css";
 import "./home-phone-v2.css";
+import "./cms.css";
+import { AdminProvider } from "@/components/cms/AdminProvider";
+import { AdminBarGate } from "@/components/cms/AdminGates";
+import CmsSection from "@/components/cms/CmsSection";
+import SiteLook from "@/components/cms/SiteLook";
+import Analytics, { GtmNoScript, HeadTags } from "@/components/seo/Analytics";
+import JsonLd from "@/components/seo/JsonLd";
+import WebVitals from "@/components/seo/WebVitals";
 import { CloseOnNavigate, EnquiryProvider } from "@/components/Enquiry";
-import ClickTracking from "@/components/ClickTracking";
+import { SiteContactProvider } from "@/components/SiteContact";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import MobileBar from "@/components/MobileBar";
 import ScrollProgress from "@/components/ScrollProgress";
-import { JsonLd } from "@/components/sections";
-import { businessSchema } from "@/lib/seo";
+import { getSiteSettings } from "@/lib/cms";
+import { businessSchema } from "@/lib/schema";
 import { defaultAccent } from "@/lib/accents";
+import { verificationFrom } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], variable: "--font-poppins", display: "swap" });
 
-// Applies the saved typeface before first paint so the page never flashes the other one.
-const fontScript = `try{localStorage.removeItem("nk-font")}catch(e){}`;
+// Site-wide blocks (R5: all shared). Every page's own blocks are listed by the page.
+const CHROME = ["site-look", "header", "footer", "mobile-bar", "form-enquiry", "testimonials"];
 
-export const metadata = {
-  metadataBase: new URL(site.url),
-  title: {
-    default: "Home Personal Trainer in Axminster & East Devon | Nick Kelly Fitness",
-    template: `%s | ${site.name}`,
-  },
-  description: site.description,
-  applicationName: site.name,
-  formatDetection: { telephone: false },
-};
+// Site identity and defaults come from Settings (settings/site/); the original metadata is the fallback (R9).
+export async function generateMetadata() {
+  const settings = await getSiteSettings();
+  const seo = settings.seoDefaults || {};
+  const title = seo.defaultTitle || "Home Personal Trainer in Axminster & East Devon";
+  const image = seo.defaultOgImage ? [{ url: seo.defaultOgImage, width: 1200, height: 630, alt: seo.defaultOgImageAlt || title }] : undefined;
+  return {
+    metadataBase: new URL(seo.siteUrl || site.url),
+    title: { default: title, template: seo.titleTemplate?.includes("%s") ? seo.titleTemplate : `%s | ${site.name}` },
+    description: seo.defaultDescription || site.description,
+    applicationName: site.name,
+    formatDetection: { telephone: false },
+    openGraph: { siteName: site.name, locale: seo.locale || "en_GB", type: "website", ...(image ? { images: image } : {}) },
+    twitter: { card: seo.twitterCard || "summary_large_image", ...(seo.twitterHandle ? { site: seo.twitterHandle } : {}), ...(image ? { images: [image[0].url] } : {}) },
+    ...(seo.robots ? { robots: { index: seo.robots.index !== false, follow: seo.robots.follow !== false } } : {}),
+    verification: verificationFrom(settings.verification),
+  };
+}
 
-export const viewport = { themeColor: "#ffffff" };
+export async function generateViewport() {
+  const settings = await getSiteSettings();
+  return { themeColor: settings.seoDefaults?.themeColor || "#ffffff" };
+}
 
-export default function RootLayout({ children }) {
+// Any tracking tag set in Settings → Tracking: the visitor needs the consent banner and "Cookie settings" (R32).
+const TAGS = ["gtmId", "ga4Id", "googleAdsId", "metaPixelId", "tiktokPixelId", "linkedinPartnerId", "clarityId", "hotjarId"];
+
+export default async function RootLayout({ children }) {
+  const settings = await getSiteSettings();
+  const hasTags = TAGS.some((key) => String(settings.analytics?.[key] || "").trim());
+  const lang = (settings.seoDefaults?.locale || "en_GB").replace("_", "-");
   return (
-    <html lang="en-GB" className={poppins.variable} data-font="poppins" data-accent={defaultAccent} data-scroll-behavior="smooth" suppressHydrationWarning>
-      <head><script dangerouslySetInnerHTML={{ __html: fontScript }} /></head>
+    <html lang={lang} className={poppins.variable} data-font="poppins" data-accent={defaultAccent} data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        {/* Google tags and consent defaults, before anything else runs (R25, R32). */}
+        <HeadTags analytics={settings.analytics} />
+      </head>
       <body>
-        <a className="skip-link" href="#main">Skip to content</a>
-        <EnquiryProvider>
-          <ScrollProgress />
-          <Header />
-          <main id="main">{children}</main>
-          <Footer />
-          <ClickTracking />
-          <Suspense><MobileBar /></Suspense>
-          <Suspense><CloseOnNavigate /></Suspense>
-        </EnquiryProvider>
-        <JsonLd data={businessSchema} />
-        {/* Tracking: set NEXT_PUBLIC_GTM_ID (for example GTM-XXXXXXX) and every enquiry event the site already pushes reaches Google Tag Manager. */}
-        {process.env.NEXT_PUBLIC_GTM_ID && (
-          <Script id="gtm" strategy="afterInteractive">{`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',${JSON.stringify(process.env.NEXT_PUBLIC_GTM_ID)});`}</Script>
-        )}
+        <GtmNoScript analytics={settings.analytics} />
+        <WebVitals />
+        <AdminProvider>
+          {/* Colours, fonts and spacing chosen by staff (lib/look.json). */}
+          <CmsSection names={CHROME}>
+            <SiteLook />
+            <a className="skip-link" href="#main">Skip to content{/* cms-static: accessibility skip link */}</a>
+            <SiteContactProvider contact={settings.contact}>
+            <EnquiryProvider>
+              <SiteFrame
+                before={<><ScrollProgress /><Header /></>}
+                after={<>
+                  <Footer contact={settings.contact || {}} year={new Date().getFullYear()} consent={hasTags} />
+                  <Suspense><MobileBar /></Suspense>
+                  <Suspense><CloseOnNavigate /></Suspense>
+                </>}
+              >
+                {children}
+              </SiteFrame>
+            </EnquiryProvider>
+            </SiteContactProvider>
+          </CmsSection>
+          <AdminBarGate />
+          {/* Inside the provider: the cookie banner is editable (R32). */}
+          <Analytics analytics={settings.analytics} />
+        </AdminProvider>
+        <JsonLd data={businessSchema(settings)} />
       </body>
     </html>
   );

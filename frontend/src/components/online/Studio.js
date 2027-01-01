@@ -29,6 +29,7 @@ const scenes = {
 
 // One service's scene in the device, for that service's own page.
 export function Device({ slug }) {
-  const Scene = scenes[slug];
+  // A new online entry (made in the CMS) has no scene of its own yet: it shows the consultation call.
+  const Scene = scenes[slug] || scenes["online-consultations"] || Object.values(scenes)[0];
   return <div className="studio-device" aria-hidden="true"><div className="studio-screen"><Scene /></div></div>;
 }

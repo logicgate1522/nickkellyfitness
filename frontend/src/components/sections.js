@@ -1,16 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
-import { equipment, programmes, steps } from "@/lib/content";
+import { CTA } from "@/lib/cta";
 
-import { breadcrumbSchema } from "@/lib/seo";
+import { breadcrumbSchema } from "@/lib/schema";
 import { EnquireButton } from "./Enquiry";
 import Icon from "./Icon";
 import Reveal from "./Reveal";
 import VideoLoop from "./motion/VideoLoop";
 
-export function JsonLd({ data }) {
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
-}
+// JSON-LD goes through the kit's one escaped renderer (R10).
+import JsonLd from "@/components/seo/JsonLd";
+
+export { JsonLd };
 
 export function SectionHead({ eyebrow, title, children, center }) {
   return (
@@ -28,139 +29,54 @@ function Words({ text }) {
   return text.split(" ").map((w, i) => <span key={i}><span className="x-w" style={{ "--i": i }}><span>{w}</span></span>{" "}</span>);
 }
 
-// Shared hero for inner pages. Pass `video` (a clip name from /public/media) for moving footage of Nick.
-export function PageHero({ crumbs, eyebrow, title, lead, image = "/images/nick-coastal-training.jpg", alt = "I training with a resistance cable beside the sea", position, video, chip, train, goal, town, service, cta = "Book a free consultation", status }) {
+// Shared hero for inner pages, drawn from the calling block's data: `data = { ...data, E, editMode }` with
+// crumbs [{label, href}], eyebrow, title, lead, cta, badgeNumber, badgeText (and optional chip, status, imageAlt).
+// Every word is the block's own, edited in place (R2). Pass `video` (a clip in /public/media) for moving footage.
+export function PageHero({ data, image = "/images/nick-coastal-training.jpg", position, video, train, goal, town, service }) {
+  const { E } = data;
+  const crumbs = data.crumbs || [];
   return (
     <section className="page-hero">
-      <JsonLd data={breadcrumbSchema(crumbs)} />
+      <JsonLd data={breadcrumbSchema(crumbs.map((c) => [c.label, c.href]))} />
       <div className="wrap page-hero-grid">
         <div className="page-hero-copy">
           <nav className="crumbs" aria-label="Breadcrumb">
             <ol>
-              <li><Link href="/">Home</Link></li>
-              {crumbs.map(([name, href], i) => (
-                <li key={href}>{i === crumbs.length - 1 ? <span aria-current="page">{name}</span> : <Link href={href}>{name}</Link>}</li>
+              <li><Link href="/"><E.Text path="home" /></Link></li>
+              {crumbs.map((c, i) => (
+                <li key={i}>{i === crumbs.length - 1 ? <span aria-current="page"><E.Text path={`crumbs.${i}.label`} /></span> : <Link href={c.href}><E.Text path={`crumbs.${i}.label`} /></Link>}</li>
               ))}
             </ol>
           </nav>
-          {status && <span className="status-pill">{status}</span>}
-          <p className="x-tag"><i /> {eyebrow}</p>
-          <h1 className="x-split ph-title"><Words text={title} /></h1>
-          <p className="lead">{lead}</p>
+          {data.status && <span className="status-pill"><E.Text path="status" /></span>}
+          <p className="x-tag"><i /> <E.Text path="eyebrow" /></p>
+          <h1 className="x-split ph-title">{data.editMode ? <E.Text path="title" /> : <Words text={data.title} />}</h1>
+          <p className="lead"><E.Text path="lead" /></p>
           <div className="actions">
-            <EnquireButton className="x-btn x-btn-primary" train={train} goal={goal} town={town} service={service}>{cta} <Icon name="arrow" /></EnquireButton>
+            <EnquireButton className="x-btn x-btn-primary" train={train} goal={goal} town={town} service={service}><E.Text path="cta" /> <Icon name="arrow" /></EnquireButton>
           </div>
         </div>
         <div className="page-hero-media">
           {video
-            ? <VideoLoop name={video} label={alt} eager />
-            : <Image src={image} alt={alt} fill sizes="(max-width: 900px) 100vw, 45vw" loading="eager" fetchPriority="high" style={{ objectPosition: position }} />}
-          <span className="media-badge"><strong>23</strong> years&apos; coaching</span>
-          {chip && <span className="ph-chip"><Icon name="pin" size={16} /> {chip}</span>}
+            ? <VideoLoop name={video} label={data.imageAlt} eager />
+            : <><Image src={data.image || image} alt={data.imageAlt} fill sizes="(max-width: 900px) 100vw, 45vw" loading="eager" fetchPriority="high" style={{ objectPosition: position }} />{data.image ? <E.Image path="image" /> : null}</>}
+          <span className="media-badge"><strong><E.Text path="badgeNumber" /></strong> <E.Text path="badgeText" /></span>
+          {data.chip && <span className="ph-chip"><Icon name="pin" size={16} /> <E.Text path="chip" /></span>}
         </div>
       </div>
     </section>
   );
 }
 
-export function Steps() {
-  return (
-    <section className="section">
-      <div className="wrap steps-grid">
-        <div className="steps-intro">
-          <SectionHead eyebrow="How to get started" title="Four calm, simple steps.">
-            A flexible, effective approach to help you build strength, improve your health and feel better every day.
-          </SectionHead>
-          <Reveal><EnquireButton>Book a free consultation <Icon name="arrow" /></EnquireButton></Reveal>
-        </div>
-        <ol className="steps">
-          {steps.map(([title, text], i) => (
-            <Reveal as="li" key={title}>
-              <span className="step-no">0{i + 1}</span>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </Reveal>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-}
+// The hero fields every PageHero block starts with (spread into the block's own defaults).
+export const heroDefaults = {
+  home: "Home",
+  cta: CTA,
+  badgeNumber: "23",
+  badgeText: "years' coaching",
+  imageAlt: "I training with a resistance cable beside the sea",
+};
 
-export function Programmes({ detailed }) {
-  return (
-    <div className="programmes">
-      {programmes.map((p, i) => (
-        <Reveal as="article" key={p.name} delay={i * 110} className={`programme${i === 1 ? " programme-featured" : ""}`} id={p.name.toLowerCase()}>
-          <p className="programme-label">{p.label}</p>
-          <h3>{p.name} <span>{p.num}</span></h3>
-          <p>{p.line}</p>
-          <ul>{p.points.map((x) => <li key={x}><Icon name="check" size={18} /> {x}</li>)}</ul>
-          {detailed && <p className="programme-for"><strong>Right for you if:</strong> {p.for}</p>}
-          <EnquireButton className={`btn ${i === 1 ? "btn-light" : "btn-ghost"} btn-block`} service={`${p.name} ${p.num}`}>Book a free consultation</EnquireButton>
-        </Reveal>
-      ))}
-    </div>
-  );
-}
-
-export function Equipment() {
-  return (
-    <ul className="equipment">
-      {equipment.map(([name, text], i) => (
-        <Reveal as="li" key={name} delay={(i % 3) * 90}>
-          <span>{String(i + 1).padStart(2, "0")}</span>
-          <h3>{name}</h3>
-          <p>{text}</p>
-        </Reveal>
-      ))}
-    </ul>
-  );
-}
-
-export function FaqList({ items }) {
-  return (
-    <div className="faqs">
-      {items.map((f) => (
-        <details key={f.q} name="faq">
-          <summary>{f.q}<Icon name="plus" /></summary>
-          <p>{f.a}</p>
-        </details>
-      ))}
-    </div>
-  );
-}
-
-const leadTiles = [
-  ["home", "Private training", "At your home", "home"],
-  ["screen", "Online coaching", "From anywhere", "online"],
-  ["chat", "Not sure yet", "Let's talk it through", "unsure"],
-];
-
-export function FinalCta({ title = "Your strongest years are still ahead.", text = "A free 15-minute conversation about your goals. No obligation and no hard sell.", train, town, service, video = "talk" }) {
-  return (
-    <section className="final-cta">
-      <VideoLoop name={video} className="final-video" />
-      <div className="wrap final-grid">
-        <Reveal>
-          <p className="x-tag x-tag-dark"><i /> Free 15-minute consultation</p>
-          <h2>{title}</h2>
-          <p className="lead">{text}</p>
-          <div className="actions">
-            <EnquireButton className="x-btn x-btn-primary x-btn-pulse" train={train} town={town} service={service}>Book a free consultation <Icon name="arrow" /></EnquireButton>
-          </div>
-        </Reveal>
-        <Reveal className="lead-tiles" delay={140}>
-          <p>Tap to start. It takes under a minute.</p>
-          {leadTiles.map(([icon, name, hint, t]) => (
-            <EnquireButton key={t} className="lead-tile" train={t === "unsure" ? "unsure" : t} town={t === "home" ? town : undefined} service={service}>
-              <span className="lead-ico"><Icon name={icon} size={22} /></span>
-              <span><strong>{name}</strong><small>{hint}</small></span>
-              <Icon name="arrow" size={18} />
-            </EnquireButton>
-          ))}
-        </Reveal>
-      </div>
-    </section>
-  );
-}
+// Site-wide blocks, edited in place (client components): re-exported so pages keep one import.
+export { default as Steps } from "./blocks/Steps";
+export { default as FinalCta } from "./blocks/FinalCta";

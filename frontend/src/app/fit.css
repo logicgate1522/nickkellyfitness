@@ -561,7 +561,7 @@
   .pt.is-fitted .kit-photo { height: 30svh; border-radius: 22px; }
   .pt.is-fitted .kit-photo figcaption { left: .6rem; right: .6rem; bottom: .6rem; align-items: center; padding: .55rem .8rem; border-radius: 14px; }
   .pt.is-fitted .kit-photo figcaption b { font-size: 1.5rem; }
-  .pt.is-fitted .kit-photo figcaption span { display: grid; font-size: .95rem; }
+  .pt.is-fitted .kit-photo figcaption > span { display: grid; font-size: .95rem; }
   .pt.is-fitted .kit-photo figcaption small { display: block; margin-top: .1rem; font-size: .85rem; font-weight: 500; line-height: 1.3; color: #080808; }
   .pt.is-fitted .kit-list { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem; border: 0; }
   .pt.is-fitted .kit-list li { border: 1px solid rgba(8, 8, 8, .16); border-radius: 14px; background: #fff; overflow: hidden; transition: background .4s, border-color .4s; }
@@ -581,7 +581,7 @@
   .pt.is-fitted .kit-list h3 { font-size: 1.05rem; }
   .pt.is-fitted .kit-list p { display: block; margin-top: .15rem; font-size: .85rem; line-height: 1.35; }
   .pt.is-fitted .kit-list li[data-on="true"] p { color: #ffffff; }
-  .pt.is-fitted .kit-photo figcaption span { font-size: 1.1rem; }
+  .pt.is-fitted .kit-photo figcaption > span { font-size: 1.1rem; }
 }
 @media (max-width: 1279px), (pointer: coarse) and (max-width: 1366px) {
   .pt.is-fitted .kit-gallery + div { display: contents; order: 0; }

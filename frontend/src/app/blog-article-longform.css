@@ -3,7 +3,7 @@
 .kbl-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; margin: 0 0 3rem; padding: 0; list-style: none; }
 .kbl-facts li { display: grid; gap: .1rem; padding: .9rem 1rem; border-radius: 18px; background: linear-gradient(160deg, #ffffff, #ffffff); border: 1px solid rgba(8, 8, 8, .16); }
 .kbl-facts b { font-size: 1.25rem; line-height: 1.1; color: #080808; letter-spacing: -.01em; }
-.kbl-facts span { font-size: .85rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #080808; }
+.kbl-facts li > span { font-size: .85rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #080808; }
 @media (min-width: 700px) { .kbl-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 .kbl-ch { padding-bottom: 4rem; }
@@ -32,7 +32,7 @@
 .kbl-sum li { position: relative; display: grid; gap: .15rem; padding: .2rem 0 .2rem 3.2rem; counter-increment: s; }
 .kbl-sum li::before { content: counter(s); position: absolute; left: 0; top: .1rem; display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--cta-solid); color: #080808; font-weight: 800; }
 .kbl-sum a { font-weight: 800; color: #fff; }
-.kbl-sum span { font-size: .96rem; line-height: 1.55; color: #ffffff; }
+.kbl-sum li > span { font-size: .96rem; line-height: 1.55; color: #ffffff; }
 
 /* a thin bar that fills as the page is read */
 @supports (animation-timeline: scroll()) {
@@ -91,7 +91,7 @@
 .kbl-points li:hover { translate: 4px 0; box-shadow: 0 14px 30px -22px rgba(8, 8, 8, .6); }
 .kbl-points i { grid-row: span 2; display: grid; place-items: center; align-self: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--blue-deep, #008cff); color: #fff; font-style: normal; font-weight: 800; font-size: .9rem; }
 .kbl-points b { font-size: 1rem; color: #080808; }
-.kbl-points span { font-size: .95rem; line-height: 1.55; color: #080808; }
+.kbl-points li > span { font-size: .95rem; line-height: 1.55; color: #080808; }
 .kbl-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin: 1.8rem 0 1.8rem; }
 .kbl-pair figure { position: relative; isolation: isolate; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 22px; }
 .kbl-pair img { object-fit: cover; transition: scale 1.2s var(--ease); }
@@ -105,9 +105,9 @@
 .kbl-tr { display: grid; grid-template-columns: 6.5rem 1fr 1fr; gap: .8rem; padding: .85rem 1.1rem; font-size: .95rem; line-height: 1.45; color: #080808; border-top: 1px solid #ffffff; }
 .kbl-tr:first-child { border-top: 0; }
 .kbl-tr b { color: #080808; }
-.kbl-tr span:last-child { font-weight: 700; color: #080808; }
+.kbl-tr > span:last-child { font-weight: 700; color: #080808; }
 .kbl-th { background: #080808; color: #fff; font-weight: 800; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; }
-.kbl-th span:last-child { color: #008cff; }
+.kbl-th > span:last-child { color: #008cff; }
 .kbl-faq { margin: 0 0 3rem; }
 .kbl-faq details { margin-bottom: .6rem; border-radius: 18px; background: #ffffff; border: 1px solid rgba(8, 8, 8, .16); overflow: hidden; }
 .kbl-faq summary { position: relative; padding: 1rem 3rem 1rem 1.2rem; font-weight: 800; color: #080808; cursor: pointer; list-style: none; }

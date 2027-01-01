@@ -9,7 +9,7 @@
 .jn-thread::after { content: ""; position: absolute; left: 0; width: 100%; height: 45%; background: linear-gradient(transparent, #008cff, var(--cta-solid)); animation: jn-fall 1.8s cubic-bezier(.5, 0, .5, 1) infinite; }
 @keyframes jn-fall { from { top: -45%; } to { top: 100%; } }
 .jn-chapter p { display: inline-flex; align-items: center; gap: .6rem; padding: .35rem 1rem .35rem .35rem; border: 1px solid rgba(0, 140, 255, .3); border-radius: 99px; background: #080808; font-size: .85rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
-.jn-chapter p span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--cta-solid); }
+.jn-chapter p span:where(:not(.cms-editable, [hidden])) { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--cta-solid); }
 
 .jn-head { max-width: 46rem; margin: 1.2rem auto clamp(1.8rem, 4vh, 2.8rem); text-align: center; }
 .jn h2 { font-size: clamp(2.1rem, 1.1rem + 3.6vw, 4rem); line-height: 1.05; letter-spacing: var(--track); color: #fff; }
@@ -389,4 +389,4 @@ body:has(.home.is-stacked) .footer.ft { z-index: 30; }
 .jn-stories .stories-foot { margin-top: calc(.6rem + 10px); }
 
 /* homepage section kickers: lime badge, black icon */
-.home .jn-chapter p span { background: #008cff; color: #fff; }
+.home .jn-chapter p span:where(:not(.cms-editable, [hidden])) { background: #008cff; color: #fff; }

@@ -73,6 +73,8 @@
 .sf[data-in="false"] .sf-pills li, .sf[data-in="false"] .sf-kit li { translate: 0 18px; opacity: 0; }
 .sf[data-in="false"] .sf-eyebrow, .sf[data-in="false"] .sf-kit p { opacity: 0; letter-spacing: .7em; }
 .sf[data-in="false"] .sf-act { translate: 0 24px; opacity: 0; }
+/* Phones and tablets (the stacked home page): the steps wait a shorter way off, inside the screen (R20). */
+.home.is-fitted .sf[data-in="false"] .sf-steps li { translate: 16px 0; }
 
 /* ---- Desktop: the film's frame sets the column width from its height, so the ratio is exact ---- */
 @media (min-width: 900px) {

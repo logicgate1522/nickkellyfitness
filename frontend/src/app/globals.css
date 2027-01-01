@@ -35,10 +35,10 @@ html[data-font="poppins"] {
 @layer base {
   html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 12px); }
   body { background: #fff; color: var(--black); font-family: var(--f); font-weight: var(--w-body); font-size: 1.0625rem; line-height: 1.7; -webkit-font-smoothing: antialiased; overflow-x: clip; }
-  h1, h2, h3 { font-weight: 700; line-height: 1.12; letter-spacing: -.025em; text-wrap: balance; }
+  h1, h2, h3, .ft-h, .am-h, .h2-like { font-weight: 700; line-height: 1.12; letter-spacing: -.025em; text-wrap: balance; }
   h1 { font-size: clamp(2.3rem, 1.2rem + 3.6vw, 4.6rem); font-weight: 800; }
-  h2 { font-size: clamp(1.75rem, 1.1rem + 2.1vw, 3rem); }
-  h3 { font-size: 1.2rem; letter-spacing: -.01em; }
+  h2, .ft-h, .h2-like { font-size: clamp(1.75rem, 1.1rem + 2.1vw, 3rem); }
+  h3, .am-h { font-size: 1.2rem; letter-spacing: -.01em; }
   p { text-wrap: pretty; }
   p + p { margin-top: 1em; }
   :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
@@ -415,7 +415,7 @@ html[data-font="poppins"] {
   .footer-brand { grid-column: 1 / -1; }
   .footer-brand p { margin-block: .9rem; color: var(--muted); max-width: 22rem; }
   .footer .footer-tag { color: var(--black); font-weight: 600; font-size: .85rem; letter-spacing: .18em; text-transform: uppercase; }
-  .footer h2 { font-size: .85rem; letter-spacing: .18em; text-transform: uppercase; margin-bottom: .8rem; }
+  .footer .ft-h { font-size: .85rem; letter-spacing: .18em; text-transform: uppercase; margin-bottom: .8rem; }
   .footer nav a, .footer-top > div:last-child a { display: block; padding-block: .38rem; color: var(--muted); }
   .footer a:not(.btn):hover { color: var(--blue-deep); }
   .footer-bottom { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(8, 8, 8, .16); color: var(--muted); font-size: .85rem; }
@@ -509,8 +509,8 @@ html[data-font="poppins"] {
 
 /* ---------- Typeface system (unlayered, so it wins over the rules above) ---------- */
 h1 { font-weight: var(--w-hero); letter-spacing: var(--track); }
-h2 { font-weight: var(--w-h2); letter-spacing: var(--track); }
-h3 { font-weight: var(--w-sub); }
+h2, .ft-h, .h2-like { font-weight: var(--w-h2); letter-spacing: var(--track); }
+h3, .am-h { font-weight: var(--w-sub); }
 .btn, .h-btn { font-weight: var(--w-btn); }
 .nav-desktop, .mobile-menu nav > a { font-weight: var(--w-nav); }
 .eyebrow, .logo-text strong, .credentials dd, .step-no, .programme h3, .numbered li::before, .stat-num { font-weight: var(--w-stat); }

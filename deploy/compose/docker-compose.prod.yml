@@ -25,10 +25,51 @@ services:
     env_file:
       - ../env/postgres.env
       - ../env/backend.env
+    environment:
+      MEDIA_ROOT: /app/media
+    # Images uploaded in the CMS (served by nginx from the same folder).
+    volumes:
+      - ../data/media:/app/media
     ports:
       - "127.0.0.1:8040:8000"
     depends_on:
       db: { condition: service_healthy }
+    logging: *logging
+
+  # dynamic-cms background work: server-side conversion copies and retries, nightly tool sync, contact retention,
+  # Journeys retention (tracking_worker) and the AI assistant's long jobs (mcp_worker). Same image and environment.
+  tracking-worker:
+    image: ${BACKEND_IMAGE:?}
+    restart: unless-stopped
+    env_file:
+      - ../env/postgres.env
+      - ../env/backend.env
+    environment:
+      MEDIA_ROOT: /app/media
+    command: ["python", "manage.py", "tracking_worker"]
+    healthcheck: { disable: true }   # the image checks the web server, which a worker does not run
+    init: true
+    stop_grace_period: 30s
+    depends_on:
+      db: { condition: service_healthy }
+    mem_limit: 384m
+    logging: *logging
+
+  ai-worker:
+    image: ${BACKEND_IMAGE:?}
+    restart: unless-stopped
+    env_file:
+      - ../env/postgres.env
+      - ../env/backend.env
+    environment:
+      MEDIA_ROOT: /app/media
+    command: ["python", "manage.py", "mcp_worker"]
+    healthcheck: { disable: true }   # the image checks the web server, which a worker does not run
+    init: true
+    stop_grace_period: 60s
+    depends_on:
+      db: { condition: service_healthy }
+    mem_limit: 384m
     logging: *logging
 
   frontend:

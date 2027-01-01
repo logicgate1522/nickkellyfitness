@@ -1,0 +1,42 @@
+# AI access (R35): the MCP service and the browser that lets the assistant look at the published pages.
+# Started only when the owner switches AI access on (MCP_GUIDE.md, Deploy; deploy/README.md, "AI access"):
+#   docker compose -p nickkellyfitness --env-file compose/image-tags.env -f compose/docker-compose.prod.yml -f compose/docker-compose.ai.yml up -d mcp eyes
+# Images: <namespace>/nickkellyfitness-mcp_server:<sha> and -site_eyes:<sha>, built by CI (MCP_IMAGE, EYES_IMAGE in image-tags.env).
+services:
+  mcp:
+    image: ${MCP_IMAGE:?set MCP_IMAGE in image-tags.env}
+    restart: unless-stopped
+    env_file: ../env/mcp.env
+    environment:
+      DJANGO_INTERNAL_URL: http://backend:8000
+    ports: ["127.0.0.1:8100:8100"]   # only nginx on this machine reaches it
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    cpus: 0.5
+    logging: {driver: json-file, options: {max-size: "10m", max-file: "3"}}
+
+  eyes:
+    image: ${EYES_IMAGE:?set EYES_IMAGE in image-tags.env}
+    restart: unless-stopped
+    env_file: ../env/eyes.env
+    networks: [eyes]
+    init: true
+    read_only: true
+    tmpfs: ["/tmp:size=256m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 1g
+    memswap_limit: 1g
+    pids_limit: 300
+    cpus: 1
+    logging: {driver: json-file, options: {max-size: "10m", max-file: "3"}}
+
+  backend:
+    networks: [default, eyes]
+  ai-worker:
+    networks: [default, eyes]
+
+networks:
+  eyes: {}

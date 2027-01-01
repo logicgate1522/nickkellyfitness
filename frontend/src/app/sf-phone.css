@@ -21,7 +21,7 @@
   .home.is-fitted .sf .sf-vc { flex: 1 1 0; min-height: 120px; display: flex; flex-direction: column; align-items: stretch; justify-items: stretch; place-items: stretch; padding: .6rem 18px 0; background: none; }
   .home.is-fitted .sf-watch { display: grid; flex: none; gap: .1rem; margin-bottom: .45rem; }
   .home.is-fitted .sf-watch strong { font-size: .85rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
-  .home.is-fitted .sf-watch span { font-size: .85rem; color: #080808; }
+  .home.is-fitted .sf-watch span:where(:not(.cms-editable, [hidden])) { font-size: .85rem; color: #080808; }
   .home.is-fitted .sf-v { flex: 1 1 0; height: auto; min-height: 0; width: 100%; aspect-ratio: auto; border-radius: 14px; }
   .home.is-fitted .sf-v video { object-fit: cover; object-position: 50% 70%; }
   .home.is-fitted .sf-v::after { height: 40%; }
@@ -46,7 +46,7 @@
   .home.is-fitted .sf-book li { display: flex; align-items: center; gap: .55rem; padding: .22rem .55rem; border-radius: 7px; background: #fff; color: #080808; box-shadow: 0 6px 14px -10px rgba(8, 8, 8, .5), 0 0 0 1px #ffffff; }
   .home.is-fitted .sf-book li:last-child { background: #008cff; color: #fff; box-shadow: none; }
   .home.is-fitted .sf-book b { display: grid; place-items: center; flex: none; width: 20px; height: 20px; border-radius: 50%; background: #080808; color: #008cff; font-size: .85rem; }
-  .home.is-fitted .sf-book span { display: grid; line-height: 1.15; }
+  .home.is-fitted .sf-book span:where(:not(.cms-editable, [hidden])) { display: grid; line-height: 1.15; }
   .home.is-fitted .sf-book strong { font-size: .85rem; font-weight: 800; letter-spacing: .01em; text-transform: uppercase; }
   .home.is-fitted .sf-book small { font-size: .85rem; opacity: .75; }
   .home.is-fitted .sf .sf-act { display: grid; justify-items: center; gap: .25rem; margin: .5rem 0 0; padding: .55rem 18px .6rem; background: #080808; }
@@ -54,7 +54,7 @@
   .home.is-fitted .sf-act p { display: block; margin: 0; color: #ffffff; font-size: .85rem; }
 }
 @media (max-width: 599px) and (max-height: 780px) {
-  .home.is-fitted .sf-watch span, .home.is-fitted .sf-bk-h { display: none; }
+  .home.is-fitted .sf-watch span:where(:not(.cms-editable, [hidden])), .home.is-fitted .sf-bk-h { display: none; }
   .home.is-fitted .sf-bkw { margin-top: .4rem; }
 }
 @media (max-width: 374px) {
@@ -72,7 +72,9 @@
   .home.is-fitted .sf-v::after { display: none; }
   .home.is-fitted .sf-ctl { inset: auto 6px 6px 6px; justify-content: space-between; }
   .home.is-fitted .sf-time { display: none; }
-  .home.is-fitted .sf-sound { font-size: 0; gap: 0; padding: .15rem; min-width: 30px; justify-content: center; }
+  .home.is-fitted .sf-sound { gap: 0; padding: .15rem; min-width: 30px; justify-content: center; }
+  /* icon only here: the label stays readable to screen readers at a legible size (R20), out of sight */
+  .home.is-fitted .sf-sound .sf-sound-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .home.is-fitted .sf-sound svg { width: 16px; height: 16px; }
   .home.is-fitted .sf-r { display: contents; }
   .home.is-fitted .sf-steps { grid-column: 2; grid-row: 2; align-self: center; margin: 0 18px 0 0; padding: .7rem .8rem; }

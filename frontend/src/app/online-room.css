@@ -4,7 +4,7 @@
   .on.is-fitted > .room { padding-block: .8rem; }
   .on.is-fitted .room .room-stage { display: block; }
   .on.is-fitted .room-cards li { padding: .7rem .8rem; border-radius: 18px; }
-  .on.is-fitted .room-cards span { width: 40px; height: 40px; border-radius: 12px; }
+  .on.is-fitted .room-cards span:where(:not(.cms-editable)) { width: 40px; height: 40px; border-radius: 12px; }
   .on.is-fitted .room-orbit i { width: 32px; height: 32px; }
   .on.is-fitted .room-float { box-shadow: 0 14px 26px -12px rgba(8, 8, 8, .6); }
 }
@@ -19,7 +19,7 @@
   .on.is-fitted .room-stage { order: 4; flex: none; width: min(80vw, 38svh, 420px); margin-block: .3rem; }
   .on.is-fitted .room-cards { order: 5; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; width: 100%; max-width: 44rem; margin: 0; }
   .on.is-fitted .room-cards li { grid-template-columns: 1fr; justify-items: center; row-gap: .2rem; text-align: center; }
-  .on.is-fitted .room-cards span { grid-row: auto; margin-bottom: .2rem; width: 34px; height: 34px; }
+  .on.is-fitted .room-cards span:where(:not(.cms-editable)) { grid-row: auto; margin-bottom: .2rem; width: 34px; height: 34px; }
   .on.is-fitted .room-cards b { font-size: .85rem; line-height: 1.2; }
   .on.is-fitted .room-cards small { font-size: .85rem; line-height: 1.3; }
   .on.is-fitted .room-cta { order: 6; width: 100%; max-width: 44rem; margin: .2rem 0 0; }

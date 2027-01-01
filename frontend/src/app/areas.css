@@ -158,7 +158,7 @@
 .hx-rail button { position: relative; overflow: hidden; display: grid; gap: .1rem; padding: .35rem .35rem .65rem; border: 1px solid rgba(255, 255, 255, .2); border-radius: 18px; background: rgba(8, 8, 8, .65); color: #fff; text-align: left; cursor: pointer; transition: translate .35s var(--ease), background .35s, border-color .35s; }
 .hx-rail button:hover { translate: 0 -4px; border-color: rgba(255, 255, 255, .6); }
 .hx-rail button[aria-pressed="true"] { translate: 0 -6px; background: #fff; border-color: #fff; color: #080808; box-shadow: 0 22px 34px -18px rgba(0, 140, 255, .9); }
-.hx-rail span { position: relative; display: block; height: 62px; margin-bottom: .35rem; border-radius: 13px; overflow: hidden; }
+.hx-rail span:where(:not(.cms-editable, [hidden])) { position: relative; display: block; height: 62px; margin-bottom: .35rem; border-radius: 13px; overflow: hidden; }
 .hx-rail img { object-fit: cover; transition: scale .6s var(--ease); }
 .hx-rail button[aria-pressed="true"] img { scale: 1.12; }
 .hx-rail b, .hx-rail small { padding-inline: .3rem; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -173,12 +173,12 @@
   .ar .hb-grid h1 { font-size: clamp(2.9rem, 4.5vw, 5.6rem); }
   .hb-hero .hx { width: min(55vw, calc((100svh - var(--header-h) - var(--bar-h) - 95px) * 1.125), 1100px); max-width: none; margin: 0; }
 }
-@media (min-width: 1100px) and (max-height: 800px) { .hx-rail { margin-top: 1.1rem; } .hx-rail span { height: 44px; } .ar .hb-grid h1 { font-size: clamp(2.8rem, 4vw, 4rem); } }
+@media (min-width: 1100px) and (max-height: 800px) { .hx-rail { margin-top: 1.1rem; } .hx-rail span:where(:not(.cms-editable, [hidden])) { height: 44px; } .ar .hb-grid h1 { font-size: clamp(2.8rem, 4vw, 4rem); } }
 @media (max-width: 599px) { .hx { margin-bottom: 0; } .hx-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .hx-rail i { animation: none !important; } }
 @media (min-width: 1100px) and (max-height: 800px) { .hx-rail { margin-top: 1.4rem; } }
 /* short laptop screens: compact cards so the whole hero stays on the first screen */
-@media (min-width: 1100px) and (max-height: 760px) { .hx-rail span { display: none; } .hx-rail { margin-top: 1.1rem; } .hx-rail button { padding-top: .55rem; border-radius: 14px; } .ar .hb-hero .ar-lead { font-size: 1rem; margin-block: .6rem; } .ar .hb-grid h1 { font-size: 2.9rem; } .hb-hero .ar-actions { flex-wrap: nowrap; } .hb-hero .ar-actions .x-btn { padding-inline: 1.1rem; white-space: nowrap; } }
+@media (min-width: 1100px) and (max-height: 760px) { .hx-rail span:where(:not(.cms-editable, [hidden])) { display: none; } .hx-rail { margin-top: 1.1rem; } .hx-rail button { padding-top: .55rem; border-radius: 14px; } .ar .hb-hero .ar-lead { font-size: 1rem; margin-block: .6rem; } .ar .hb-grid h1 { font-size: 2.9rem; } .hb-hero .ar-actions { flex-wrap: nowrap; } .hb-hero .ar-actions .x-btn { padding-inline: 1.1rem; white-space: nowrap; } }
 
 /* ---------- calm pass: fewer layers, more air ---------- */
 .ar .hb-hero { background: radial-gradient(ellipse 50% 60% at 76% 42%, #080808, transparent 72%), var(--navy); }

@@ -17,14 +17,14 @@ export const equipment = [
 
 export const programmes = [
   { name: "Awaken", num: 30, months: 1, term: "1 month", label: "1-month reset", line: "The starting point. Establish routines, build momentum and create change.", points: ["A clear starting assessment", "A simple routine that fits your week", "Confidence with the fundamentals"], for: "You're returning after time away, or want to try coaching before committing to longer." },
-  { name: "Build", num: 60, months: 3, term: "3 months", label: "3-month progress", line: "Develop strength, fitness, consistency and confidence.", points: ["Progressive strength programming", "Regular check-ins and adjustments", "Habits for energy, sleep and movement"], for: "You've made a start and want visible, measurable progress." },
-  { name: "Transform", num: 90, months: 6, term: "6 months", label: "6-month transformation", line: "Make meaningful progress and establish lasting lifestyle changes.", points: ["Fitness, mindset and wellbeing together", "The closest accountability", "A plan for life after the 6 months"], for: "You want lasting change and someone alongside you for all of it." },
+  { name: "Build", num: 60, months: 2, term: "2 months", label: "2-month progress", line: "Develop strength, fitness, consistency and confidence.", points: ["Progressive strength programming", "Regular check-ins and adjustments", "Habits for energy, sleep and movement"], for: "You've made a start and want visible, measurable progress." },
+  { name: "Transform", num: 90, months: 3, term: "3 months", label: "3-month transformation", line: "Make meaningful progress and establish lasting lifestyle changes.", points: ["Fitness, mindset and wellbeing together", "The closest accountability", "A plan for life after the 3 months"], for: "You want lasting change and someone alongside you for all of it." },
 ];
 
-// Prices as set by Nick (Dec 2026). Nick's package names are AWAKEN 30, BUILD 60, TRANSFORM 90 (use them exactly). His price sheets are by term (1, 3, 6 months); the mapping of terms to names is assumed, in order.
+// Prices and terms as set by Nick (30 Dec 2026): AWAKEN 30 = 1 month at £480, BUILD 60 = 2 months at £460 a month, TRANSFORM 90 = 3 months at £440 a month (the names are 30, 60 and 90 days). Totals are monthly x months; savings are measured against paying the 1-month price each month. Partner prices follow the same terms (to be confirmed with Nick).
 export const pricing = {
-  one: { label: "Private 1-to-1", sub: "Just you and me", plans: [{ monthly: 480, total: 480 }, { monthly: 460, total: 1380, save: 60 }, { monthly: 440, total: 2640, save: 240 }] },
-  partner: { label: "Partner training", sub: "Train with a partner", plans: [{ monthly: 640, total: 640 }, { monthly: 620, total: 1860, save: 60 }, { monthly: 600, total: 3600, save: 240 }] },
+  one: { label: "Private 1-to-1", sub: "Just you and me", plans: [{ monthly: 480, total: 480 }, { monthly: 460, total: 920, save: 40 }, { monthly: 440, total: 1320, save: 120 }] },
+  partner: { label: "Partner training", sub: "Train with a partner", plans: [{ monthly: 640, total: 640 }, { monthly: 620, total: 1240, save: 40 }, { monthly: 600, total: 1800, save: 120 }] },
 };
 export const money = (n) => `£${n.toLocaleString("en-GB")}`;
 
@@ -43,10 +43,10 @@ export const faqs = [
   { group: "Online", q: "I live outside your area. Can we still work together?", a: "Absolutely. Online, I build you a personal plan to follow in your own time, and I check in with you once a week. It isn't live coaching on every call." },
   { group: "Sessions", q: "How long is a session?", a: "A focused 45 minutes, planned in advance so none of it is wasted." },
   { group: "Sessions", q: "Can my partner or friends join?", a: "Yes. Partner sessions and private small groups are available, each person working at their own level." },
-  { group: "Cost and payment", q: "What does it cost?", a: "Private 1-to-1 training is £480 for one month, £460 a month on the 3-month plan (£1,380 in total) and £440 a month on the 6-month plan (£2,640 in total). Training with a partner is £640 for one month, £620 a month over 3 months and £600 a month over 6 months. The longer plans save you money. I will talk you through the right one on your free 15-minute call, with no obligation." },
+  { group: "Cost and payment", q: "What does it cost?", a: "Private 1-to-1 training is £480 for one month (Awaken 30), £460 a month for two months (Build 60, £920 in total) and £440 a month for three months (Transform 90, £1,320 in total). Training with a partner is £640 for one month, £620 a month over 2 months and £600 a month over 3 months. The longer plans save you money. I will talk you through the right one on your free 15-minute call, with no obligation." },
   { group: "Getting started", q: "I have a medical condition or injury. Can I train?", a: "Please speak to your GP or physiotherapist about exercise first where appropriate. We'll go through your history privately before training. There's no need to put medical details in the enquiry form." },
   { group: "Cost and payment", q: "Can I pay monthly?", a: "Each plan shows its monthly price, its total and what you save. I will explain exactly how payment works on your free call." },
-  { group: "Cost and payment", q: "What does partner or small group training cost?", a: "Partner training is £640 for one month, £620 a month over 3 months (£1,860 in total) and £600 a month over 6 months (£3,600 in total). I will explain how it works on your free call." },
+  { group: "Cost and payment", q: "What does partner or small group training cost?", a: "Partner training is £640 for one month, £620 a month over 2 months (£1,240 in total) and £600 a month over 3 months (£1,800 in total). I will explain how it works on your free call." },
   { group: "Cost and payment", q: "Is the first call free?", a: "Yes. It's a free 15-minute phone or video call with no obligation, where we talk about your goals and whether coaching suits you." },
   { group: "Sessions", q: "What happens in a session?", a: "A warm-up, focused strength and conditioning work and a calm finish. Exercises are adjusted as we go, according to how you move and how you feel." },
   { group: "Sessions", q: "When can we train?", a: "Sessions run Monday to Friday from 6am to 8pm, and Saturday from 6am to midday, subject to availability." },
@@ -60,7 +60,7 @@ export const faqs = [
   { group: "Over 40s and 50s", q: "Is strength training safe with aching joints?", a: "Often it can be, with suitable exercises and good technique. Get advice from your GP or physiotherapist first, and tell I so sessions can be adapted." },
   { group: "Online", q: "How does online coaching work?", a: "Online coaching starts with a free consultation. I then give you a personalised plan to follow in your own time, and I check in with you once a week to see how it is going and adjust it. I'm not on a call with you for every session." },
   { group: "Online", q: "What do I need for online coaching?", a: "A phone or laptop for your weekly check-in, and a little clear space. I plan around whatever equipment you have." },
-  { group: "Policies", q: "What is the cancellation policy?", a: "Please give at least 24 hours' notice to cancel a session. Packages are non-refundable; this does not affect your statutory rights." },
+  { group: "Policies", q: "What is the cancellation policy?", a: "Please give at least 24 hours' notice to cancel a session. Programmes are non-refundable; this does not affect your statutory rights." },
   { group: "Policies", q: "What happens to my details?", a: "They are used to reply to your enquiry and arrange coaching, and are not sold. See the privacy notice." },
 ];
 
@@ -70,7 +70,7 @@ export const services = {
     name: "At-home personal training", eyebrow: "Private · At your home", goal: "strength",
     title: "Home Personal Trainer in East Devon",
     description: "A home personal trainer who comes to your home with all equipment supplied. Private 45-minute sessions from an Axminster-based coach with 23 years' experience.",
-    h1: "The gym comes to you.",
+    h1: "The training comes to you.",
     lead: "I coach you privately in your home, garden or chosen space, and I bring every piece of equipment to your door.",
     benefits: [["No commute", "No journey, no parking, no waiting for a squat rack. The hour you save is yours."], ["No audience", "Discreet one-to-one sessions in your own space, built around you and your pace."], ["No kit to buy", "Dumbbells, kettlebells, TRX, bands, boxing and more arrive with me."]],
     body: ["Time, equipment and confidence are the reasons most people never start. Training at home removes all three.", "I arrive at a time that works for you, set up, coach a focused 45-minute session built around your body and goals, then pack down and leave. Your day carries on."],

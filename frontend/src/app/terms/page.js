@@ -1,38 +1,24 @@
-import Link from "next/link";
-import { pageMeta } from "@/lib/seo";
-import { site } from "@/lib/site";
+import CmsSection from "@/components/cms/CmsSection";
+import LegalBody from "@/components/legal/LegalBody";
+import { getSiteSettings } from "@/lib/cms";
+import { pageMeta } from "@/lib/schema";
+import PageSeo from "@/components/seo/PageSeo";
+import { pageMetadata } from "@/lib/seo";
 import SectionStack from "@/components/motion/SectionStack";
 
-export const metadata = pageMeta({ title: "Terms of Coaching", description: "Cancellation, payment and safety terms for coaching with Nick Kelly Fitness.", path: "/terms" });
+const fallbackMeta = pageMeta({ title: "Terms of Coaching", description: "Terms of coaching with Nick Kelly Fitness: booking and payment, 24 hours' notice to cancel a session, health and safety, and what results to expect.", path: "/terms" });
+export const generateMetadata = () => pageMetadata("/terms", fallbackMeta);
 
-export default function Terms() {
+export default async function Terms() {
+  // the contact email is the one set in Settings → Contact (R27)
+  const email = (await getSiteSettings())?.contact?.email || "";
   return (
-    <div className="stk">
-      <section className="section">
-        <div className="wrap narrow prose">
-          <h1>Terms of coaching</h1>
-          <p className="notice" style={{ marginTop: "1.5rem" }}>Draft for review. I must check these terms before the website goes live.</p>
-          <h2>Who we are</h2>
-          <p>Nick Kelly Fitness, Axminster, Devon. Contact: {site.email}.</p>
-          <h2>Booking and payment</h2>
-          <p>I will talk you through the cost of your programme on your free consultation, before you agree to anything.</p>
-        </div>
-      </section>
-      <section className="section">
-        <div className="wrap narrow prose">
-          <h2>Cancellations and refunds</h2>
-          <p>Please give at least 24 hours&apos; notice to cancel a session. Packages are non-refundable. This does not affect your statutory rights.</p>
-          <h2>Health and safety</h2>
-          <p>If you have a health condition, injury or concern, speak to your GP before starting, and tell I privately so that sessions can be adapted. Stop and say so if anything feels wrong.</p>
-        </div>
-      </section>
-      <section className="section">
-        <div className="wrap narrow prose">
-          <h2>Results</h2>
-          <p>Results vary with each person&apos;s circumstances and commitment, and are never guaranteed.</p>
-        </div>
-      </section>
-      <SectionStack root=".stk" settle round flow />
-    </div>
+    <CmsSection names={["legal-terms"]}>
+      <div className="stk">
+        <PageSeo path="/terms" />
+        <LegalBody page="terms" email={email} />
+        <SectionStack root=".stk" settle round flow />
+      </div>
+    </CmsSection>
   );
 }

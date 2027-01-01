@@ -13,7 +13,7 @@
 .cs-words { display: flex; flex-direction: column; justify-content: center; gap: 1.1rem; padding: clamp(1.4rem, 4vw, 4rem); }
 .cs-words p, .cs-words h3 { margin: 0; }
 .cs-tag { display: flex; align-items: center; gap: .8rem; font-size: .85rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--blue); }
-.cs-tag span { font-size: 1.6rem; letter-spacing: 0; }
+.cs-tag span:where(:not(.cms-editable)) { font-size: 1.6rem; letter-spacing: 0; }
 .cs-words h3 { font-size: clamp(1.9rem, 3.4vw, 3.2rem); line-height: 1.08; letter-spacing: -.02em; }
 .cs-words blockquote { margin: 0; font-size: clamp(1rem, 1.35vw, 1.25rem); line-height: 1.75; }
 .cs-words mark { color: inherit; font-weight: 700; background: linear-gradient(rgba(0, 140, 255, .28), rgba(0, 140, 255, .28)) 0 90% / 100% 38% no-repeat; transition: background-size 1.2s var(--ease) .7s; }

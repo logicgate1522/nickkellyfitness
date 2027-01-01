@@ -3,7 +3,8 @@ import { useEffect, useRef } from "react";
 import VideoLoop from "../motion/VideoLoop";
 
 // my band work on the jetty. The coral ring fills once for each run of the clip.
-export default function HeroStage() {
+// `label` (the clip's accessible name) and `badge` (<E.Text …/>) are the calling block's words (private-hero).
+export default function HeroStage({ label, badge }) {
   const root = useRef(null);
   useEffect(() => {
     const el = root.current;
@@ -24,11 +25,11 @@ export default function HeroStage() {
   return (
     <div className="pt-stage" ref={root}>
       <div className="pt-lifter">
-        <VideoLoop name="jetty" label="Nick Kelly training with resistance bands on a jetty by the sea" eager />
+        <VideoLoop name="jetty" label={label} eager />
       </div>
       <svg className="pt-ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="84.5" pathLength="100" /></svg>
       <div className="pt-badge" aria-hidden="true">
-        <span>Band work</span>
+        <span>{badge}</span>
       </div>
     </div>
   );

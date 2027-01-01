@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
+import { useAdmin } from "@/components/cms/AdminProvider";
 
 // One place for the page's scroll choreography. The markup carries data attributes and this reads them:
 //   data-parallax="0.12"   drifts the element at a fraction of the scroll speed
@@ -9,9 +10,13 @@ import { useEffect, useRef } from "react";
 //   data-magnetic          a button that leans towards the pointer
 // GSAP is imported after first paint so it never delays the hero. Everything is transform/opacity only,
 // is reverted on unmount, and is skipped for reduced motion.
+// Signed-in staff get every effect except the headline split: SplitText rewrites a heading's text nodes, which would
+// cut the editable fields inside it into pieces. So the effects start once the session is known.
 export default function HomeFx({ className, children }) {
   const root = useRef(null);
+  const { checked, isAdmin } = useAdmin();
   useEffect(() => {
+    if (!checked) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let ctx;
     let cancelled = false;
@@ -24,7 +29,7 @@ export default function HomeFx({ className, children }) {
 
         // The signature move: every headline drops in word by word like a dumbbell hitting the floor, then the line shudders.
         gsap.utils.toArray(".home h2").forEach((h) => {
-          if (!below(h)) return;
+          if (isAdmin || !below(h)) return;
           SplitText.create(h, {
             type: "words",
             autoSplit: true,
@@ -89,6 +94,6 @@ export default function HomeFx({ className, children }) {
     };
     const idle = window.requestIdleCallback ? window.requestIdleCallback(start, { timeout: 1500 }) : setTimeout(start, 300);
     return () => { cancelled = true; (window.cancelIdleCallback || clearTimeout)(idle); ctx?.revert(); };
-  }, []);
+  }, [checked, isAdmin]);
   return <div ref={root} className={className}>{children}</div>;
 }
