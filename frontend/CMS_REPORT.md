@@ -1,23 +1,23 @@
 # CMS integration report
-Pass 2 fingerprint: c5f46cedc978
+Pass 2 fingerprint: 41f8b1819f73
 
 Nick Kelly Fitness (Next.js 16.5.1 App Router, React 19, Tailwind v4, plain JS) integrated with dynamic-cms (framework at
-`main` bb2872a and later: R1–R36). Backend: the CMS (`api`) is mounted inside the project's own Django at `/cms/api/` (F9),
+`main` 29c80f2 and later: R1–R37). Backend: the CMS (`api`) is mounted inside the project's own Django at `/cms/api/` (F9),
 on the project's own `auth.User` (CMS-060); AI access (`mcp_access`, `mcp_server`, `site_eyes`) is installed and off until the
 owner switches it on. Verified with `frontend-kit/acceptance/run-gates.mjs` on the production build:
 
 ```
-✔ PASS 1 GREEN — fingerprint 9ac35014f744
-✔ PASS 2 GREEN — fingerprint c5f46cedc978
+✔ PASS 1 GREEN — fingerprint 48654da4a1e3
+✔ PASS 2 GREEN — fingerprint 41f8b1819f73
 ```
 
-Pass 2 gates: kit-verbatim green (96 kit files, 2 gate scripts) · dependencies green · check-inline green · check-sections green ·
-production-build green (build jIY-ZbNRntq8sQbdxuVJs served) · visual green (63/63) · acceptance green (112/112) · inline-coverage
+Pass 2 gates: kit-verbatim green (98 kit files, 2 gate scripts) · dependencies green · check-inline green · check-sections green ·
+production-build green (build 5n3DlckewyP_O6vH2stZ6 served) · visual green (63/63) · acceptance green (116/116) · inline-coverage
 green (63/63 pages, 96% of visible text) · tracking-edge green (88/88) · verify-tracking green (23/23 conversions) · mcp-access green
 (42/42) · seo-baseline green · site-audit green (63 pages, 0 failures).
 
 ### Rules
-- [x] **R1** The kit is installed verbatim; only ADAPT files and the `cms.css` theme block changed — evidence: kit-verbatim green (96 kit files, 2 gate scripts); check-sections green (SECTION_REGISTRY matches the backend, 20 section types)
+- [x] **R1** The kit is installed verbatim; only ADAPT files and the `cms.css` theme block changed — evidence: kit-verbatim green (98 kit files, 2 gate scripts); check-sections green (SECTION_REGISTRY matches the backend, 20 section types)
 - [x] **R2** Every visible string, image and list is edited in place — evidence: check-inline green (65 CMS component files); inline-coverage 63/63 pages pass, 96% of visible text editable (lowest /book 85%); acceptance “click-and-type saved a draft”, “page has a visible top-level inline-editable text”
 - [x] **R3** Every edit is a draft; only Publish goes live — evidence: acceptance “public data unchanged before publish”, “publish copies the draft live”, “discard drops the draft”, “a draft can be looked at before publishing”
 - [x] **R4** Session cookie + CSRF only — evidence: check-inline; acceptance “session cookie is httpOnly; nothing token-like in web storage”, “sign out ends the server session”
@@ -53,6 +53,7 @@ green (63/63 pages, 96% of visible text) · tracking-edge green (88/88) · verif
 - [x] **R34** Audited before and after; properly linked — evidence: seo-baseline green; site-audit “links: every page is linked in context, within 3 clicks, with descriptive anchors”; see “SEO audit” below
 - [x] **R35** AI access — evidence: mcp-access green (42/42: sign-in, consent, draft → publish, approval, replay, disconnect, coverage); `manage.py mcp coverage`: 57 routes covered (5 partly), 370 left out with a reason, 0 undecided; `mcp apps`: ChatGPT ok, Claude ok, Claude Code ok; `mcp status`: worker running; project tools `list_enquiries`, `get_enquiry`, `update_enquiry` tested (`enquiries/tests_mcp.py`)
 - [x] **R36** Journeys — evidence: tracking-edge “journeys: a visit's pages, reading time and clicks reach the journey store in order” (/ → /book, first page read 5s), “journeys: without analytics consent the visit is counted and nothing is stored on the device”, “journeys: a signed-in admin's browsing is not recorded”, “journeys: every lead form has a funnel that ends in its lead” (5 funnels), “journeys: every Journeys tab opens”; mcp-access green
+- [x] **R37** The admin is part of the site — evidence: acceptance “admin look: the sign-in page uses the site's font, accent and brand” (Poppins, #0069C9 button, Nick Kelly logo on the dark hero background), “admin look: the dashboard uses the site's font”, “admin look: Journeys fits a laptop window (1440×900) without scrolling the page”, “admin look: the dashboard fits a phone (no sideways scrolling)”; theme block sets `--cms-font`, `--cms-canvas`, `--cms-login-bg`, `--cms-login-ink`; `lib/brand.js` sets `SITE_LOGO` / `SITE_LOGO_ON_DARK`
 
 §0.3 field notes:
 - F1 — shared blocks (header, footer, enquiry form, final CTA, steps, credentials, reviews) pass `shared: true`; acceptance “AI assist: shared blocks …” green.
