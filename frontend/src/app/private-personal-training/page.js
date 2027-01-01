@@ -63,7 +63,7 @@ export default function PrivateTraining() {
               </div>
               <ul className="pt-stats">
                 <li><strong>23</strong> years coaching</li>
-                <li><strong>45</strong> minute sessions</li>
+                <li><strong>1</strong> hour sessions</li>
                 <li><strong>~45</strong> minutes from Axminster</li>
               </ul>
             </div>

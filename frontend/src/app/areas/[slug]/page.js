@@ -64,7 +64,7 @@ function VillagePage({ place }) {
   const faqs = [
     { q: `Is there a home personal trainer who comes to ${name}?`, a: `Yes. I am a mobile personal trainer with 23 years' coaching experience, including 10 in Dubai. I cover ${name} from ${hub.name} and bring all the equipment to your home.` },
     { q: `Do I need a gym or equipment at home in ${name}?`, a: "No. Everything needed for the session comes with me. You just need a little clear space, indoors or in the garden." },
-    { q: "How long is a session and what does it cost?", a: "Sessions are focused 45-minute one-to-one visits, with partner and small-group options. Prices are on the packages page, and the first conversation is free." },
+    { q: "How long is a session and what does it cost?", a: "Sessions are focused 1-hour one-to-one visits, with partner and small-group options. Prices are on the packages page, and the first conversation is free." },
     { q: "What if the travel or times don't work?", a: "The same coaching is available online, or as a mix of the two where practical. Just ask." },
   ];
   const crumbs = [["Areas", "/areas"], ...(region ? [[region.name, areaPath(place.region)]] : []), [hub.name, areaPath(hub.slug)], [name, path]];

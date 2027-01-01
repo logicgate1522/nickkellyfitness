@@ -123,7 +123,7 @@ export default function Village({ place, faqs, crumbs }) {
           <div className="vl-hshead">
             <p className="vl-chip" data-a="up"><Icon name="chat" size={18} /><span><b>Free</b>15-minute chat</span></p>
             <Head mid id="vl-how-h" kicker="How it works" title={<>Three steps. <em>No guesswork.</em></>}>From first hello to the first rep in {name}.</Head>
-            <p className="vl-chip vl-chip-r" data-a="up"><Icon name="home" size={18} /><span><b>At your home</b>45-minute sessions</span></p>
+            <p className="vl-chip vl-chip-r" data-a="up"><Icon name="home" size={18} /><span><b>At your home</b>1-hour sessions</span></p>
           </div>
           <HowStory name={name} hub={hub.name} />
         </div>

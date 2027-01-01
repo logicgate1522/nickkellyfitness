@@ -12,7 +12,7 @@ const photos = [
   ["/media/bandpull.jpg", "Nick coaching strength training by the sea"],
   ["/media/kettlebell.jpg", "Pressing a kettlebell overhead on the beach"],
 ];
-const everyone = ["45-minute private sessions at your home", "All equipment supplied", "A plan built around you"];
+const everyone = ["1-hour private sessions at your home", "All equipment supplied", "A plan built around you"];
 
 export default function Included({ variant = "page" }) {
   const [mode, setMode] = useState("one");

@@ -7,7 +7,7 @@ export const kit = ["Kettlebells", "Dumbbells", "TRX", "Resistance bands", "Boxi
 export const sessionSteps = [
   ["Preparation", "I plan your session and pack exactly the equipment you'll need."],
   ["Arrival", "I come to your home, garden or agreed space. On time, set up and ready."],
-  ["Training", "A focused 45 minutes, adjusted to your ability, your goals and how you feel today."],
+  ["Training", "A focused hour, adjusted to your ability, your goals and how you feel today."],
   ["Departure", "I pack everything away and go. Your day carries on, with no travelling for you."],
 ];
 

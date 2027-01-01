@@ -56,7 +56,7 @@ export default function HowStory({ name, hub }) {
           <ul>
             {[["Mon", "Strength", 78], ["Wed", "Balance and mobility", 62], ["Fri", "Full body", 90]].map(([d, t, w], k) => (
               <li key={d} className="vs" style={{ "--d": 0.45 + k * 0.45, "--w": `${w}%` }}>
-                <strong>{d}</strong><span><b>{t}</b><small>45 min</small></span><i aria-hidden="true"><u /></i>
+                <strong>{d}</strong><span><b>{t}</b><small>1 hour</small></span><i aria-hidden="true"><u /></i>
               </li>
             ))}
           </ul>

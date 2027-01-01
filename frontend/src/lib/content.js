@@ -31,7 +31,7 @@ export const money = (n) => `£${n.toLocaleString("en-GB")}`;
 export const steps = [
   ["We talk about your goals", "A free 15-minute phone or video call. No obligation, no hard sell. We decide together whether working together makes sense."],
   ["I create your personalised plan", "Built around your goals, your history, your schedule and your starting point, however far from the finish that feels."],
-  ["We train, at home or online", "I arrive with every piece of equipment for a focused 45-minute session. If you are online, you follow your personal plan in your own time and I check in with you once a week."],
+  ["We train, at home or online", "I arrive with every piece of equipment for a focused 1-hour session. If you are online, you follow your personal plan in your own time and I check in with you once a week."],
   ["You build lasting results", "A weekly check-in and honest adjustments, so strength and confidence keep growing."],
 ];
 
@@ -41,7 +41,7 @@ export const faqs = [
   { group: "Getting started", q: "How much space do you need?", a: "Roughly the area of a large rug is enough for most sessions. We'll talk it through on the first call." },
   { group: "Areas", q: "Where do you travel?", a: "I'm based in Axminster and cover around 45 minutes' drive: East Devon (including Exeter), West Dorset and Somerset, from Exeter and Taunton to Dorchester. Online coaching reaches you wherever you are." },
   { group: "Online", q: "I live outside your area. Can we still work together?", a: "Absolutely. Online, I build you a personal plan to follow in your own time, and I check in with you once a week. It isn't live coaching on every call." },
-  { group: "Sessions", q: "How long is a session?", a: "A focused 45 minutes, planned in advance so none of it is wasted." },
+  { group: "Sessions", q: "How long is a session?", a: "One focused hour, planned in advance so none of it is wasted." },
   { group: "Sessions", q: "Can my partner or friends join?", a: "Yes. Partner sessions and private small groups are available, each person working at their own level." },
   { group: "Cost and payment", q: "What does it cost?", a: "Private 1-to-1 training is £480 for one month, £460 a month on the 3-month plan (£1,380 in total) and £440 a month on the 6-month plan (£2,640 in total). Training with a partner is £640 for one month, £620 a month over 3 months and £600 a month over 6 months. The longer plans save you money. I will talk you through the right one on your free 15-minute call, with no obligation." },
   { group: "Getting started", q: "I have a medical condition or injury. Can I train?", a: "Please speak to your GP or physiotherapist about exercise first where appropriate. We'll go through your history privately before training. There's no need to put medical details in the enquiry form." },
@@ -66,14 +66,14 @@ export const faqs = [
 
 export const services = {
   "home-personal-training": {
-    answer: ["Is there a home personal trainer who will come to my house in East Devon?", "Yes. I travel to clients' homes and gardens across East Devon, West Dorset and Somerset, bringing kettlebells, dumbbells, TRX, bands and boxing kit. Sessions last 45 minutes. You need no equipment, only room to move."],
+    answer: ["Is there a home personal trainer who will come to my house in East Devon?", "Yes. I travel to clients' homes and gardens across East Devon, West Dorset and Somerset, bringing kettlebells, dumbbells, TRX, bands and boxing kit. Sessions last 1 hour. You need no equipment, only room to move."],
     name: "At-home personal training", eyebrow: "Private · At your home", goal: "strength",
     title: "Home Personal Trainer in East Devon",
-    description: "A home personal trainer who comes to your home with all equipment supplied. Private 45-minute sessions from an Axminster-based coach with 23 years' experience.",
+    description: "A home personal trainer who comes to your home with all equipment supplied. Private 1-hour sessions from an Axminster-based coach with 23 years' experience.",
     h1: "The gym comes to you.",
     lead: "I coach you privately in your home, garden or chosen space, and I bring every piece of equipment to your door.",
     benefits: [["No commute", "No journey, no parking, no waiting for a squat rack. The hour you save is yours."], ["No audience", "Discreet one-to-one sessions in your own space, built around you and your pace."], ["No kit to buy", "Dumbbells, kettlebells, TRX, bands, boxing and more arrive with me."]],
-    body: ["Time, equipment and confidence are the reasons most people never start. Training at home removes all three.", "I arrive at a time that works for you, set up, coach a focused 45-minute session built around your body and goals, then pack down and leave. Your day carries on."],
+    body: ["Time, equipment and confidence are the reasons most people never start. Training at home removes all three.", "I arrive at a time that works for you, set up, coach a focused 1-hour session built around your body and goals, then pack down and leave. Your day carries on."],
   },
   "personal-training-over-40": {
     name: "Home personal training over 40", eyebrow: "Specialist · 40+", goal: "wellbeing",
@@ -208,7 +208,7 @@ export const articles = [
       ["The real goal", "It isn't about looking like anyone else. It's about keeping your choices: the walk you enjoy, the garden you look after, the holiday you want to take."],
     ],
   },
-  {"slug": "no-gym-membership-needed", "category": "Training advice", "minutes": 3, "date": "2026-12-20", "title": "Home personal trainer at home or gym membership?", "description": "Cost, time, privacy and support: how training at home with a coach compares with joining a gym.", "answer": "A gym costs less each month and suits people who are confident training alone. A trainer who comes to you costs more, but includes coaching, equipment and a fixed appointment, with no travel and no audience.", "sections": [["Cost", "A membership is usually the cheaper monthly option. Coaching costs more because it is one-to-one, planned for you and brought to your door. Add any travel and joining fees to the gym figure before comparing."], ["Time", "Getting to a gym, changing and waiting for equipment all take time. At home, a 45-minute session takes 45 minutes."], ["Confidence and privacy", "Some people enjoy a busy gym. Others never go because of it. At home there is nobody watching and someone showing you what to do."], ["Which suits you?", "If you train regularly and know what you're doing, a gym may be all you need. If you keep stopping, or want to learn good technique, coaching is worth considering. Some people do both."]]},
+  {"slug": "no-gym-membership-needed", "category": "Training advice", "minutes": 3, "date": "2026-12-20", "title": "Home personal trainer at home or gym membership?", "description": "Cost, time, privacy and support: how training at home with a coach compares with joining a gym.", "answer": "A gym costs less each month and suits people who are confident training alone. A trainer who comes to you costs more, but includes coaching, equipment and a fixed appointment, with no travel and no audience.", "sections": [["Cost", "A membership is usually the cheaper monthly option. Coaching costs more because it is one-to-one, planned for you and brought to your door. Add any travel and joining fees to the gym figure before comparing."], ["Time", "Getting to a gym, changing and waiting for equipment all take time. At home, a 1-hour session takes 1 hour."], ["Confidence and privacy", "Some people enjoy a busy gym. Others never go because of it. At home there is nobody watching and someone showing you what to do."], ["Which suits you?", "If you train regularly and know what you're doing, a gym may be all you need. If you keep stopping, or want to learn good technique, coaching is worth considering. Some people do both."]]},
   {
     slug: "how-to-choose-a-personal-trainer", category: "Choosing a coach", minutes: 4,
     title: "How to choose a home personal trainer: questions to ask before you book", seoTitle: "How to choose a home personal trainer",
@@ -234,11 +234,11 @@ export const articles = [
   {
     slug: "personal-trainer-east-devon-what-to-expect", category: "Private training", minutes: 4, date: "2026-11-02",
     title: "What to expect from your first at-home personal training session", seoTitle: "Your first at-home personal training session",
-    description: "From the moment I arrive to the moment I leave: what a 45-minute private session in your home or garden actually involves.",
+    description: "From the moment I arrive to the moment I leave: what a 1-hour private session in your home or garden actually involves.",
     sections: [
       ["Before I arrive", "Every session is planned in advance around you: your goals, your ability and how you've been feeling. I pack only the equipment that session needs, so nothing is wasted and nothing is missing."],
       ["When I arrive", "I come to your home, garden or agreed space, on time and ready to set up. All you need is a little clear floor space. A room or a patch of lawn is plenty, and you don't need to buy a thing."],
-      ["The 45 minutes", "A warm-up, focused strength and conditioning work, and a calm finish. Exercises are adjusted as we go, because a good coach watches how you move and responds. Beginners are very welcome: you don't need to be fit to start."],
+      ["The hour", "A warm-up, focused strength and conditioning work, and a calm finish. Exercises are adjusted as we go, because a good coach watches how you move and responds. Beginners are very welcome: you don't need to be fit to start."],
       ["Afterwards", "I pack everything away and leave, and your day carries on without any travelling. Between sessions we keep in touch, so the next one builds on this one."],
     ],
   },

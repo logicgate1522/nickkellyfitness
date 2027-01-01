@@ -6,7 +6,7 @@ import Icon from "../Icon";
 import { serviceOptions } from "@/lib/studio";
 
 const detail = {
-  "1to1": ["My complete attention, a personalised programme and ongoing support.", ["All equipment supplied", "45-minute sessions planned for you", "Home, garden or agreed space"]],
+  "1to1": ["My complete attention, a personalised programme and ongoing support.", ["All equipment supplied", "1-hour sessions planned for you", "Home, garden or agreed space"]],
   partner: ["Two people train together, such as couples, friends or family, each with individual guidance.", ["Shared motivation", "Your own level and technique", "A healthier shared routine"]],
   group: ["Typically three to four people, with personal attention and none of the crowded gym atmosphere.", ["You choose the people", "Still personal", "At a venue that suits you"]],
   circuit: ["Structured training across different stations, scaled to everyone taking part. Subject to my availability.", ["Full-body sessions", "Every station scalable", "Private to your group"]],

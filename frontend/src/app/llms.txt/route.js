@@ -20,7 +20,7 @@ export function GET() {
     "- Based in: Axminster, Devon, UK. Travels about 45 minutes from Axminster",
     `- Towns covered: ${allTowns}`,
     "- Who it is for: adults over 40, including people returning to exercise, building strength, mobility and balance",
-    "- Session: 45 minutes at the client's home or garden. All equipment is brought, nothing needed beyond a little clear space",
+    "- Session: 1 hour at the client's home or garden. All equipment is brought, nothing needed beyond a little clear space",
     "- First step: a free 15-minute consultation, no obligation",
     `- Reviews: ${site.google.rating} stars from ${site.google.count} Google reviews (${site.google.url})`,
     "- Pricing: private 1-to-1 training is £480 for 1 month, £460 a month for 3 months (£1,380 total) and £440 a month for 6 months (£2,640 total). Partner training is £640 for 1 month, £620 a month for 3 months (£1,860 total) and £600 a month for 6 months (£3,600 total)",

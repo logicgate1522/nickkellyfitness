@@ -18,7 +18,7 @@ export default function VillageScene({ name, hub, count, siblings, enquiry }) {
   const facts = [
     ["Covered from " + hub, `${count} villages on this round.`],
     ["Sessions at your home", "Indoors, in the garden or on the drive."],
-    ["I bring everything", "All equipment supplied. 45 focused minutes."],
+    ["I bring everything", "All equipment supplied. One focused hour."],
   ];
 
   useEffect(() => {

@@ -110,11 +110,11 @@ export const longC = {
         take: "I arrive on time, check how you feel, and set up quickly in whatever space you have.",
       },
       {
-        h: "The 45 minutes",
+        h: "The hour",
         stand: "A warm-up, focused strength and conditioning work, and a calm finish.",
         points: [["Warm-up", "Gentle movement to loosen joints and raise your temperature."], ["Strength", "Controlled exercises with a coach watching your technique."], ["Conditioning", "A short, energising block, adjusted to your level."], ["Cool-down", "Slow stretching and easy breathing to finish."]],
         paras: [
-          "The session itself lasts forty-five minutes, and it follows a pattern designed to prepare you, challenge you and then let you recover. Each part has a purpose, and the whole is shaped by how you are feeling on the day. It is not a rigid script, and a good coach watches closely and adjusts as you go.",
+          "The session itself lasts one hour, and it follows a pattern designed to prepare you, challenge you and then let you recover. Each part has a purpose, and the whole is shaped by how you are feeling on the day. It is not a rigid script, and a good coach watches closely and adjusts as you go.",
           "The warm-up comes first, usually five to eight minutes of gentle movement. Joint circles, easy squats, some arm swings and a little marching on the spot raise your body temperature, loosen stiff joints and rehearse the movements to come. It also gives me a chance to see how you move that day, which tells me a great deal about where to pitch the session.",
           "The main section follows, focused on strength and conditioning. You might work through a series of exercises, such as a squat to a chair, a banded row, a kettlebell deadlift or a press, each performed with careful attention to technique. I demonstrate every movement, watch you perform it and offer small corrections. The aim is to do fewer repetitions well, not many badly.",
           "Rests are built in. You will not be asked to keep going until you collapse. Short pauses between exercises let you breathe, drink water and prepare for the next movement. If something feels uncomfortable, say so. Exercises can be swapped, shortened or made easier immediately, and a good coach would much rather you speak up than struggle in silence.",
